@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>MultiView — 技术参考 — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <title>多视图 — 技术参考 — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="zh" data-kind="reference" data-module="multiview" data-no-result="本页未找到结果。">
-<a class="skip-link" href="#doc-content">技术参考</a>
+<a class="skip-link" href="#doc-content">跳到主要内容</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>内置文档 — 可离线使用</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>在线文档</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>返回 BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -25,10 +25,13 @@
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">模块</div>
     
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">入门</a>
+      
+    
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
     
-      <a class="module-link " href="../input-data/guides-methodologiques.html">输入数据</a>
+      <a class="module-link " href="../input-data/guides-methodologiques.html">数据导入</a>
       
     
       <a class="module-link " href="../datasets/guides-methodologiques.html">数据集</a>
@@ -40,7 +43,7 @@
       <a class="module-link " href="../data-edition/guides-methodologiques.html">数据编辑</a>
       
     
-      <a class="module-link " href="../filtration/guides-methodologiques.html">过滤</a>
+      <a class="module-link " href="../filtration/guides-methodologiques.html">筛选</a>
       
     
       <a class="module-link " href="../exploration/guides-methodologiques.html">探索</a>
@@ -49,7 +52,7 @@
       <a class="module-link " href="../analyse/guides-methodologiques.html">分析</a>
       
     
-      <a class="module-link active" href="../multiview/guides-methodologiques.html">MultiView</a>
+      <a class="module-link active" href="../multiview/guides-methodologiques.html">多视图</a>
       
       <nav class="level-nav">
         <a class="" href="guides-methodologiques.html">方法指南</a>
@@ -57,16 +60,22 @@
       </nav>
       
     
-    <div class="version-block"><span>文档版本</span><strong>1.9.0</strong><span>生成日期 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">应用主题</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">参数</a>
+      
+    
+    <div class="version-block"><span>文档版本</span><strong>1.11.0</strong><span>生成日期 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
-      <div class="breadcrumbs"><a href="guides-methodologiques.html">MultiView</a><span>›</span><span>技术参考</span></div>
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">多视图</a><span>›</span><span>技术参考</span></div>
       <div class="search-wrap"><input id="doc-search" type="search" placeholder="在本页搜索…" autocomplete="off"><kbd>/</kbd></div>
     </div>
     <div id="search-empty" class="search-empty" hidden>本页未找到结果。</div>
-    <article class="doc-article"><h1 id="top">MultiView — 技术参考</h1>
-<p>根据当前 BarCodeR 版本中实际代码自动生成的技术清单。</p>
+    <article class="doc-article"><h1 id="top">多视图 — 技术参考</h1>
+<p>根据当前 BarCodeR 版本的代码生成的清单。</p>
 <blockquote>
 <p><strong>本页由 documentation-src/build_docs.py 重新生成。函数名、标识符和行号来自当前源代码。</strong></p>
 </blockquote>
@@ -75,48 +84,50 @@
 <thead>
 <tr>
 <th>作用</th>
-<th>Path</th>
+<th>路径</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>MultiView interface</td>
+<td>MultiView 界面</td>
 <td><code>modules/multiview/mod_multiview_ui.R</code></td>
 </tr>
 <tr>
-<td>Library, grid and composition server</td>
+<td>图库、网格与组合服务器</td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
 </tr>
 <tr>
-<td>Styles, dependencies and JavaScript</td>
+<td>样式、依赖与 JavaScript</td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
 </tr>
 <tr>
-<td>Project paths and static resources</td>
+<td>项目路径与静态资源</td>
 <td><code>modules/_shared/_project_store.R</code></td>
 </tr>
 <tr>
-<td>Application integration</td>
+<td>应用集成</td>
 <td><code>app.R</code></td>
 </tr>
 <tr>
-<td>Documentation source</td>
+<td>文档源文件</td>
 <td><code>documentation-src/zh/multiview/</code></td>
 </tr>
 <tr>
-<td>Generated documentation</td>
+<td>生成的文档</td>
 <td><code>www/documentation/zh/multiview/</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="section-2">2. 架构与主要数据流<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<pre tabindex="0"><code class="language-text">project history folders
-  → recursive PNG scan (100 newest per folder)
-  → optional matching RDS metadata
-  → filters / favorites / tags
-  → selection
-  → GridStack composition
-  → browser PNG export or RDS composition recipe
+<pre tabindex="0"><code class="language-text">bcr_project_root()
+  → analysis_dirs()
+  → scan_history()
+  → raw_library()
+  → filtered_items()
+  → selection()
+  → open_tabs() + tab_meta() + layout_state() + pinned()
+  → GridStack / 浏览器渲染
+  → 组合 PNG 或 RDS 组合
 </code></pre>
 <h3 id="section-2-1">2.1. 反应式状态与内存<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
 <div class="table-wrap"><table>
@@ -128,63 +139,103 @@
 </thead>
 <tbody>
 <tr>
-<td><code>library()</code></td>
-<td>当前项目中的 PNG 与 RDS 元数据清单。</td>
+<td><code>raw_library()</code></td>
+<td>当前扫描保留的 PNG 以及从配对 RDS 中读取的元数据清单。</td>
+</tr>
+<tr>
+<td><code>loaded_once()</code></td>
+<td>当前会话是否已经执行过首次图库扫描。</td>
+</tr>
+<tr>
+<td><code>loading_now()</code></td>
+<td>用于避免并发重新扫描的响应式锁。</td>
+</tr>
+<tr>
+<td><code>current_type()</code></td>
+<td>快速筛选器当前选择的分析类型。</td>
 </tr>
 <tr>
 <td><code>selection()</code></td>
-<td>图库中选中的键。</td>
+<td>图库中当前选中的 <code>rid</code> 标识符。</td>
+</tr>
+<tr>
+<td><code>view_mode()</code></td>
+<td>图库当前视图：图库或表格。</td>
+</tr>
+<tr>
+<td><code>detail_rid()</code></td>
+<td>详情面板当前显示图的标识符。</td>
+</tr>
+<tr>
+<td><code>tags_state()</code></td>
+<td>项目中持久化的 <code>favorites</code> 与 <code>tags</code> 列表。</td>
 </tr>
 <tr>
 <td><code>open_tabs()</code></td>
-<td>网格中当前打开的图。</td>
+<td>请求显示在网格中的图标识符。</td>
 </tr>
 <tr>
-<td><code>grid_layout()</code></td>
-<td>GridStack 的位置与尺寸。</td>
+<td><code>tab_meta()</code></td>
+<td>按 <code>rid</code> 索引的已打开图元数据。</td>
 </tr>
 <tr>
 <td><code>pinned()</code></td>
-<td>不会被替换或全局关闭的图。</td>
+<td>受 <code>replace_grid()</code> 和 <code>close_all</code> 保护的标识符。</td>
 </tr>
 <tr>
-<td><code>tags_store()</code></td>
-<td>保存在项目中的收藏与标签。</td>
+<td><code>layout_state()</code></td>
+<td>浏览器传回的 GridStack 位置与尺寸。</td>
 </tr>
 <tr>
-<td>组合</td>
-<td>引用图、布局和固定状态的 RDS 配方。</td>
+<td><code>layout_refresh()</code></td>
+<td>在重置、预设或加载组合后强制重新渲染的计数器。</td>
+</tr>
+<tr>
+<td><code>compositions()</code></td>
+<td>当前项目中组合 RDS 配方的清单。</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-2">2.2. Main flows<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<h3 id="section-2-2">2.2. 主要流程<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Flow</th>
-<th>Pipeline</th>
+<th>流程</th>
+<th>管线</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Library scan</td>
-<td>project folders → latest 100 PNG per folder → matching RDS → searchable cards</td>
+<td>图库扫描</td>
+<td><code>bcr_project_root()</code> → <code>analysis_dirs()</code> → PNG 文件夹 → 按 <code>mtime</code> 排序 → 每文件夹最多 100 个 PNG → <code>get_meta_from_rds()</code> → <code>raw_library()</code></td>
 </tr>
 <tr>
-<td>Grid</td>
-<td>selection / drag-and-drop → open_tabs → GridStack layout → optional pinning</td>
+<td>筛选</td>
+<td><code>raw_library()</code> → 类型 / dataset / 日期 / 收藏 / tags / 搜索 → 排序 → <code>filtered_items()</code></td>
 </tr>
 <tr>
-<td>Composite export</td>
-<td>browser DOM grid → html-to-image → raster PNG download</td>
+<td>选择</td>
+<td>图库 JavaScript → <code>input$selection</code> → <code>selection()</code> → <code>add_to_grid()</code> 或 <code>replace_grid()</code></td>
 </tr>
 <tr>
-<td>Composition</td>
-<td>figure keys + layout + pins → project RDS → later partial restoration</td>
+<td>网格状态</td>
+<td><code>open_tabs()</code> + <code>tab_meta()</code> + <code>layout_state()</code> + <code>pinned()</code> → <code>output$open_tabs_ui</code> → GridStack → <code>input$layout</code></td>
 </tr>
 <tr>
-<td>Metadata</td>
-<td>tags.rds → favorites and tags shared within the project</td>
+<td>收藏 / 标签</td>
+<td>UI 操作 → <code>tags_state()</code> → 原子写入项目 <code>tags.rds</code></td>
+</tr>
+<tr>
+<td>组合导出</td>
+<td><code>input$export_composite</code> → <code>mv_export_composite</code> 消息 → <code>htmlToImage.toPng(..., pixelRatio = 2)</code> → 浏览器下载</td>
+</tr>
+<tr>
+<td>保存组合</td>
+<td><code>open_tabs()</code> + <code>layout_state()</code> + <code>pinned()</code> + 筛选器 → <code>saveRDS()</code> 到 <code>multiview/compositions/</code></td>
+</tr>
+<tr>
+<td>加载组合</td>
+<td>RDS → 可用图写入 <code>open_tabs()</code> + <code>tab_meta()</code> + <code>layout_state()</code> + <code>pinned()</code>；保存的筛选器不会重新应用</td>
 </tr>
 </tbody>
 </table></div>
@@ -193,6 +244,7 @@
 <thead>
 <tr>
 <th>标识符</th>
+<th>Shiny 命名空间</th>
 <th>控件</th>
 <th>UI 来源</th>
 <th>服务器引用</th>
@@ -201,249 +253,311 @@
 <tbody>
 <tr>
 <td><code>auto_refresh</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:271</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_multiview_ui.R:99</code></td>
+<td><code>mod_multiview_server.R:281</code></td>
 </tr>
 <tr>
 <td><code>clear_selection</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
 <td><code>mod_multiview_ui.R:148</code></td>
-<td><code>mod_multiview_server.R:562</code></td>
+<td><code>mod_multiview_server.R:592</code></td>
 </tr>
 <tr>
 <td><code>close_all</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:185</code></td>
-<td><code>mod_multiview_server.R:891</code></td>
+<td><code>mod_multiview_ui.R:191</code></td>
+<td><code>mod_multiview_server.R:1026</code></td>
 </tr>
 <tr>
 <td><code>comp_action</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:1198</code>, <code>mod_multiview_server.R:1199</code></td>
+<td><code>mod_multiview_server.R:1375</code>, <code>mod_multiview_server.R:1376</code></td>
 </tr>
 <tr>
 <td><code>comp_descr</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_server.R:1108</code></td>
-<td><code>mod_multiview_server.R:1124</code></td>
+<td><code>mod_multiview_server.R:1259</code></td>
+<td><code>mod_multiview_server.R:1276</code></td>
 </tr>
 <tr>
 <td><code>comp_name</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_server.R:1106</code></td>
-<td><code>mod_multiview_server.R:1119</code></td>
+<td><code>mod_multiview_server.R:1257</code></td>
+<td><code>mod_multiview_server.R:1271</code></td>
+</tr>
+<tr>
+<td><code>confirm_delete_composition</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_multiview_server.R:1436</code></td>
+<td><code>mod_multiview_server.R:1465</code></td>
+</tr>
+<tr>
+<td><code>confirm_load_partial</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_multiview_server.R:1423</code></td>
+<td><code>mod_multiview_server.R:1458</code></td>
 </tr>
 <tr>
 <td><code>confirm_rename_composition</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:1238</code></td>
-<td><code>mod_multiview_server.R:1249</code></td>
+<td><code>mod_multiview_server.R:1450</code></td>
+<td><code>mod_multiview_server.R:1480</code></td>
 </tr>
 <tr>
 <td><code>confirm_save_composition</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:1111</code></td>
-<td><code>mod_multiview_server.R:1118</code></td>
+<td><code>mod_multiview_server.R:1262</code></td>
+<td><code>mod_multiview_server.R:1270</code></td>
 </tr>
 <tr>
 <td><code>dataset_filter</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_multiview_server.R:426</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:455</code>, <code>mod_multiview_server.R:456</code>, <code>mod_multiview_server.R:1131</code></td>
 </tr>
 <tr>
 <td><code>date_preset_30d</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:70</code></td>
-<td><code>mod_multiview_server.R:435</code></td>
+<td><code>mod_multiview_ui.R:68</code></td>
+<td><code>mod_multiview_server.R:453</code></td>
 </tr>
 <tr>
 <td><code>date_preset_7d</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:68</code></td>
-<td><code>mod_multiview_server.R:431</code></td>
+<td><code>mod_multiview_ui.R:66</code></td>
+<td><code>mod_multiview_server.R:449</code></td>
 </tr>
 <tr>
 <td><code>date_preset_all</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:72</code></td>
-<td><code>mod_multiview_server.R:439</code></td>
+<td><code>mod_multiview_ui.R:70</code></td>
+<td><code>mod_multiview_server.R:459</code></td>
 </tr>
 <tr>
 <td><code>date_range</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:459</code>, <code>mod_multiview_server.R:1135</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>airDatepickerInput</code></td>
+<td><code>mod_multiview_ui.R:56</code></td>
+<td><code>mod_multiview_server.R:478</code>, <code>mod_multiview_server.R:1287</code></td>
 </tr>
 <tr>
 <td><code>detail_add_grid</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:774</code></td>
-<td><code>mod_multiview_server.R:810</code></td>
+<td><code>mod_multiview_server.R:877</code></td>
+<td><code>mod_multiview_server.R:915</code></td>
 </tr>
 <tr>
 <td><code>detail_toggle_fav</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:778</code></td>
-<td><code>mod_multiview_server.R:817</code></td>
+<td><code>mod_multiview_server.R:828</code></td>
+<td><code>mod_multiview_server.R:922</code></td>
 </tr>
 <tr>
 <td><code>drop_open</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:886</code>, <code>mod_multiview_server.R:887</code></td>
+<td><code>mod_multiview_server.R:1014</code>, <code>mod_multiview_server.R:1015</code></td>
 </tr>
 <tr>
 <td><code>edit_mode</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:922</code>, <code>mod_multiview_server.R:924</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_multiview_ui.R:177</code></td>
+<td><code>mod_multiview_server.R:1057</code>, <code>mod_multiview_server.R:1059</code></td>
 </tr>
 <tr>
 <td><code>export_composite</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:188</code></td>
-<td><code>mod_multiview_server.R:967</code></td>
+<td><code>mod_multiview_ui.R:194</code></td>
+<td><code>mod_multiview_server.R:1104</code></td>
 </tr>
 <tr>
 <td><code>fav_only</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:466</code>, <code>mod_multiview_server.R:1133</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>prettyCheckbox</code></td>
+<td><code>mod_multiview_ui.R:88</code></td>
+<td><code>mod_multiview_server.R:486</code>, <code>mod_multiview_server.R:1285</code></td>
 </tr>
 <tr>
 <td><code>grid_action</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:975</code>, <code>mod_multiview_server.R:976</code></td>
+<td><code>mod_multiview_server.R:1114</code>, <code>mod_multiview_server.R:1115</code></td>
 </tr>
 <tr>
 <td><code>import_composition</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>fileInput</code></td>
-<td><code>mod_multiview_ui.R:212</code></td>
-<td><code>mod_multiview_server.R:1274</code>, <code>mod_multiview_server.R:1275</code></td>
+<td><code>mod_multiview_ui.R:218</code></td>
+<td><code>mod_multiview_server.R:1524</code>, <code>mod_multiview_server.R:1525</code></td>
 </tr>
 <tr>
 <td><code>layout</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:902</code>, <code>mod_multiview_server.R:903</code>, <code>mod_multiview_server.R:904</code></td>
+<td><code>mod_multiview_server.R:1037</code>, <code>mod_multiview_server.R:1038</code>, <code>mod_multiview_server.R:1039</code></td>
 </tr>
 <tr>
 <td><code>layout_preset</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_multiview_ui.R:173</code></td>
-<td><code>mod_multiview_server.R:53</code>, <code>mod_multiview_server.R:953</code>, <code>mod_multiview_server.R:954</code></td>
+<td><code>mod_multiview_ui.R:179</code></td>
+<td><code>mod_multiview_server.R:59</code>, <code>mod_multiview_server.R:1088</code>, <code>mod_multiview_server.R:1089</code></td>
+</tr>
+<tr>
+<td><code>library_table_rows_selected</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
+<td></td>
+<td><code>mod_multiview_server.R:774</code>, <code>mod_multiview_server.R:776</code></td>
 </tr>
 <tr>
 <td><code>open_detail</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:720</code>, <code>mod_multiview_server.R:721</code></td>
+<td><code>mod_multiview_server.R:793</code>, <code>mod_multiview_server.R:794</code></td>
 </tr>
 <tr>
 <td><code>open_selected</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
 <td><code>mod_multiview_ui.R:142</code></td>
-<td><code>mod_multiview_server.R:870</code></td>
+<td><code>mod_multiview_server.R:989</code></td>
 </tr>
 <tr>
 <td><code>refresh</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:96</code></td>
-<td><code>mod_multiview_server.R:262</code></td>
+<td><code>mod_multiview_ui.R:94</code></td>
+<td><code>mod_multiview_server.R:273</code>, <code>mod_multiview_server.R:336</code></td>
 </tr>
 <tr>
 <td><code>refresh_compositions</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:209</code></td>
-<td><code>mod_multiview_server.R:1097</code></td>
+<td><code>mod_multiview_ui.R:215</code></td>
+<td><code>mod_multiview_server.R:1248</code></td>
 </tr>
 <tr>
 <td><code>rename_comp_name</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_server.R:1233</code></td>
-<td><code>mod_multiview_server.R:1251</code></td>
+<td><code>mod_multiview_server.R:1447</code></td>
+<td><code>mod_multiview_server.R:1487</code></td>
 </tr>
 <tr>
 <td><code>replace_with_selected</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
 <td><code>mod_multiview_ui.R:145</code></td>
-<td><code>mod_multiview_server.R:879</code></td>
+<td><code>mod_multiview_server.R:1007</code></td>
 </tr>
 <tr>
 <td><code>reset_layout</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:182</code></td>
-<td><code>mod_multiview_server.R:927</code></td>
+<td><code>mod_multiview_ui.R:188</code></td>
+<td><code>mod_multiview_server.R:1062</code></td>
 </tr>
 <tr>
 <td><code>save_composition_btn</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:191</code></td>
-<td><code>mod_multiview_server.R:1101</code></td>
+<td><code>mod_multiview_ui.R:197</code></td>
+<td><code>mod_multiview_server.R:1252</code></td>
 </tr>
 <tr>
 <td><code>save_tags_btn</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:795</code></td>
-<td><code>mod_multiview_server.R:825</code></td>
+<td><code>mod_multiview_server.R:900</code></td>
+<td><code>mod_multiview_server.R:932</code></td>
 </tr>
 <tr>
 <td><code>search</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_ui.R:51</code></td>
-<td><code>mod_multiview_server.R:479</code>, <code>mod_multiview_server.R:1132</code></td>
+<td><code>mod_multiview_ui.R:49</code></td>
+<td><code>mod_multiview_server.R:499</code>, <code>mod_multiview_server.R:1284</code></td>
 </tr>
 <tr>
 <td><code>select_all</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
 <td><code>mod_multiview_ui.R:139</code></td>
-<td><code>mod_multiview_server.R:569</code></td>
+<td><code>mod_multiview_server.R:600</code></td>
 </tr>
 <tr>
 <td><code>selection</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:556</code>, <code>mod_multiview_server.R:557</code></td>
+<td><code>mod_multiview_server.R:579</code>, <code>mod_multiview_server.R:580</code></td>
 </tr>
 <tr>
 <td><code>set_type</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:388</code>, <code>mod_multiview_server.R:389</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_multiview_server.R:373</code></td>
+<td><code>mod_multiview_server.R:392</code>, <code>mod_multiview_server.R:393</code></td>
 </tr>
 <tr>
 <td><code>sort_by</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_multiview_ui.R:79</code></td>
-<td><code>mod_multiview_server.R:44</code>, <code>mod_multiview_server.R:489</code></td>
+<td><code>mod_multiview_ui.R:77</code></td>
+<td><code>mod_multiview_server.R:50</code>, <code>mod_multiview_server.R:510</code></td>
 </tr>
 <tr>
 <td><code>tag_filter</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_multiview_server.R:439</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:471</code>, <code>mod_multiview_server.R:475</code>, <code>mod_multiview_server.R:1134</code></td>
 </tr>
 <tr>
 <td><code>tag_input</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_server.R:792</code></td>
-<td><code>mod_multiview_server.R:827</code></td>
+<td><code>mod_multiview_server.R:897</code></td>
+<td><code>mod_multiview_server.R:934</code></td>
 </tr>
 <tr>
 <td><code>toggle_fav</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:337</code>, <code>mod_multiview_server.R:338</code></td>
+<td><code>mod_multiview_server.R:347</code>, <code>mod_multiview_server.R:348</code>, <code>mod_multiview_server.R:350</code></td>
 </tr>
 <tr>
 <td><code>view_mode</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:579</code>, <code>mod_multiview_server.R:580</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_multiview_ui.R:32</code>, <code>mod_multiview_ui.R:36</code></td>
+<td><code>mod_multiview_server.R:586</code>, <code>mod_multiview_server.R:587</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -452,6 +566,7 @@
 <thead>
 <tr>
 <th>标识符</th>
+<th>Shiny 命名空间</th>
 <th>控件</th>
 <th>UI 来源</th>
 <th>服务器引用</th>
@@ -460,69 +575,94 @@
 <tbody>
 <tr>
 <td><code>compositions_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:218</code></td>
-<td><code>mod_multiview_server.R:1148</code></td>
+<td><code>mod_multiview_ui.R:224</code></td>
+<td><code>mod_multiview_server.R:1304</code></td>
 </tr>
 <tr>
 <td><code>dataset_selector_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:53</code></td>
-<td><code>mod_multiview_server.R:395</code></td>
+<td><code>mod_multiview_ui.R:51</code></td>
+<td><code>mod_multiview_server.R:423</code></td>
+</tr>
+<tr>
+<td><code>detail_fav_ui</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_multiview_server.R:882</code></td>
+<td><code>mod_multiview_server.R:826</code></td>
 </tr>
 <tr>
 <td><code>detail_panel</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:235</code></td>
-<td><code>mod_multiview_server.R:728</code></td>
+<td><code>mod_multiview_ui.R:239</code></td>
+<td><code>mod_multiview_server.R:833</code></td>
 </tr>
 <tr>
 <td><code>kpi_strip</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:46</code></td>
-<td><code>mod_multiview_server.R:513</code></td>
+<td><code>mod_multiview_ui.R:44</code></td>
+<td><code>mod_multiview_server.R:534</code></td>
 </tr>
 <tr>
 <td><code>library_count</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:124</code></td>
-<td><code>mod_multiview_server.R:545</code></td>
+<td><code>mod_multiview_server.R:566</code></td>
+</tr>
+<tr>
+<td><code>library_table</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_multiview_server.R:687</code></td>
+<td><code>mod_multiview_server.R:752</code></td>
 </tr>
 <tr>
 <td><code>library_view</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:135</code></td>
-<td><code>mod_multiview_server.R:644</code></td>
+<td><code>mod_multiview_server.R:673</code></td>
 </tr>
 <tr>
 <td><code>multiview_notice</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:130</code></td>
-<td><code>mod_multiview_server.R:282</code></td>
+<td><code>mod_multiview_server.R:287</code></td>
 </tr>
 <tr>
 <td><code>open_tabs_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:196</code></td>
-<td><code>mod_multiview_server.R:993</code></td>
+<td><code>mod_multiview_ui.R:202</code></td>
+<td><code>mod_multiview_server.R:1130</code></td>
 </tr>
 <tr>
 <td><code>pills_type_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:131</code></td>
-<td><code>mod_multiview_server.R:352</code></td>
+<td><code>mod_multiview_server.R:356</code></td>
 </tr>
 <tr>
 <td><code>selection_summary</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:152</code></td>
-<td><code>mod_multiview_server.R:583</code></td>
+<td><code>mod_multiview_server.R:609</code></td>
 </tr>
 <tr>
 <td><code>tag_filter_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:92</code></td>
-<td><code>mod_multiview_server.R:417</code></td>
+<td><code>mod_multiview_ui.R:90</code></td>
+<td><code>mod_multiview_server.R:436</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -541,8 +681,8 @@
 <tr>
 <td><code>render_params_table()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>752</td>
-<td>配置 层的内部辅助函数。</td>
+<td>856</td>
+<td>构建详情面板中显示参数的 HTML 表格。</td>
 </tr>
 </tbody>
 </table></div>
@@ -560,26 +700,26 @@
 <tr>
 <td><code>safe_read_rds()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>125</td>
-<td>文件与序列化 层的内部辅助函数。</td>
+<td>115</td>
+<td>读取 RDS 文件，并在反序列化失败时返回 <code>NULL</code>。</td>
 </tr>
 <tr>
 <td><code>get_meta_from_rds()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>131</td>
-<td>文件与序列化 层的内部辅助函数。</td>
+<td>123</td>
+<td>从与 PNG 配对的 RDS 中提取并缓存 dataset、描述、参数和 badges。</td>
 </tr>
 <tr>
 <td><code>bcr_current_pointer_path()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>271</td>
-<td>文件与序列化 层的内部辅助函数。</td>
+<td>320</td>
+<td>返回指示当前活动项目的指针路径。</td>
 </tr>
 <tr>
 <td><code>bcr_manifest_path()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>311</td>
-<td>文件与序列化 层的内部辅助函数。</td>
+<td>359</td>
+<td>返回目标项目的 manifest 路径。</td>
 </tr>
 </tbody>
 </table></div>
@@ -598,265 +738,235 @@
 <td><code>mod_multiview_server()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
 <td>1</td>
-<td>通用 层的内部辅助函数。</td>
+<td>协调 MultiView 服务器：扫描、筛选、选择、网格、收藏、标签和组合。</td>
 </tr>
 <tr>
 <td><code>tr()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>12</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>mv_log()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>77</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>to_single()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>147</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>load_tags()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>312</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>save_tags()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>323</td>
-<td>通用 层的内部辅助函数。</td>
+<td>8</td>
+<td>通过会话中可用的 i18n 层翻译字符串。</td>
 </tr>
 <tr>
 <td><code>type_of()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>354</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>one_str()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>397</td>
-<td>通用 层的内部辅助函数。</td>
+<td>358</td>
+<td>从图库条目中提取标量类型标识符。</td>
 </tr>
 <tr>
 <td><code>one_chr()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>490</td>
-<td>通用 层的内部辅助函数。</td>
+<td>511</td>
+<td>将值规范化为用作排序键的标量字符串。</td>
 </tr>
 <tr>
 <td><code>one_num()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>495</td>
-<td>通用 层的内部辅助函数。</td>
+<td>516</td>
+<td>将值规范化为用作排序键的标量数值。</td>
 </tr>
 <tr>
 <td><code>type_of()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>517</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>one_str()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>664</td>
-<td>通用 层的内部辅助函数。</td>
+<td>538</td>
+<td>从图库条目中提取标量类型标识符。</td>
 </tr>
 <tr>
 <td><code>is_tech()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>745</td>
-<td>通用 层的内部辅助函数。</td>
+<td>849</td>
+<td>将参数分类为技术元数据，以便在详情面板中与主要参数分开。</td>
 </tr>
 <tr>
 <td><code>item_by_rid()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>845</td>
-<td>通用 层的内部辅助函数。</td>
+<td>956</td>
+<td>在 <code>raw_library()</code> 中查找与 <code>rid</code> 标识符对应的条目。</td>
 </tr>
 <tr>
 <td><code>add_to_grid()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>851</td>
-<td>通用 层的内部辅助函数。</td>
+<td>962</td>
+<td>将图形加入 <code>open_tabs()</code>，并在 <code>tab_meta()</code> 中同步其元数据而不创建重复项。</td>
 </tr>
 <tr>
 <td><code>replace_grid()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>859</td>
-<td>通用 层的内部辅助函数。</td>
+<td>970</td>
+<td>用新选择替换未固定图形，同时保留 <code>pinned()</code> 图形。</td>
 </tr>
 <tr>
 <td><code>apply_one()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>905</td>
-<td>通用 层的内部辅助函数。</td>
+<td>1040</td>
+<td>规范化从浏览器接收的位置并写入 <code>layout_state()</code>。</td>
 </tr>
 <tr>
 <td><code>refresh_compositions()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>1085</td>
-<td>通用 层的内部辅助函数。</td>
+<td>1234</td>
+<td>重新扫描组合文件夹，读取有效 RDS，并刷新 <code>compositions()</code>。</td>
 </tr>
 <tr>
 <td><code>mv_slug()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>8</td>
-<td>通用 层的内部辅助函数。</td>
+<td>5</td>
+<td>将标签转换为与 MultiView 兼容的文件名片段或标识符。</td>
 </tr>
 <tr>
 <td><code>mv_type_icon()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>20</td>
-<td>通用 层的内部辅助函数。</td>
+<td>15</td>
+<td>将分析类型映射到界面使用的图标。</td>
 </tr>
 <tr>
 <td><code>mv_type_color()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>42</td>
-<td>通用 层的内部辅助函数。</td>
+<td>35</td>
+<td>将分析类型映射到界面使用的颜色类。</td>
 </tr>
 <tr>
 <td><code>mv_type_label()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>61</td>
-<td>通用 层的内部辅助函数。</td>
+<td>52</td>
+<td>将分析类型标识符转换为可显示标签。</td>
 </tr>
 <tr>
 <td><code>mv_extract_badges()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>82</td>
-<td>通用 层的内部辅助函数。</td>
+<td>145</td>
+<td>从 snapshot 参数中提取卡片上显示的摘要 badges。</td>
 </tr>
 <tr>
 <td><code>mv_relative_date()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>131</td>
-<td>通用 层的内部辅助函数。</td>
+<td>170</td>
+<td>将图形日期格式化为界面使用的相对日期。</td>
 </tr>
 <tr>
 <td><code>mv_dependencies()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>148</td>
-<td>通用 层的内部辅助函数。</td>
+<td>188</td>
+<td>声明 MultiView 所需的 CSS/JavaScript 依赖和交互资源。</td>
 </tr>
 <tr>
 <td><code>mv_css()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>165</td>
-<td>通用 层的内部辅助函数。</td>
+<td>200</td>
+<td>返回 MultiView 模块内置的样式表。</td>
 </tr>
 <tr>
 <td><code>mv_js()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>556</td>
-<td>通用 层的内部辅助函数。</td>
+<td>607</td>
+<td>返回管理选择、网格、拖放、预设和组合导出的内置 JavaScript。</td>
 </tr>
 <tr>
 <td><code>.bcr_or()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>46</td>
-<td>通用 层的内部辅助函数。</td>
+<td>42</td>
+<td>返回两个内部候选值中第一个可用值。</td>
 </tr>
 <tr>
 <td><code>.bcr_name_fingerprint()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>52</td>
-<td>通用 层的内部辅助函数。</td>
+<td>47</td>
+<td>计算用于比较项目名称的规范化指纹。</td>
 </tr>
 <tr>
 <td><code>bcr_slugify()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>66</td>
-<td>通用 层的内部辅助函数。</td>
+<td>59</td>
+<td>将项目名称转换为稳定且与存储兼容的目录 slug。</td>
 </tr>
 <tr>
 <td><code>bcr_set_pending_open()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>105</td>
-<td>通用 层的内部辅助函数。</td>
+<td>106</td>
+<td>记录下一次导航周期需要打开的项目。</td>
 </tr>
 <tr>
 <td><code>bcr_take_pending_open()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>109</td>
-<td>通用 层的内部辅助函数。</td>
+<td>110</td>
+<td>读取并消费延迟的项目打开请求。</td>
 </tr>
 <tr>
 <td><code>bcr_register_session()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>126</td>
-<td>通用 层的内部辅助函数。</td>
+<td>133</td>
+<td>在内部会话注册表中登记活动 Shiny 会话。</td>
 </tr>
 <tr>
 <td><code>bcr_unregister_session()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>132</td>
-<td>通用 层的内部辅助函数。</td>
+<td>139</td>
+<td>从内部活动会话注册表中移除 Shiny 会话。</td>
 </tr>
 <tr>
 <td><code>bcr_other_sessions()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>137</td>
-<td>通用 层的内部辅助函数。</td>
+<td>144</td>
+<td>返回当前会话之外的其他活动会话。</td>
 </tr>
 <tr>
 <td><code>norm()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>183</td>
-<td>通用 层的内部辅助函数。</td>
+<td>178</td>
+<td>在内部比较或存储前规范化路径。</td>
 </tr>
 <tr>
 <td><code>norm()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>200</td>
-<td>通用 层的内部辅助函数。</td>
+<td>193</td>
+<td>在内部比较或存储前规范化路径。</td>
+</tr>
+<tr>
+<td><code>bcr_figure_time()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>218</td>
+<td>从文件名中读取图形的生成日期，否则回退到修改时间。</td>
 </tr>
 <tr>
 <td><code>bcr_migrate_legacy_histories()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>222</td>
-<td>通用 层的内部辅助函数。</td>
+<td>246</td>
+<td>需要时将旧存储中的历史记录迁移到项目目录树。</td>
 </tr>
 <tr>
 <td><code>bcr_read_current_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>273</td>
-<td>通用 层的内部辅助函数。</td>
+<td>322</td>
+<td>读取当前被指定为活动项目的 slug。</td>
 </tr>
 <tr>
 <td><code>bcr_write_current_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>294</td>
-<td>通用 层的内部辅助函数。</td>
+<td>341</td>
+<td>写入当前被指定为活动项目的 slug。</td>
 </tr>
 <tr>
 <td><code>bcr_read_manifest()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>375</td>
-<td>通用 层的内部辅助函数。</td>
+<td>529</td>
+<td>读取并规范化项目 manifest。</td>
 </tr>
 <tr>
 <td><code>bcr_write_manifest()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>384</td>
-<td>通用 层的内部辅助函数。</td>
+<td>538</td>
+<td>持久化项目 manifest。</td>
 </tr>
 <tr>
 <td><code>bcr_unique_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>462</td>
-<td>通用 层的内部辅助函数。</td>
+<td>621</td>
+<td>生成与当前存储不冲突的项目 slug。</td>
 </tr>
 <tr>
 <td><code>has_marker()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>548</td>
-<td>通用 层的内部辅助函数。</td>
+<td>721</td>
+<td>检查用于识别可导入项目根目录的标记是否存在。</td>
 </tr>
 </tbody>
 </table></div>
@@ -874,20 +984,20 @@
 <tr>
 <td><code>scan_history()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>186</td>
-<td>状态 / 清理 层的内部辅助函数。</td>
+<td>194</td>
+<td>扫描分析文件夹，每个文件夹保留最近的 100 个 PNG，并关联 RDS 元数据。</td>
 </tr>
 <tr>
 <td><code>rescan_library()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>232</td>
-<td>状态 / 清理 层的内部辅助函数。</td>
+<td>237</td>
+<td>执行受并发调用保护的扫描，并替换 <code>raw_library()</code> 的内容。</td>
 </tr>
 <tr>
 <td><code>preset_defs()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>934</td>
-<td>状态 / 清理 层的内部辅助函数。</td>
+<td>1069</td>
+<td>根据请求的预设和已打开图形数量构建 GridStack 坐标。</td>
 </tr>
 </tbody>
 </table></div>
@@ -905,14 +1015,14 @@
 <tr>
 <td><code>make_pill()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>363</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
+<td>367</td>
+<td>构建带计数器的类型快速筛选按钮。</td>
 </tr>
 <tr>
 <td><code>render_card()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>592</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
+<td>616</td>
+<td>构建包含缩略图、元数据、badges、标签、收藏和选择状态的图库卡片。</td>
 </tr>
 </tbody>
 </table></div>
@@ -930,8 +1040,8 @@
 <tr>
 <td><code>bcr_invalidate_size_cache()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>426</td>
-<td>验证 / 格式化 层的内部辅助函数。</td>
+<td>579</td>
+<td>使项目存储相关的大小缓存失效。</td>
 </tr>
 </tbody>
 </table></div>
@@ -949,128 +1059,363 @@
 <tr>
 <td><code>bcr_project_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>86</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>94</td>
+<td>返回当前会话活动项目的 slug。</td>
 </tr>
 <tr>
 <td><code>bcr_set_project_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>89</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>97</td>
+<td>设置当前会话活动项目的 slug。</td>
 </tr>
 <tr>
 <td><code>bcr_project_root()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>142</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>149</td>
+<td>返回活动项目的根目录。</td>
 </tr>
 <tr>
 <td><code>bcr_project_dir()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>150</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>157</td>
+<td>构建项目子目录的绝对路径。</td>
 </tr>
 <tr>
 <td><code>bcr_project_dir_rel()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>160</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>166</td>
+<td>构建项目子目录的相对路径。</td>
 </tr>
 <tr>
 <td><code>bcr_register_project_resource()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>180</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>175</td>
+<td>将静态 Shiny 资源注册或重新绑定到当前项目路径。</td>
 </tr>
 <tr>
 <td><code>bcr_release_project_resources()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>199</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>192</td>
+<td>释放为项目或会话注册的静态资源。</td>
 </tr>
 <tr>
 <td><code>bcr_registry_path()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>308</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>356</td>
+<td>返回项目 dataset 注册表的路径。</td>
 </tr>
 <tr>
 <td><code>bcr_save_registry()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>326</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>433</td>
+<td>持久化项目 dataset 注册表。</td>
 </tr>
 <tr>
 <td><code>bcr_load_registry()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>348</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>497</td>
+<td>加载项目 dataset 注册表并执行预期的一致性检查。</td>
 </tr>
 <tr>
 <td><code>bcr_registry_status()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>366</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>520</td>
+<td>评估项目 dataset 注册表的状态。</td>
 </tr>
 <tr>
 <td><code>bcr_project_size_bytes()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>410</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>561</td>
+<td>利用可用缓存计算项目总大小（字节）。</td>
 </tr>
 <tr>
 <td><code>bcr_list_projects()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>435</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>586</td>
+<td>列出 BarCodeR 存储中识别到的项目。</td>
 </tr>
 <tr>
 <td><code>bcr_project_name_taken()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>474</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>632</td>
+<td>检查名称或其指纹是否与现有项目冲突。</td>
 </tr>
 <tr>
 <td><code>bcr_create_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>489</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>646</td>
+<td>创建新项目的目录树和初始元数据。</td>
 </tr>
 <tr>
 <td><code>bcr_rename_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>501</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>660</td>
+<td>重命名项目并更新相关元数据。</td>
 </tr>
 <tr>
 <td><code>bcr_delete_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>508</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>666</td>
+<td>按照 project store 的保护规则删除目标项目目录。</td>
 </tr>
 <tr>
 <td><code>bcr_export_project_zip()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>524</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>682</td>
+<td>构建项目的可导出 ZIP 归档。</td>
 </tr>
 <tr>
 <td><code>bcr_find_project_root()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>544</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>717</td>
+<td>在导入的目录树中查找有效项目根目录。</td>
 </tr>
 <tr>
 <td><code>bcr_import_project_zip()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>565</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>760</td>
+<td>导入项目归档、验证其结构并将其集成到 BarCodeR 存储。</td>
 </tr>
 <tr>
 <td><code>bcr_duplicate_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>607</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>807</td>
+<td>以新名称和新 slug 复制现有项目。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-8">5.8. 其他函数<a aria-label="Permalink" class="heading-anchor" href="#section-5-8">#</a></h3>
+<p>其余函数及其在代码中的位置。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>来源</th>
+<th>行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_item()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>167</td>
+</tr>
+<tr>
+<td><code>item_from_disk()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>216</td>
+</tr>
+<tr>
+<td><code>sig()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>254</td>
+</tr>
+<tr>
+<td><code>refresh_tags()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>315</td>
+</tr>
+<tr>
+<td><code>commit_tags()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>322</td>
+</tr>
+<tr>
+<td><code>toggle_favorite()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>338</td>
+</tr>
+<tr>
+<td><code>kept_filter()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>400</td>
+</tr>
+<tr>
+<td><code>day_start()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>480</td>
+</tr>
+<tr>
+<td><code>esc()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>717</td>
+</tr>
+<tr>
+<td><code>short_descr()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>724</td>
+</tr>
+<tr>
+<td><code>show_detail()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>786</td>
+</tr>
+<tr>
+<td><code>parse_tag_field()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>927</td>
+</tr>
+<tr>
+<td><code>has_items()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>983</td>
+</tr>
+<tr>
+<td><code>apply_composition()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>1361</td>
+</tr>
+<tr>
+<td><code>mv_snapshot_datasets()</code></td>
+<td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
+<td>72</td>
+</tr>
+<tr>
+<td><code>clean()</code></td>
+<td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
+<td>73</td>
+</tr>
+<tr>
+<td><code>mv_snapshot_time()</code></td>
+<td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
+<td>113</td>
+</tr>
+<tr>
+<td><code>mv_comp_resolve()</code></td>
+<td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
+<td>131</td>
+</tr>
+<tr>
+<td><code>.bcr_scrub_omb_credentials()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>.bcr_sanitise_project_ui_file()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>.bcr_existing_project_dir()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>80</td>
+</tr>
+<tr>
+<td><code>bcr_resolve_project_slug()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>89</td>
+</tr>
+<tr>
+<td><code>bcr_set_pending_left_intact()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>117</td>
+</tr>
+<tr>
+<td><code>bcr_take_pending_left_intact()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>121</td>
+</tr>
+<tr>
+<td><code>bcr_path_below()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>209</td>
+</tr>
+<tr>
+<td><code>bcr_figure_stamp()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>231</td>
+</tr>
+<tr>
+<td><code>.bcr_rds_readable()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>281</td>
+</tr>
+<tr>
+<td><code>.bcr_fold_legacy_registry()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>290</td>
+</tr>
+<tr>
+<td><code>bcr_registry_backup_path()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>365</td>
+</tr>
+<tr>
+<td><code>bcr_write_rds_atomic()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>374</td>
+</tr>
+<tr>
+<td><code>bcr_read_figure_marks()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>393</td>
+</tr>
+<tr>
+<td><code>bcr_update_figure_marks()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>402</td>
+</tr>
+<tr>
+<td><code>.bcr_registry_stamp()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>413</td>
+</tr>
+<tr>
+<td><code>bcr_set_aside_registry()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>418</td>
+</tr>
+<tr>
+<td><code>.bcr_saved_dataset_count()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>483</td>
+</tr>
+<tr>
+<td><code>bcr_project_exists()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>613</td>
+</tr>
+<tr>
+<td><code>bcr_zip_refusal()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>735</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-6">6. 使用的外部包与函数<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>该选项卡调用的软件包函数。R 基础函数（<code>sum</code>、<code>merge</code>、<code>data.frame</code> 等）不在此列出。</p>
+<p>MultiView 不重新计算科学结果；所列包用于浏览、筛选和展示已经生成的图形。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>包</th>
+<th>函数</th>
+<th>在 BarCodeR 中的用途</th>
+<th>主要来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可视化 / 界面</td>
+<td><code>DT</code></td>
+<td><code>DT::datatable()</code></td>
+<td>以交互表格模式显示图形库。</td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+</tr>
+<tr>
+<td>可视化 / 界面</td>
+<td><code>shinyWidgets</code></td>
+<td><code>shinyWidgets::airDatepickerInput()</code>, <code>shinyWidgets::updateAirDateInput()</code>, <code>shinyWidgets::pickerInput()</code>, <code>shinyWidgets::prettyCheckbox()</code>, <code>shinyWidgets::prettySwitch()</code></td>
+<td>构建 MultiView 的日期筛选、选择器、收藏及图库控件。</td>
+<td><code>modules/multiview/mod_multiview_ui.R / mod_multiview_server.R</code></td>
+</tr>
+<tr>
+<td>文件 / 系统</td>
+<td><code>tools</code></td>
+<td><code>tools::file_path_sans_ext()</code></td>
+<td>生成用于关联 PNG、RDS 与组合文件的基本名称。</td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1078,9 +1423,9 @@
   </main>
   <aside class="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <nav><a class="toc-l2" href="#section-1">1. 源文件</a><a class="toc-l2" href="#section-2">2. 架构与主要数据流</a><a class="toc-l3" href="#section-2-1">2.1. 反应式状态与内存</a><a class="toc-l3" href="#section-2-2">2.2. Main flows</a><a class="toc-l2" href="#section-3">3. Shiny 输入</a><a class="toc-l2" href="#section-4">4. Shiny 输出</a><a class="toc-l2" href="#section-5">5. 内部函数</a><a class="toc-l3" href="#section-5-1">5.1. 配置</a><a class="toc-l3" href="#section-5-2">5.2. 文件与序列化</a><a class="toc-l3" href="#section-5-3">5.3. 通用</a><a class="toc-l3" href="#section-5-4">5.4. 状态 / 清理</a><a class="toc-l3" href="#section-5-5">5.5. 界面 / 渲染</a><a class="toc-l3" href="#section-5-6">5.6. 验证 / 格式化</a><a class="toc-l3" href="#section-5-7">5.7. Phyloseq / 数据集</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. 源文件</a><a class="toc-l2" href="#section-2">2. 架构与主要数据流</a><a class="toc-l3" href="#section-2-1">2.1. 反应式状态与内存</a><a class="toc-l3" href="#section-2-2">2.2. 主要流程</a><a class="toc-l2" href="#section-3">3. Shiny 输入</a><a class="toc-l2" href="#section-4">4. Shiny 输出</a><a class="toc-l2" href="#section-5">5. 内部函数</a><a class="toc-l3" href="#section-5-1">5.1. 配置</a><a class="toc-l3" href="#section-5-2">5.2. 文件与序列化</a><a class="toc-l3" href="#section-5-3">5.3. 通用</a><a class="toc-l3" href="#section-5-4">5.4. 状态 / 清理</a><a class="toc-l3" href="#section-5-5">5.5. 界面 / 渲染</a><a class="toc-l3" href="#section-5-6">5.6. 验证 / 格式化</a><a class="toc-l3" href="#section-5-7">5.7. Phyloseq / 数据集</a><a class="toc-l3" href="#section-5-8">5.8. 其他函数</a><a class="toc-l2" href="#section-6">6. 使用的外部包与函数</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · MultiView</span><span>文档版本 1.9.0</span></footer>
+<footer><span>BarCodeR · 多视图</span><span>文档版本 1.11.0</span></footer>
 </body>
 </html>

@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>应用主题 — 技术参考 — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="zh" data-kind="reference" data-module="app-theme" data-no-result="本页未找到结果。">
+<a class="skip-link" href="#doc-content">跳到主要内容</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>在线文档</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>返回 BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="zh" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" >English</option><option value="es" >Español</option><option value="zh" selected>中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">模块</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">入门</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">数据导入</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">数据集</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">描述</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">数据编辑</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">筛选</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">探索</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">分析</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">多视图</a>
+      
+    
+      <a class="module-link active" href="../app-theme/guides-methodologiques.html">应用主题</a>
+      
+      <nav class="level-nav">
+        <a class="" href="guides-methodologiques.html">方法指南</a>
+        <a class="active" href="references-techniques.html">技术参考</a>
+      </nav>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">参数</a>
+      
+    
+    <div class="version-block"><span>文档版本</span><strong>1.11.0</strong><span>生成日期 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">应用主题</a><span>›</span><span>技术参考</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="在本页搜索…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>本页未找到结果。</div>
+    <article class="doc-article"><h1 id="top">应用主题 — 技术参考</h1>
+<p>本页介绍 App Theme 的代码：文件、输入、输出、函数和保存的数据。该选项卡的使用方法见指南。</p>
+<h2 id="section-1">1. 源文件<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>作用</th>
+<th>路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App Theme 界面与 preset 图库</td>
+<td><code>modules/theme/mod_theme_ui.R</code></td>
+</tr>
+<tr>
+<td>服务器：标准化、应用、持久化与对比度</td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+</tr>
+<tr>
+<td>30 个内置 presets 的唯一来源</td>
+<td><code>modules/theme/theme_presets.R</code></td>
+</tr>
+<tr>
+<td>主题应用与浏览器缓存</td>
+<td><code>www/theme_preview.js</code></td>
+</tr>
+<tr>
+<td>图库与预览样式</td>
+<td><code>www/theme_preview.css</code></td>
+</tr>
+<tr>
+<td>全局启动偏好</td>
+<td><code>modules/_shared/_app_settings.R</code></td>
+</tr>
+<tr>
+<td>启动设置界面</td>
+<td><code>modules/settings/mod_settings_ui.R</code></td>
+</tr>
+<tr>
+<td>启动设置服务器</td>
+<td><code>modules/settings/mod_settings_server.R</code></td>
+</tr>
+<tr>
+<td>模块在应用中的初始化</td>
+<td><code>app.R</code></td>
+</tr>
+<tr>
+<td>文档源</td>
+<td><code>documentation-src/zh/app-theme/</code></td>
+</tr>
+<tr>
+<td>生成的文档</td>
+<td><code>www/documentation/zh/app-theme/</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">2. 架构与主要流程<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>所有主题都在同一个 R 文件中定义。服务器选定主题并进行标准化，然后由浏览器转换为 CSS 变量和规则。</p>
+<pre tabindex="0"><code class="language-text">BARCODER_THEME_PRESETS
+        ↓
+preset_&lt;id&gt;
+        ↓
+register_preset()
+        ↓
+apply_theme()
+        ↓
+normalize_theme()
+        ↓
+current_theme()
+   ┌────┴───────────────┐
+   ↓                    ↓
+applyTheme           saveTheme
+   ↓                    ↓
+applyTheme() JS      localStorage appThemeV1
+   ↓
+&lt;style id="custom-theme"&gt; + variables --mt-*
+
+并行流程：
+apply_theme() → persist_theme_to_file() → ~/.BarCodeR_theme/last_theme.rds
+</code></pre>
+<p>标准化在 R 中完成。<code>www/theme_preview.js</code> 中的 <code>normalizeTheme()</code> 是其浏览器端副本：两者的结果必须一致，否则缓存与服务器响应之间颜色会发生变化。</p>
+<h3 id="section-2-1">2.1. 状态、常量与存储<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BARCODER_THEME_FAMILIES</code></td>
+<td>定义 6 个 preset 系列的顺序和标签。</td>
+</tr>
+<tr>
+<td><code>BARCODER_THEME_PRESETS</code></td>
+<td>30 个 presets 的唯一来源；每项包含名称、系列和 18 个原始颜色。</td>
+</tr>
+<tr>
+<td><code>theme_fields</code></td>
+<td>标准化后允许存在的 32 个字段的封闭列表。</td>
+</tr>
+<tr>
+<td><code>default_sky_theme</code></td>
+<td><code>sky</code> preset 的标准化版本，在首次启动或最后主题不可用时作为回退。</td>
+</tr>
+<tr>
+<td><code>theme_store_dir</code></td>
+<td>服务器持久化目录：<code>~/.BarCodeR_theme</code>。</td>
+</tr>
+<tr>
+<td><code>theme_store_file</code></td>
+<td>最后主题文件：<code>~/.BarCodeR_theme/last_theme.rds</code>。</td>
+</tr>
+<tr>
+<td><code>persist_failure_notified</code></td>
+<td>布尔锁，将写入失败警告限制为每个 session 一次通知。</td>
+</tr>
+<tr>
+<td><code>current_theme()</code></td>
+<td>保存当前已应用主题并为对比度面板提供数据的 <code>reactiveVal()</code>。</td>
+</tr>
+<tr>
+<td><code>BCR_APP_SETTINGS_PATH</code></td>
+<td>全局偏好文件：<code>save/app_settings.rds</code>。</td>
+</tr>
+<tr>
+<td><code>theme_startup_mode</code></td>
+<td>决定启动策略的全局 <code>last</code> 或 <code>preset</code> 偏好。</td>
+</tr>
+<tr>
+<td><code>theme_startup_preset</code></td>
+<td>当 <code>theme_startup_mode == "preset"</code> 时，启动时强制应用的 preset 标识符。</td>
+</tr>
+<tr>
+<td><code>DEFAULT_SKY_THEME</code></td>
+<td>Shiny 响应之前使用的 <code>sky</code> 主题 JavaScript 副本。</td>
+</tr>
+<tr>
+<td><code>currentThemeState</code></td>
+<td>浏览器中当前绘制主题的标准化 JavaScript 副本。</td>
+</tr>
+<tr>
+<td><code>appThemeV1</code></td>
+<td>作为浏览器显示缓存使用的 <code>localStorage</code> 键。</td>
+</tr>
+<tr>
+<td><code>custom-theme</code></td>
+<td>浏览器端 <code>applyTheme()</code> 注入或替换的 <code>&lt;style&gt;</code> 标签标识符。</td>
+</tr>
+<tr>
+<td><code>.mt-dark</code></td>
+<td>当主背景被判定为深色时添加到 HTML 元素的类。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-2">2.2. 主要流程<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>流程</th>
+<th>Pipeline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>构建图库</td>
+<td><code>BARCODER_THEME_PRESETS</code> → 系列 → <code>.theme_preset_card()</code> → <code>preset_&lt;id&gt;</code></td>
+</tr>
+<tr>
+<td>应用 preset</td>
+<td><code>input$preset_&lt;id&gt;</code> → <code>register_preset()</code> → <code>apply_theme()</code> → <code>normalize_theme()</code> → <code>current_theme()</code></td>
+</tr>
+<tr>
+<td>浏览器渲染</td>
+<td><code>apply_theme()</code> → <code>applyTheme</code> 消息 → <code>applyTheme()</code> JS → <code>--mt-*</code> 变量 + CSS 规则 → <code>&lt;style id="custom-theme"&gt;</code></td>
+</tr>
+<tr>
+<td>浏览器缓存</td>
+<td><code>apply_theme()</code> → <code>saveTheme</code> 消息 → <code>normalizeTheme()</code> JS → <code>localStorage["appThemeV1"]</code></td>
+</tr>
+<tr>
+<td>服务器持久化</td>
+<td><code>apply_theme()</code> → <code>persist_theme_to_file()</code> → <code>~/.BarCodeR_theme/last_theme.rds</code></td>
+</tr>
+<tr>
+<td>最后主题模式启动</td>
+<td><code>session$onFlushed()</code> → <code>startup_theme()</code> → <code>read_theme_from_file()</code> → 回退 <code>default_sky_theme</code> → <code>apply_theme()</code></td>
+</tr>
+<tr>
+<td>Preset 模式启动</td>
+<td><code>bcr_read_app_settings()</code> → <code>theme_startup_preset</code> → <code>BARCODER_THEME_PRESETS</code> → <code>normalize_theme()</code> → <code>apply_theme()</code></td>
+</tr>
+<tr>
+<td>Shiny 前预渲染</td>
+<td><code>DOMContentLoaded</code> → 读取 <code>localStorage["appThemeV1"]</code> → <code>applyTheme()</code> JS；随后服务器重新应用权威主题</td>
+</tr>
+<tr>
+<td>可读性</td>
+<td><code>current_theme()</code> → 13 组文本/背景 → <code>.contrast_ratio()</code> → <code>.contrast_level()</code> → <code>output$contrast_panel</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-3">2.3. 标准化颜色模型<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<p>一个 preset 声明 18 个原始颜色。<code>normalize_theme()</code> 补全 14 个派生字段，并且只返回 32 个已知字段。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th>字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>状态</td>
+<td><code>primary</code>, <code>secondary</code>, <code>info</code>, <code>success</code>, <code>warning</code>, <code>danger</code></td>
+</tr>
+<tr>
+<td>顶部栏</td>
+<td><code>navbar_bg</code>, <code>navbar_text</code></td>
+</tr>
+<tr>
+<td>侧边菜单</td>
+<td><code>sidebar_bg</code>, <code>sidebar_text</code>, <code>sidebar_hover_bg</code>, <code>sidebar_hover_text</code></td>
+</tr>
+<tr>
+<td>主表面</td>
+<td><code>body_bg</code>, <code>body_text</code>, <code>box_bg</code>, <code>box_text</code></td>
+</tr>
+<tr>
+<td>链接</td>
+<td><code>link</code>, <code>link_hover</code></td>
+</tr>
+<tr>
+<td>结构派生项</td>
+<td><code>border</code>, <code>hr</code>, <code>heading_text</code>, <code>muted_text</code></td>
+</tr>
+<tr>
+<td>输入字段</td>
+<td><code>input_bg</code>, <code>input_text</code>, <code>input_border</code>, <code>focus</code></td>
+</tr>
+<tr>
+<td>标签页</td>
+<td><code>tab_border</code>, <code>tab_inactive_bg</code>, <code>tab_inactive_text</code>, <code>tab_active_bg</code>, <code>tab_active_text</code></td>
+</tr>
+<tr>
+<td>加载</td>
+<td><code>spinner</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>颜色必须写为 <code>#RGB</code> 或 <code>#RRGGBB</code>。有效颜色转为大写，无效颜色由备用颜色代替。未知字段在发送到浏览器之前会被移除。</p>
+<h2 id="section-3">3. Shiny 输入<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>30 个主题按钮由 <code>.theme_preset_card()</code> 根据 <code>BARCODER_THEME_PRESETS</code> 创建，对应的观察器由 <code>register_preset()</code> 循环创建。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>Widget</th>
+<th>UI 来源</th>
+<th>服务器引用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preset_&lt;id&gt;</code></td>
+<td><code>actionButton</code>，每个主题一个</td>
+<td><code>mod_theme_ui.R:8</code></td>
+<td><code>mod_theme_server.R:255</code></td>
+</tr>
+<tr>
+<td><code>preview_btn_primary</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_theme_ui.R:149</code></td>
+<td>—：仅用于视觉预览，没有服务器逻辑</td>
+</tr>
+<tr>
+<td><code>preview_btn_danger</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_theme_ui.R:150</code></td>
+<td>—：仅用于视觉预览，没有服务器逻辑</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>theme_startup_mode</code> 和 <code>theme_startup_preset</code> 是“参数”选项卡的输入。<code>startup_theme()</code> 通过 <code>bcr_read_app_settings()</code> 读取它们的值。</p>
+<h2 id="section-4">4. Shiny 输出<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>Widget</th>
+<th>UI 来源</th>
+<th>服务器引用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contrast_panel</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_theme_ui.R:164</code></td>
+<td><code>mod_theme_server.R:290</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>主题或语言改变时，<code>contrast_panel</code> 会重新计算。它显示 13 组文字/背景，若有一组低于 AA 阈值则给出警告。</p>
+<h2 id="section-5">5. 内部函数<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<h3 id="section-5-1">5.1. 配置与 presets<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>来源</th>
+<th style="text-align:right">行</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>barcoder_theme_preset_ids()</code></td>
+<td><code>modules/theme/theme_presets.R</code></td>
+<td style="text-align:right">739</td>
+<td>按唯一来源定义的顺序返回 30 个 preset 标识符。</td>
+</tr>
+<tr>
+<td><code>bcr_default_app_settings()</code></td>
+<td><code>modules/_shared/_app_settings.R</code></td>
+<td style="text-align:right">23</td>
+<td>定义包括 <code>theme_startup_mode = "last"</code> 和 <code>theme_startup_preset = "sky"</code> 在内的默认值。</td>
+</tr>
+<tr>
+<td><code>bcr_read_app_settings()</code></td>
+<td><code>modules/_shared/_app_settings.R</code></td>
+<td style="text-align:right">60</td>
+<td>读取 <code>save/app_settings.rds</code>，并用默认值补全缺失字段。</td>
+</tr>
+<tr>
+<td><code>.theme_preset_card()</code></td>
+<td><code>modules/theme/mod_theme_ui.R</code></td>
+<td style="text-align:right">8</td>
+<td>直接根据 preset 的真实调色板构建缩略图。</td>
+</tr>
+<tr>
+<td><code>mod_theme_ui()</code></td>
+<td><code>modules/theme/mod_theme_ui.R</code></td>
+<td style="text-align:right">40</td>
+<td>构建图库、预览和可读性面板，并加载本地 CSS/JS 资源。</td>
+</tr>
+<tr>
+<td><code>mod_theme_server()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">6</td>
+<td>初始化主题服务器逻辑并注册所有必要 observer。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-2">5.2. R 端验证、派生与对比度<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>来源</th>
+<th style="text-align:right">行</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.hex_to_rgb()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">14</td>
+<td>将十六进制颜色转换为 RGB 三元组，失败时回退为零。</td>
+</tr>
+<tr>
+<td><code>.is_dark()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">30</td>
+<td>使用 YIQ 分数快速把背景颜色分类为深色或浅色。</td>
+</tr>
+<tr>
+<td><code>.shade_hex()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">36</td>
+<td>对颜色进行变亮或变暗，并保持与 JavaScript 移植版本一致的舍入规则。</td>
+</tr>
+<tr>
+<td><code>.yiq_text()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">48</td>
+<td>对部分派生字段，根据 YIQ 分类选择浅色或深色文字。</td>
+</tr>
+<tr>
+<td><code>.rel_luminance()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">55</td>
+<td>计算对比度比值使用的相对亮度。</td>
+</tr>
+<tr>
+<td><code>.contrast_ratio()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">61</td>
+<td>计算两种颜色之间的对比度比值。</td>
+</tr>
+<tr>
+<td><code>.contrast_level()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">68</td>
+<td>使用阈值 7 和 4.5 将比值分类为 <code>AAA</code>、<code>AA</code> 或 <code>fail</code>。</td>
+</tr>
+<tr>
+<td><code>.best_text()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">78</td>
+<td>根据提供背景上的真实最佳对比度，在 <code>#FFFFFF</code> 与 <code>#111827</code> 之间选择。</td>
+</tr>
+<tr>
+<td><code>.is_hex()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">87</td>
+<td>严格验证 <code>#RGB</code> 与 <code>#RRGGBB</code> 形式。</td>
+</tr>
+<tr>
+<td><code>.safe_hex()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">93</td>
+<td>将有效颜色标准化为大写，否则返回回退值。</td>
+</tr>
+<tr>
+<td><code>normalize_theme()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">115</td>
+<td>验证 18 个原始颜色，派生 14 个补充字段并删除所有未知键。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-3">5.3. R 端应用、持久化与启动<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>来源</th>
+<th style="text-align:right">行</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>persist_theme_to_file()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">180</td>
+<td>标准化后将主题写入 <code>~/.BarCodeR_theme/last_theme.rds</code>，即使写入失败也不会中断 session。</td>
+</tr>
+<tr>
+<td><code>read_theme_from_file()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">210</td>
+<td>读取最后的持久化主题并重新标准化；文件缺失或出错时返回 <code>NULL</code>。</td>
+</tr>
+<tr>
+<td><code>apply_theme()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">231</td>
+<td>标准化主题，更新 <code>current_theme()</code>，发送 <code>applyTheme</code> 和 <code>saveTheme</code>，然后尝试服务器持久化。</td>
+</tr>
+<tr>
+<td><code>register_preset()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">255</td>
+<td>为 preset 按钮注册 observer，并强制求值循环中捕获的参数。</td>
+</tr>
+<tr>
+<td><code>startup_theme()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">274</td>
+<td>从全局偏好、最后持久化文件或 <code>sky</code> preset 解析初始主题。</td>
+</tr>
+</tbody>
+</table></div>
+<p>模块的服务器随应用程序一起启动，无需等待打开该选项卡。<code>startup_theme()</code> 在第一次 <code>session$onFlushed()</code> 时应用一次。</p>
+<h3 id="section-5-4">5.4. 浏览器端标准化与持久化<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>来源</th>
+<th style="text-align:right">行</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isHexColor()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">3</td>
+<td>在浏览器中验证十六进制字符串。</td>
+</tr>
+<tr>
+<td><code>safeHex()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">11</td>
+<td>标准化颜色或返回回退值。</td>
+</tr>
+<tr>
+<td><code>expandHex()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">16</td>
+<td>将 <code>#RGB</code> 展开为 <code>#RRGGBB</code>。</td>
+</tr>
+<tr>
+<td><code>hexToRgbTriplet()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">23</td>
+<td>将十六进制颜色转换为 RGB 分量。</td>
+</tr>
+<tr>
+<td><code>shadeColor()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">32</td>
+<td>R 端变亮/变暗派生逻辑的移植版本。</td>
+</tr>
+<tr>
+<td><code>relLuminance()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">48</td>
+<td>在浏览器中计算相对亮度。</td>
+</tr>
+<tr>
+<td><code>contrastRatio()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">56</td>
+<td>在浏览器中计算对比度比值。</td>
+</tr>
+<tr>
+<td><code>bestTextColor()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">65</td>
+<td>用于状态文字的 <code>.best_text()</code> 客户端移植版本。</td>
+</tr>
+<tr>
+<td><code>mixOver()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">73</td>
+<td>把半透明图层压平到背景上得到不透明色，用于计算对比度。</td>
+</tr>
+<tr>
+<td><code>inkOn()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">88</td>
+<td>加深或调亮颜色，直到文字在所有给定背景上都清晰可读。已经清晰的颜色保持不变。</td>
+</tr>
+<tr>
+<td><code>isDark()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">111</td>
+<td>YIQ 深色/浅色分类的客户端移植版本。</td>
+</tr>
+<tr>
+<td><code>yiqTextColor()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">116</td>
+<td>为部分派生字段快速选择浅色或深色文字。</td>
+</tr>
+<tr>
+<td><code>hexToRgba()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">121</td>
+<td>将十六进制颜色转换为带 alpha 的 RGBA 字符串。</td>
+</tr>
+<tr>
+<td><code>normalizeTheme()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">131</td>
+<td><code>normalize_theme()</code> 的移植版本；R 仍是事实来源，两套实现必须保持同步。</td>
+</tr>
+<tr>
+<td><code>saveThemeToStorage()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">216</td>
+<td>将标准化主题序列化到 <code>localStorage</code> 的 <code>appThemeV1</code> 键。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-5">5.5. 浏览器渲染<a aria-label="Permalink" class="heading-anchor" href="#section-5-5">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>来源</th>
+<th style="text-align:right">行</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>styleColourInputText()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">224</td>
+<td>只调整 BarCodeR 其他位置仍在使用的 <code>colourInput</code> widgets 的视觉样式。</td>
+</tr>
+<tr>
+<td><code>refreshColourInputs()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">245</td>
+<td>对文档中存在的颜色 widgets 重新应用该样式。</td>
+</tr>
+<tr>
+<td><code>applyTheme()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">304</td>
+<td>标准化主题，计算 CSS 变量和规则，并更新 <code>&lt;style id="custom-theme"&gt;</code> 与 <code>.mt-dark</code> 类。</td>
+</tr>
+<tr>
+<td><code>applyCardStatus()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">479</td>
+<td>为某个状态颜色生成 box 标题和轮廓规则。</td>
+</tr>
+<tr>
+<td><code>DOMContentLoaded</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">672</td>
+<td>在 Shiny session 响应前立即应用 <code>appThemeV1</code> 缓存或 <code>DEFAULT_SKY_THEME</code>。</td>
+</tr>
+<tr>
+<td><code>applyTheme</code> handler</td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">304</td>
+<td>接收服务器提供的权威主题并调用浏览器端 <code>applyTheme()</code>。</td>
+</tr>
+<tr>
+<td><code>saveTheme</code> handler</td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">731</td>
+<td>重新标准化收到的主题，更新 <code>currentThemeState</code>，随后更新 <code>localStorage</code>。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-6">5.6. 修改代码时的注意事项<a aria-label="Permalink" class="heading-anchor" href="#section-5-6">#</a></h3>
+<ul>
+<li>30 套配色及其名称和类别只在 <code>theme_presets.R</code> 中定义。</li>
+<li>修改 <code>normalize_theme()</code>（R）时，必须同时修改 <code>normalizeTheme()</code>（JavaScript）。</li>
+<li>样式表只接收经过检查的颜色和 32 个已知字段。</li>
+<li>最后选择的主题从 <code>~/.BarCodeR_theme/last_theme.rds</code> 读取。浏览器中的 <code>appThemeV1</code> 键仅用于加载期间的显示。</li>
+<li>启动主题的选择保存在 <code>save/app_settings.rds</code> 中，不会清除最后使用的主题。</li>
+</ul>
+<h2 id="section-6">6. 使用的外部包与函数<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>该选项卡调用的软件包函数。R 基础函数（<code>sum</code>、<code>merge</code>、<code>data.frame</code> 等）不在此列出。</p>
+<p>App Theme 不使用科学包计算生物学结果。颜色标准化和对比度比值由模块自身实现；这里列出的外部依赖用于界面渲染。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>包</th>
+<th>函数</th>
+<th>在 BarCodeR 中的用途</th>
+<th>主要来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可视化 / 界面</td>
+<td><code>bs4Dash</code></td>
+<td><code>bs4Dash::box()</code></td>
+<td>构建主题图库与对比度检查面板的结构。</td>
+<td><code>modules/theme/mod_theme_ui.R</code></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <nav><a class="toc-l2" href="#section-1">1. 源文件</a><a class="toc-l2" href="#section-2">2. 架构与主要流程</a><a class="toc-l3" href="#section-2-1">2.1. 状态、常量与存储</a><a class="toc-l3" href="#section-2-2">2.2. 主要流程</a><a class="toc-l3" href="#section-2-3">2.3. 标准化颜色模型</a><a class="toc-l2" href="#section-3">3. Shiny 输入</a><a class="toc-l2" href="#section-4">4. Shiny 输出</a><a class="toc-l2" href="#section-5">5. 内部函数</a><a class="toc-l3" href="#section-5-1">5.1. 配置与 presets</a><a class="toc-l3" href="#section-5-2">5.2. R 端验证、派生与对比度</a><a class="toc-l3" href="#section-5-3">5.3. R 端应用、持久化与启动</a><a class="toc-l3" href="#section-5-4">5.4. 浏览器端标准化与持久化</a><a class="toc-l3" href="#section-5-5">5.5. 浏览器渲染</a><a class="toc-l3" href="#section-5-6">5.6. 修改代码时的注意事项</a><a class="toc-l2" href="#section-6">6. 使用的外部包与函数</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · 应用主题</span><span>文档版本 1.11.0</span></footer>
+</body>
+</html>

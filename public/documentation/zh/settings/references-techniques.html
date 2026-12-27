@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>参数 — 技术参考 — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="zh" data-kind="reference" data-module="settings" data-no-result="本页未找到结果。">
+<a class="skip-link" href="#doc-content">跳到主要内容</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>在线文档</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>返回 BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="zh" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" >English</option><option value="es" >Español</option><option value="zh" selected>中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">模块</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">入门</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">数据导入</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">数据集</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">描述</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">数据编辑</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">筛选</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">探索</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">分析</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">多视图</a>
+      
+    
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">应用主题</a>
+      
+    
+      <a class="module-link active" href="../settings/guides-methodologiques.html">参数</a>
+      
+      <nav class="level-nav">
+        <a class="" href="guides-methodologiques.html">方法指南</a>
+        <a class="active" href="references-techniques.html">技术参考</a>
+      </nav>
+      
+    
+    <div class="version-block"><span>文档版本</span><strong>1.11.0</strong><span>生成日期 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">参数</a><span>›</span><span>技术参考</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="在本页搜索…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>本页未找到结果。</div>
+    <article class="doc-article"><h1 id="top">参数 — 技术参考</h1>
+<p>本页介绍“参数”选项卡的代码：文件、输入、输出、函数和保存的数据。该选项卡的使用方法见指南。</p>
+<h2 id="section-1">1. 源文件<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>作用</th>
+<th>路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“参数”选项卡界面</td>
+<td><code>modules/settings/mod_settings_ui.R</code></td>
+</tr>
+<tr>
+<td>服务器、偏好持久化和维护操作</td>
+<td><code>modules/settings/mod_settings_server.R</code></td>
+</tr>
+<tr>
+<td>全局偏好模型和运行时访问器</td>
+<td><code>modules/_shared/_app_settings.R</code></td>
+</tr>
+<tr>
+<td>存储统计、保留策略和旧统计文件</td>
+<td><code>modules/_shared/_storage_maintenance.R</code></td>
+</tr>
+<tr>
+<td>按项目捕获和恢复界面状态</td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+</tr>
+<tr>
+<td>Autosave 计时器、启动恢复和全局集成</td>
+<td><code>app.R</code></td>
+</tr>
+<tr>
+<td>启动时消费的主题策略</td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+</tr>
+<tr>
+<td>本机使用计数和主页统计</td>
+<td><code>modules/_shared/_usage_stats.R</code>, <code>www/bcr_usage_ping.js</code></td>
+</tr>
+<tr>
+<td>文档源</td>
+<td><code>documentation-src/zh/settings/</code></td>
+</tr>
+<tr>
+<td>生成的文档</td>
+<td><code>www/documentation/zh/settings/</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">2. 架构与主要流程<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>该选项卡保存全局设置并启动清理操作。每项设置在使用处读取：<code>app.R</code> 读取自动保存和恢复设置，导出函数读取 dpi，分析界面读取种子，App Theme 读取启动主题，使用计数读取自身的开关。</p>
+<pre tabindex="0"><code class="language-text">设置输入
+      ↓
+persist_setting(key)
+      ↓
+bcr_write_app_settings()
+      ↓
+save/app_settings.rds
+      ↓
+bcr_refresh_runtime_settings()
+      ↓
+专用消费者
+</code></pre>
+<h3 id="section-2-1">2.1. 持久化模型<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
+<p>设置保存在 <code>save/app_settings.rds</code>（<code>BCR_APP_SETTINGS_PATH</code>）中。<code>bcr_read_app_settings()</code> 用 <code>bcr_default_app_settings()</code> 补全缺失的字段，因此旧文件仍可读取。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>预期类型</th>
+<th style="text-align:right">默认值</th>
+<th>主要消费者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autosave_enabled</code></td>
+<td>布尔值</td>
+<td style="text-align:right"><code>TRUE</code></td>
+<td><code>app.R</code> 中的 autosave 计时器</td>
+</tr>
+<tr>
+<td><code>autosave_interval_min</code></td>
+<td>数值</td>
+<td style="text-align:right"><code>10</code></td>
+<td><code>app.R</code> 中的 autosave 计时器</td>
+</tr>
+<tr>
+<td><code>restore_nav_enabled</code></td>
+<td>布尔值</td>
+<td style="text-align:right"><code>TRUE</code></td>
+<td><code>app.R</code> 和 <code>_ui_state.R</code> 中的状态恢复/捕获</td>
+</tr>
+<tr>
+<td><code>default_lang</code></td>
+<td>语言代码</td>
+<td style="text-align:right"><code>fr</code></td>
+<td><code>app.R</code> 中的 i18n 初始化</td>
+</tr>
+<tr>
+<td><code>theme_startup_mode</code></td>
+<td><code>last</code> 或 <code>preset</code></td>
+<td style="text-align:right"><code>last</code></td>
+<td><code>startup_theme()</code></td>
+</tr>
+<tr>
+<td><code>theme_startup_preset</code></td>
+<td>preset 标识符</td>
+<td style="text-align:right"><code>sky</code></td>
+<td><code>startup_theme()</code></td>
+</tr>
+<tr>
+<td><code>usage_counter_enabled</code></td>
+<td>布尔值</td>
+<td style="text-align:right"><code>TRUE</code></td>
+<td>本机使用计数（<code>bcr_usage_ping()</code>）</td>
+</tr>
+<tr>
+<td><code>export_dpi</code></td>
+<td>整数</td>
+<td style="text-align:right"><code>150</code></td>
+<td><code>bcr_export_dpi()</code>, <code>bcr_png_args()</code>, <code>bcr_webshot_zoom()</code></td>
+</tr>
+<tr>
+<td><code>default_seed</code></td>
+<td>整数 ≥ 1</td>
+<td style="text-align:right"><code>2026</code></td>
+<td><code>bcr_default_seed()</code></td>
+</tr>
+<tr>
+<td><code>history_max_snapshots</code></td>
+<td>整数 ≥ 0</td>
+<td style="text-align:right"><code>0</code></td>
+<td><code>bcr_history_max_snapshots()</code>、手动清理</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>bcr_write_app_settings()</code> 重写整个列表，然后调用 <code>bcr_refresh_runtime_settings()</code>。缓存 <code>.bcr_settings_cache</code> 由整个 R 进程共用，避免每次导出时重新读取文件。</p>
+<h3 id="section-2-2">2.2. 加载和写入偏好设置<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<p>控件先声明出厂值，随后 <code>session$onFlushed()</code> 从 <code>save/app_settings.rds</code> 恢复设置。<code>persisted_settings()</code> 只提供已保存的值。<code>settings_loaded</code> 阻止恢复之前的写入。</p>
+<p>每个 <code>observeEvent(..., ignoreInit = TRUE)</code> 都为自身的键调用 <code>persist_setting(key)</code>（<code>local()</code> + <code>force()</code> 保留该标识符）。模块重新读取文件，只替换该键，并以原子方式写入。写入失败会显示警告并恢复控件；计数下方的说明文字仍反映实际生效的值。旧版保存的种子 0 会规范为 2026。</p>
+<h3 id="section-2-3">2.3. 效果的生效时机<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>偏好</th>
+<th>技术读取 / 效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autosave</td>
+<td><code>autosave_settings()</code> 在 <code>app.R</code> 中是 reactive；计时器根据当前间隔重新设定</td>
+</tr>
+<tr>
+<td>恢复</td>
+<td>会话开始时，在 <code>bcr_ui_state_prime()</code> 之前读取 <code>bcr_read_app_settings()$restore_nav_enabled</code></td>
+</tr>
+<tr>
+<td>初始语言</td>
+<td>在构建静态 UI 之前消费 <code>barcoder_app_settings_boot$default_lang</code></td>
+</tr>
+<tr>
+<td>初始主题</td>
+<td>Theme 模块第一次 flush 时，<code>startup_theme()</code> 读取持久化策略</td>
+</tr>
+<tr>
+<td>随机种子</td>
+<td>构建每个相关 <code>numericInput</code> 时评估 <code>bcr_default_seed()</code></td>
+</tr>
+<tr>
+<td>DPI</td>
+<td>后续导出发生时读取运行时访问器</td>
+</tr>
+<tr>
+<td>保留策略</td>
+<td><code>history_max_snapshots</code> 不会自动调用删除；<code>apply_retention</code> 操作触发 dry-run</td>
+</tr>
+<tr>
+<td>使用计数</td>
+<td><code>bcr_usage_ping()</code> 在每次操作时重新读取该偏好；<code>save/usage_stats.rds</code> 位于项目之外</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-4">2.4. 自动保存流程<a aria-label="Permalink" class="heading-anchor" href="#section-2-4">#</a></h3>
+<p><code>app.R</code> 将 <code>mod_settings_server()</code> 已保存的值传给 <code>_app_settings.R</code> 中的 <code>bcr_start_autosave_timer()</code>。只有 <code>autosave_enabled</code> 和 <code>autosave_interval_min</code> 会改变 <code>timer_config</code>；其他偏好设置不会重新设置倒计时。启用自动保存或更改间隔只会设定 <code>due_at</code>，不会立即保存。到期时，如 <code>session_dirty()</code> 为真，辅助函数调用 <code>persist_current_project()</code>；成功后更新 <code>session_dirty(FALSE)</code> 和 <code>autosave_last()</code>。</p>
+<p><code>autosave_next_at()</code> 将同一到期时间提供给顶部栏。旧计时器唤醒不会在 <code>due_at</code> 之前保存。自动保存失败保持静默；明确执行的保存会报告失败。</p>
+<h3 id="section-2-5">2.5. 界面恢复流程<a aria-label="Permalink" class="heading-anchor" href="#section-2-5">#</a></h3>
+<pre tabindex="0"><code class="language-text">bcr_read_app_settings()
+      ↓ restore_nav_enabled
+bcr_read_ui_state()
+      ↓
+bcr_ui_state_prime(session)
+      ↓
+bcr_apply_nav() + bcr_restore_param()
+      ↓
+立即挂载或首次 lazy 构建时挂载的 widgets
+</code></pre>
+<p><code>bcr_write_ui_state()</code> 将状态保存在当前项目中，与全局偏好 RDS 分开。启用恢复时，<code>input$tabs</code> observer 在选项卡变化时捕获导航；<code>persist_current_project()</code> 在项目持久化时也会捕获导航和参数。</p>
+<h3 id="section-2-6">2.6. 导出分辨率流程<a aria-label="Permalink" class="heading-anchor" href="#section-2-6">#</a></h3>
+<p><code>BCR_EXPORT_REFERENCE_DPI = 150L</code> 是参考分辨率。</p>
+<pre tabindex="0"><code class="language-text">export_dpi
+   ↓
+bcr_export_scale() = export_dpi / 150
+   ↓
+bcr_png_args(width, height, base_res)
+   ↓
+width × scale ; height × scale ; res × scale
+</code></pre>
+<p>浏览器导出使用 <code>BCR_WEBSHOT_BASE_DPI = 96L</code>，并使用 <code>bcr_webshot_zoom() = export_dpi / 96</code>。缩略图必须保持在这些 helper 之外。</p>
+<h3 id="section-2-7">2.7. 存储维护流程<a aria-label="Permalink" class="heading-anchor" href="#section-2-7">#</a></h3>
+<p><code>bcr_storage_overview()</code> 测量 <code>save/projects</code> 和 <code>save/session</code>；若仍留有旧版本的文件，也测量 <code>save/telemetry</code>。对于两种清理操作，首次点击都会模拟操作，并保留确切路径、大小和修改时间（<code>bcr_storage_file_signature()</code>）。确认后，<code>bcr_delete_approved_files()</code> 只接收这些路径，因此新文件会保留。已批准文件发生变化会取消删除；部分失败会被报告。</p>
+<p><code>bcr_prune_history_dir()</code> 将同一图形的文件归为一组，并根据文件名中的日期保留最新的图形，收藏不计入。只处理 <code>BCR_FIGURE_GALLERIES</code> 中的文件夹；新增的历史记录需要添加到该列表中。旧统计文件的清理涉及整个 <code>save/telemetry</code>。</p>
+<h3 id="section-2-8">2.8. 全局范围与会话并发<a aria-label="Permalink" class="heading-anchor" href="#section-2-8">#</a></h3>
+<p><code>save/app_settings.rds</code> 文件和 <code>.bcr_settings_cache</code> 对应用进程是全局的。偏好不会按项目或用户 namespace。相反，“设置”模块的 inputs、<code>autosave_last()</code>、<code>autosave_next_at()</code> 和 autosave 计时器属于各自的 Shiny 会话。</p>
+<p>多个会话共用一个进程时，在其中一个会话中更改的设置会立即作用于所有其他会话的函数，但那里已显示的字段不会改变。若每个用户需要独立的设置，则须为每个用户单独安装。</p>
+<h2 id="section-3">3. Shiny 输入<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>Widget</th>
+<th>UI 来源</th>
+<th>服务器用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autosave_enabled</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_settings_ui.R:125</code></td>
+<td>持久化；返回给 <code>app.R</code> 的 reactive</td>
+</tr>
+<tr>
+<td><code>autosave_interval_min</code></td>
+<td>通过 <code>settings_picker()</code> 创建的 <code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:49</code></td>
+<td>持久化；计时器间隔</td>
+</tr>
+<tr>
+<td><code>restore_nav_enabled</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_settings_ui.R:150</code></td>
+<td>持久化；恢复策略</td>
+</tr>
+<tr>
+<td><code>default_lang</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:165</code></td>
+<td>持久化；下一次启动</td>
+</tr>
+<tr>
+<td><code>theme_startup_mode</code></td>
+<td><code>radioButtons</code></td>
+<td><code>mod_settings_ui.R:50</code></td>
+<td>持久化；主题策略</td>
+</tr>
+<tr>
+<td><code>theme_startup_preset</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:54</code></td>
+<td>持久化；<code>preset</code> 模式下强制使用的 preset</td>
+</tr>
+<tr>
+<td><code>default_seed</code></td>
+<td><code>numericInput</code></td>
+<td><code>mod_settings_ui.R:205</code></td>
+<td>持久化；新建兼容控件的默认值</td>
+</tr>
+<tr>
+<td><code>export_dpi</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:55</code></td>
+<td>持久化；导出 helper</td>
+</tr>
+<tr>
+<td><code>history_max_snapshots</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:56</code></td>
+<td>持久化；保留策略 dry-run 值</td>
+</tr>
+<tr>
+<td><code>apply_retention</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_settings_ui.R:261</code></td>
+<td>dry-run，随后显示确认模态框</td>
+</tr>
+<tr>
+<td><code>purge_former_statistics</code></td>
+<td>动态 <code>actionButton</code></td>
+<td><code>mod_settings_server.R:316</code></td>
+<td>仍有文件时显示；dry-run，随后显示确认模态框</td>
+</tr>
+<tr>
+<td><code>refresh_storage</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_settings_ui.R:263</code></td>
+<td>增加 <code>storage_refresh()</code></td>
+</tr>
+<tr>
+<td><code>usage_counter_enabled</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_settings_ui.R:276</code></td>
+<td>持久化；每次操作时读取计数设置</td>
+</tr>
+<tr>
+<td><code>reset_usage</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_settings_ui.R:283</code></td>
+<td>确认模态框</td>
+</tr>
+<tr>
+<td><code>confirm_retention</code></td>
+<td>动态 <code>actionButton</code></td>
+<td><code>mod_settings_server.R:265</code></td>
+<td>执行历史记录清理</td>
+</tr>
+<tr>
+<td><code>confirm_purge_former_statistics</code></td>
+<td>动态 <code>actionButton</code></td>
+<td><code>mod_settings_server.R:333</code></td>
+<td>删除已列出的旧文件</td>
+</tr>
+<tr>
+<td><code>confirm_reset_usage</code></td>
+<td>动态 <code>actionButton</code></td>
+<td><code>mod_settings_server.R:159</code></td>
+<td>清除 <code>save/usage_stats.rds</code> 和内存中的数值</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中十项输入保存在 <code>save/app_settings.rds</code> 中，即 2.1 表中的字段。按钮不保存。</p>
+<h2 id="section-4">4. Shiny 输出与返回值<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>类型</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>output$autosave_status</code></td>
+<td><code>renderUI</code></td>
+<td>显示尚无成功 autosave，或显示 <code>vals$autosave_last()</code> 的时间戳</td>
+</tr>
+<tr>
+<td><code>output$storage_usage</code></td>
+<td><code>renderUI</code></td>
+<td>构建 projects/session 表格及总量</td>
+</tr>
+<tr>
+<td><code>output$usage_counter_status</code></td>
+<td><code>renderUI</code></td>
+<td>指示计数处于开启或关闭状态</td>
+</tr>
+<tr>
+<td><code>output$former_statistics</code></td>
+<td><code>renderUI</code></td>
+<td>仍有旧文件时显示删除按钮</td>
+</tr>
+<tr>
+<td>模块返回值</td>
+<td><code>reactive(persisted_settings())</code></td>
+<td>向 <code>app.R</code> 提供当前偏好，主要供 autosave 计时器使用</td>
+</tr>
+</tbody>
+</table></div>
+<p>该模块不生成可下载的文件，也不修改任何数据集。</p>
+<h2 id="section-5">5. 函数、常量与状态<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<h3 id="section-5-1">5.1. “设置”界面与服务器<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函数 / 状态</th>
+<th>文件 : 行</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mod_settings_ui()</code></td>
+<td><code>modules/settings/mod_settings_ui.R:60</code></td>
+<td>构建七个全局偏好区块。</td>
+</tr>
+<tr>
+<td><code>settings_picker()</code></td>
+<td><code>modules/settings/mod_settings_ui.R:70</code></td>
+<td>使用 <code>container = "body"</code> 构建 <code>pickerInput</code>，避免菜单在 box 内被裁剪。</td>
+</tr>
+<tr>
+<td><code>settings_box()</code></td>
+<td><code>modules/settings/mod_settings_ui.R:85</code></td>
+<td>统一七个面板的视觉结构。</td>
+</tr>
+<tr>
+<td><code>mod_settings_server()</code></td>
+<td><code>modules/settings/mod_settings_server.R:8</code></td>
+<td>恢复、持久化并暴露偏好；管理状态和维护操作。</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/settings/mod_settings_server.R:13</code></td>
+<td>使用当前 reactive 语言生成服务器字符串。</td>
+</tr>
+<tr>
+<td><code>settings_loaded()</code></td>
+<td><code>mod_settings_server.R:32</code></td>
+<td>在恢复持久化值之前阻止写入的 reactive 锁。</td>
+</tr>
+<tr>
+<td><code>persisted_settings()</code></td>
+<td><code>modules/settings/mod_settings_server.R:31</code></td>
+<td>保存已写入的设置，在启动时和每次写入后读取。</td>
+</tr>
+<tr>
+<td><code>persist_setting(key)</code></td>
+<td><code>modules/settings/mod_settings_server.R:57</code></td>
+<td>当 <code>settings_loaded()</code> 为真时写入偏好。</td>
+</tr>
+<tr>
+<td><code>storage_refresh()</code></td>
+<td><code>mod_settings_server.R:176</code></td>
+<td>强制重新计算存储面板的 reactive tick。</td>
+</tr>
+<tr>
+<td><code>area_label()</code></td>
+<td><code>modules/settings/mod_settings_server.R:179</code></td>
+<td>翻译存储表格中的三个类别。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-2">5.2. 全局偏好与运行时访问器<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函数 / 常量</th>
+<th>文件 : 行</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BCR_APP_SETTINGS_PATH</code></td>
+<td><code>_app_settings.R:9</code></td>
+<td>相对路径 <code>save/app_settings.rds</code>。</td>
+</tr>
+<tr>
+<td><code>BCR_EXPORT_REFERENCE_DPI</code></td>
+<td><code>_app_settings.R:21</code></td>
+<td>中性分辨率参考值 <code>150L</code>。</td>
+</tr>
+<tr>
+<td><code>bcr_default_app_settings()</code></td>
+<td><code>_app_settings.R:23</code></td>
+<td>返回十个默认偏好值。</td>
+</tr>
+<tr>
+<td><code>bcr_read_app_settings()</code></td>
+<td><code>_app_settings.R:60</code></td>
+<td>读取 RDS，并用默认值补齐缺失字段。</td>
+</tr>
+<tr>
+<td><code>bcr_write_app_settings()</code></td>
+<td><code>_app_settings.R:110</code></td>
+<td>持久化列表并刷新全局缓存。</td>
+</tr>
+<tr>
+<td><code>.bcr_settings_cache</code></td>
+<td><code>_app_settings.R:124</code></td>
+<td>保存最新运行时列表的进程级环境。</td>
+</tr>
+<tr>
+<td><code>bcr_runtime_settings()</code></td>
+<td><code>_app_settings.R:126</code></td>
+<td>读取缓存，或从磁盘初始化缓存。</td>
+</tr>
+<tr>
+<td><code>bcr_refresh_runtime_settings()</code></td>
+<td><code>_app_settings.R:133</code></td>
+<td>用与默认值合并后的列表替换缓存。</td>
+</tr>
+<tr>
+<td><code>bcr_export_dpi()</code></td>
+<td><code>_app_settings.R:145</code></td>
+<td>验证 dpi 是否在 72–600 范围内，否则回退到 150。</td>
+</tr>
+<tr>
+<td><code>bcr_export_scale()</code></td>
+<td><code>_app_settings.R:150</code></td>
+<td>计算 <code>dpi / 150</code>。</td>
+</tr>
+<tr>
+<td><code>bcr_png_args()</code></td>
+<td><code>_app_settings.R:164</code></td>
+<td>为 <code>grDevices::png()</code> 缩放宽度、高度和分辨率。</td>
+</tr>
+<tr>
+<td><code>BCR_WEBSHOT_BASE_DPI</code></td>
+<td><code>_app_settings.R:178</code></td>
+<td>浏览器参考值 <code>96L</code>。</td>
+</tr>
+<tr>
+<td><code>bcr_webshot_zoom()</code></td>
+<td><code>_app_settings.R:180</code></td>
+<td>计算 webshot zoom：<code>dpi / 96</code>。</td>
+</tr>
+<tr>
+<td><code>bcr_default_seed()</code></td>
+<td><code>_app_settings.R:185</code></td>
+<td>返回验证后的全局种子，或模块提供的 fallback。</td>
+</tr>
+<tr>
+<td><code>bcr_history_max_snapshots()</code></td>
+<td><code>_app_settings.R:191</code></td>
+<td>返回保留上限；无效或负值 → 0。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-3">5.3. 存储维护<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函数 / 常量</th>
+<th>文件 : 行</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BCR_FIGURE_GALLERIES</code></td>
+<td><code>_storage_maintenance.R:11</code></td>
+<td>列出上限可以清理的图形文件夹及其文件名开头。</td>
+</tr>
+<tr>
+<td><code>bcr_format_bytes()</code></td>
+<td><code>_storage_maintenance.R:63</code></td>
+<td>将字节数格式化为 B 到 TB。</td>
+</tr>
+<tr>
+<td><code>bcr_dir_usage()</code></td>
+<td><code>_storage_maintenance.R:76</code></td>
+<td>递归计算目录大小和文件数量。</td>
+</tr>
+<tr>
+<td><code>bcr_storage_overview()</code></td>
+<td><code>_storage_maintenance.R:90</code></td>
+<td>测量 <code>projects</code> 和 <code>session</code>；若仍有文件，也测量 <code>telemetry</code>。</td>
+</tr>
+<tr>
+<td><code>bcr_prune_history_dir()</code></td>
+<td><code>_storage_maintenance.R:128</code></td>
+<td>查找或删除某个文件夹中超出上限的图形。</td>
+</tr>
+<tr>
+<td><code>bcr_delete_approved_files()</code></td>
+<td><code>_storage_maintenance.R:233</code></td>
+<td>删除列出的文件；如果其中某个文件已发生变化，则不删除。</td>
+</tr>
+<tr>
+<td><code>bcr_prune_all_histories()</code></td>
+<td><code>_storage_maintenance.R:163</code></td>
+<td>对所有项目应用上限；默认 <code>dry_run = TRUE</code>。</td>
+</tr>
+<tr>
+<td><code>bcr_former_statistics_dir()</code></td>
+<td><code>_storage_maintenance.R:249</code></td>
+<td>旧统计文件所在的文件夹。</td>
+</tr>
+<tr>
+<td><code>bcr_former_statistics_files()</code></td>
+<td><code>_storage_maintenance.R:251</code></td>
+<td>列出其中剩余的文件。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-4">5.4. 按项目恢复状态<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>文件 : 行</th>
+<th>在“设置”中的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bcr_capture_nav()</code></td>
+<td><code>_ui_state.R:21</code></td>
+<td>捕获被识别为导航的 inputs。</td>
+</tr>
+<tr>
+<td><code>bcr_read_ui_state()</code></td>
+<td><code>_ui_state.R:32</code></td>
+<td>读取项目中保存的导航和参数。</td>
+</tr>
+<tr>
+<td><code>bcr_capture_params()</code></td>
+<td><code>_ui_state.R:70</code></td>
+<td>捕获允许保存的界面参数。</td>
+</tr>
+<tr>
+<td><code>bcr_ui_state_prime()</code></td>
+<td><code>_ui_state.R:222</code></td>
+<td>只加载一次会话恢复缓存，或将其停用。</td>
+</tr>
+<tr>
+<td><code>bcr_restore_param()</code></td>
+<td><code>_ui_state.R:258</code></td>
+<td>向模块提供与当前选项兼容的恢复值。</td>
+</tr>
+<tr>
+<td><code>bcr_write_ui_state()</code></td>
+<td><code>_ui_state.R:465</code></td>
+<td>合并导航/参数并持久化到项目状态。</td>
+</tr>
+<tr>
+<td><code>bcr_apply_nav()</code></td>
+<td><code>_ui_state.R:486</code></td>
+<td>重新应用当前会话中已经挂载的选项卡。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-5">5.5. 在 <code>app.R</code> 中的集成<a aria-label="Permalink" class="heading-anchor" href="#section-5-5">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>元素</th>
+<th>引用</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>barcoder_app_settings_boot</code></td>
+<td><code>app.R:156</code></td>
+<td>在初始化 i18n 前读取偏好。</td>
+</tr>
+<tr>
+<td><code>restore_ui_enabled</code></td>
+<td><code>app.R:1718</code></td>
+<td>在会话开始时固定恢复策略。</td>
+</tr>
+<tr>
+<td><code>persist_current_project()</code></td>
+<td><code>app.R:1775</code></td>
+<td>保存项目注册表和 UI 状态。</td>
+</tr>
+<tr>
+<td><code>autosave_last()</code></td>
+<td><code>app.R:2176</code></td>
+<td>当前会话最近一次成功 autosave 的时间。</td>
+</tr>
+<tr>
+<td><code>autosave_next_at()</code></td>
+<td><code>app.R:2179</code></td>
+<td>为倒计时发布的下一次到期时间。</td>
+</tr>
+<tr>
+<td><code>autosave_settings</code></td>
+<td><code>app.R:2181</code></td>
+<td><code>mod_settings_server()</code> 返回的 reactive。</td>
+</tr>
+<tr>
+<td>autosave observer</td>
+<td><code>app.R:2185</code></td>
+<td>重新设定计时器，仅在 <code>session_dirty()</code> 为真时持久化。</td>
+</tr>
+<tr>
+<td><code>input$tabs</code> observer</td>
+<td><code>app.R:2192</code></td>
+<td>启用恢复时，在选项卡变化期间持久化导航。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-6">6. 使用的外部包与函数<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>该选项卡调用的软件包函数。R 基础函数（<code>sum</code>、<code>merge</code>、<code>data.frame</code> 等）不在此列出。</p>
+<p>设置页不执行科学分析；外部包用于控件渲染、偏好合并和存储维护。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>包</th>
+<th>函数</th>
+<th>在 BarCodeR 中的用途</th>
+<th>主要来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可视化 / 界面</td>
+<td><code>shinyWidgets</code></td>
+<td><code>shinyWidgets::pickerInput()</code>, <code>shinyWidgets::pickerOptions()</code>, <code>shinyWidgets::prettySwitch()</code>, <code>shinyWidgets::updatePickerInput()</code>, <code>shinyWidgets::updatePrettySwitch()</code></td>
+<td>构建偏好选择器/开关，并恢复其持久化值。</td>
+<td><code>modules/settings/mod_settings_ui.R / mod_settings_server.R</code></td>
+</tr>
+<tr>
+<td>文件 / 系统</td>
+<td><code>tools</code></td>
+<td><code>tools::file_path_sans_ext()</code></td>
+<td>在应用保留策略前，按历史快照系列分组时去除扩展名。</td>
+<td><code>modules/_shared/_storage_maintenance.R</code></td>
+</tr>
+<tr>
+<td>对象与数据</td>
+<td><code>utils</code></td>
+<td><code>utils::modifyList()</code></td>
+<td>把偏好与默认值合并，并在持久化时合并界面状态。</td>
+<td><code>modules/_shared/_ui_state.R / modules/_shared/_app_settings.R</code></td>
+</tr>
+<tr>
+<td>可视化 / 界面</td>
+<td><code>bs4Dash</code></td>
+<td><code>bs4Dash::box()</code>, <code>bs4Dash::updateTabItems()</code></td>
+<td>构建设置面板，并参与主导航的恢复。</td>
+<td><code>modules/settings/mod_settings_ui.R / modules/_shared/_ui_state.R</code></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <nav><a class="toc-l2" href="#section-1">1. 源文件</a><a class="toc-l2" href="#section-2">2. 架构与主要流程</a><a class="toc-l3" href="#section-2-1">2.1. 持久化模型</a><a class="toc-l3" href="#section-2-2">2.2. 加载和写入偏好设置</a><a class="toc-l3" href="#section-2-3">2.3. 效果的生效时机</a><a class="toc-l3" href="#section-2-4">2.4. 自动保存流程</a><a class="toc-l3" href="#section-2-5">2.5. 界面恢复流程</a><a class="toc-l3" href="#section-2-6">2.6. 导出分辨率流程</a><a class="toc-l3" href="#section-2-7">2.7. 存储维护流程</a><a class="toc-l3" href="#section-2-8">2.8. 全局范围与会话并发</a><a class="toc-l2" href="#section-3">3. Shiny 输入</a><a class="toc-l2" href="#section-4">4. Shiny 输出与返回值</a><a class="toc-l2" href="#section-5">5. 函数、常量与状态</a><a class="toc-l3" href="#section-5-1">5.1. “设置”界面与服务器</a><a class="toc-l3" href="#section-5-2">5.2. 全局偏好与运行时访问器</a><a class="toc-l3" href="#section-5-3">5.3. 存储维护</a><a class="toc-l3" href="#section-5-4">5.4. 按项目恢复状态</a><a class="toc-l3" href="#section-5-5">5.5. 在 app.R 中的集成</a><a class="toc-l2" href="#section-6">6. 使用的外部包与函数</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · 参数</span><span>文档版本 1.11.0</span></footer>
+</body>
+</html>

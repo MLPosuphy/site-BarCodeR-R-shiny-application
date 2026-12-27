@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>MultiView — Références techniques — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="fr" data-kind="reference" data-module="multiview" data-no-result="Aucun résultat trouvé dans cette page.">
-<a class="skip-link" href="#doc-content">Références techniques</a>
+<a class="skip-link" href="#doc-content">Aller au contenu</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentation BarCodeR</strong><small>Documentation embarquée — fonctionne hors connexion</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentation BarCodeR</strong><small>Documentation en ligne</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>Retour à BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">Premiers pas</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -57,7 +60,13 @@
       </nav>
       
     
-    <div class="version-block"><span>Version de la documentation</span><strong>1.9.0</strong><span>Générée le 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Paramètres</a>
+      
+    
+    <div class="version-block"><span>Version de la documentation</span><strong>1.11.0</strong><span>Générée le 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,7 +75,7 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>Aucun résultat trouvé dans cette page.</div>
     <article class="doc-article"><h1 id="top">MultiView — Références techniques</h1>
-<p>Inventaire technique généré à partir du code réellement embarqué dans cette version de BarCodeR.</p>
+<p>Inventaire généré à partir du code de cette version de BarCodeR.</p>
 <blockquote>
 <p><strong>Cette page est régénérée par documentation-src/build_docs.py. Les noms de fonctions, identifiants et lignes proviennent du code source actuel.</strong></p>
 </blockquote>
@@ -75,48 +84,50 @@
 <thead>
 <tr>
 <th>Rôle</th>
-<th>Path</th>
+<th>Chemin</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>MultiView interface</td>
+<td>Interface MultiView</td>
 <td><code>modules/multiview/mod_multiview_ui.R</code></td>
 </tr>
 <tr>
-<td>Library, grid and composition server</td>
+<td>Serveur de bibliothèque, grille et compositions</td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
 </tr>
 <tr>
-<td>Styles, dependencies and JavaScript</td>
+<td>Styles, dépendances et JavaScript</td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
 </tr>
 <tr>
-<td>Project paths and static resources</td>
+<td>Chemins de projet et ressources statiques</td>
 <td><code>modules/_shared/_project_store.R</code></td>
 </tr>
 <tr>
-<td>Application integration</td>
+<td>Intégration dans l’application</td>
 <td><code>app.R</code></td>
 </tr>
 <tr>
-<td>Documentation source</td>
+<td>Source de la documentation</td>
 <td><code>documentation-src/fr/multiview/</code></td>
 </tr>
 <tr>
-<td>Generated documentation</td>
+<td>Documentation générée</td>
 <td><code>www/documentation/fr/multiview/</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="section-2">2. Architecture et flux principaux<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<pre tabindex="0"><code class="language-text">project history folders
-  → recursive PNG scan (100 newest per folder)
-  → optional matching RDS metadata
-  → filters / favorites / tags
-  → selection
-  → GridStack composition
-  → browser PNG export or RDS composition recipe
+<pre tabindex="0"><code class="language-text">bcr_project_root()
+  → analysis_dirs()
+  → scan_history()
+  → raw_library()
+  → filtered_items()
+  → selection()
+  → open_tabs() + tab_meta() + layout_state() + pinned()
+  → GridStack / rendu navigateur
+  → PNG composite ou composition RDS
 </code></pre>
 <h3 id="section-2-1">2.1. État réactif et mémoire<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
 <div class="table-wrap"><table>
@@ -128,63 +139,103 @@
 </thead>
 <tbody>
 <tr>
-<td><code>library()</code></td>
-<td>Inventaire des PNG et métadonnées RDS du projet courant.</td>
+<td><code>raw_library()</code></td>
+<td>Inventaire courant des PNG retenus par le scan et des métadonnées récupérées dans les RDS associés.</td>
+</tr>
+<tr>
+<td><code>loaded_once()</code></td>
+<td>Indique si le premier scan de la bibliothèque a déjà été exécuté pendant la session.</td>
+</tr>
+<tr>
+<td><code>loading_now()</code></td>
+<td>Verrou réactif évitant de lancer deux rescans simultanés.</td>
+</tr>
+<tr>
+<td><code>current_type()</code></td>
+<td>Type d’analyse actuellement sélectionné dans les filtres rapides.</td>
 </tr>
 <tr>
 <td><code>selection()</code></td>
-<td>Clés sélectionnées dans la galerie.</td>
+<td>Identifiants <code>rid</code> sélectionnés dans la Galerie.</td>
+</tr>
+<tr>
+<td><code>view_mode()</code></td>
+<td>Vue active de la bibliothèque : galerie ou table.</td>
+</tr>
+<tr>
+<td><code>detail_rid()</code></td>
+<td>Identifiant de la figure affichée dans le panneau de détails.</td>
+</tr>
+<tr>
+<td><code>tags_state()</code></td>
+<td>Liste persistée contenant <code>favorites</code> et <code>tags</code> pour le projet courant.</td>
 </tr>
 <tr>
 <td><code>open_tabs()</code></td>
-<td>Figures actuellement ouvertes dans la grille.</td>
+<td>Identifiants des figures demandées dans la grille.</td>
 </tr>
 <tr>
-<td><code>grid_layout()</code></td>
-<td>Positions et dimensions GridStack.</td>
+<td><code>tab_meta()</code></td>
+<td>Métadonnées des figures ouvertes, indexées par <code>rid</code>.</td>
 </tr>
 <tr>
 <td><code>pinned()</code></td>
-<td>Figures protégées contre remplacement et fermeture globale.</td>
+<td>Identifiants protégés contre <code>replace_grid()</code> et <code>close_all</code>.</td>
 </tr>
 <tr>
-<td><code>tags_store()</code></td>
-<td>Favoris et tags persistés dans le projet.</td>
+<td><code>layout_state()</code></td>
+<td>Positions et dimensions GridStack reçues depuis le navigateur.</td>
 </tr>
 <tr>
-<td>Compositions</td>
-<td>Recettes RDS référençant figures, disposition et épingles.</td>
+<td><code>layout_refresh()</code></td>
+<td>Compteur utilisé pour forcer le rerendu après reset, preset ou chargement de composition.</td>
+</tr>
+<tr>
+<td><code>compositions()</code></td>
+<td>Inventaire des recettes RDS présentes dans le dossier de compositions du projet.</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-2">2.2. Main flows<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<h3 id="section-2-2">2.2. Flux principaux<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Flow</th>
+<th>Flux</th>
 <th>Pipeline</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Library scan</td>
-<td>project folders → latest 100 PNG per folder → matching RDS → searchable cards</td>
+<td>Scan de la bibliothèque</td>
+<td><code>bcr_project_root()</code> → <code>analysis_dirs()</code> → dossiers contenant des PNG → tri par <code>mtime</code> → 100 PNG maximum par dossier → <code>get_meta_from_rds()</code> → <code>raw_library()</code></td>
 </tr>
 <tr>
-<td>Grid</td>
-<td>selection / drag-and-drop → open_tabs → GridStack layout → optional pinning</td>
+<td>Filtrage</td>
+<td><code>raw_library()</code> → type / dataset / date / favori / tags / recherche → tri → <code>filtered_items()</code></td>
 </tr>
 <tr>
-<td>Composite export</td>
-<td>browser DOM grid → html-to-image → raster PNG download</td>
+<td>Sélection</td>
+<td>JavaScript Galerie → <code>input$selection</code> → <code>selection()</code> → <code>add_to_grid()</code> ou <code>replace_grid()</code></td>
 </tr>
 <tr>
-<td>Composition</td>
-<td>figure keys + layout + pins → project RDS → later partial restoration</td>
+<td>État de la grille</td>
+<td><code>open_tabs()</code> + <code>tab_meta()</code> + <code>layout_state()</code> + <code>pinned()</code> → <code>output$open_tabs_ui</code> → GridStack → <code>input$layout</code></td>
 </tr>
 <tr>
-<td>Metadata</td>
-<td>tags.rds → favorites and tags shared within the project</td>
+<td>Favoris / tags</td>
+<td>actions UI → <code>tags_state()</code> → écriture atomique de <code>tags.rds</code> dans le projet courant</td>
+</tr>
+<tr>
+<td>Export composite</td>
+<td><code>input$export_composite</code> → message <code>mv_export_composite</code> → <code>htmlToImage.toPng(..., pixelRatio = 2)</code> → téléchargement navigateur</td>
+</tr>
+<tr>
+<td>Sauvegarde de composition</td>
+<td><code>open_tabs()</code> + <code>layout_state()</code> + <code>pinned()</code> + filtres → <code>saveRDS()</code> dans <code>multiview/compositions/</code></td>
+</tr>
+<tr>
+<td>Chargement de composition</td>
+<td>RDS → <code>open_tabs()</code> + <code>tab_meta()</code> des figures encore disponibles + <code>layout_state()</code> + <code>pinned()</code> ; les filtres enregistrés ne sont pas réappliqués</td>
 </tr>
 </tbody>
 </table></div>
@@ -193,257 +244,320 @@
 <thead>
 <tr>
 <th>Identifiant</th>
+<th>Espace Shiny</th>
 <th>Widget</th>
-<th>UI Source</th>
+<th>Source UI</th>
 <th>Références serveur</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>auto_refresh</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:271</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_multiview_ui.R:99</code></td>
+<td><code>mod_multiview_server.R:281</code></td>
 </tr>
 <tr>
 <td><code>clear_selection</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
 <td><code>mod_multiview_ui.R:148</code></td>
-<td><code>mod_multiview_server.R:562</code></td>
+<td><code>mod_multiview_server.R:592</code></td>
 </tr>
 <tr>
 <td><code>close_all</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:185</code></td>
-<td><code>mod_multiview_server.R:891</code></td>
+<td><code>mod_multiview_ui.R:191</code></td>
+<td><code>mod_multiview_server.R:1026</code></td>
 </tr>
 <tr>
 <td><code>comp_action</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:1198</code>, <code>mod_multiview_server.R:1199</code></td>
+<td><code>mod_multiview_server.R:1375</code>, <code>mod_multiview_server.R:1376</code></td>
 </tr>
 <tr>
 <td><code>comp_descr</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_server.R:1108</code></td>
-<td><code>mod_multiview_server.R:1124</code></td>
+<td><code>mod_multiview_server.R:1259</code></td>
+<td><code>mod_multiview_server.R:1276</code></td>
 </tr>
 <tr>
 <td><code>comp_name</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_server.R:1106</code></td>
-<td><code>mod_multiview_server.R:1119</code></td>
+<td><code>mod_multiview_server.R:1257</code></td>
+<td><code>mod_multiview_server.R:1271</code></td>
+</tr>
+<tr>
+<td><code>confirm_delete_composition</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_multiview_server.R:1436</code></td>
+<td><code>mod_multiview_server.R:1465</code></td>
+</tr>
+<tr>
+<td><code>confirm_load_partial</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_multiview_server.R:1423</code></td>
+<td><code>mod_multiview_server.R:1458</code></td>
 </tr>
 <tr>
 <td><code>confirm_rename_composition</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:1238</code></td>
-<td><code>mod_multiview_server.R:1249</code></td>
+<td><code>mod_multiview_server.R:1450</code></td>
+<td><code>mod_multiview_server.R:1480</code></td>
 </tr>
 <tr>
 <td><code>confirm_save_composition</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:1111</code></td>
-<td><code>mod_multiview_server.R:1118</code></td>
+<td><code>mod_multiview_server.R:1262</code></td>
+<td><code>mod_multiview_server.R:1270</code></td>
 </tr>
 <tr>
 <td><code>dataset_filter</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_multiview_server.R:426</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:455</code>, <code>mod_multiview_server.R:456</code>, <code>mod_multiview_server.R:1131</code></td>
 </tr>
 <tr>
 <td><code>date_preset_30d</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:70</code></td>
-<td><code>mod_multiview_server.R:435</code></td>
+<td><code>mod_multiview_ui.R:68</code></td>
+<td><code>mod_multiview_server.R:453</code></td>
 </tr>
 <tr>
 <td><code>date_preset_7d</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:68</code></td>
-<td><code>mod_multiview_server.R:431</code></td>
+<td><code>mod_multiview_ui.R:66</code></td>
+<td><code>mod_multiview_server.R:449</code></td>
 </tr>
 <tr>
 <td><code>date_preset_all</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:72</code></td>
-<td><code>mod_multiview_server.R:439</code></td>
+<td><code>mod_multiview_ui.R:70</code></td>
+<td><code>mod_multiview_server.R:459</code></td>
 </tr>
 <tr>
 <td><code>date_range</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:459</code>, <code>mod_multiview_server.R:1135</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>airDatepickerInput</code></td>
+<td><code>mod_multiview_ui.R:56</code></td>
+<td><code>mod_multiview_server.R:478</code>, <code>mod_multiview_server.R:1287</code></td>
 </tr>
 <tr>
 <td><code>detail_add_grid</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:774</code></td>
-<td><code>mod_multiview_server.R:810</code></td>
+<td><code>mod_multiview_server.R:877</code></td>
+<td><code>mod_multiview_server.R:915</code></td>
 </tr>
 <tr>
 <td><code>detail_toggle_fav</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:778</code></td>
-<td><code>mod_multiview_server.R:817</code></td>
+<td><code>mod_multiview_server.R:828</code></td>
+<td><code>mod_multiview_server.R:922</code></td>
 </tr>
 <tr>
 <td><code>drop_open</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:886</code>, <code>mod_multiview_server.R:887</code></td>
+<td><code>mod_multiview_server.R:1014</code>, <code>mod_multiview_server.R:1015</code></td>
 </tr>
 <tr>
 <td><code>edit_mode</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:922</code>, <code>mod_multiview_server.R:924</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_multiview_ui.R:177</code></td>
+<td><code>mod_multiview_server.R:1057</code>, <code>mod_multiview_server.R:1059</code></td>
 </tr>
 <tr>
 <td><code>export_composite</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:188</code></td>
-<td><code>mod_multiview_server.R:967</code></td>
+<td><code>mod_multiview_ui.R:194</code></td>
+<td><code>mod_multiview_server.R:1104</code></td>
 </tr>
 <tr>
 <td><code>fav_only</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:466</code>, <code>mod_multiview_server.R:1133</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>prettyCheckbox</code></td>
+<td><code>mod_multiview_ui.R:88</code></td>
+<td><code>mod_multiview_server.R:486</code>, <code>mod_multiview_server.R:1285</code></td>
 </tr>
 <tr>
 <td><code>grid_action</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:975</code>, <code>mod_multiview_server.R:976</code></td>
+<td><code>mod_multiview_server.R:1114</code>, <code>mod_multiview_server.R:1115</code></td>
 </tr>
 <tr>
 <td><code>import_composition</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>fileInput</code></td>
-<td><code>mod_multiview_ui.R:212</code></td>
-<td><code>mod_multiview_server.R:1274</code>, <code>mod_multiview_server.R:1275</code></td>
+<td><code>mod_multiview_ui.R:218</code></td>
+<td><code>mod_multiview_server.R:1524</code>, <code>mod_multiview_server.R:1525</code></td>
 </tr>
 <tr>
 <td><code>layout</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:902</code>, <code>mod_multiview_server.R:903</code>, <code>mod_multiview_server.R:904</code></td>
+<td><code>mod_multiview_server.R:1037</code>, <code>mod_multiview_server.R:1038</code>, <code>mod_multiview_server.R:1039</code></td>
 </tr>
 <tr>
 <td><code>layout_preset</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_multiview_ui.R:173</code></td>
-<td><code>mod_multiview_server.R:53</code>, <code>mod_multiview_server.R:953</code>, <code>mod_multiview_server.R:954</code></td>
+<td><code>mod_multiview_ui.R:179</code></td>
+<td><code>mod_multiview_server.R:59</code>, <code>mod_multiview_server.R:1088</code>, <code>mod_multiview_server.R:1089</code></td>
+</tr>
+<tr>
+<td><code>library_table_rows_selected</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
+<td></td>
+<td><code>mod_multiview_server.R:774</code>, <code>mod_multiview_server.R:776</code></td>
 </tr>
 <tr>
 <td><code>open_detail</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:720</code>, <code>mod_multiview_server.R:721</code></td>
+<td><code>mod_multiview_server.R:793</code>, <code>mod_multiview_server.R:794</code></td>
 </tr>
 <tr>
 <td><code>open_selected</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
 <td><code>mod_multiview_ui.R:142</code></td>
-<td><code>mod_multiview_server.R:870</code></td>
+<td><code>mod_multiview_server.R:989</code></td>
 </tr>
 <tr>
 <td><code>refresh</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:96</code></td>
-<td><code>mod_multiview_server.R:262</code></td>
+<td><code>mod_multiview_ui.R:94</code></td>
+<td><code>mod_multiview_server.R:273</code>, <code>mod_multiview_server.R:336</code></td>
 </tr>
 <tr>
 <td><code>refresh_compositions</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:209</code></td>
-<td><code>mod_multiview_server.R:1097</code></td>
+<td><code>mod_multiview_ui.R:215</code></td>
+<td><code>mod_multiview_server.R:1248</code></td>
 </tr>
 <tr>
 <td><code>rename_comp_name</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_server.R:1233</code></td>
-<td><code>mod_multiview_server.R:1251</code></td>
+<td><code>mod_multiview_server.R:1447</code></td>
+<td><code>mod_multiview_server.R:1487</code></td>
 </tr>
 <tr>
 <td><code>replace_with_selected</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
 <td><code>mod_multiview_ui.R:145</code></td>
-<td><code>mod_multiview_server.R:879</code></td>
+<td><code>mod_multiview_server.R:1007</code></td>
 </tr>
 <tr>
 <td><code>reset_layout</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:182</code></td>
-<td><code>mod_multiview_server.R:927</code></td>
+<td><code>mod_multiview_ui.R:188</code></td>
+<td><code>mod_multiview_server.R:1062</code></td>
 </tr>
 <tr>
 <td><code>save_composition_btn</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:191</code></td>
-<td><code>mod_multiview_server.R:1101</code></td>
+<td><code>mod_multiview_ui.R:197</code></td>
+<td><code>mod_multiview_server.R:1252</code></td>
 </tr>
 <tr>
 <td><code>save_tags_btn</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:795</code></td>
-<td><code>mod_multiview_server.R:825</code></td>
+<td><code>mod_multiview_server.R:900</code></td>
+<td><code>mod_multiview_server.R:932</code></td>
 </tr>
 <tr>
 <td><code>search</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_ui.R:51</code></td>
-<td><code>mod_multiview_server.R:479</code>, <code>mod_multiview_server.R:1132</code></td>
+<td><code>mod_multiview_ui.R:49</code></td>
+<td><code>mod_multiview_server.R:499</code>, <code>mod_multiview_server.R:1284</code></td>
 </tr>
 <tr>
 <td><code>select_all</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
 <td><code>mod_multiview_ui.R:139</code></td>
-<td><code>mod_multiview_server.R:569</code></td>
+<td><code>mod_multiview_server.R:600</code></td>
 </tr>
 <tr>
 <td><code>selection</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:556</code>, <code>mod_multiview_server.R:557</code></td>
+<td><code>mod_multiview_server.R:579</code>, <code>mod_multiview_server.R:580</code></td>
 </tr>
 <tr>
 <td><code>set_type</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:388</code>, <code>mod_multiview_server.R:389</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_multiview_server.R:373</code></td>
+<td><code>mod_multiview_server.R:392</code>, <code>mod_multiview_server.R:393</code></td>
 </tr>
 <tr>
 <td><code>sort_by</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_multiview_ui.R:79</code></td>
-<td><code>mod_multiview_server.R:44</code>, <code>mod_multiview_server.R:489</code></td>
+<td><code>mod_multiview_ui.R:77</code></td>
+<td><code>mod_multiview_server.R:50</code>, <code>mod_multiview_server.R:510</code></td>
 </tr>
 <tr>
 <td><code>tag_filter</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_multiview_server.R:439</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:471</code>, <code>mod_multiview_server.R:475</code>, <code>mod_multiview_server.R:1134</code></td>
 </tr>
 <tr>
 <td><code>tag_input</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_server.R:792</code></td>
-<td><code>mod_multiview_server.R:827</code></td>
+<td><code>mod_multiview_server.R:897</code></td>
+<td><code>mod_multiview_server.R:934</code></td>
 </tr>
 <tr>
 <td><code>toggle_fav</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:337</code>, <code>mod_multiview_server.R:338</code></td>
+<td><code>mod_multiview_server.R:347</code>, <code>mod_multiview_server.R:348</code>, <code>mod_multiview_server.R:350</code></td>
 </tr>
 <tr>
 <td><code>view_mode</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:579</code>, <code>mod_multiview_server.R:580</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_multiview_ui.R:32</code>, <code>mod_multiview_ui.R:36</code></td>
+<td><code>mod_multiview_server.R:586</code>, <code>mod_multiview_server.R:587</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -452,77 +566,103 @@
 <thead>
 <tr>
 <th>Identifiant</th>
+<th>Espace Shiny</th>
 <th>Widget</th>
-<th>UI Source</th>
+<th>Source UI</th>
 <th>Références serveur</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>compositions_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:218</code></td>
-<td><code>mod_multiview_server.R:1148</code></td>
+<td><code>mod_multiview_ui.R:224</code></td>
+<td><code>mod_multiview_server.R:1304</code></td>
 </tr>
 <tr>
 <td><code>dataset_selector_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:53</code></td>
-<td><code>mod_multiview_server.R:395</code></td>
+<td><code>mod_multiview_ui.R:51</code></td>
+<td><code>mod_multiview_server.R:423</code></td>
+</tr>
+<tr>
+<td><code>detail_fav_ui</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_multiview_server.R:882</code></td>
+<td><code>mod_multiview_server.R:826</code></td>
 </tr>
 <tr>
 <td><code>detail_panel</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:235</code></td>
-<td><code>mod_multiview_server.R:728</code></td>
+<td><code>mod_multiview_ui.R:239</code></td>
+<td><code>mod_multiview_server.R:833</code></td>
 </tr>
 <tr>
 <td><code>kpi_strip</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:46</code></td>
-<td><code>mod_multiview_server.R:513</code></td>
+<td><code>mod_multiview_ui.R:44</code></td>
+<td><code>mod_multiview_server.R:534</code></td>
 </tr>
 <tr>
 <td><code>library_count</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:124</code></td>
-<td><code>mod_multiview_server.R:545</code></td>
+<td><code>mod_multiview_server.R:566</code></td>
+</tr>
+<tr>
+<td><code>library_table</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_multiview_server.R:687</code></td>
+<td><code>mod_multiview_server.R:752</code></td>
 </tr>
 <tr>
 <td><code>library_view</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:135</code></td>
-<td><code>mod_multiview_server.R:644</code></td>
+<td><code>mod_multiview_server.R:673</code></td>
 </tr>
 <tr>
 <td><code>multiview_notice</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:130</code></td>
-<td><code>mod_multiview_server.R:282</code></td>
+<td><code>mod_multiview_server.R:287</code></td>
 </tr>
 <tr>
 <td><code>open_tabs_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:196</code></td>
-<td><code>mod_multiview_server.R:993</code></td>
+<td><code>mod_multiview_ui.R:202</code></td>
+<td><code>mod_multiview_server.R:1130</code></td>
 </tr>
 <tr>
 <td><code>pills_type_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:131</code></td>
-<td><code>mod_multiview_server.R:352</code></td>
+<td><code>mod_multiview_server.R:356</code></td>
 </tr>
 <tr>
 <td><code>selection_summary</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:152</code></td>
-<td><code>mod_multiview_server.R:583</code></td>
+<td><code>mod_multiview_server.R:609</code></td>
 </tr>
 <tr>
 <td><code>tag_filter_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:92</code></td>
-<td><code>mod_multiview_server.R:417</code></td>
+<td><code>mod_multiview_ui.R:90</code></td>
+<td><code>mod_multiview_server.R:436</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -541,8 +681,8 @@
 <tr>
 <td><code>render_params_table()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>752</td>
-<td>Fonction interne de la couche Configuration.</td>
+<td>856</td>
+<td>Construit le tableau HTML des paramètres affichés dans le panneau de détails.</td>
 </tr>
 </tbody>
 </table></div>
@@ -560,26 +700,26 @@
 <tr>
 <td><code>safe_read_rds()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>125</td>
-<td>Fonction interne de la couche Fichiers et sérialisation.</td>
+<td>115</td>
+<td>Lit un fichier RDS et renvoie <code>NULL</code> si la désérialisation échoue.</td>
 </tr>
 <tr>
 <td><code>get_meta_from_rds()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>131</td>
-<td>Fonction interne de la couche Fichiers et sérialisation.</td>
+<td>123</td>
+<td>Extrait et met en cache dataset, description, paramètres et badges depuis le RDS associé au PNG.</td>
 </tr>
 <tr>
 <td><code>bcr_current_pointer_path()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>271</td>
-<td>Fonction interne de la couche Fichiers et sérialisation.</td>
+<td>320</td>
+<td>Retourne le chemin du pointeur indiquant le projet actuellement actif.</td>
 </tr>
 <tr>
 <td><code>bcr_manifest_path()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>311</td>
-<td>Fonction interne de la couche Fichiers et sérialisation.</td>
+<td>359</td>
+<td>Retourne le chemin du manifeste du projet ciblé.</td>
 </tr>
 </tbody>
 </table></div>
@@ -598,265 +738,235 @@
 <td><code>mod_multiview_server()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
 <td>1</td>
-<td>Fonction interne de la couche Général.</td>
+<td>Orchestre le serveur MultiView : scan, filtres, sélection, grille, favoris, tags et compositions.</td>
 </tr>
 <tr>
 <td><code>tr()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>12</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>mv_log()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>77</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>to_single()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>147</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>load_tags()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>312</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>save_tags()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>323</td>
-<td>Fonction interne de la couche Général.</td>
+<td>8</td>
+<td>Traduit une chaîne au moyen de la couche i18n disponible dans la session.</td>
 </tr>
 <tr>
 <td><code>type_of()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>354</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>one_str()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>397</td>
-<td>Fonction interne de la couche Général.</td>
+<td>358</td>
+<td>Extrait un identifiant de type scalaire depuis un élément de bibliothèque.</td>
 </tr>
 <tr>
 <td><code>one_chr()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>490</td>
-<td>Fonction interne de la couche Général.</td>
+<td>511</td>
+<td>Normalise une valeur en chaîne scalaire utilisée comme clé de tri.</td>
 </tr>
 <tr>
 <td><code>one_num()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>495</td>
-<td>Fonction interne de la couche Général.</td>
+<td>516</td>
+<td>Normalise une valeur en nombre scalaire utilisé comme clé de tri.</td>
 </tr>
 <tr>
 <td><code>type_of()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>517</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>one_str()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>664</td>
-<td>Fonction interne de la couche Général.</td>
+<td>538</td>
+<td>Extrait un identifiant de type scalaire depuis un élément de bibliothèque.</td>
 </tr>
 <tr>
 <td><code>is_tech()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>745</td>
-<td>Fonction interne de la couche Général.</td>
+<td>849</td>
+<td>Classe un paramètre comme métadonnée technique pour séparer les paramètres principaux dans le panneau de détails.</td>
 </tr>
 <tr>
 <td><code>item_by_rid()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>845</td>
-<td>Fonction interne de la couche Général.</td>
+<td>956</td>
+<td>Recherche dans <code>raw_library()</code> l’élément correspondant à un identifiant <code>rid</code>.</td>
 </tr>
 <tr>
 <td><code>add_to_grid()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>851</td>
-<td>Fonction interne de la couche Général.</td>
+<td>962</td>
+<td>Ajoute une figure à <code>open_tabs()</code> et synchronise ses métadonnées dans <code>tab_meta()</code> sans créer de doublon.</td>
 </tr>
 <tr>
 <td><code>replace_grid()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>859</td>
-<td>Fonction interne de la couche Général.</td>
+<td>970</td>
+<td>Remplace les figures non épinglées par une nouvelle sélection tout en conservant les <code>pinned()</code>.</td>
 </tr>
 <tr>
 <td><code>apply_one()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>905</td>
-<td>Fonction interne de la couche Général.</td>
+<td>1040</td>
+<td>Normalise une position reçue du navigateur et l’inscrit dans <code>layout_state()</code>.</td>
 </tr>
 <tr>
 <td><code>refresh_compositions()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>1085</td>
-<td>Fonction interne de la couche Général.</td>
+<td>1234</td>
+<td>Rescanne le dossier de compositions, lit les RDS valides et actualise <code>compositions()</code>.</td>
 </tr>
 <tr>
 <td><code>mv_slug()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>8</td>
-<td>Fonction interne de la couche Général.</td>
+<td>5</td>
+<td>Transforme un libellé en fragment de nom de fichier ou identifiant compatible avec MultiView.</td>
 </tr>
 <tr>
 <td><code>mv_type_icon()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>20</td>
-<td>Fonction interne de la couche Général.</td>
+<td>15</td>
+<td>Associe un type d’analyse à l’icône utilisée par l’interface.</td>
 </tr>
 <tr>
 <td><code>mv_type_color()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>42</td>
-<td>Fonction interne de la couche Général.</td>
+<td>35</td>
+<td>Associe un type d’analyse à la classe de couleur utilisée par l’interface.</td>
 </tr>
 <tr>
 <td><code>mv_type_label()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>61</td>
-<td>Fonction interne de la couche Général.</td>
+<td>52</td>
+<td>Convertit un identifiant de type d’analyse en libellé affichable.</td>
 </tr>
 <tr>
 <td><code>mv_extract_badges()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>82</td>
-<td>Fonction interne de la couche Général.</td>
+<td>145</td>
+<td>Extrait depuis les paramètres d’un snapshot les badges synthétiques affichés sur les cartes.</td>
 </tr>
 <tr>
 <td><code>mv_relative_date()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>131</td>
-<td>Fonction interne de la couche Général.</td>
+<td>170</td>
+<td>Formate la date d’une figure sous une forme relative destinée à l’interface.</td>
 </tr>
 <tr>
 <td><code>mv_dependencies()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>148</td>
-<td>Fonction interne de la couche Général.</td>
+<td>188</td>
+<td>Déclare les dépendances CSS/JavaScript et les ressources interactives nécessaires à MultiView.</td>
 </tr>
 <tr>
 <td><code>mv_css()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>165</td>
-<td>Fonction interne de la couche Général.</td>
+<td>200</td>
+<td>Retourne la feuille de style embarquée du module MultiView.</td>
 </tr>
 <tr>
 <td><code>mv_js()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>556</td>
-<td>Fonction interne de la couche Général.</td>
+<td>607</td>
+<td>Retourne le JavaScript embarqué gérant sélection, grille, glisser-déposer, presets et export composite.</td>
 </tr>
 <tr>
 <td><code>.bcr_or()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>46</td>
-<td>Fonction interne de la couche Général.</td>
+<td>42</td>
+<td>Retourne la première valeur exploitable entre deux alternatives internes.</td>
 </tr>
 <tr>
 <td><code>.bcr_name_fingerprint()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>52</td>
-<td>Fonction interne de la couche Général.</td>
+<td>47</td>
+<td>Calcule une empreinte normalisée utilisée pour comparer des noms de projet.</td>
 </tr>
 <tr>
 <td><code>bcr_slugify()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>66</td>
-<td>Fonction interne de la couche Général.</td>
+<td>59</td>
+<td>Convertit un nom de projet en slug de répertoire stable et compatible avec le stockage.</td>
 </tr>
 <tr>
 <td><code>bcr_set_pending_open()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>105</td>
-<td>Fonction interne de la couche Général.</td>
+<td>106</td>
+<td>Enregistre le projet devant être ouvert lors du prochain cycle de navigation.</td>
 </tr>
 <tr>
 <td><code>bcr_take_pending_open()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>109</td>
-<td>Fonction interne de la couche Général.</td>
+<td>110</td>
+<td>Récupère puis consomme la demande différée d’ouverture d’un projet.</td>
 </tr>
 <tr>
 <td><code>bcr_register_session()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>126</td>
-<td>Fonction interne de la couche Général.</td>
+<td>133</td>
+<td>Enregistre une session Shiny active dans le registre interne des sessions.</td>
 </tr>
 <tr>
 <td><code>bcr_unregister_session()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>132</td>
-<td>Fonction interne de la couche Général.</td>
+<td>139</td>
+<td>Retire une session Shiny du registre interne des sessions actives.</td>
 </tr>
 <tr>
 <td><code>bcr_other_sessions()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>137</td>
-<td>Fonction interne de la couche Général.</td>
+<td>144</td>
+<td>Retourne les sessions actives autres que la session courante.</td>
 </tr>
 <tr>
 <td><code>norm()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>183</td>
-<td>Fonction interne de la couche Général.</td>
+<td>178</td>
+<td>Normalise un chemin avant comparaison ou enregistrement interne.</td>
 </tr>
 <tr>
 <td><code>norm()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>200</td>
-<td>Fonction interne de la couche Général.</td>
+<td>193</td>
+<td>Normalise un chemin avant comparaison ou enregistrement interne.</td>
+</tr>
+<tr>
+<td><code>bcr_figure_time()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>218</td>
+<td>Lit la date de production d’une figure dans son nom de fichier, avec repli sur la date de modification.</td>
 </tr>
 <tr>
 <td><code>bcr_migrate_legacy_histories()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>222</td>
-<td>Fonction interne de la couche Général.</td>
+<td>246</td>
+<td>Migre les historiques de l’ancien stockage vers l’arborescence du projet lorsque nécessaire.</td>
 </tr>
 <tr>
 <td><code>bcr_read_current_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>273</td>
-<td>Fonction interne de la couche Général.</td>
+<td>322</td>
+<td>Lit le slug du projet actuellement désigné comme actif.</td>
 </tr>
 <tr>
 <td><code>bcr_write_current_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>294</td>
-<td>Fonction interne de la couche Général.</td>
+<td>341</td>
+<td>Écrit le slug du projet actuellement désigné comme actif.</td>
 </tr>
 <tr>
 <td><code>bcr_read_manifest()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>375</td>
-<td>Fonction interne de la couche Général.</td>
+<td>529</td>
+<td>Lit et normalise le manifeste du projet.</td>
 </tr>
 <tr>
 <td><code>bcr_write_manifest()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>384</td>
-<td>Fonction interne de la couche Général.</td>
+<td>538</td>
+<td>Persiste le manifeste du projet.</td>
 </tr>
 <tr>
 <td><code>bcr_unique_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>462</td>
-<td>Fonction interne de la couche Général.</td>
+<td>621</td>
+<td>Génère un slug de projet non conflictuel dans le stockage courant.</td>
 </tr>
 <tr>
 <td><code>has_marker()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>548</td>
-<td>Fonction interne de la couche Général.</td>
+<td>721</td>
+<td>Teste la présence des marqueurs utilisés pour reconnaître une racine de projet importable.</td>
 </tr>
 </tbody>
 </table></div>
@@ -874,20 +984,20 @@
 <tr>
 <td><code>scan_history()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>186</td>
-<td>Fonction interne de la couche État / nettoyage.</td>
+<td>194</td>
+<td>Parcourt les dossiers d’analyse, conserve les 100 PNG les plus récents par dossier et associe les métadonnées RDS.</td>
 </tr>
 <tr>
 <td><code>rescan_library()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>232</td>
-<td>Fonction interne de la couche État / nettoyage.</td>
+<td>237</td>
+<td>Exécute un scan protégé contre les appels concurrents et remplace le contenu de <code>raw_library()</code>.</td>
 </tr>
 <tr>
 <td><code>preset_defs()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>934</td>
-<td>Fonction interne de la couche État / nettoyage.</td>
+<td>1069</td>
+<td>Construit les coordonnées GridStack du preset demandé pour le nombre de figures ouvertes.</td>
 </tr>
 </tbody>
 </table></div>
@@ -905,14 +1015,14 @@
 <tr>
 <td><code>make_pill()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>363</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
+<td>367</td>
+<td>Construit un bouton de filtre rapide par type avec son compteur.</td>
 </tr>
 <tr>
 <td><code>render_card()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>592</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
+<td>616</td>
+<td>Construit une carte de Galerie avec miniature, métadonnées, badges, tags, favori et état de sélection.</td>
 </tr>
 </tbody>
 </table></div>
@@ -930,8 +1040,8 @@
 <tr>
 <td><code>bcr_invalidate_size_cache()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>426</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
+<td>579</td>
+<td>Invalide le cache de taille associé au stockage des projets.</td>
 </tr>
 </tbody>
 </table></div>
@@ -949,128 +1059,363 @@
 <tr>
 <td><code>bcr_project_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>86</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>94</td>
+<td>Retourne le slug du projet actif pour la session courante.</td>
 </tr>
 <tr>
 <td><code>bcr_set_project_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>89</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>97</td>
+<td>Définit le slug du projet actif pour la session courante.</td>
 </tr>
 <tr>
 <td><code>bcr_project_root()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>142</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>149</td>
+<td>Retourne le répertoire racine du projet actif.</td>
 </tr>
 <tr>
 <td><code>bcr_project_dir()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>150</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>157</td>
+<td>Construit le chemin absolu d’un sous-répertoire du projet.</td>
 </tr>
 <tr>
 <td><code>bcr_project_dir_rel()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>160</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>166</td>
+<td>Construit le chemin relatif d’un sous-répertoire du projet.</td>
 </tr>
 <tr>
 <td><code>bcr_register_project_resource()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>180</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>175</td>
+<td>Enregistre ou réaffecte une ressource statique Shiny vers un chemin du projet courant.</td>
 </tr>
 <tr>
 <td><code>bcr_release_project_resources()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>199</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>192</td>
+<td>Libère les ressources statiques enregistrées pour un projet ou une session.</td>
 </tr>
 <tr>
 <td><code>bcr_registry_path()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>308</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>356</td>
+<td>Retourne le chemin du registre de datasets du projet.</td>
 </tr>
 <tr>
 <td><code>bcr_save_registry()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>326</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>433</td>
+<td>Persiste le registre de datasets du projet.</td>
 </tr>
 <tr>
 <td><code>bcr_load_registry()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>348</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>497</td>
+<td>Charge le registre de datasets du projet et applique les contrôles de cohérence prévus.</td>
 </tr>
 <tr>
 <td><code>bcr_registry_status()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>366</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>520</td>
+<td>Évalue l’état du registre de datasets du projet.</td>
 </tr>
 <tr>
 <td><code>bcr_project_size_bytes()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>410</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>561</td>
+<td>Calcule la taille totale du projet en octets avec utilisation du cache disponible.</td>
 </tr>
 <tr>
 <td><code>bcr_list_projects()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>435</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>586</td>
+<td>Énumère les projets reconnus dans le stockage BarCodeR.</td>
 </tr>
 <tr>
 <td><code>bcr_project_name_taken()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>474</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>632</td>
+<td>Teste si un nom ou son empreinte entre en conflit avec un projet existant.</td>
 </tr>
 <tr>
 <td><code>bcr_create_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>489</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>646</td>
+<td>Crée l’arborescence et les métadonnées initiales d’un nouveau projet.</td>
 </tr>
 <tr>
 <td><code>bcr_rename_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>501</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>660</td>
+<td>Renomme un projet et met à jour les métadonnées associées.</td>
 </tr>
 <tr>
 <td><code>bcr_delete_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>508</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>666</td>
+<td>Supprime le répertoire du projet ciblé selon les garde-fous du project store.</td>
 </tr>
 <tr>
 <td><code>bcr_export_project_zip()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>524</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>682</td>
+<td>Construit l’archive ZIP exportable d’un projet.</td>
 </tr>
 <tr>
 <td><code>bcr_find_project_root()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>544</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>717</td>
+<td>Recherche la racine de projet valide dans une arborescence importée.</td>
 </tr>
 <tr>
 <td><code>bcr_import_project_zip()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>565</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>760</td>
+<td>Importe une archive de projet, valide sa structure et l’intègre au stockage BarCodeR.</td>
 </tr>
 <tr>
 <td><code>bcr_duplicate_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>607</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>807</td>
+<td>Duplique un projet existant sous un nouveau nom et un nouveau slug.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-8">5.8. Autres fonctions<a aria-label="Permalink" class="heading-anchor" href="#section-5-8">#</a></h3>
+<p>Le reste des fonctions, avec leur emplacement dans le code.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifiant</th>
+<th>Source</th>
+<th>Ligne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_item()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>167</td>
+</tr>
+<tr>
+<td><code>item_from_disk()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>216</td>
+</tr>
+<tr>
+<td><code>sig()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>254</td>
+</tr>
+<tr>
+<td><code>refresh_tags()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>315</td>
+</tr>
+<tr>
+<td><code>commit_tags()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>322</td>
+</tr>
+<tr>
+<td><code>toggle_favorite()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>338</td>
+</tr>
+<tr>
+<td><code>kept_filter()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>400</td>
+</tr>
+<tr>
+<td><code>day_start()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>480</td>
+</tr>
+<tr>
+<td><code>esc()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>717</td>
+</tr>
+<tr>
+<td><code>short_descr()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>724</td>
+</tr>
+<tr>
+<td><code>show_detail()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>786</td>
+</tr>
+<tr>
+<td><code>parse_tag_field()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>927</td>
+</tr>
+<tr>
+<td><code>has_items()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>983</td>
+</tr>
+<tr>
+<td><code>apply_composition()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>1361</td>
+</tr>
+<tr>
+<td><code>mv_snapshot_datasets()</code></td>
+<td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
+<td>72</td>
+</tr>
+<tr>
+<td><code>clean()</code></td>
+<td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
+<td>73</td>
+</tr>
+<tr>
+<td><code>mv_snapshot_time()</code></td>
+<td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
+<td>113</td>
+</tr>
+<tr>
+<td><code>mv_comp_resolve()</code></td>
+<td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
+<td>131</td>
+</tr>
+<tr>
+<td><code>.bcr_scrub_omb_credentials()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>.bcr_sanitise_project_ui_file()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>.bcr_existing_project_dir()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>80</td>
+</tr>
+<tr>
+<td><code>bcr_resolve_project_slug()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>89</td>
+</tr>
+<tr>
+<td><code>bcr_set_pending_left_intact()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>117</td>
+</tr>
+<tr>
+<td><code>bcr_take_pending_left_intact()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>121</td>
+</tr>
+<tr>
+<td><code>bcr_path_below()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>209</td>
+</tr>
+<tr>
+<td><code>bcr_figure_stamp()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>231</td>
+</tr>
+<tr>
+<td><code>.bcr_rds_readable()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>281</td>
+</tr>
+<tr>
+<td><code>.bcr_fold_legacy_registry()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>290</td>
+</tr>
+<tr>
+<td><code>bcr_registry_backup_path()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>365</td>
+</tr>
+<tr>
+<td><code>bcr_write_rds_atomic()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>374</td>
+</tr>
+<tr>
+<td><code>bcr_read_figure_marks()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>393</td>
+</tr>
+<tr>
+<td><code>bcr_update_figure_marks()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>402</td>
+</tr>
+<tr>
+<td><code>.bcr_registry_stamp()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>413</td>
+</tr>
+<tr>
+<td><code>bcr_set_aside_registry()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>418</td>
+</tr>
+<tr>
+<td><code>.bcr_saved_dataset_count()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>483</td>
+</tr>
+<tr>
+<td><code>bcr_project_exists()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>613</td>
+</tr>
+<tr>
+<td><code>bcr_zip_refusal()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>735</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-6">6. Packages et fonctions externes utilisées<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>Fonctions de packages appelées par cet onglet. Les fonctions de base R (<code>sum</code>, <code>merge</code>, <code>data.frame</code>, etc.) ne sont pas listées.</p>
+<p>MultiView ne recalcule aucun résultat scientifique ; les packages listés servent à parcourir, filtrer et présenter des figures déjà produites.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Catégorie</th>
+<th>Paquet</th>
+<th>Fonction(s)</th>
+<th>Utilisation dans BarCodeR</th>
+<th>Source principale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visualisation / interface</td>
+<td><code>DT</code></td>
+<td><code>DT::datatable()</code></td>
+<td>Affiche la bibliothèque de figures en mode tableau interactif.</td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+</tr>
+<tr>
+<td>Visualisation / interface</td>
+<td><code>shinyWidgets</code></td>
+<td><code>shinyWidgets::airDatepickerInput()</code>, <code>shinyWidgets::updateAirDateInput()</code>, <code>shinyWidgets::pickerInput()</code>, <code>shinyWidgets::prettyCheckbox()</code>, <code>shinyWidgets::prettySwitch()</code></td>
+<td>Construit les filtres de date, sélecteurs, favoris et contrôles de la galerie MultiView.</td>
+<td><code>modules/multiview/mod_multiview_ui.R / mod_multiview_server.R</code></td>
+</tr>
+<tr>
+<td>Fichiers / système</td>
+<td><code>tools</code></td>
+<td><code>tools::file_path_sans_ext()</code></td>
+<td>Dérive les noms de base utilisés lors de l’association entre PNG, RDS et compositions.</td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1078,9 +1423,9 @@
   </main>
   <aside class="toc" aria-label="Sur cette page">
     <div class="toc-title">Sur cette page</div>
-    <nav><a class="toc-l2" href="#section-1">1. Fichiers sources</a><a class="toc-l2" href="#section-2">2. Architecture et flux principaux</a><a class="toc-l3" href="#section-2-1">2.1. État réactif et mémoire</a><a class="toc-l3" href="#section-2-2">2.2. Main flows</a><a class="toc-l2" href="#section-3">3. Entrées Shiny</a><a class="toc-l2" href="#section-4">4. Sorties Shiny</a><a class="toc-l2" href="#section-5">5. Fonctions internes</a><a class="toc-l3" href="#section-5-1">5.1. Configuration</a><a class="toc-l3" href="#section-5-2">5.2. Fichiers et sérialisation</a><a class="toc-l3" href="#section-5-3">5.3. Général</a><a class="toc-l3" href="#section-5-4">5.4. État / nettoyage</a><a class="toc-l3" href="#section-5-5">5.5. Interface / rendu</a><a class="toc-l3" href="#section-5-6">5.6. Validation / formatage</a><a class="toc-l3" href="#section-5-7">5.7. Phyloseq / datasets</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. Fichiers sources</a><a class="toc-l2" href="#section-2">2. Architecture et flux principaux</a><a class="toc-l3" href="#section-2-1">2.1. État réactif et mémoire</a><a class="toc-l3" href="#section-2-2">2.2. Flux principaux</a><a class="toc-l2" href="#section-3">3. Entrées Shiny</a><a class="toc-l2" href="#section-4">4. Sorties Shiny</a><a class="toc-l2" href="#section-5">5. Fonctions internes</a><a class="toc-l3" href="#section-5-1">5.1. Configuration</a><a class="toc-l3" href="#section-5-2">5.2. Fichiers et sérialisation</a><a class="toc-l3" href="#section-5-3">5.3. Général</a><a class="toc-l3" href="#section-5-4">5.4. État / nettoyage</a><a class="toc-l3" href="#section-5-5">5.5. Interface / rendu</a><a class="toc-l3" href="#section-5-6">5.6. Validation / formatage</a><a class="toc-l3" href="#section-5-7">5.7. Phyloseq / datasets</a><a class="toc-l3" href="#section-5-8">5.8. Autres fonctions</a><a class="toc-l2" href="#section-6">6. Packages et fonctions externes utilisées</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · MultiView</span><span>Version de la documentation 1.9.0</span></footer>
+<footer><span>BarCodeR · MultiView</span><span>Version de la documentation 1.11.0</span></footer>
 </body>
 </html>

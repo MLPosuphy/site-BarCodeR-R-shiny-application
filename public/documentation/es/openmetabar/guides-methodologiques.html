@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>OpenMetaBar — Guías metodológicas — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="es" data-kind="guide" data-module="openmetabar" data-no-result="No se encontró ningún resultado en esta página.">
-<a class="skip-link" href="#doc-content">Guías metodológicas</a>
+<a class="skip-link" href="#doc-content">Ir al contenido</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentación de BarCodeR</strong><small>Documentación integrada — funciona sin conexión</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentación de BarCodeR</strong><small>Documentación en línea</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>Volver a BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">Módulos</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">Primeros pasos</a>
+      
     
       <a class="module-link active" href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -45,7 +48,7 @@
       <a class="module-link " href="../data-edition/guides-methodologiques.html">Edición de datos</a>
       
     
-      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtración</a>
+      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtrado</a>
       
     
       <a class="module-link " href="../exploration/guides-methodologiques.html">Exploración</a>
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>Versión de la documentación</span><strong>1.9.0</strong><span>Generada el 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">Tema de la app</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Parámetros</a>
+      
+    
+    <div class="version-block"><span>Versión de la documentación</span><strong>1.11.0</strong><span>Generada el 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -65,849 +74,1402 @@
       <div class="search-wrap"><input id="doc-search" type="search" placeholder="Buscar en esta página…" autocomplete="off"><kbd>/</kbd></div>
     </div>
     <div id="search-empty" class="search-empty" hidden>No se encontró ningún resultado en esta página.</div>
-    <article class="doc-article"><h1 id="top">OpenMetaBar — Guías metodológicas</h1>
-<h2 id="section-1">1. Presentación general<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p>La pestaña <strong>OpenMetaBar</strong> permite lanzar y supervisar un flujo de trabajo completo de procesamiento de datos de metabarcoding a partir de archivos FASTQ.</p>
-<p>El análisis no se ejecuta directamente dentro de la aplicación. BarCodeR actúa como interfaz de preparación, envío y seguimiento:</p>
-<ol>
-<li>el usuario elige el contexto biológico y técnico del análisis;</li>
-<li>selecciona los archivos FASTQ, el diseño experimental y la base de referencia;</li>
-<li>BarCodeR comprueba los archivos y prepara su transferencia;</li>
-<li>el usuario configura los recursos del clúster y los parámetros del pipeline;</li>
-<li>BarCodeR crea un directorio aislado para la ejecución;</li>
-<li>el pipeline OpenMetaBar incluido en la aplicación se copia al clúster;</li>
-<li>se comprueban o instalan las imágenes Singularity necesarias;</li>
-<li>se envía un trabajo Slurm;</li>
-<li>la aplicación supervisa la ejecución y detecta los archivos generados;</li>
-<li>posteriormente puede integrarse un objeto phyloseq en BarCodeR.</li>
-</ol>
-<p>OpenMetaBar admite varias tecnologías y rutas de análisis:</p>
-<ul>
-<li>Oxford Nanopore Technologies, u ONT;</li>
-<li>PacBio;</li>
-<li>Illumina;</li>
-<li>LotuS3;</li>
-<li>NextITS;</li>
-<li>la ruta de informes IDMABIO.</li>
-</ul>
-<h2 id="section-2">2. Qué hace y qué no hace OpenMetaBar<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<h3 id="section-2-1">2.1. Qué automatiza OpenMetaBar<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
-<p>OpenMetaBar automatiza, entre otras tareas:</p>
-<ul>
-<li>la preparación del directorio de trabajo;</li>
-<li>la validación inicial de los archivos;</li>
-<li>la transferencia de archivos locales;</li>
-<li>la reescritura de las rutas FASTQ en el design file;</li>
-<li>la generación de la configuración Nextflow;</li>
-<li>la preparación de los recursos Slurm;</li>
-<li>el despliegue del pipeline;</li>
-<li>la gestión de las imágenes Singularity;</li>
-<li>el envío del trabajo;</li>
-<li>el seguimiento del estado Slurm;</li>
-<li>la detección de resultados;</li>
-<li>la importación de un objeto phyloseq.</li>
-</ul>
-<h3 id="section-2-2">2.2. Qué sigue siendo responsabilidad del usuario<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
-<p>La aplicación no puede determinar automáticamente:</p>
-<ul>
-<li>si el marcador seleccionado corresponde realmente a los cebadores utilizados;</li>
-<li>si la longitud esperada introducida es biológicamente pertinente;</li>
-<li>si una base de referencia es adecuada para el marcador y los organismos estudiados;</li>
-<li>si los umbrales de calidad son adecuados para la tecnología de secuenciación;</li>
-<li>si el filtro de región codificante es pertinente;</li>
-<li>si el método de agrupamiento o denoising elegido se adapta al objetivo del estudio;</li>
-<li>si los parámetros taxonómicos permiten una identificación suficientemente fiable;</li>
-<li>si los recursos Slurm solicitados se adaptan al volumen de datos.</li>
-</ul>
-<blockquote>
-<p><strong>Principio importante —</strong> Un valor propuesto por defecto en la aplicación no es necesariamente una recomendación universal.</p>
-</blockquote>
-<h2 id="section-3">3. Vista general del recorrido<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>El recorrido recomendado es el siguiente:</p>
-<ol>
-<li><strong>Comprobar o establecer la conexión con el clúster.</strong></li>
-<li><strong>Definir el contexto del análisis.</strong></li>
-<li><strong>Validar el contexto.</strong></li>
-<li><strong>Elegir los FASTQ, el design file y la base de referencia.</strong></li>
-<li><strong>Corregir o crear el design file si es necesario.</strong></li>
-<li><strong>Validar los archivos y preparar su transferencia.</strong></li>
-<li><strong>Configurar la ejecución y los recursos Slurm.</strong></li>
-<li><strong>Validar la configuración general.</strong></li>
-<li><strong>Configurar los parámetros específicos de la ruta seleccionada.</strong></li>
-<li><strong>Examinar las vistas previas opcionales.</strong></li>
-<li><strong>Lanzar el análisis.</strong></li>
-<li><strong>Seguir las etapas y los registros de ejecución.</strong></li>
-<li><strong>Examinar los resultados.</strong></li>
-<li><strong>Integrar el phyloseq en BarCodeR.</strong></li>
-<li><strong>Gestionar la ejecución desde el historial.</strong></li>
-</ol>
-<p>El contexto puede validarse sin conexión al clúster. Sin embargo, la conexión es necesaria para explorar archivos remotos, validar y transferir archivos, comprobar el directorio remoto, detectar particiones Slurm, preparar contenedores, enviar la ejecución, supervisarla y consultar ejecuciones anteriores.</p>
-<h2 id="section-4">4. Elegir la ruta de análisis<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>La combinación <strong>tecnología + marcador + motor</strong> determina qué sub-pipeline se ejecuta.</p>
-<h3 id="section-4-1">4.1. Rutas disponibles<a aria-label="Permalink" class="heading-anchor" href="#section-4-1">#</a></h3>
+    <article class="doc-article"><h1 id="top">OpenMetaBar — Guía metodológica</h1>
+<h2 id="section-1">1. Para qué sirve OpenMetaBar<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>OpenMetaBar</strong> parte de archivos FASTQ y produce una tabla de abundancias, una taxonomía y un objeto phyloseq. El cálculo se realiza en un clúster gestionado por Slurm. BarCodeR prepara los archivos, envía el trabajo, sigue su avance e importa el resultado.</p>
+<p>Una vez enviado, el trabajo ya no depende de la aplicación. Cerrar BarCodeR o perder la conexión no detiene el cálculo. La ejecución se encuentra después en el historial.</p>
+<p>La tecnología, el marcador y el motor de análisis fijan la ruta, es decir, la secuencia de pasos realizados:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Tecnología</th>
-<th>Marcador</th>
-<th>Motor disponible</th>
-<th>Ruta principal</th>
+<th>Marcadores</th>
+<th>Motor</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>ONT</td>
-<td>COI</td>
+<td>COI, 16S, 18S</td>
 <td>LotuS3</td>
-<td>ONT estándar</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>16S</td>
-<td>LotuS3</td>
-<td>ONT estándar</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>18S</td>
-<td>LotuS3</td>
-<td>ONT estándar</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>COI-idmabio</td>
-<td>LotuS3 + IDMABIO</td>
-<td>ONT IDMABIO</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>16S-idmabio</td>
-<td>LotuS3 + IDMABIO</td>
-<td>ONT IDMABIO</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>18S-idmabio</td>
-<td>LotuS3 + IDMABIO</td>
-<td>ONT IDMABIO</td>
 </tr>
 <tr>
 <td>PacBio</td>
 <td>16S</td>
 <td>LotuS3</td>
-<td>PacBio 16S</td>
 </tr>
 <tr>
 <td>PacBio</td>
-<td>ITS</td>
+<td>ITS, LSU</td>
 <td>LotuS3 o NextITS</td>
-<td>PacBio ITS</td>
-</tr>
-<tr>
-<td>PacBio</td>
-<td>LSU</td>
-<td>LotuS3 o NextITS</td>
-<td>PacBio LSU</td>
 </tr>
 <tr>
 <td>Illumina</td>
-<td>16S</td>
+<td>16S, ITS, LSU</td>
 <td>LotuS3</td>
-<td>Illumina</td>
-</tr>
-<tr>
-<td>Illumina</td>
-<td>ITS</td>
-<td>LotuS3</td>
-<td>Illumina</td>
-</tr>
-<tr>
-<td>Illumina</td>
-<td>LSU</td>
-<td>LotuS3</td>
-<td>Illumina</td>
 </tr>
 </tbody>
 </table></div>
-<p>Las variantes <code>-idmabio</code> solo se proponen cuando la aplicación reconoce una conexión compatible con el clúster biglogin.</p>
-<h3 id="section-4-2">4.2. Consecuencias de la ruta seleccionada<a aria-label="Permalink" class="heading-anchor" href="#section-4-2">#</a></h3>
-<p>El contexto determina:</p>
-<ul>
-<li>si MiniBar está disponible;</li>
-<li>si puede utilizarse el motor NextITS;</li>
-<li>qué parámetros se muestran;</li>
-<li>qué imágenes Singularity son obligatorias;</li>
-<li>qué etapas del pipeline se ejecutan;</li>
-<li>qué salidas pueden producirse.</li>
-</ul>
-<p>Modificar la tecnología, el marcador o el motor después de validar invalida el contexto. Las etapas dependientes deben comprobarse de nuevo.</p>
-<h2 id="section-5">5. Conexión al clúster<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<h3 id="section-5-1">5.1. Abrir la ventana de conexión<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
-<p>El botón situado en la parte superior de la pestaña muestra el estado:</p>
-<ul>
-<li><strong>Clúster no conectado</strong>: no hay conexión SSH activa;</li>
-<li><strong>Conexión activa por comprobar</strong>: SSH está abierto, pero algunos requisitos no se han confirmado;</li>
-<li><strong>Clúster conectado</strong>: se han detectado la conexión y los principales comandos necesarios.</li>
-</ul>
-<p>Haga clic en el botón para abrir la ventana de conexión.</p>
-<h3 id="section-5-2">5.2. Información necesaria<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
-<p>La conexión utiliza la dirección del servidor, el puerto SSH, el nombre de usuario y, si hace falta, una contraseña. La contraseña puede dejarse vacía cuando la autenticación mediante clave SSH ya está configurada y funciona.</p>
-<h3 id="section-5-3">5.3. Comprobaciones realizadas<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
-<p>Después de conectarse, BarCodeR comprueba la disponibilidad de Bash, <code>find</code>, <code>tar</code>, <code>sbatch</code>, <code>squeue</code>, <code>sacct</code>, <code>scancel</code>, <code>sinfo</code>, Rscript, las particiones Slurm accesibles y determinados límites de tiempo, memoria y procesadores.</p>
-<p>Por tanto, puede existir una conexión SSH abierta sin que el clúster se considere todavía listo para ejecutar OpenMetaBar.</p>
-<h3 id="section-5-4">5.4. Caso del clúster biglogin<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
-<p>En la infraestructura prevista, la conexión puede establecerse directamente o mediante un relé bigm9 cuando la conexión directa no es posible. Este mecanismo se gestiona automáticamente.</p>
-<h3 id="section-5-5">5.5. Desconexión durante una ejecución<a aria-label="Permalink" class="heading-anchor" href="#section-5-5">#</a></h3>
-<p>Desconectar la aplicación no cancela el trabajo Slurm. Una vez enviado, el cálculo continúa en el clúster. La ejecución puede recuperarse desde el historial al volver a conectarse al mismo clúster, utilizar un directorio raíz compatible y disponer de los permisos necesarios.</p>
-<h2 id="section-6">6. Definir el contexto del análisis<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>La primera tarjeta de configuración contiene los parámetros que determinan la ruta del pipeline.</p>
-<h3 id="section-6-1">6.1. Tecnología de secuenciación<a aria-label="Permalink" class="heading-anchor" href="#section-6-1">#</a></h3>
-<h4>Oxford Nanopore Technologies</h4>
-<p>Seleccionar <strong>ONT</strong> muestra los marcadores COI, 16S y 18S, puede mostrar variantes IDMABIO, muestra el demultiplexado MiniBar y utiliza la ruta ONT con LotuS3.</p>
-<h4>PacBio</h4>
-<p>Seleccionar <strong>PacBio</strong> muestra los marcadores 16S, ITS y LSU, habilita la elección LotuS3/NextITS para ITS y LSU, oculta MiniBar y utiliza una ruta PacBio específica.</p>
-<h4>Illumina</h4>
-<p>Seleccionar <strong>Illumina</strong> muestra los marcadores 16S, ITS y LSU, utiliza LotuS3, oculta MiniBar y admite archivos single-end o paired-end según el design file.</p>
-<h3 id="section-6-2">6.2. Marcador o diana<a aria-label="Permalink" class="heading-anchor" href="#section-6-2">#</a></h3>
-<p>El marcador sirve para elegir la ruta, proponer un tipo de base, proponer una región NextITS, identificar variantes IDMABIO y adaptar los parámetros visibles. No comprueba que los cebadores del design file apunten realmente a ese marcador.</p>
+<p>La aplicación comprueba que los archivos existen, se pueden leer y se corresponden entre sí. No puede saber si los cebadores del diseño apuntan al marcador elegido, si la base de referencia conviene a los organismos estudiados ni si un umbral se adapta al protocolo. Los valores propuestos son puntos de partida. Anotar la razón de cada elección junto con los resultados.</p>
+<h2 id="section-2">2. Los cinco pasos antes del lanzamiento<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>La preparación se hace en cinco tarjetas numeradas. Cada una desbloquea la siguiente.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Marcador</th>
-<th>Tipo de base sugerido</th>
+<th>Tarjeta</th>
+<th>Contenido</th>
+<th>Botón de validación</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>COI</td>
-<td>BOLD</td>
+<td>1. <strong>Contexto técnico</strong></td>
+<td>Carpeta del clúster, recursos, módulos</td>
+<td><strong>Validar el contexto técnico</strong></td>
 </tr>
 <tr>
-<td>16S</td>
-<td>SILVA</td>
+<td>2. <strong>Contexto científico</strong></td>
+<td>Tecnología, marcador, tipo de base, motor</td>
+<td><strong>Validar el contexto</strong></td>
 </tr>
 <tr>
-<td>18S</td>
-<td>PR2</td>
+<td>3. <strong>Archivos de la ejecución</strong></td>
+<td>FASTQ, archivo de diseño, base de referencia</td>
+<td><strong>Validar los archivos de la ejecución</strong></td>
 </tr>
 <tr>
-<td>ITS</td>
-<td>UNITE</td>
+<td>4. <strong>Parámetros</strong></td>
+<td>Cebadores, filtros, ajustes del motor</td>
+<td><strong>Validar los parámetros</strong></td>
 </tr>
 <tr>
-<td>LSU</td>
-<td>SILVA</td>
+<td>5. <strong>Comprobación antes del lanzamiento</strong></td>
+<td>Última lectura y envío</td>
+<td><strong>Ejecutar el análisis</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>Esta sugerencia modifica el <strong>tipo declarado de base</strong>, pero no selecciona automáticamente otro archivo FASTA.</p>
-<h3 id="section-6-3">6.3. Tipo de base de referencia<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
-<p>Los valores disponibles son BOLD, SILVA, PR2, UNITE, NCBI nt y personalizada. El tipo declarado indica principalmente al pipeline cómo interpretar las cabeceras FASTA y construir la correspondencia taxonómica.</p>
-<p>El tipo declarado y el archivo FASTA seleccionado son elementos distintos y deben ser coherentes. Declarar un FASTA personal como BOLD no lo convierte en una base BOLD.</p>
-<h3 id="section-6-4">6.4. Motor de análisis<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
-<p>El selector aparece únicamente para PacBio + ITS y PacBio + LSU. Las opciones son <strong>LotuS3</strong> y <strong>NextITS</strong>. En los demás contextos, el selector está oculto y no afecta a la ruta.</p>
-<h3 id="section-6-5">6.5. Validar el contexto<a aria-label="Permalink" class="heading-anchor" href="#section-6-5">#</a></h3>
-<p>Haga clic en <strong>Validar el contexto</strong> para desbloquear la selección de archivos. Modificar después la tecnología, el marcador o el motor vuelve a bloquear esta etapa.</p>
-<h2 id="section-7">7. Elegir los archivos de la ejecución<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>Después de validar el contexto, se habilita el botón <strong>Elegir los archivos de la ejecución</strong>. Deben definirse tres categorías: archivos FASTQ, design file y base de referencia. NextITS requiere además una base de quimeras.</p>
-<h3 id="section-7-1">7.1. Elegir los FASTQ<a aria-label="Permalink" class="heading-anchor" href="#section-7-1">#</a></h3>
-<h4>Origen local</h4>
-<p>Los FASTQ locales se seleccionan mediante el explorador de archivos de la aplicación. No se cargan mediante una subida web estándar: BarCodeR utiliza su ruta real y luego los transfiere al clúster.</p>
-<p>Por ello no se aplica el límite habitual de subida de Shiny, pero los archivos deben permanecer accesibles hasta completar la transferencia.</p>
-<h4>Origen en el clúster</h4>
-<p>Los FASTQ pueden estar ya presentes en el clúster. Se seleccionan introduciendo una ruta o mediante el explorador remoto. Se requiere una conexión SSH activa.</p>
-<h4>Uno o varios FASTQ</h4>
-<p>La aplicación acepta varios archivos y los mantiene separados. No los concatena automáticamente. Se conserva el nombre base, por lo que dos archivos de directorios distintos con el mismo nombre provocan una colisión.</p>
-<p>Ejemplo problemático:</p>
-<pre tabindex="0"><code class="language-text">/run1/sample.fastq.gz
-/run2/sample.fastq.gz
+<p>La línea a la izquierda de una tarjeta es verde cuando el paso está validado y roja cuando no lo está. Se vuelve naranja después de un envío, cuando hay que revisar el paso para la siguiente ejecución.</p>
+<p>Un cambio puede volver a bloquear un paso:</p>
+<ul>
+<li>cambiar la carpeta raíz bloquea el paso 1;</li>
+<li>cambiar la tecnología, el marcador o el motor bloquea los pasos 2 y 4;</li>
+<li>cambiar un archivo bloquea el paso 3.</li>
+</ul>
+<p>Los bloques de ajustes están cerrados al abrir la pestaña. Sus valores se aplican a la ejecución, esté el bloque abierto o cerrado.</p>
+<h2 id="section-3">3. Conectarse al clúster<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>El botón de la parte superior de la pestaña indica el estado de la conexión y abre la ventana <strong>Conexión al servidor OpenMetaBar</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clúster no conectado</strong></td>
+<td>Ninguna conexión abierta.</td>
+</tr>
+<tr>
+<td><strong>Conexión activa por verificar</strong></td>
+<td>La conexión está abierta, pero falta un comando necesario.</td>
+</tr>
+<tr>
+<td><strong>Clúster conectado</strong></td>
+<td>El clúster está listo.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rellenar <strong>Host SSH</strong>, <strong>Puerto</strong> (22 en general) y <strong>Login</strong>. Dejar la contraseña vacía si ya hay una clave SSH configurada. La contraseña no se guarda nunca.</p>
+<p>En la primera conexión, BarCodeR muestra la huella del servidor y pide confirmarla. Compararla con la publicada por el centro de cálculo. Si la clave de un servidor ya conocido ha cambiado, la conexión se rechaza antes de enviar la contraseña: preguntar al administrador del servidor si ese cambio es normal.</p>
+<p>Al conectarse, BarCodeR comprueba que <code>bash</code>, <code>find</code>, <code>tar</code> y <code>sbatch</code> están disponibles. Sin ellos, la ejecución no se puede preparar. <code>squeue</code>, <code>sacct</code> y <code>scancel</code> sirven para el seguimiento y la cancelación: su ausencia limita estas funciones. La aplicación lee también las particiones y sus límites, y avisa si quedan menos de 8 GB en el espacio de la cuenta.</p>
+<h3 id="herramientas-y-m-dulos-encontrados">Herramientas y módulos encontrados<a aria-label="Permalink" class="heading-anchor" href="#herramientas-y-m-dulos-encontrados">#</a></h3>
+<p><strong>Herramientas detectadas al conectar</strong> enumera los comandos y los módulos visibles en el servidor. La búsqueda se hace en segundo plano. Puede quedar incompleta si supera el tiempo previsto: <strong>Actualizar la lista de herramientas</strong> la repite. La lista ayuda a rellenar los campos de módulos. No demuestra que una herramienta funcione ni que tenga la versión adecuada.</p>
+<h3 id="guardar-un-servidor">Guardar un servidor<a aria-label="Permalink" class="heading-anchor" href="#guardar-un-servidor">#</a></h3>
+<p>Tras una conexión correcta, la dirección, el puerto, el nombre de usuario, la carpeta raíz, los recursos Slurm y los módulos se proponen en la siguiente apertura. <strong>Guardar este servidor como</strong> los guarda con un nombre. <strong>Servidor guardado</strong> los recupera y <strong>Olvidar este servidor</strong> los borra. Cargar un servidor no cambia ni los archivos elegidos ni los ajustes del análisis.</p>
+<h3 id="si-se-corta-la-conexi-n">Si se corta la conexión<a aria-label="Permalink" class="heading-anchor" href="#si-se-corta-la-conexi-n">#</a></h3>
+<p>El seguimiento se detiene, el trabajo continúa. Volver a conectarse para retomar el seguimiento.</p>
+<h2 id="section-4">4. Paso 1: contexto técnico<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>Este paso es el primero porque los archivos y las imágenes de los programas se depositan en la carpeta raíz desde el paso 3.</p>
+<h3 id="ubicaci-n-y-recursos">Ubicación y recursos<a aria-label="Permalink" class="heading-anchor" href="#ubicaci-n-y-recursos">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Función</th>
+<th>Si el campo está vacío</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Carpeta raíz de los runs en el clúster</strong></td>
+<td>Cada ejecución crea allí su propia carpeta. Una ruta con un espacio se rechaza.</td>
+<td><code>~/openmetabar_runs</code></td>
+</tr>
+<tr>
+<td><strong>Partición Slurm</strong></td>
+<td>Cola del clúster.</td>
+<td>Partición por defecto del clúster</td>
+</tr>
+<tr>
+<td><strong>Memoria para LotuS3</strong></td>
+<td>Memoria del paso LotuS3, con su unidad: <code>70G</code>. Un número solo se leería en megabytes.</td>
+<td>Propuesto: <code>70G</code></td>
+</tr>
+<tr>
+<td><strong>Núcleos para LotuS3</strong></td>
+<td>Procesadores del paso LotuS3, al menos 1.</td>
+<td>Propuesto: 70</td>
+</tr>
+<tr>
+<td><strong>Duración máxima del trabajo</strong></td>
+<td>Duración del trabajo que dirige la ejecución: <code>2-00:00:00</code> o <code>12:00:00</code>.</td>
+<td>Duración máxima de la partición</td>
+</tr>
+</tbody>
+</table></div>
+<p>Prever unos 5 GB en la carpeta raíz para las imágenes de los programas, además de los FASTQ y los resultados.</p>
+<p>La memoria pedida no se reduce nunca. Si ningún nodo de la partición puede ofrecerla, el lanzamiento se rechaza y el mensaje da el máximo posible. El número de núcleos, en cambio, se reduce al máximo que ofrece un nodo con esa memoria. La reducción aparece en la vista previa de la ejecución y en el registro. Pedir más núcleos no siempre acelera el cálculo: varios pasos de LotuS3 usan uno solo.</p>
+<p>Con NextITS, estos dos campos desaparecen. El propio pipeline pide 96 núcleos y 160 GB, y luego 200 GB si tiene que volver a intentarlo.</p>
+<p>Si la cuenta está limitada a una duración menor que la de la partición, Slurm rechaza el envío cuando el campo de duración está vacío. En ese caso, escribir una duración permitida.</p>
+<h3 id="m-dulos">Módulos<a aria-label="Permalink" class="heading-anchor" href="#m-dulos">#</a></h3>
+<p>En muchos clústeres, un programa se activa con <code>module load</code>. Elegir un nombre encontrado al conectarse o escribir otro. Varios nombres se separan con espacios.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Cuándo rellenarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Módulo de contenedor</strong></td>
+<td>Para obtener el comando <code>singularity</code>. <strong>Ningún módulo (PATH)</strong> es adecuado si ya está accesible.</td>
+</tr>
+<tr>
+<td><strong>Módulo Nextflow</strong></td>
+<td>Para obtener el comando <code>nextflow</code>.</td>
+</tr>
+<tr>
+<td><strong>Módulo Java</strong></td>
+<td>Cuando el módulo Nextflow no proporciona Java 17 o posterior. Sin Java, la ejecución se detiene con <code>Cannot find Java</code>.</td>
+</tr>
+<tr>
+<td><strong>Módulo Go</strong></td>
+<td>Cuando la preparación de las imágenes se detiene con <code>go: command not found</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los módulos se cargan en este orden: Java, Go, contenedor, Nextflow.</p>
+<h3 id="nombre-y-archivos-intermedios">Nombre y archivos intermedios<a aria-label="Permalink" class="heading-anchor" href="#nombre-y-archivos-intermedios">#</a></h3>
+<p><strong>Nombre del run</strong> ayuda a encontrar la ejecución en el historial. La aplicación añade la fecha y un identificador.</p>
+<p><strong>Conservar los archivos intermedios (depuración)</strong> conserva la carpeta <code>work/</code> y la caché de reanudación de Nextflow después de una ejecución correcta. En general es lo que más espacio ocupa. Después de un fallo, se conservan en todos los casos. Los registros de la ejecución se conservan siempre.</p>
+<h3 id="recibir-un-aviso-al-final">Recibir un aviso al final<a aria-label="Permalink" class="heading-anchor" href="#recibir-un-aviso-al-final">#</a></h3>
+<p>Los dos campos son opcionales. Una dirección mal formada se ignora con un aviso, y la ejecución se lanza de todos modos.</p>
+<ul>
+<li><strong>Dirección de correo (fin de ejecución)</strong>: Slurm envía el aviso, haya terminado bien o mal el trabajo. Si el clúster no tiene ningún servicio de correo configurado, no llega nada. En biglogin, solo las direcciones <code>@inrae.fr</code> reciben el mensaje.</li>
+<li><strong>Dirección de notificación (webhook)</strong>: el pipeline envía un mensaje JSON a una dirección <code>http://</code> o <code>https://</code>. Reconoce Slack y Microsoft Teams.</li>
+</ul>
+<p>El aviso dice que la ejecución ha terminado. No dice si los resultados son utilizables.</p>
+<h2 id="section-5">5. Paso 2: contexto científico<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p><strong>Tecnología de secuenciación</strong> y <strong>Marcador / diana</strong> eligen la ruta (sección 1). <strong>Motor de análisis</strong> solo aparece para PacBio con ITS o LSU. Cambiar de ruta modifica los pasos realizados y los ajustes mostrados. Dos ejecuciones hechas por rutas distintas no se comparan unidad por unidad.</p>
+<p><strong>Tipo de base de referencia</strong> indica cómo leer la taxonomía en el FASTA. El marcador propone un tipo: BOLD para COI, SILVA para 16S y LSU, PR2 para 18S, UNITE para ITS. Esta elección no selecciona ningún archivo. Debe corresponder al archivo elegido en el paso 3.</p>
+<h3 id="comprobar-los-encabezados-del-fasta">Comprobar los encabezados del FASTA<a aria-label="Permalink" class="heading-anchor" href="#comprobar-los-encabezados-del-fasta">#</a></h3>
+<p>Comparar la primera línea del FASTA con el formato esperado:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Formato esperado</th>
+<th>Rangos que quedan vacíos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BOLD</td>
+<td>En el último campo, 7, 8 o 9 nombres separados por comas. La subfamilia y la tribu se ignoran.</td>
+<td>Todos, si el número de nombres es distinto. Género y especie, si la especie no confirma el género (7 o 9 nombres).</td>
+</tr>
+<tr>
+<td>SILVA</td>
+<td>Después de un espacio, nombres separados por puntos y comas. El último es la especie.</td>
+<td>Del filo a la familia en los eucariotas. Todo salvo dominio y especie más allá de siete niveles en los demás organismos.</td>
+</tr>
+<tr>
+<td>PR2</td>
+<td>Cuatro campos y luego 8 rangos (versión 4) o 9 (versión 5), separados por barras verticales.</td>
+<td>Todos, si el número de rangos es distinto.</td>
+</tr>
+<tr>
+<td>UNITE</td>
+<td>En el último campo, rangos con prefijo de <code>k__</code> a <code>s__</code>.</td>
+<td>Los rangos ausentes.</td>
+</tr>
+<tr>
+<td>NCBI nt</td>
+<td>Después de un espacio, rangos con prefijo. El primero es <code>d__</code> o <code>k__</code>.</td>
+<td>Todos, si el título no contiene estos prefijos.</td>
+</tr>
+<tr>
+<td><strong>Personalizada</strong></td>
+<td>Después de una barra vertical, exactamente siete rangos, del dominio a la especie, separados por comas o puntos y comas.</td>
+<td>Los lugares vacíos. Un número incorrecto de rangos detiene la conversión.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ejemplos:</p>
+<pre tabindex="0"><code class="language-text">BOLD    &gt;B1|COI|FR|Animalia,Arthropoda,Insecta,Hymenoptera,Apidae,Apinae,Apis,Apis mellifera
+SILVA   &gt;S1.1.1800 Eukaryota;SAR;Alveolata;Ciliophora;Peniculida;Paramecium;Paramecium caudatum
+PR2     &gt;P1|18S|nucleus||Eukaryota|TSAR|Alveolata|Dinoflagellata|Dinophyceae|Gonyaulacales|Pyrocystaceae|Alexandrium|Alexandrium_minutum
+UNITE   &gt;Amanita_muscaria|AB1|SH1.10FU|refs|k__Fungi;p__Basidiomycota;c__Agaricomycetes;o__Agaricales;f__Amanitaceae;g__Amanita;s__Amanita_muscaria
+NCBI nt &gt;N1 d__Bacteria;p__Firmicutes;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+Propia  &gt;H1|Fungi,Basidiomycota,,Agaricales,Amanitaceae,Amanita,Amanita muscaria
 </code></pre>
-<p>Extensiones esperadas: <code>.fastq</code>, <code>.fastq.gz</code>, <code>.fq</code> o <code>.fq.gz</code>.</p>
-<h4>FASTQ ya demultiplexados</h4>
-<p>Si cada archivo corresponde a una muestra, desactive MiniBar para ONT, utilice una muestra por fila y asocie cada fila al FASTQ correcto.</p>
-<h4>FASTQ no demultiplexados</h4>
-<p>Si un archivo contiene varias muestras identificadas por barcodes, active MiniBar e introduzca barcodes y cebadores para cada muestra. Varias filas pueden apuntar al mismo FASTQ.</p>
-<h3 id="section-7-2">7.2. Elegir el design file<a aria-label="Permalink" class="heading-anchor" href="#section-7-2">#</a></h3>
-<p>El design file puede ser local, remoto o crearse/modificarse con el editor integrado. Se aceptan TSV y CSV.</p>
-<h4>Columnas requeridas por el pipeline</h4>
+<p>Con PR2, el filo corresponde a la división en la versión 4 y a la subdivisión en la versión 5. No comparar directamente resultados obtenidos con las dos versiones.</p>
+<p>Un rango vacío no significa que el organismo esté ausente. En los gráficos de barras, sus lecturas pueden agruparse como « Desconocido ».</p>
+<p>Cuando un identificador aparece varias veces con contenidos distintos, las entradas siguientes reciben <code>_dup2</code>, <code>_dup3</code>, etc. Las copias idénticas se retiran. El FASTA original no se modifica. En <code>Steps/tax_db</code>, el archivo <code>.native.tsv.gz</code> da el encabezado original de cada entrada y <code>.reference_check.tsv</code> cuenta los problemas encontrados.</p>
+<h2 id="section-6">6. Paso 3: archivos de la ejecución<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p><strong>Elegir los archivos del run</strong> abre una ventana con tres selecciones. Cada archivo está en el ordenador o en el clúster, y se elige por su ruta o con un explorador.</p>
+<h3 id="fastq">FASTQ<a aria-label="Permalink" class="heading-anchor" href="#fastq">#</a></h3>
+<p>Un FASTQ corresponde a una sola muestra, y un par R1/R2 también. Las extensiones aceptadas son <code>.fastq</code>, <code>.fq</code>, <code>.fastq.gz</code> y <code>.fq.gz</code>. El nombre del archivo es libre: el archivo de diseño indica a qué muestra pertenece. Dos archivos de carpetas distintas no pueden llevar el mismo nombre.</p>
+<ul>
+<li><strong>Explorar los FASTQ locales</strong> elige archivos uno a uno. Ctrl+clic añade uno, Mayús+clic toma un intervalo.</li>
+<li><strong>Tomar una carpeta entera</strong> sustituye la selección local por todos los FASTQ de la carpeta. <strong>Incluir las subcarpetas</strong> amplía la búsqueda.</li>
+<li><strong>Explorar el clúster</strong> abre el explorador remoto. La selección se conserva de una carpeta a otra. <strong>Seleccionar todo en esta carpeta</strong> toma los FASTQ de la carpeta mostrada, o todos sus archivos si no contiene ningún FASTQ reconocido.</li>
+</ul>
+<p>Los archivos locales deben seguir accesibles hasta el final de la transferencia.</p>
+<h3 id="archivo-de-dise-o">Archivo de diseño<a aria-label="Permalink" class="heading-anchor" href="#archivo-de-dise-o">#</a></h3>
+<p>El archivo de diseño asocia cada muestra con su FASTQ y sus cebadores, una fila por muestra.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Columna</th>
-<th>Función</th>
+<th>Contenido</th>
+<th>Obligatoria</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>Sample_ID</code></td>
-<td>Identificador único de la muestra</td>
+<td>Identificador único, en la primera columna</td>
+<td>Sí</td>
 </tr>
 <tr>
 <td><code>fastq_path</code></td>
-<td>Ruta a uno o varios FASTQ</td>
+<td>Nombre o ruta del FASTQ, en la segunda columna</td>
+<td>Sí</td>
 </tr>
 <tr>
-<td><code>barcodeF</code></td>
-<td>Barcode forward</td>
+<td><code>primerF</code>, <code>primerR</code></td>
+<td>Cebadores, de 5’ a 3’, códigos IUPAC aceptados</td>
+<td>Sí, salvo si los cebadores se declaran ya retirados</td>
 </tr>
 <tr>
-<td><code>barcodeR</code></td>
-<td>Barcode reverse</td>
-</tr>
-<tr>
-<td><code>primerF</code></td>
-<td>Cebador forward</td>
-</tr>
-<tr>
-<td><code>primerR</code></td>
-<td>Cebador reverse</td>
+<td><code>barcodeF</code>, <code>barcodeR</code></td>
+<td>Códigos de barras</td>
+<td>Solo con MiniBar</td>
 </tr>
 </tbody>
 </table></div>
-<p>Las columnas deben existir aunque no se utilicen barcodes. Según el comportamiento esperado, puede ser preferible utilizar un valor explícito como <code>NA</code> en lugar de una celda vacía.</p>
-<blockquote>
-<p><strong>Atención —</strong> El editor integrado puede considerar editable una tabla de dos columnas, pero la validación completa del pipeline exige las seis columnas exactas. Un diseño considerado «coherente» por el editor todavía puede rechazarse al lanzar.</p>
-</blockquote>
-<h4>Identificadores de muestra</h4>
-<p>Deben estar presentes, ser únicos y, preferentemente, limitarse a <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>.</code>, <code>-</code> y <code>_</code>.</p>
-<p>La corrección automática translitera acentos, sustituye caracteres no válidos, limpia separadores iniciales/finales y añade sufijos a duplicados. Se conserva el uso de mayúsculas y minúsculas.</p>
-<h4>Columna de ruta</h4>
-<p>La segunda columna debe reconocerse como columna de ruta. Se aceptan nombres como <code>path</code>, <code>fastq_path</code>, <code>filepath</code>, <code>file_path</code>, <code>input_dir</code>, <code>directory</code>, <code>dir</code> y <code>folder</code>. Para evitar ambigüedad, utilice <code>fastq_path</code>.</p>
-<p>Antes del lanzamiento se renombra a <code>fastq_path</code> y las rutas se reescriben para el directorio remoto.</p>
-<h4>Archivos paired-end</h4>
-<p>Para una pareja Illumina, <code>fastq_path</code> puede contener dos archivos separados por coma:</p>
-<pre tabindex="0"><code class="language-text">muestra_R1.fastq.gz,muestra_R2.fastq.gz
-</code></pre>
-<p>Ambos archivos deben haberse seleccionado y los nombres deben coincidir exactamente.</p>
-<h4>Correspondencia entre design y FASTQ</h4>
-<p>Cada archivo referenciado debe coincidir con un nombre seleccionado. Diferencias de extensión, mayúsculas/minúsculas, sufijos o errores tipográficos pueden producir un error.</p>
-<h4>Caso de un único FASTQ</h4>
-<p>Cuando todas las filas se refieren al mismo archivo bruto, la aplicación puede reescribir las rutas para que todas las muestras utilicen ese FASTQ remoto, especialmente antes de MiniBar.</p>
-<h3 id="section-7-3">7.3. Cebadores en el design file<a aria-label="Permalink" class="heading-anchor" href="#section-7-3">#</a></h3>
-<p><code>primerF</code> y <code>primerR</code> se utilizan para la orientación. Deben introducirse en sentido 5′→3′, con caracteres IUPAC válidos y sin espacios. Se admiten bases degeneradas.</p>
-<p>Con la orientación activada, el pipeline espera una pareja única por FASTQ. Se produce un error si no encuentra ninguna, si varias parejas distintas corresponden al mismo archivo o si un cebador contiene caracteres inválidos.</p>
-<h3 id="section-7-4">7.4. Barcodes en el design file<a aria-label="Permalink" class="heading-anchor" href="#section-7-4">#</a></h3>
-<p><code>barcodeF</code> y <code>barcodeR</code> son utilizados por MiniBar. Barcodes demasiado parecidos combinados con alta tolerancia a errores aumentan el riesgo de asignación incorrecta.</p>
-<h3 id="section-7-5">7.5. Elegir la base de referencia<a aria-label="Permalink" class="heading-anchor" href="#section-7-5">#</a></h3>
-<p>La base puede ser local o remota y debe ser un FASTA compatible (<code>.fa</code>, <code>.fna</code>, <code>.fasta</code>, <code>.fas</code>, opcionalmente comprimido con gzip).</p>
-<p>Se utiliza para crear un FASTA limpio, extraer una tabla taxonómica de las cabeceras y realizar la asignación taxonómica.</p>
-<p>Compruebe que el archivo corresponde al marcador, usa el alfabeto correcto, contiene identificadores únicos, dispone de una taxonomía utilizable en las cabeceras, coincide con el tipo declarado y puede leerse en el clúster.</p>
-<h2 id="section-8">8. Utilizar el editor de design<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<h3 id="section-8-1">8.1. Modificar celdas<a aria-label="Permalink" class="heading-anchor" href="#section-8-1">#</a></h3>
-<p>Las celdas pueden editarse directamente. Tras cada cambio, la aplicación vuelve a evaluar la estructura mínima, la columna de ruta, los identificadores y la correspondencia con los FASTQ.</p>
-<h3 id="section-8-2">8.2. Añadir o eliminar filas<a aria-label="Permalink" class="heading-anchor" href="#section-8-2">#</a></h3>
-<p>Puede añadirse una fila y eliminarse varias. Las filas totalmente vacías se ignoran al guardar, pero generan una advertencia.</p>
-<h3 id="section-8-3">8.3. Añadir, renombrar o eliminar una columna<a aria-label="Permalink" class="heading-anchor" href="#section-8-3">#</a></h3>
-<p>El editor admite las tres operaciones. Deben conservarse al menos dos columnas. Un diseño completo debe contener exactamente <code>Sample_ID</code>, <code>fastq_path</code>, <code>barcodeF</code>, <code>barcodeR</code>, <code>primerF</code>, <code>primerR</code>.</p>
-<h3 id="section-8-4">8.4. Corregir nombres de muestra<a aria-label="Permalink" class="heading-anchor" href="#section-8-4">#</a></h3>
-<p>El botón de corrección limpia caracteres, evita identificadores vacíos y hace únicos los nombres. Revise los cambios, ya que aparecerán en los resultados y en phyloseq.</p>
-<h3 id="section-8-5">8.5. Generar un design desde los FASTQ<a aria-label="Permalink" class="heading-anchor" href="#section-8-5">#</a></h3>
-<p>Esta opción solo está disponible con MiniBar desactivado. La aplicación crea inicialmente <code>SampleID</code> y <code>path</code>.</p>
-<p>Todavía no es un diseño completo. Renombre las columnas a <code>Sample_ID</code> y <code>fastq_path</code>, añada <code>barcodeF</code>, <code>barcodeR</code>, <code>primerF</code>, <code>primerR</code> y complete los valores.</p>
-<h3 id="section-8-6">8.6. Guardar el design<a aria-label="Permalink" class="heading-anchor" href="#section-8-6">#</a></h3>
-<p>El guardado se bloquea mientras el editor detecte un error estructural. La selección se sustituye por un archivo local temporal <code>design_edite.tsv</code>. La validación completa se realiza al lanzar.</p>
-<h2 id="section-9">9. Validar y preparar los archivos<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p>El botón <strong>Validar y transferir</strong> requiere una conexión activa. Esta etapa comprueba selecciones, existencia de archivos, inicio de los FASTQ, algunos problemas del diseño, nombres de muestras y espacio remoto. Transfiere los archivos locales a una zona de preparación y conserva las rutas de los archivos ya remotos.</p>
-<p>La comprobación de espacio es preventiva y puede ser aproximada. Al finalizar, el botón principal muestra <strong>Archivos listos</strong>.</p>
-<h2 id="section-10">10. Configurar la ejecución y el clúster<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<h3 id="section-10-1">10.1. Directorio raíz de ejecuciones<a aria-label="Permalink" class="heading-anchor" href="#section-10-1">#</a></h3>
-<p>Se crea un subdirectorio único para cada ejecución. El usuario necesita permisos para crear, escribir, ejecutar, leer y limpiar archivos. El pipeline incluido se copia al directorio y se elimina posteriormente según la lógica de limpieza.</p>
-<h3 id="section-10-2">10.2. Partición Slurm<a aria-label="Permalink" class="heading-anchor" href="#section-10-2">#</a></h3>
-<p>Cuando <code>sinfo</code> está disponible, se proponen las particiones detectadas. La partición afecta a recursos, duración máxima, prioridad y restricciones de cuenta. Que una partición sea visible no implica que el usuario esté autorizado a usarla.</p>
-<h3 id="section-10-3">10.3. Memoria para LotuS3<a aria-label="Permalink" class="heading-anchor" href="#section-10-3">#</a></h3>
-<p>La memoria debe incluir una unidad, por ejemplo <code>16G</code>, <code>70G</code> o <code>120G</code>. No introduzca solo <code>70</code>, que Slurm puede interpretar como unos 70 MB.</p>
-<p>Una solicitud insuficiente puede producir <code>OUT_OF_MEMORY</code>; una solicitud excesiva puede aumentar la espera.</p>
-<h3 id="section-10-4">10.4. Núcleos para LotuS3<a aria-label="Permalink" class="heading-anchor" href="#section-10-4">#</a></h3>
-<p>El número de núcleos define CPUs Slurm, threads LotuS3 y algunos recursos de procesos hijos. Pedir más no garantiza una aceleración proporcional y puede dificultar la planificación.</p>
-<h3 id="section-10-5">10.5. Módulo de contenedores<a aria-label="Permalink" class="heading-anchor" href="#section-10-5">#</a></h3>
-<p>Debe coincidir exactamente con el módulo que proporciona Singularity o Singularity-CE, por ejemplo <code>singularity-ce/4.1.0</code>.</p>
-<h3 id="section-10-6">10.6. Módulo Nextflow<a aria-label="Permalink" class="heading-anchor" href="#section-10-6">#</a></h3>
-<p>Indica la versión de Nextflow, por ejemplo <code>nextflow/25.10.4</code>. Un módulo inexistente o incompatible impide el lanzamiento.</p>
-<h3 id="section-10-7">10.7. Nombre de la ejecución<a aria-label="Permalink" class="heading-anchor" href="#section-10-7">#</a></h3>
-<p>Facilita identificar el directorio, el trabajo Slurm y la entrada del historial. La aplicación añade fecha, identificador de sesión y sufijo aleatorio. Evite nombres muy largos, caracteres especiales e información sensible.</p>
-<h3 id="section-10-8">10.8. Conservar archivos intermedios<a aria-label="Permalink" class="heading-anchor" href="#section-10-8">#</a></h3>
-<p>La opción de depuración conserva <code>work/</code> después de un éxito. Este directorio facilita el diagnóstico, pero puede ser muy grande. Tras un fallo, los intermedios ya se conservan. <code>work/</code> puede eliminarse desde el historial.</p>
-<h2 id="section-11">11. Comprender los valores iniciales<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>La aplicación se abre con valores inicialmente adaptados a <strong>ONT + COI</strong>: orientación activada, filtro de longitud activado, longitud 658, calidad mínima 20, filtro codificante activado y tabla genética 5.</p>
-<p>Estos valores no son automáticamente adecuados para 16S, 18S, ITS o LSU. Para esos marcadores, revise al menos el filtro codificante, la longitud, el código genético, el tipo de amplicón y el grupo taxonómico.</p>
-<p>La primera modificación de algunos parámetros muestra una advertencia de valor optimizado. Solo significa que existe un valor inicial controlado, no que sea óptimo para todos los protocolos.</p>
-<h2 id="section-12">12. Demultiplexado MiniBar — rutas ONT<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<h3 id="section-12-1">12.1. Activar o desactivar MiniBar<a aria-label="Permalink" class="heading-anchor" href="#section-12-1">#</a></h3>
-<p>Active MiniBar cuando un FASTQ contiene varias muestras con barcodes y el design dispone de la información necesaria. MiniBar produce FASTQ por muestra y métricas de reads demultiplexados y conservados. Los reads desconocidos o ambiguos no se publican como muestras asignadas.</p>
-<p>Desactive MiniBar cuando los FASTQ ya estén separados por muestra o el demultiplexado se haya realizado antes.</p>
-<h3 id="section-12-2">12.2. Método de identificación — <code>M</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-2">#</a></h3>
-<p>Los métodos 1, 2 y 3 se transmiten directamente a MiniBar con <code>-M</code>. Modifican la estrategia interna de asignación a partir de barcodes y cebadores.</p>
-<p>La aplicación no explica las diferencias algorítmicas. Mantenga el método validado, no lo cambie entre lotes comparables sin justificación y revise las métricas tras cualquier cambio.</p>
-<h3 id="section-12-3">12.3. Errores máximos del barcode — <code>e</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-3">#</a></h3>
-<p>Un valor bajo aumenta la especificidad pero puede perder reads ruidosos. Un valor alto recupera más barcodes alterados pero aumenta el riesgo de confundir barcodes próximos. <code>0</code> exige coincidencia exacta.</p>
-<h3 id="section-12-4">12.4. Errores máximos del cebador — <code>E</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-4">#</a></h3>
-<p>Una tolerancia mayor recupera más reads ruidosos, pero puede aumentar coincidencias no específicas. Una tolerancia menor refuerza la especificidad, pero puede eliminar reads válidos.</p>
-<h3 id="section-12-5">12.5. Parámetro MiniBar — <code>l</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-5">#</a></h3>
-<p>La interfaz lo describe como <strong>ventana de búsqueda</strong>, mientras que el esquema del pipeline lo describe como <strong>longitud mínima de reads</strong>. El valor se transmite directamente a <code>-l</code>.</p>
-<p>Debido a esta incoherencia, deje el campo vacío si no se ha validado una valor, no le asigne una interpretación arbitraria y compare métricas antes/después de modificarlo.</p>
-<h2 id="section-13">13. Orientación de amplicones<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<h3 id="section-13-1">13.1. Lecturas single-end<a aria-label="Permalink" class="heading-anchor" href="#section-13-1">#</a></h3>
-<p>Para un FASTQ simple, el pipeline encuentra los cebadores, detecta ambas orientaciones, coloca las secuencias en el sentido <code>primerF → primerR</code>, elimina los cebadores y conserva la región interna. Se descartan los reads sin pareja completa.</p>
-<h3 id="section-13-2">13.2. Cebadores no degenerados y degenerados<a aria-label="Permalink" class="heading-anchor" href="#section-13-2">#</a></h3>
-<p>Con cebadores que contienen solo A/C/G/T, la etapa admite actualmente hasta una diferencia. Con códigos IUPAC degenerados, se utiliza la búsqueda de patrones degenerados sin activar esa diferencia adicional.</p>
-<h3 id="section-13-3">13.3. Lecturas paired-end<a aria-label="Permalink" class="heading-anchor" href="#section-13-3">#</a></h3>
-<p>Para una pareja FASTQ, la orientación se omite y se informa <code>SKIPPED_PAIRED_END</code>. Por tanto, este proceso no reorienta ni elimina los cebadores.</p>
-<h3 id="section-13-4">13.4. Ruta NextITS<a aria-label="Permalink" class="heading-anchor" href="#section-13-4">#</a></h3>
-<p>NextITS dispone de sus propios tratamientos para regiones ITS y cebadores; esta etapa general no se aplica del mismo modo.</p>
-<h3 id="section-13-5">13.5. Cuándo desactivar la orientación<a aria-label="Permalink" class="heading-anchor" href="#section-13-5">#</a></h3>
-<p>Desactívela si los cebadores ya se han eliminado, todas las secuencias están orientadas de forma homogénea o el preprocesamiento lo garantiza.</p>
-<h2 id="section-14">14. Orden de los filtros<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
-<p>Los filtros son acumulativos y se aplican en este orden: calidad, longitud, codificante. Cada uno recibe solo los reads conservados por el anterior. Varios ajustes moderadamente estrictos pueden resultar muy restrictivos. El pipeline se detiene si no queda ningún read.</p>
-<h2 id="section-15">15. Filtro de longitud<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<h3 id="section-15-1">15.1. Activación y entrada<a aria-label="Permalink" class="heading-anchor" href="#section-15-1">#</a></h3>
-<p>Si está desactivado, la longitud introducida se ignora. Si está activado, indique uno o varios enteros separados por comas, por ejemplo <code>480</code> o <code>450,550</code>.</p>
-<h3 id="section-15-2">15.2. Intervalo realmente utilizado<a aria-label="Permalink" class="heading-anchor" href="#section-15-2">#</a></h3>
-<p>El pipeline aplica un margen de <strong>±100 nucleótidos</strong> alrededor de cada longitud.</p>
-<p>Para <code>658</code>, el intervalo es <code>558–758</code>. Para <code>500,800</code>, los intervalos son <code>400–600</code> y <code>700–900</code>.</p>
-<h3 id="section-15-3">15.3. Elegir la longitud<a aria-label="Permalink" class="heading-anchor" href="#section-15-3">#</a></h3>
-<p>Depende de la región entre cebadores, de si los cebadores siguen presentes, de la variabilidad biológica, de la tecnología y de los grupos objetivo. <code>658</code> pertenece al contexto inicial COI y no debe conservarse automáticamente.</p>
-<h3 id="section-15-4">15.4. Campo vacío o inválido<a aria-label="Permalink" class="heading-anchor" href="#section-15-4">#</a></h3>
-<p>En la implementación actual, un valor vacío o no interpretable puede sustituirse silenciosamente por <code>658</code>. Si el filtro está activo, no deje el campo vacío salvo que esa longitud sea realmente deseada.</p>
-<h3 id="section-15-5">15.5. Lecturas paired-end<a aria-label="Permalink" class="heading-anchor" href="#section-15-5">#</a></h3>
-<p>El filtro se aplica por separado a R1 y R2 antes de resincronizar. Evalúa cada read, no el amplicón fusionado. Para reads de 250 nt, una longitud de 658 eliminaría ambos miembros.</p>
-<h3 id="section-15-6">15.6. Resincronización<a aria-label="Permalink" class="heading-anchor" href="#section-15-6">#</a></h3>
-<p>Tras el filtrado, las parejas se vuelven a asociar por identificador. Los reads sin compañero conservado se convierten en huérfanos. Solo continúan las parejas completas.</p>
-<h2 id="section-16">16. Filtro de calidad<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
-<p>El umbral mínimo se transmite a SeqKit. Un valor alto aumenta la exigencia y reduce el número de reads; un valor bajo conserva más profundidad, pero también más ruido. Depende de la tecnología, la generación de secuenciación y el preprocesamiento.</p>
-<p>En paired-end, el filtro se aplica por separado a R1 y R2 y después se resincronizan. Si se elimina un solo miembro, el otro queda huérfano.</p>
-<h2 id="section-17">17. Filtro codificante<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
-<p>Conserva reads con al menos un marco de lectura traducible sin stop interno según el código seleccionado. Prueba los tres marcos en la orientación recibida.</p>
-<p>Es pertinente principalmente para una región codificante como COI y suele ser inadecuado para 16S, 18S, ITS y LSU. Si se desactiva la orientación, pueden rechazarse secuencias codificantes en sentido inverso.</p>
+<p>Para lecturas pareadas, escribir R1 y luego R2 en la misma celda, separados por una coma: <code>S1_R1.fastq.gz,S1_R2.fastq.gz</code>. Todas las filas son pares, o todas tienen un solo archivo. No se admiten muestras repartidas en varias líneas de secuenciación. Las demás columnas se conservan como metadatos.</p>
+<p>Formatos aceptados: <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, <code>.et</code>, <code>.ods</code>, <code>.tsv</code>, <code>.csv</code> y <code>.txt</code>. El contenido del archivo cuenta más que su extensión. En un libro, la aplicación lee la primera hoja utilizable, con prioridad para aquella cuyo nombre contiene <code>design</code>. Los antiguos archivos <code>.et</code> de WPS se rechazan: volver a guardarlos como <code>.xlsx</code>.</p>
+<p>Un identificador contiene letras, cifras, puntos, guiones y guiones bajos. Si no es así, la aplicación propone una corrección y muestra cada cambio antes de aplicarlo. El lanzamiento sigue bloqueado mientras un nombre no sea conforme.</p>
+<h3 id="crear-o-corregir-el-dise-o">Crear o corregir el diseño<a aria-label="Permalink" class="heading-anchor" href="#crear-o-corregir-el-dise-o">#</a></h3>
+<p><strong>Editar / crear el diseño</strong> abre una hoja de cálculo en la aplicación. Las celdas se modifican directamente, y unos botones añaden, renombran o eliminan filas y columnas. Los errores aparecen debajo de la tabla e impiden guardar.</p>
+<ul>
+<li><strong>Generar a partir de los FASTQ</strong> crea una fila por archivo seleccionado, con las seis columnas. Quedan por rellenar los cebadores. El botón desaparece con MiniBar.</li>
+<li><strong>Corregir los nombres de muestra</strong> sustituye por un guion bajo todo carácter que no sea una letra o una cifra, incluidos puntos y guiones, y hace que los nombres sean únicos.</li>
+</ul>
+<p>El diseño corregido es una copia. El archivo original no cambia.</p>
+<h3 id="base-de-referencia">Base de referencia<a aria-label="Permalink" class="heading-anchor" href="#base-de-referencia">#</a></h3>
+<p>Elegir un FASTA (<code>.fa</code>, <code>.fna</code>, <code>.fasta</code> o <code>.fas</code>, comprimido o no en <code>.gz</code>) cuya ruta no contenga ningún espacio. Debe convenir al marcador y al tipo declarado en el paso 2.</p>
+<h3 id="validar-y-transferir">Validar y transferir<a aria-label="Permalink" class="heading-anchor" href="#validar-y-transferir">#</a></h3>
+<p><strong>Validar y transferir</strong> comprueba las tres selecciones, comprueba el espacio libre y copia los archivos locales en el clúster. Los archivos que ya están en el clúster no se vuelven a enviar. Este paso instala también las imágenes de los programas, comunes después a todas las ejecuciones de la misma carpeta raíz.</p>
+<p>Un panel en la parte inferior derecha muestra el avance, la velocidad y el tiempo restante cuando se pueden medir. <strong>Interrumpir</strong> detiene la transferencia. Una nueva validación la retoma donde se quedó.</p>
+<p>Cuando el botón indica <strong>Archivos listos</strong>, hacer clic en <strong>Validar los archivos de la ejecución</strong>.</p>
+<h2 id="section-7">7. Paso 4: lo que tienen en común los ajustes<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>Solo aparecen los ajustes útiles para la ruta elegida. <strong>Vista estándar</strong> muestra los principales y <strong>Vista avanzada</strong> añade los demás. Cambiar de vista no cambia ningún valor.</p>
+<h3 id="campos-vac-os-y-valores-propuestos">Campos vacíos y valores propuestos<a aria-label="Permalink" class="heading-anchor" href="#campos-vac-os-y-valores-propuestos">#</a></h3>
+<p>Un campo vacío muestra en gris el valor que se aplicará. Procede del archivo de ajustes suministrado con el pipeline para la tecnología, o del propio motor. Debajo del campo, <strong>Restablecer el valor por defecto</strong> devuelve el valor propuesto.</p>
+<p><strong>Tipo de amplicón (obligatorio)</strong> no tiene ningún valor propuesto: el lanzamiento se rechaza mientras esté vacío, salvo con NextITS, que no lo utiliza. La longitud esperada de 658 y el código genético 5 corresponden al COI de los invertebrados. Cambiarlos para cualquier otro marcador.</p>
+<h3 id="releer-los-ajustes-previstos">Releer los ajustes previstos<a aria-label="Permalink" class="heading-anchor" href="#releer-los-ajustes-previstos">#</a></h3>
+<p><strong>Resumen de ajustes previstos</strong> da el valor y el origen de cada ajuste. Un ajuste guardado en el proyecto pero inútil en la ruta elegida lleva la mención <strong>No tiene efecto en este contexto.</strong> El bloque <strong>Umbrales y opciones del plan del motor</strong> enumera los umbrales que recibirán LotuS3 o NextITS.</p>
+<p><strong>Validar este ajuste</strong> marca un bloque como releído. Es una ayuda para orientarse, sin efecto en el lanzamiento.</p>
+<h3 id="demultiplexado">Demultiplexado<a aria-label="Permalink" class="heading-anchor" href="#demultiplexado">#</a></h3>
+<p>Los FASTQ ya deben estar separados por muestra. Solo una ruta interna de la plataforma acepta un archivo común a varias muestras, que MiniBar separa según los códigos de barras y los cebadores cuando está marcado <strong>Activar el desmultiplexado MiniBar</strong>.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Valor</th>
-<th>Código genético</th>
+<th>Ajuste</th>
+<th>Función</th>
+<th>Al inicio</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><strong>Método de identificación MiniBar (M)</strong></td>
+<td>Opción <code>-M</code> de MiniBar, de 1 a 3.</td>
 <td>1</td>
-<td>Código estándar</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Mitocondrial de vertebrados</td>
+<td><strong>Errores máx. barcode (e)</strong></td>
+<td>0 exige dos códigos de barras exactos. 1 acepta un error en cada uno: más lecturas conservadas, algunas lecturas más en la muestra equivocada.</td>
+<td>0</td>
 </tr>
 <tr>
-<td>5</td>
-<td>Mitocondrial de invertebrados</td>
+<td><strong>Errores máx. cebador (E)</strong></td>
+<td>Errores aceptados en un cebador.</td>
+<td>4</td>
 </tr>
 <tr>
-<td>11</td>
-<td>Bacteriano, arqueano y plastidial</td>
+<td><strong>Ventana de búsqueda (l)</strong></td>
+<td>Opción <code>-l</code> de MiniBar. Dejar vacío: la pantalla la describe como una ventana de búsqueda, el pipeline como una longitud mínima.</td>
+<td>Vacío</td>
 </tr>
 </tbody>
 </table></div>
-<p>La tabla 5 se propone para COI mitocondrial de invertebrados, pero no es adecuada para todas las secuencias COI ni para otros marcadores.</p>
-<p>En paired-end, se aplica por separado a ambos reads antes de resincronizar. Interprételo con precaución si cada read cubre solo parte de la región codificante.</p>
-<h2 id="section-18">18. LotuS3 — agrupamiento y asignación<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>Los parámetros LotuS3 se muestran en todas las rutas salvo PacBio ITS/LSU con NextITS como motor principal.</p>
-<h3 id="section-18-1">18.1. Plataforma<a aria-label="Permalink" class="heading-anchor" href="#section-18-1">#</a></h3>
-<p>Opciones: auto, PacBio, 454, miSeq, hiSeq. En automático, BarCodeR no fuerza un valor. Un valor explícito modifica estrategias internas y debe ser coherente con la tecnología y el preprocesamiento.</p>
-<h3 id="section-18-2">18.2. Tipo de amplicón<a aria-label="Permalink" class="heading-anchor" href="#section-18-2">#</a></h3>
-<p>Opciones: SSU, LSU, ITS, ITS1, ITS2, custom. Debe corresponder a la región realmente amplificada, no solo al nombre general del proyecto.</p>
-<h3 id="section-18-3">18.3. Grupo taxonómico<a aria-label="Permalink" class="heading-anchor" href="#section-18-3">#</a></h3>
-<p>Opciones: auto, bacteria, fungi, eukarya. Un valor explícito orienta ciertas decisiones taxonómicas. Automático es preferible en contextos heterogéneos o no validados.</p>
-<h3 id="section-18-4">18.4. Agrupamiento o denoising<a aria-label="Permalink" class="heading-anchor" href="#section-18-4">#</a></h3>
-<p>Opciones: UPARSE, Swarm, CD-HIT, UNOISE, DADA2, VSEARCH. No producen necesariamente las mismas unidades biológicas. Pueden cambiar el número de unidades, abundancias, sensibilidad a secuencias raras y tratamiento del error. Los resultados de métodos diferentes no son directamente equivalentes.</p>
-<h3 id="section-18-5">18.5. Herramienta de asignación taxonómica<a aria-label="Permalink" class="heading-anchor" href="#section-18-5">#</a></h3>
-<p>Opciones: RDP classifier, BLAST, Lambda, UTAX, SINTAX, VSEARCH, USEARCH. La elección afecta al algoritmo, velocidad, sensibilidad, secuencias distantes y scores disponibles.</p>
-<h3 id="section-18-6">18.6. Umbral de confianza RDP<a aria-label="Permalink" class="heading-anchor" href="#section-18-6">#</a></h3>
-<p>Visible solo con <code>RDP_classifier</code>. Un valor alto es más exigente y produce más no asignados; uno bajo aumenta las asignaciones, pero puede reducir la robustez.</p>
-<h3 id="section-18-7">18.7. Conservar no clasificados<a aria-label="Permalink" class="heading-anchor" href="#section-18-7">#</a></h3>
-<p><code>0</code> elimina unidades no clasificadas; <code>1</code> las conserva. Conservarlas permite estudiar diversidad desconocida y reasignar después, pero exige tratarlas explícitamente.</p>
-<h3 id="section-18-8">18.8. Exclusión taxonómica<a aria-label="Permalink" class="heading-anchor" href="#section-18-8">#</a></h3>
-<p>El patrón introducido excluye taxones. Una expresión amplia puede eliminar muchas asignaciones. Compruebe el vocabulario de la base, pruebe el patrón y documente la exclusión.</p>
-<h2 id="section-19">19. Guardar reads demultiplexados<a aria-label="Permalink" class="heading-anchor" href="#section-19">#</a></h2>
+<p>Con un error aceptado, dos códigos de barras del diseño deben diferir en al menos tres bases; de lo contrario, el lanzamiento se rechaza. En una prueba con datos simulados, este ajuste conservó un 18 % más de lecturas, con un 0,3 % de lecturas en la muestra equivocada en lugar de un 0,1 %.</p>
+<h2 id="section-8">8. Cebadores y sentido de las lecturas<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>LotuS3 compara las lecturas en un solo sentido. Si un organismo se lee en los dos sentidos, da dos unidades y sus recuentos se dividen. Por eso, las lecturas deben llegar en el mismo sentido y sin sus cebadores.</p>
+<h3 id="responder-a-la-pregunta-sobre-los-cebadores">Responder a la pregunta sobre los cebadores<a aria-label="Permalink" class="heading-anchor" href="#responder-a-la-pregunta-sobre-los-cebadores">#</a></h3>
+<p>Con LotuS3, el lanzamiento espera una respuesta a <strong>¿Siguen presentes los cebadores PCR en los FASTQ?</strong></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Modo</th>
+<th>Respuesta</th>
+<th>Qué hace la ejecución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sí</strong></td>
+<td>Cutadapt retira los cebadores y pone las lecturas en el mismo sentido, antes de los filtros.</td>
+</tr>
+<tr>
+<td><strong>No, ya se han retirado</strong></td>
+<td>No se corta ni se gira nada. La ejecución comprueba el sentido de las lecturas.</td>
+</tr>
+<tr>
+<td><strong>No lo sé</strong></td>
+<td>El lanzamiento queda bloqueado. Hacer antes el diagnóstico.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Diagnóstico de cebadores antes y durante el run (Cutadapt, solo lectura)</strong> busca los cebadores del diseño en los FASTQ e indica su sentido, sin modificar nada. Está desmarcado al inicio. Al validar los parámetros, un pequeño trabajo lee las primeras 1 000 lecturas de cada archivo, en diez minutos como máximo. El principio de un archivo puede ser distinto del resto. Durante la ejecución, el diagnóstico lee todas las lecturas. <strong>Volver a ejecutar</strong> lo repite después de una corrección.</p>
+<h3 id="cuando-los-cebadores-est-n-presentes">Cuando los cebadores están presentes<a aria-label="Permalink" class="heading-anchor" href="#cuando-los-cebadores-est-n-presentes">#</a></h3>
+<p><strong>Exigir el cebador F (primerF)</strong> y <strong>Exigir el cebador R (primerR)</strong> descartan las lecturas, o los pares, en los que falta el cebador. <strong>Según los archivos</strong> exige los dos, salvo para Illumina en archivo único, donde la lectura se detiene a menudo antes del cebador R.</p>
+<p><strong>Errores tolerados en el cebador</strong> va de 0 a 2, con 2 al inicio. Las inserciones y deleciones solo se aceptan con Nanopore.</p>
+<p>La ejecución se detiene antes de LotuS3 si menos del 10 % de las lecturas llevan los cebadores, si una muestra queda vacía después del corte o si la longitud mínima supera la lectura cortada más larga. Se señala toda muestra en la que menos de la mitad de las lecturas llevan los cebadores. El balance está en <code>results/Steps/primer_cut/</code>.</p>
+<p>Hay dos límites. Cuando una lectura se detiene en medio del segundo cebador, pueden cortarse unas pocas bases verdaderas al final. Cuando no se exige ningún cebador, no se comprueba el sentido de las lecturas sin cebador.</p>
+<h3 id="cuando-los-cebadores-ya-se-han-retirado">Cuando los cebadores ya se han retirado<a aria-label="Permalink" class="heading-anchor" href="#cuando-los-cebadores-ya-se-han-retirado">#</a></h3>
+<p><code>primerF</code> y <code>primerR</code> pasan a ser opcionales en el diseño. Si están rellenos, sirven para buscar restos de cebadores. En una misma fila, rellenar los dos o ninguno.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>La ejecución se detiene si</th>
+<th>Avisa si</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sentido de las lecturas, en 1 000 lecturas por archivo comparadas con la base taxonómica</td>
+<td>Al menos el 1 % de las lecturas reconocidas, y al menos 10, están en el sentido contrario</td>
+<td>Todas las lecturas están en el sentido inverso al de la base</td>
+</tr>
+<tr>
+<td>Sentido imposible de comprobar: menos de 300 lecturas reconocidas, o base escrita en los dos sentidos</td>
+<td>El sentido no se ha confirmado</td>
+<td>El sentido se ha confirmado</td>
+</tr>
+<tr>
+<td>Correspondencia de los pares R1 y R2</td>
+<td>Menos de la mitad de las lecturas tienen su pareja</td>
+<td>Menos del 90 % tienen su pareja</td>
+</tr>
+<tr>
+<td>Restos de cebadores</td>
+<td>Al menos el 1 % de las lecturas de un archivo, y al menos 10, los llevan</td>
+<td>Quedan menos</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Si el sentido no se puede controlar, continuar de todos modos: todas mis lecturas están en el mismo sentido</strong> conviene a los organismos ausentes de la base y a los conjuntos muy pequeños. Esta casilla no levanta la parada cuando los dos sentidos están mezclados. En ese caso, poner las lecturas en el mismo sentido, o partir de los FASTQ con cebadores y responder <strong>Sí</strong>.</p>
+<p>Una mezcla inferior al 1 % no se señala. El detalle por archivo está en <code>Steps/primer_free_check/</code>, incluso si la ejecución se ha detenido.</p>
+<h3 id="con-nextits-y-en-la-ruta-interna">Con NextITS y en la ruta interna<a aria-label="Permalink" class="heading-anchor" href="#con-nextits-y-en-la-ruta-interna">#</a></h3>
+<p>NextITS busca él mismo los cebadores y pone las lecturas en el mismo sentido. Descarta toda lectura en la que no los encuentra. La pregunta sobre los cebadores también se plantea, y solo la respuesta <strong>Sí</strong> permite el lanzamiento. Si los cebadores se han retirado, elegir LotuS3. Toda la ejecución debe usar un solo par de cebadores. Cuando el diagnóstico está marcado y encuentra muy pocos cebadores, hay que confirmar la respuesta después de leerlo; de lo contrario, la ejecución se detiene antes del primer paso de NextITS.</p>
+<p>En la ruta interna de la plataforma, esta pregunta no se plantea. <strong>Reorientar las lecturas y retirar los cebadores</strong> pide a Cutadapt que conserve la región situada entre los dos cebadores, en el mismo sentido. Una lectura sin los dos cebadores se descarta. La casilla está desmarcada al inicio. El balance está en <code>Steps/filters/orient/</code>: una lectura puede dar varias secuencias, contadas aparte.</p>
+<h2 id="section-9">9. Filtrar las lecturas<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<p>Los filtros se aplican en este orden: calidad, longitud y región codificante. Cada uno recibe solo las lecturas conservadas por el anterior. Si no queda ninguna lectura, la ejecución se detiene. Los tres filtros están desmarcados al inicio.</p>
+<p>LotuS3 y NextITS filtran después una segunda vez, con sus propios umbrales. La aplicación ajusta estos umbrales a los filtros elegidos. Desmarcar un filtro no suprime el umbral del motor.</p>
+<p>Con lecturas pareadas, R1 y R2 se filtran por separado. Si una se descarta, la otra también.</p>
+<h3 id="calidad">Calidad<a aria-label="Permalink" class="heading-anchor" href="#calidad">#</a></h3>
+<p><strong>Filtrar por calidad media</strong> descarta las lecturas cuya calidad media es inferior a <strong>Calidad media mínima (Phred)</strong>, 20 al inicio. Esta media se calcula con las probabilidades de error, no con las puntuaciones Phred: un tramo de mala calidad pesa más.</p>
+<p>Los demás controles de calidad los hace el motor:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
 <th>Efecto</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0</td>
-<td>No publicar FASTQ demultiplexados específicos</td>
+<td><strong>Anchura de la ventana de calidad (nt)</strong> y <strong>Calidad mínima en la ventana</strong></td>
+<td>Descarta la lectura si un tramo de esta anchura está por debajo del umbral.</td>
 </tr>
 <tr>
-<td>1</td>
-<td>Conservar todos los reads demultiplexados sin filtrar</td>
+<td><strong>Anchura de la ventana de recorte (nt)</strong> y <strong>Calidad mínima antes del recorte</strong></td>
+<td>Recorta el final de la lectura en lugar de descartarla.</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Conservarlos y detener el pipeline</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Conservar los reads demultiplexados filtrados por calidad</td>
+<td><strong>Errores esperados máximos</strong></td>
+<td>Limita el número de errores previstos por las puntuaciones de calidad. Con LotuS3, la lectura se acorta para respetar este número.</td>
 </tr>
 </tbody>
 </table></div>
-<p>No utilice el modo 2 si espera un phyloseq o un análisis completo. Los modos 1 y 3 aumentan el uso de disco, pero facilitan la comprobación y reutilización.</p>
-<h2 id="section-20">20. LCA y asignación avanzada<a aria-label="Permalink" class="heading-anchor" href="#section-20">#</a></h2>
-<h3 id="section-20-1">20.1. Modo de asignación<a aria-label="Permalink" class="heading-anchor" href="#section-20-1">#</a></h3>
-<p>Convención contraintuitiva: <code>0</code> activa LCA; <code>1</code> utiliza el mejor hit BLAST.</p>
-<p>LCA busca un ancestro común compartido por hits compatibles y suele ser más conservador. El mejor hit puede parecer más preciso, pero es más sensible a referencias erróneas, bases desequilibradas o hits equivalentes.</p>
-<h3 id="section-20-2">20.2. Cobertura mínima<a aria-label="Permalink" class="heading-anchor" href="#section-20-2">#</a></h3>
-<p>Valor entre 0 y 1. Una cobertura alta exige alinear gran parte de la secuencia; una baja acepta coincidencias parciales. Una identidad alta sobre un fragmento corto no equivale a una identidad alta sobre todo el amplicón.</p>
-<h3 id="section-20-3">20.3. Umbrales de identidad por rango<a aria-label="Permalink" class="heading-anchor" href="#section-20-3">#</a></h3>
-<p>Ejemplo inicial: <code>97,95,93,91,88,78</code>. No son correspondencias universales entre identidad y rango. La divergencia depende del marcador, grupo, base y longitud. Modificarlos cambia directamente la profundidad taxonómica aceptada.</p>
-<h3 id="section-20-4">20.4. Fracción de acuerdo<a aria-label="Permalink" class="heading-anchor" href="#section-20-4">#</a></h3>
-<p>Un valor alto exige mayor consenso y puede devolver un rango superior. Un valor bajo acepta decisiones con menos acuerdo y puede aumentar conflictos.</p>
-<h3 id="section-20-5">20.5. Árbol filogenético<a aria-label="Permalink" class="heading-anchor" href="#section-20-5">#</a></h3>
-<p><code>0</code>: sin árbol; <code>1</code>: FastTree; <code>2</code>: IQ-TREE 2. Construirlo añade cálculo y exige un alineamiento utilizable. IQ-TREE 2 suele ser más costoso.</p>
-<h3 id="section-20-6">20.6. Solapamiento máximo de reads<a aria-label="Permalink" class="heading-anchor" href="#section-20-6">#</a></h3>
-<p>Afecta principalmente a reads cortos paired-end. Debe ser coherente con las longitudes de reads, amplicón y el solapamiento teórico R1/R2.</p>
-<h2 id="section-21">21. Ruta ONT estándar<a aria-label="Permalink" class="heading-anchor" href="#section-21">#</a></h2>
-<p>Contextos: ONT + COI, 16S o 18S.</p>
-<p>Según los parámetros, realiza validación del design, MiniBar opcional, recuperación por muestra, orientación, filtros, preparación de correspondencia, LotuS3, asignación e informes.</p>
-<p>Para COI, compruebe longitud, cebadores, organismo objetivo, código genético, filtro codificante y base. Para 16S/18S, normalmente desactive el filtro codificante, sustituya o desactive 658, elija tipo de amplicón, grupo y base compatible.</p>
-<h2 id="section-22">22. Ruta ONT IDMABIO<a aria-label="Permalink" class="heading-anchor" href="#section-22">#</a></h2>
-<p>Contextos: <code>COI-idmabio</code>, <code>16S-idmabio</code>, <code>18S-idmabio</code>. Solo aparecen en un clúster compatible reconocido. La ruta se activa por el sufijo del marcador, no por el selector de motor.</p>
-<p>Repite las etapas ONT y añade validación de hits ZOTU, salidas IDMABIO, alineamientos MAFFT e informe Word.</p>
-<h3 id="section-22-1">22.1. Tipo de gen<a aria-label="Permalink" class="heading-anchor" href="#section-22-1">#</a></h3>
-<p>Opciones: auto, codificante, no codificante. En automático, COI se considera codificante y los demás no codificantes. Una selección explícita sustituye esta inferencia.</p>
-<h3 id="section-22-2">22.2. Hits BLAST conservados<a aria-label="Permalink" class="heading-anchor" href="#section-22-2">#</a></h3>
-<p>Define el máximo de hits conservados. Un valor alto aumenta información, tamaño y posiblemente tiempo; uno bajo puede ocultar hits secundarios útiles.</p>
-<h3 id="section-22-3">22.3. Alineamientos por muestra<a aria-label="Permalink" class="heading-anchor" href="#section-22-3">#</a></h3>
-<p>Controla cuántos alineamientos se muestran. No equivale al total de hits conservados.</p>
-<h3 id="section-22-4">22.4. Idioma del informe<a aria-label="Permalink" class="heading-anchor" href="#section-22-4">#</a></h3>
-<p>Opciones: francés o inglés. Controla el informe Word generado.</p>
-<h2 id="section-23">23. Ruta PacBio con LotuS3<a aria-label="Permalink" class="heading-anchor" href="#section-23">#</a></h2>
-<p>Contextos: PacBio + 16S o PacBio + ITS/LSU con LotuS3. No utiliza MiniBar.</p>
-<p>Compruebe que los reads aún contienen cebadores si activa orientación, que la longitud corresponde a los reads, que el filtro codificante está desactivado para 16S/ITS/LSU y que el umbral de calidad es adecuado para PacBio corregido.</p>
-<p>Después configure plataforma, tipo de amplicón, grupo, método de agrupamiento, herramienta taxonómica y opciones LCA.</p>
-<h2 id="section-24">24. Ruta PacBio con NextITS<a aria-label="Permalink" class="heading-anchor" href="#section-24">#</a></h2>
-<p>Disponible solo para PacBio + ITS o LSU con motor NextITS.</p>
-<p>Realiza validación, prefiltros activados, NextITS, ITSx, corrección y agrupamiento, detección de quimeras, asignación LotuS3 dedicada, generación de phyloseq y resúmenes.</p>
-<h3 id="section-24-1">24.1. Región ITS<a aria-label="Permalink" class="heading-anchor" href="#section-24-1">#</a></h3>
-<p>Opciones: ITS1, ITS2, LSU, SSU, ALL. LSU propone LSU e ITS propone inicialmente ITS1, pero esto no valida la región realmente amplificada.</p>
-<h3 id="section-24-2">24.2. Grupo ITSx<a aria-label="Permalink" class="heading-anchor" href="#section-24-2">#</a></h3>
-<p>Opciones: all, fungi, tracheophyta, metazoa. Un grupo demasiado restrictivo puede ser inadecuado para muestras ambientales heterogéneas.</p>
-<h3 id="section-24-3">24.3. Clustering NextITS<a aria-label="Permalink" class="heading-anchor" href="#section-24-3">#</a></h3>
-<p>Opciones: UNOISE, VSEARCH, Swarm. La elección modifica agrupamiento o denoising. Las salidas de métodos diferentes no son directamente idénticas.</p>
-<h3 id="section-24-4">24.4. Opción UNOISE<a aria-label="Permalink" class="heading-anchor" href="#section-24-4">#</a></h3>
-<p>Activa una etapa de denoising UNOISE y es distinta del selector general de método.</p>
-<h3 id="section-24-5">24.5. Corrección de homopolímeros<a aria-label="Permalink" class="heading-anchor" href="#section-24-5">#</a></h3>
-<p>Activa el pulido de homopolímeros. Modifica las secuencias y debe mantenerse homogénea entre ejecuciones comparables.</p>
-<h3 id="section-24-6">24.6. Base de quimeras<a aria-label="Permalink" class="heading-anchor" href="#section-24-6">#</a></h3>
-<p>Puede ser local o remota y debe existir, poder leerse, tener el formato esperado y corresponder al grupo y región. La ruta propuesta inicialmente puede pertenecer al entorno de desarrollo; seleccione la base explícitamente.</p>
-<h3 id="section-24-7">24.7. Coherencia de cebadores<a aria-label="Permalink" class="heading-anchor" href="#section-24-7">#</a></h3>
-<p>La ruta espera una pareja coherente. Varias parejas distintas en la misma ejecución pueden provocar errores o comportamientos no deseados.</p>
-<h2 id="section-25">25. Ruta Illumina con LotuS3<a aria-label="Permalink" class="heading-anchor" href="#section-25">#</a></h2>
-<p>Contextos: Illumina + 16S, ITS o LSU.</p>
-<p>El design indica un archivo para single-end o dos separados por coma para una pareja. La orientación se omite en paired-end, por lo que esa etapa no elimina cebadores.</p>
-<p>Calidad, longitud y codificante se aplican por separado a R1 y R2 y después se resincronizan. El filtro de longitud no trabaja sobre un amplicón fusionado. Un read cuyo compañero se elimina queda huérfano.</p>
-<p>Para 16S/ITS/LSU, normalmente desactive el filtro codificante, sustituya o desactive 658 y compruebe tipo de amplicón, grupo y base.</p>
-<h2 id="section-26">26. Vista previa del design y destino<a aria-label="Permalink" class="heading-anchor" href="#section-26">#</a></h2>
-<p>Las vistas previas son opcionales y están desactivadas inicialmente. La vista design/destino muestra nombre de ejecución, Run ID de ejemplo, design, directorio futuro, destinos FASTQ, ruta del design reescrito, configuración, tecnología, marcador, tipo y ruta de base, partición, recursos y caché Singularity.</p>
-<p>Muestra el contenido inicial; las rutas se reescriben solo al lanzar.</p>
-<h2 id="section-27">27. Vista previa de la configuración generada<a aria-label="Permalink" class="heading-anchor" href="#section-27">#</a></h2>
-<p>Muestra el overlay Nextflow construido a partir del formulario: rutas, parámetros activos, valores numéricos, parámetros LotuS3, IDMABIO, NextITS y directorio Singularity.</p>
-<p>Puede contener parámetros de otras rutas; no significa que todos se utilicen. <code>nf-schema</code> valida los valores emitidos, por lo que un valor inválido puede bloquear antes de ejecutar procesos.</p>
-<h2 id="section-28">28. Comprobaciones antes del lanzamiento<a aria-label="Permalink" class="heading-anchor" href="#section-28">#</a></h2>
-<h3 id="contexto">Contexto<a aria-label="Permalink" class="heading-anchor" href="#contexto">#</a></h3>
-<ul>
-<li>tecnología correcta;</li>
-<li>marcador coherente con cebadores;</li>
-<li>motor correcto;</li>
-<li>tipo de base coherente con FASTA.</li>
-</ul>
-<h3 id="fastq">FASTQ<a aria-label="Permalink" class="heading-anchor" href="#fastq">#</a></h3>
-<ul>
-<li>todos los archivos seleccionados;</li>
-<li>sin nombres base duplicados;</li>
-<li>extensiones correctas;</li>
-<li>orden R1/R2 correcto.</li>
-</ul>
-<h3 id="design">Design<a aria-label="Permalink" class="heading-anchor" href="#design">#</a></h3>
-<ul>
-<li>seis columnas obligatorias;</li>
-<li>identificadores únicos;</li>
-<li>rutas exactas;</li>
-<li>cebadores 5′→3′;</li>
-<li>barcodes presentes si MiniBar;</li>
-<li>parejas de cebadores coherentes.</li>
-</ul>
-<h3 id="filtros">Filtros<a aria-label="Permalink" class="heading-anchor" href="#filtros">#</a></h3>
-<ul>
-<li>longitud adecuada;</li>
-<li>filtro codificante pertinente;</li>
-<li>código genético correcto;</li>
-<li>calidad adecuada;</li>
-<li>orientación compatible.</li>
-</ul>
-<h3 id="cl-ster">Clúster<a aria-label="Permalink" class="heading-anchor" href="#cl-ster">#</a></h3>
-<ul>
-<li>conexión verde;</li>
-<li>directorio accesible;</li>
-<li>partición autorizada;</li>
-<li>memoria con unidad;</li>
-<li>módulos existentes;</li>
-<li>espacio suficiente.</li>
-</ul>
-<h3 id="nextits">NextITS<a aria-label="Permalink" class="heading-anchor" href="#nextits">#</a></h3>
-<ul>
-<li>base de quimeras existente;</li>
-<li>región correcta;</li>
-<li>grupo ITSx adecuado;</li>
-<li>cebadores coherentes.</li>
-</ul>
-<h2 id="section-29">29. Qué ocurre al lanzar<a aria-label="Permalink" class="heading-anchor" href="#section-29">#</a></h2>
-<p>BarCodeR vuelve a leer el contexto, comprueba FASTQ, bloquea nombres duplicados, relee y comprueba el design, valida identificadores y bases, crea un Run ID, crea <code>results/</code>, <code>work/</code> y <code>meta/</code>, reescribe el design, reúne los FASTQ, transfiere archivos, prepara imágenes, extrae el pipeline, genera configuración y script Slurm, escribe metadatos, envía con <code>sbatch</code>, recupera el Job ID e inicia el seguimiento.</p>
-<p>Si ya se supervisa otra ejecución en la sesión, se pide confirmación. El nuevo envío no cancela automáticamente el anterior.</p>
-<h2 id="section-30">30. Imágenes Singularity<a aria-label="Permalink" class="heading-anchor" href="#section-30">#</a></h2>
-<p>Según la ruta, OpenMetaBar utiliza imágenes para SeqKit, LotuS3, informes, MiniBar, MAFFT, phyloseq y NextITS. Se gestionan bajo <code>&lt;remote_root&gt;/_barcoder_singularity</code>.</p>
-<p>La aplicación intenta utilizar o copiar una imagen compartida, preparar o descargar una faltante y comprobar presencia y tamaño. No todas son necesarias para todas las rutas: MiniBar para ONT, MAFFT para IDMABIO, NextITS y el entorno phyloseq para NextITS. La ausencia de una imagen obligatoria bloquea el lanzamiento.</p>
-<h2 id="section-31">31. Leer la cronología de la ejecución<a aria-label="Permalink" class="heading-anchor" href="#section-31">#</a></h2>
-<p>Las etapas mostradas son: FASTQ seleccionados, conexión, design listo, directorio remoto, transferencias, imágenes Singularity, despliegue, envío <code>sbatch</code> y seguimiento Slurm.</p>
-<p>La cronología combina acciones locales, operaciones SSH, estado de envío, estado Slurm y detección de archivos. Los estados pendiente, en curso, éxito, advertencia y error deben interpretarse para cada etapa.</p>
-<h2 id="section-32">32. Comprender los estados Slurm<a aria-label="Permalink" class="heading-anchor" href="#section-32">#</a></h2>
-<h3 id="pending">PENDING<a aria-label="Permalink" class="heading-anchor" href="#pending">#</a></h3>
-<p>El trabajo espera recursos. Posibles causas: recursos no disponibles, prioridad, partición cargada, solicitudes elevadas, límites de cuenta o dependencias. Lea la razón Slurm antes de cambiar la configuración.</p>
-<h3 id="running">RUNNING<a aria-label="Permalink" class="heading-anchor" href="#running">#</a></h3>
-<p>El trabajo está ejecutándose. Una ausencia temporal de archivos nuevos no implica necesariamente bloqueo.</p>
-<h3 id="completed">COMPLETED<a aria-label="Permalink" class="heading-anchor" href="#completed">#</a></h3>
-<p>El script Slurm terminó correctamente. Aun así, compruebe el código de salida Nextflow, resultados, phyloseq e informes.</p>
-<h3 id="failed">FAILED<a aria-label="Permalink" class="heading-anchor" href="#failed">#</a></h3>
-<p>Revise el registro de error, salidas Slurm, <code>.nextflow.log</code>, informe e historial.</p>
-<h3 id="out-of-memory">OUT_OF_MEMORY<a aria-label="Permalink" class="heading-anchor" href="#out-of-memory">#</a></h3>
-<p>Se superó la memoria. Determine si afecta a memoria global, un proceso, LotuS3, informes o NextITS antes de aumentar valores.</p>
-<h3 id="timeout">TIMEOUT<a aria-label="Permalink" class="heading-anchor" href="#timeout">#</a></h3>
-<p>Se alcanzó la duración máxima. Elija una partición adecuada, reduzca la complejidad o solicite un límite superior.</p>
-<h3 id="cancelled">CANCELLED<a aria-label="Permalink" class="heading-anchor" href="#cancelled">#</a></h3>
-<p>El trabajo fue cancelado manualmente, por un administrador, una regla o una dependencia.</p>
-<h3 id="estado-desconocido-o-trabajo-ausente">Estado desconocido o trabajo ausente<a aria-label="Permalink" class="heading-anchor" href="#estado-desconocido-o-trabajo-ausente">#</a></h3>
-<p>Un trabajo que ya no aparece en <code>squeue</code> puede tener un estado final en <code>sacct</code>. BarCodeR consulta ambos cuando es posible.</p>
-<h2 id="section-33">33. Registro de ejecución<a aria-label="Permalink" class="heading-anchor" href="#section-33">#</a></h2>
-<h3 id="section-33-1">33.1. Operaciones locales<a aria-label="Permalink" class="heading-anchor" href="#section-33-1">#</a></h3>
-<p>Incluye acciones de BarCodeR: selección, validación, conexión, creación, transferencia, preparación, lanzamiento y detección de archivos.</p>
-<h3 id="section-33-2">33.2. Monitoring<a aria-label="Permalink" class="heading-anchor" href="#section-33-2">#</a></h3>
-<p>Incluye Job ID, estado Slurm, progreso detectado, nuevas salidas, finalización y presencia de phyloseq.</p>
-<h3 id="section-33-3">33.3. Standard output y standard error<a aria-label="Permalink" class="heading-anchor" href="#section-33-3">#</a></h3>
-<p>No son las dos pestañas principales del registro actual, pero siguen accesibles en detalles históricos, archivos, vistas de error y descargas.</p>
-<h3 id="section-33-4">33.4. <code>.nextflow.log</code><a aria-label="Permalink" class="heading-anchor" href="#section-33-4">#</a></h3>
-<p>Detalla procesos, comandos, errores, reanudaciones, archivos de trabajo y validaciones. Es una fuente principal de diagnóstico.</p>
-<h2 id="section-34">34. Resultados producidos<a aria-label="Permalink" class="heading-anchor" href="#section-34">#</a></h2>
-<p>Según la ruta, pueden organizarse en:</p>
-<ul>
-<li><code>Steps/files</code>: archivos preparatorios y entradas publicadas;</li>
-<li><code>Steps/demultiplexing_files</code>: demultiplexado y métricas;</li>
-<li><code>Steps/filters</code>: orientación, calidad, longitud, codificante y huérfanos;</li>
-<li><code>Steps/lotus3</code>: salidas LotuS3;</li>
-<li><code>Steps/nextITS</code>: salidas NextITS;</li>
-<li><code>Steps/lotus3_taxo</code>: taxonomía asociada a NextITS;</li>
-<li><code>Steps/phyloseq</code>: generación o almacenamiento del phyloseq NextITS;</li>
-<li><code>Steps/tax_db</code>: base limpia y taxonomía extraída;</li>
-<li><code>OMB_logs</code>: resúmenes, informes, timeline, trace, grafo, versiones y parámetros;</li>
-<li><code>final_table/idmabio_outputs</code>: tablas, alineamientos e informe IDMABIO.</li>
-</ul>
-<p>La estructura exacta depende de la ruta y opciones.</p>
-<h2 id="section-35">35. Integrar un objeto phyloseq<a aria-label="Permalink" class="heading-anchor" href="#section-35">#</a></h2>
-<p>BarCodeR busca archivos <code>.rds</code>, <code>.rda</code> o <code>.RData</code> que puedan contener un phyloseq. Un nombre sugerente no garantiza un objeto válido.</p>
-<p>Durante la importación, descarga temporalmente el archivo, lo abre, busca objetos phyloseq, comprueba compatibilidad, ofrece una elección si es necesario y añade el seleccionado.</p>
-<p>Se construye un nombre único a partir de la ejecución, el archivo y, si procede, el objeto. Los parámetros pueden asociarse para conservar la procedencia.</p>
-<p>Puede detectarse un phyloseq tras una ejecución fallida. Puede ser parcial o haberse producido antes del error. Revise logs y contenido antes de usarlo.</p>
-<h2 id="section-36">36. Acciones después del envío<a aria-label="Permalink" class="heading-anchor" href="#section-36">#</a></h2>
-<h3 id="section-36-1">36.1. Relanzar ajustando<a aria-label="Permalink" class="heading-anchor" href="#section-36-1">#</a></h3>
-<p>Conserva archivos y parámetros, permite cambios y prepara un nuevo envío. No cancela la ejecución anterior.</p>
-<h3 id="section-36-2">36.2. Nuevo análisis — empezar de cero<a aria-label="Permalink" class="heading-anchor" href="#section-36-2">#</a></h3>
-<p>Reinicia archivos, contexto, parámetros de análisis y cronología. Conserva la conexión y varios ajustes del clúster. El trabajo enviado continúa y permanece en el historial.</p>
-<h3 id="section-36-3">36.3. No relanzar<a aria-label="Permalink" class="heading-anchor" href="#section-36-3">#</a></h3>
-<p>Cierra el panel sin cancelar ni cambiar el seguimiento. Puede volver a abrirse.</p>
-<h2 id="section-37">37. Historial de análisis<a aria-label="Permalink" class="heading-anchor" href="#section-37">#</a></h2>
-<p>El escaneo busca ejecuciones bajo el directorio raíz configurado. Los resultados dependen de ruta, permisos, metadatos, archivos y disponibilidad de Slurm.</p>
-<p>Puede mostrar Run ID, directorio, Job ID, estado, fechas, duración, números de FASTQ y muestras, tamaño, memoria, CPU, phyloseq y estado de limpieza.</p>
-<h3 id="section-37-1">37.1. Detalles y reanudar seguimiento<a aria-label="Permalink" class="heading-anchor" href="#section-37-1">#</a></h3>
-<p>Los detalles muestran parámetros, rutas, códigos de salida, información Slurm, archivos y errores. Reanudar conecta de nuevo la interfaz sin relanzar el cálculo.</p>
-<h3 id="section-37-2">37.2. Explorar archivos<a aria-label="Permalink" class="heading-anchor" href="#section-37-2">#</a></h3>
-<p>Permite buscar, abrir grupos, previsualizar las últimas 200 líneas, descargar e importar phyloseq.</p>
-<h3 id="section-37-3">37.3. Cancelar un trabajo<a aria-label="Permalink" class="heading-anchor" href="#section-37-3">#</a></h3>
-<p>Utiliza Slurm para cancelar el principal y los hijos identificables. El directorio y los archivos ya producidos permanecen.</p>
-<h3 id="section-37-4">37.4. Limpiar una ejecución<a aria-label="Permalink" class="heading-anchor" href="#section-37-4">#</a></h3>
-<p>Elimina intermedios conservando normalmente <code>results/</code> y <code>meta/</code>. Es irreversible: libera espacio, pero elimina caché de reanudación y material de diagnóstico.</p>
-<h3 id="section-37-5">37.5. Eliminar una ejecución<a aria-label="Permalink" class="heading-anchor" href="#section-37-5">#</a></h3>
-<p>Elimina todo el directorio remoto, incluidos resultados, metadatos, logs, intermedios y phyloseq. Guarde antes los archivos necesarios.</p>
-<h2 id="section-38">38. Resolución de problemas<a aria-label="Permalink" class="heading-anchor" href="#section-38">#</a></h2>
+<p>Escribir <code>-1</code> para apagar la calidad por ventana, el recorte o los errores esperados.</p>
+<h3 id="longitud">Longitud<a aria-label="Permalink" class="heading-anchor" href="#longitud">#</a></h3>
+<p><strong>Filtrar por longitud</strong> conserva las lecturas de una ventana, límites incluidos.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Síntoma</th>
-<th>Causa probable</th>
-<th>Comprobación / corrección</th>
+<th>Modo</th>
+<th>Ventana conservada</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>El botón de archivos sigue bloqueado</td>
-<td>Contexto no validado o modificado</td>
-<td>Volver a validar tecnología, marcador y motor</td>
+<td><strong>Longitud(es) esperada(s) ± tolerancia</strong></td>
+<td>Alrededor de cada longitud. <code>313,658</code> con una tolerancia de 30 conserva 283–343 y 628–688. Al inicio: 658 ± 100.</td>
 </tr>
 <tr>
-<td>La conexión está amarilla</td>
-<td>SSH abierto pero requisitos incompletos</td>
-<td>Comprobar Slurm, <code>tar</code>, módulos, permisos y raíz</td>
+<td><strong>Entre dos longitudes</strong></td>
+<td>De la longitud mínima a la longitud máxima.</td>
 </tr>
 <tr>
-<td>SSH rechazado</td>
-<td>Host, puerto, usuario, clave o relé incorrectos</td>
-<td>Probar los mismos ajustes fuera de BarCodeR</td>
+<td><strong>Al menos X pb</strong></td>
+<td>Todo lo que alcanza la longitud mínima.</td>
 </tr>
 <tr>
-<td>Archivos locales no encontrados</td>
-<td>Movidos o unidad desmontada</td>
-<td>Seleccionarlos de nuevo y repetir transferencia</td>
-</tr>
-<tr>
-<td>Dos FASTQ tienen el mismo nombre</td>
-<td>Colisión de nombres base</td>
-<td>Renombrarlos antes de seleccionar</td>
-</tr>
-<tr>
-<td>Design aceptado y luego rechazado</td>
-<td>Solo dos columnas válidas en editor</td>
-<td>Proporcionar las seis columnas exactas</td>
-</tr>
-<tr>
-<td>FASTQ del design ausente</td>
-<td>Nombre, extensión, casse o ruta distinta</td>
-<td>Comparar nombres base exactamente</td>
-</tr>
-<tr>
-<td>Nombres de muestra rechazados</td>
-<td>Espacios, acentos, caracteres o duplicados</td>
-<td>Aplicar corrección automática y revisar</td>
-</tr>
-<tr>
-<td>Orientación no encuentra cebador</td>
-<td>Ausente, invertido, eliminado o incorrecto</td>
-<td>Comprobar FASTQ y secuencias 5′→3′</td>
-</tr>
-<tr>
-<td>No queda ningún read</td>
-<td>Filtros demasiado estrictos o incoherentes</td>
-<td>Localizar la primera métrica que llega a cero</td>
-</tr>
-<tr>
-<td>Longitud elimina Illumina</td>
-<td>Longitud de amplicón aplicada a R1/R2</td>
-<td>Usar longitud del read o desactivar</td>
-</tr>
-<tr>
-<td>Error <code>nf-schema</code></td>
-<td>Valor o archivo inválido</td>
-<td>Leer logs y <code>.nextflow.log</code></td>
-</tr>
-<tr>
-<td>Imagen Singularity ausente</td>
-<td>Caché, descarga, módulo, espacio o permisos</td>
-<td>Comprobar <code>_barcoder_singularity</code> y recursos</td>
-</tr>
-<tr>
-<td>Trabajo sigue PENDING</td>
-<td>Recursos, prioridad, partición o cuenta</td>
-<td>Leer la razón Slurm antes de cambiar solicitudes</td>
-</tr>
-<tr>
-<td>OUT_OF_MEMORY</td>
-<td>Memoria global o de proceso insuficiente</td>
-<td>Identificar el proceso en trace y logs</td>
-</tr>
-<tr>
-<td>COMPLETED sin phyloseq</td>
-<td>Etapa no ejecutada, archivo en otro lugar o incompleto</td>
-<td>Inspeccionar <code>results/</code>, <code>Steps/</code> y código Nextflow</td>
-</tr>
-<tr>
-<td>Phyloseq tras fallo</td>
-<td>Objeto producido antes del error</td>
-<td>Comprobar dimensiones, reads, taxonomía y etapas</td>
-</tr>
-<tr>
-<td>Historial vacío</td>
-<td>Raíz, clúster o permisos incorrectos</td>
-<td>Corregir raíz y volver a escanear</td>
-</tr>
-<tr>
-<td>No se puede reanudar tras limpiar</td>
-<td>Caché <code>work/</code> eliminada</td>
-<td>Usar resultados finales o lanzar de nuevo</td>
+<td><strong>Como máximo X pb</strong></td>
+<td>Todo lo que no supera la longitud máxima.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-39">39. Lista de comprobación final<a aria-label="Permalink" class="heading-anchor" href="#section-39">#</a></h2>
-<h3 id="contexto-2">Contexto<a aria-label="Permalink" class="heading-anchor" href="#contexto-2">#</a></h3>
+<p>La longitud se mide después de retirar los cebadores cuando la ejecución los retira. Con NextITS, el filtro mide la lectura entera. Con lecturas pareadas, la longitud es la de cada lectura: con 2 × 250, una longitud esperada de 658 lo descartaría todo.</p>
+<p><strong>Rango(s) a excluir (opcional)</strong> retira un intervalo de la ventana, por ejemplo <code>100-200</code> para los dímeros de cebadores. <strong>Truncar más allá de (pb)</strong> acorta las lecturas demasiado largas en lugar de descartarlas.</p>
+<h3 id="contenido-de-las-secuencias">Contenido de las secuencias<a aria-label="Permalink" class="heading-anchor" href="#contenido-de-las-secuencias">#</a></h3>
+<p><strong>Bases indeterminadas máximas</strong> limita el número de N. <strong>Homopolímero máximo (nt)</strong> limita la longitud de una repetición de la misma base. <strong>Bases retiradas al inicio de la lectura</strong> corta un número fijo de bases antes de cualquier control.</p>
+<p><strong>Conservar solo las lecturas traducibles</strong> conserva las lecturas que tienen al menos un marco de lectura sin codón de parada. Este filtro conviene a COI. Dejarlo desmarcado para 16S, 18S, ITS y LSU. <strong>Código genético</strong> ofrece cuatro tablas: 1 (estándar), 2 (mitocondrias de vertebrados), 5 (mitocondrias de invertebrados) y 11 (bacterias, arqueas y plastidios). Solo se prueban los tres marcos del sentido suministrado. Interpretar con prudencia el resultado de un par que cubre solo una parte de la región codificante.</p>
+<h3 id="umbrales-de-lotus3">Umbrales de LotuS3<a aria-label="Permalink" class="heading-anchor" href="#umbrales-de-lotus3">#</a></h3>
+<p>LotuS3 filtra las lecturas con su programa SDM. Un campo vacío deja el valor suministrado con el pipeline:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Umbral</th>
+<th>Nanopore</th>
+<th>PacBio</th>
+<th>Illumina</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Longitud</td>
+<td>De 100 a 2 000 pb</td>
+<td>De 900 a 2 300 pb</td>
+<td>De 110 a 1 000 pb</td>
+</tr>
+<tr>
+<td>Calidad media</td>
+<td>20</td>
+<td>27</td>
+<td>27</td>
+</tr>
+<tr>
+<td>Bases N</td>
+<td>10</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Homopolímero</td>
+<td>22</td>
+<td>16</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Calidad en una ventana</td>
+<td>10 en 150 nt</td>
+<td>Ninguna</td>
+<td>25 en 50 nt</td>
+</tr>
+<tr>
+<td>Recorte del final</td>
+<td>Ninguno</td>
+<td>Ninguno</td>
+<td>Por debajo de 25 en 20 nt</td>
+</tr>
+<tr>
+<td>Errores esperados</td>
+<td>Sin límite</td>
+<td>Sin límite</td>
+<td>0,75</td>
+</tr>
+<tr>
+<td>Errores en el código de barras</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cuando el filtro de longitud está marcado, la aplicación amplía la ventana de SDM para que contenga la ventana pedida. Cuando el filtro de calidad está marcado, SDM recibe la misma calidad mínima. Cuando un filtro está desmarcado, se aplica el valor de la tabla. Por ejemplo, sin filtro de longitud, un ITS PacBio de 600 pb se descarta por completo por el mínimo de 900 pb, y la tabla obtenida está vacía. En ese caso, el registro de SDM da el número de lecturas fuera de los límites.</p>
+<p>Tres bloques de la vista avanzada alcanzan otros ajustes de SDM:</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Tecnología, marcador y ruta correctos.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Tipo y archivo de base coherentes.</li>
+<li><strong>6. Códigos de barras, cebadores y adaptadores</strong>: errores tolerados en el código de barras, adaptador que retirar, código de barras conservado o no en las secuencias. Conservar el código de barras o el cebador falsea el agrupamiento. Un adaptador con algo distinto de letras IUPAC se ignora, y un mensaje lo indica debajo del campo.</li>
+<li><strong>7. Reconocimiento del amplicón en la lectura</strong>, solo en la ruta interna: búsqueda a fondo del cebador, amplicón más corto que la lectura, lecturas invertidas, pares intercambiados. Todo está activo al inicio. Apagar estos controles hace perder las lecturas atípicas.</li>
+<li><strong>8. Modelo de error</strong>, solo Illumina: 2,5 errores esperados como máximo y un umbral alfa de 0,005. Este control se añade al del bloque de calidad.</li>
 </ul>
-<h3 id="design-2">Design<a aria-label="Permalink" class="heading-anchor" href="#design-2">#</a></h3>
+<h3 id="umbrales-de-nextits">Umbrales de NextITS<a aria-label="Permalink" class="heading-anchor" href="#umbrales-de-nextits">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Valor suministrado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Longitud mínima después de retirar los cebadores</td>
+<td>10 pb</td>
+</tr>
+<tr>
+<td>Tasa de errores esperados por base</td>
+<td>0,01</td>
+</tr>
+<tr>
+<td>Bases N</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Homopolímero</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Errores en el cebador</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Número total de errores esperados</td>
+<td>Sin límite, salvo si el campo está relleno</td>
+</tr>
+</tbody>
+</table></div>
+<p>NextITS no tiene longitud máxima. Sin filtro de longitud, nada limita por tanto el tamaño de las lecturas. Tampoco prueba la calidad media: la aplicación convierte la calidad pedida en tasa de errores, y 20 pasa a ser 0,01. Las dos medidas son cercanas, pero no idénticas.</p>
+<h2 id="section-10">10. Elegir los umbrales a partir de las lecturas<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
+<h3 id="vista-previa-de-calidad-y-longitud">Vista previa de calidad y longitud<a aria-label="Permalink" class="heading-anchor" href="#vista-previa-de-calidad-y-longitud">#</a></h3>
+<p><strong>Selección interactiva de la calidad y la longitud de las lecturas</strong> lee el principio de cinco archivos como máximo: 20 000 lecturas por archivo en el ordenador, 5 000 en el clúster. La figura coloca cada lectura según su longitud y su calidad media. La zona verde muestra lo que conservan los ajustes actuales. Las líneas rojas señalan los umbrales del motor.</p>
+<p>Las longitudes mostradas tienen en cuenta la retirada de los cebadores. Una nota da el número de bases restadas.</p>
+<p>Trazar un rectángulo con el ratón y elegir:</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Seis columnas obligatorias.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Identificadores únicos y seguros.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>FASTQ referenciados correctamente.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Barcodes y cebadores correctos.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Parejas de cebadores coherentes.</li>
+<li><strong>Conservar esta selección</strong> rellena la ventana de longitud, y la calidad mínima si el rectángulo no llega hasta abajo;</li>
+<li><strong>Excluir este rango</strong> añade el intervalo a las longitudes excluidas.</li>
 </ul>
-<h3 id="par-metros">Parámetros<a aria-label="Permalink" class="heading-anchor" href="#par-metros">#</a></h3>
+<p>La proporción conservada se estima con el principio de los archivos. Puede ser distinta de la de la ejecución. El eje se detiene en el percentil 99,5 cuando algunas lecturas son muy largas, y se indica cuántas son.</p>
+<h3 id="medir-las-lecturas-illumina-en-el-cl-ster">Medir las lecturas Illumina en el clúster<a aria-label="Permalink" class="heading-anchor" href="#medir-las-lecturas-illumina-en-el-cl-ster">#</a></h3>
+<p>En el paso 3, una vez validados los archivos, <strong>Medir mis lecturas</strong> envía un trabajo de un núcleo y una hora como máximo. Cuenta todas las lecturas y mide hasta 10 000 por archivo, repartidas del principio al final. Esta medición es opcional y no impide lanzar la ejecución.</p>
+<p>La tabla da, por muestra, el número de pares, su sincronización, las proporciones de bases Q20 y Q30 y la proporción de pares sin solapamiento encontrado. El solapamiento buscado tiene al menos 20 bases. La figura muestra la calidad a lo largo de las lecturas. Si los archivos o el diseño cambian, el resultado se señala como desactualizado.</p>
+<p><strong>Simular umbrales</strong> calcula la proporción de lecturas conservadas para una calidad, una longitud, un número de N y un número de errores esperados. Un par se conserva si pasan sus dos lecturas. <strong>Aplicar estos umbrales</strong> copia estos valores en los ajustes de la ejecución, salvo los errores esperados, mostrados aparte porque SDM los usa para acortar las lecturas.</p>
+<h2 id="section-11">11. Ajustes de LotuS3<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
+<p>LotuS3 agrupa las lecturas en unidades (OTU, ASV o ZOTU), retira las quimeras y da un nombre a cada unidad. Comparar dos ejecuciones solo tiene sentido si el método, el umbral y la base son los mismos.</p>
+<h3 id="agrupar-las-secuencias">Agrupar las secuencias<a aria-label="Permalink" class="heading-anchor" href="#agrupar-las-secuencias">#</a></h3>
+<p><strong>Tipo de amplicón (obligatorio)</strong>: SSU, LSU, ITS, ITS1, ITS2 o custom, según la región realmente amplificada. <strong>Plataforma (LotuS3)</strong> y <strong>Grupo taxonómico</strong> se quedan en el valor automático en la mayoría de los casos: se deducen de la tecnología y del marcador.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Agrupamiento / eliminación de ruido</strong></th>
+<th>Unidades obtenidas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unoise</code> (al inicio), <code>dada2</code></td>
+<td>Variantes exactas, después de corregir los errores.</td>
+</tr>
+<tr>
+<td><code>uparse</code></td>
+<td>OTU al 97 %, umbral fijo.</td>
+</tr>
+<tr>
+<td><code>cdhit</code>, <code>vsearch</code></td>
+<td>OTU con el umbral elegido en <strong>Similitud de los OTU (%)</strong>, de 50 a 100 %, 97 al inicio.</td>
+</tr>
+<tr>
+<td><code>swarm</code></td>
+<td>Secuencias enlazadas de una en una, según <strong>Distancia swarm</strong> (1 si está vacío).</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste avanzado</th>
+<th>Función</th>
+<th>Si el campo está vacío</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Abundancia mínima antes del agrupamiento</strong></td>
+<td>Número de copias exigido, con el formato <code>copias:muestras</code>. <code>8:1,4:2,3:3</code> conserva una secuencia vista 8 veces en una muestra, 4 veces en dos o 3 veces en tres. Aumentarlo retira ruido y taxones raros.</td>
+<td><code>8:1,4:2,3:3</code>, y <code>0</code> para PacBio</td>
+</tr>
+<tr>
+<td><strong>Definición de identidad de VSEARCH</strong></td>
+<td>Fórmula del porcentaje de identidad, para el agrupamiento y las quimeras.</td>
+<td>Fórmula de VSEARCH</td>
+</tr>
+<tr>
+<td><strong>Identidad del realineamiento (%)</strong></td>
+<td>Identidad exigida para contar una lectura en una unidad, de 50 a 100 %. Bajarla cuenta más lecturas.</td>
+<td>Umbral del agrupamiento, o 99 % con UNOISE y DADA2</td>
+</tr>
+<tr>
+<td><strong>Fusión de pares antes del agrupamiento</strong></td>
+<td>Solo Illumina. <code>0</code> agrupa y luego fusiona. <code>1</code> fusiona primero: LotuS3 presenta este modo como experimental.</td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nombrar-las-unidades">Nombrar las unidades<a aria-label="Permalink" class="heading-anchor" href="#nombrar-las-unidades">#</a></h3>
+<p><strong>Asignación taxonómica</strong> ofrece RDP classifier, BLAST, Lambda, UTAX, SINTAX, VSEARCH y USEARCH. Al inicio está elegido BLAST. <strong>Umbral de confianza RDP</strong> (0,8 al inicio) y <strong>Umbral de confianza SINTAX/UTAX</strong> (0,8 si está vacío) aparecen con las herramientas correspondientes. Un umbral más alto da nombres más seguros y más unidades sin nombre.</p>
+<p><strong>Modo de asignación</strong>: <code>0</code> busca el ancestro común de las referencias cercanas (LCA), <code>1</code> toma la mejor. El LCA se detiene en el género cuando tres especies del mismo género encajan igual de bien. La mejor referencia da más nombres de especies, pero basta un solo error en la base para engañarla.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste del LCA</th>
+<th>Función</th>
+<th>Al inicio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cobertura mín. LCA</strong></td>
+<td>Parte de la secuencia que debe estar alineada.</td>
+<td>0,5</td>
+</tr>
+<tr>
+<td><strong>Umbrales de identidad por rango</strong></td>
+<td>Identidad exigida de la especie al filo. Estos valores dependen del marcador y del grupo estudiado.</td>
+<td><code>97,95,93,91,88,78</code></td>
+</tr>
+<tr>
+<td><strong>Fracción de acuerdo LCA</strong></td>
+<td>Parte de las referencias que deben coincidir.</td>
+<td>0,9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Exclusión taxonómica</strong> retira de la tabla las unidades cuyo nombre contiene un patrón: <code>Chloroplast|Mitochondria</code> retira ambos. Se rechazan los espacios, apóstrofos, barras oblicuas, puntos y comas, signos &amp; y los signos &lt; y &gt;. Comprobar antes cómo escribe el nombre la base.</p>
+<h3 id="retirar-las-quimeras-y-corregir-las-unidades">Retirar las quimeras y corregir las unidades<a aria-label="Permalink" class="heading-anchor" href="#retirar-las-quimeras-y-corregir-las-unidades">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Función</th>
+<th>Si el campo está vacío</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Detección de quimeras</strong></td>
+<td><strong>Referencia + de novo</strong> (al inicio) pide una base FASTA de quimeras. <strong>Solo de novo</strong> compara las secuencias entre sí. <strong>Sin búsqueda</strong> deja los controles propios del método de agrupamiento.</td>
+<td>Siempre relleno</td>
+</tr>
+<tr>
+<td><strong>Sesgo de abundancia de las quimeras</strong></td>
+<td>Cuántas veces más abundantes deben ser los progenitores. Bajarlo retira más secuencias, entre ellas secuencias raras verdaderas. Mínimo 1.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Fusión LULU de unidades redundantes</strong></td>
+<td>Une una unidad rara con otra cercana y más abundante, presente en las mismas muestras.</td>
+<td>Activa</td>
+</tr>
+<tr>
+<td><strong>Extracción ITSx</strong></td>
+<td>Solo ITS. Conserva las secuencias reconocidas como ITS y retira el resto.</td>
+<td>Activa</td>
+</tr>
+<tr>
+<td><strong>ITS parciales tolerados (%)</strong></td>
+<td>Parte del ITS que puede faltar, de 0 a 100.</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Recorte tras una secuencia</strong></td>
+<td>Corta la secuencia representativa después de un patrón, por ejemplo el cebador inverso. Letras IUPAC; de lo contrario, el lanzamiento se rechaza.</td>
+<td>Ningún corte</td>
+</tr>
+</tbody>
+</table></div>
+<p>La base de quimeras se elige con <strong>Elegir la base de quimeras LotuS3</strong>. Es distinta de la de NextITS. La comparación con una base funciona con Swarm, CD-HIT, UNOISE y VSEARCH. Sin base, el lanzamiento queda bloqueado: elegir una, o pasar a <strong>Solo de novo</strong>.</p>
+<h3 id="descartar-o-proteger-secuencias-conocidas">Descartar o proteger secuencias conocidas<a aria-label="Permalink" class="heading-anchor" href="#descartar-o-proteger-secuencias-conocidas">#</a></h3>
+<p>Estas dos bases son opcionales. Son FASTA sin comprimir, sin espacios en la ruta.</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>MiniBar activo solo cuando sea necesario.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Tolerancias justificadas.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Orientación compatible.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Longitud adecuada y campo no vacío si está activo.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Calidad adecuada.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Filtro codificante y código genético pertinentes.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Tipo de amplicón y grupo correctos.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Métodos de agrupamiento y taxonomía documentados.</li>
+<li><strong>Base de secuencias fuera de objetivo</strong>: lo que no debería estar, como el genoma del hospedador o un contaminante. Una unidad se descarta si comparte más de la mitad de la longitud de la referencia, o más del 90 % de identidad en la zona alineada. LotuS3 ya retira PhiX en todos los casos.</li>
+<li><strong>Base de secuencias a proteger</strong>: lo que debe quedar, como un control positivo. Una unidad reconocida se conserva sean cuales sean los demás filtros.</li>
 </ul>
-<h3 id="nextits-2">NextITS<a aria-label="Permalink" class="heading-anchor" href="#nextits-2">#</a></h3>
+<p><strong>Destino de las unidades descartadas</strong>: <code>0</code> las retira (por defecto), <code>1</code> las conserva con otro nombre para poder contarlas. Esta elección se aplica también a PhiX, ITSx y LULU.</p>
+<p><strong>Unidades sin asignación</strong>: <code>1</code> las conserva (por defecto), <code>0</code> las retira. Conservarlas mantiene el total de lecturas.</p>
+<h3 id="rbol-solapamiento-y-diagn-stico">Árbol, solapamiento y diagnóstico<a aria-label="Permalink" class="heading-anchor" href="#rbol-solapamiento-y-diagn-stico">#</a></h3>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Región, grupo ITSx y base de quimeras correctos.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Cebadores homogéneos.</li>
+<li><strong>Árbol filogenético</strong>: ninguno al inicio, FastTree o IQ-TREE 2, más lento. Las distancias UniFrac necesitan el árbol.</li>
+<li><strong>Solapamiento máx. reads</strong>: 300 al inicio, para las lecturas cortas pareadas.</li>
+<li><strong>Tolerancia a los FASTQ truncados</strong>: <code>0</code> detiene la ejecución ante un archivo dañado (por defecto). <code>1</code> ignora las lecturas ilegibles sin contarlas: comprobar antes el tamaño de los archivos.</li>
+<li><strong>Lecturas desmultiplexadas conservadas</strong>: <code>0</code> no conserva ninguna (al inicio), <code>2</code> escribe un archivo filtrado por muestra, <code>3</code> un archivo común. Los archivos se publican en <code>Steps/lotus3</code> y ocupan tanto espacio como los datos de partida.</li>
 </ul>
-<h3 id="cl-ster-2">Clúster<a aria-label="Permalink" class="heading-anchor" href="#cl-ster-2">#</a></h3>
+<h2 id="section-12">12. Ajustes de NextITS<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
+<p>NextITS 1.1.0 procesa los ITS y LSU PacBio en dos etapas. La primera trabaja muestra por muestra: cebadores, extracción de la región, homopolímeros, quimeras, saltos de índice. La segunda reúne las muestras, construye las unidades y las corrige. LotuS3 da después un nombre a las unidades.</p>
+<p>Un campo vacío deja el valor de NextITS, indicado en las tablas. Los campos que dependen de un método solo aparecen cuando se elige.</p>
+<h3 id="regi-n-y-homopol-meros-etapa-1">Región y homopolímeros (etapa 1)<a aria-label="Permalink" class="heading-anchor" href="#regi-n-y-homopol-meros-etapa-1">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Función</th>
+<th>Valor de NextITS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Región extraída por ITSx</strong></td>
+<td>Región conservada. Se propone ITS1 para ITS y LSU para LSU: comprobarlo con los cebadores. <code>ITS1_5.8S_ITS2</code> recompone el ITS cuando los cebadores están demasiado cerca de los bordes. <code>none</code> solo retira los cebadores.</td>
+<td><code>full</code>, el ITS completo</td>
+</tr>
+<tr>
+<td><strong>Perfiles HMM de ITSx</strong></td>
+<td>Grupos de organismos buscados, entre 19. Un grupo ausente de la lista pierde sus secuencias. Sin elección, se usan todos. BarCodeR propone <code>fungi</code>.</td>
+<td>Todos</td>
+</tr>
+<tr>
+<td><strong>Solapamiento mínimo del cebador directo (bases)</strong> y <strong>Solapamiento mínimo del cebador inverso (bases)</strong></td>
+<td>Número de bases del cebador que hay que encontrar, de 1 a 100.</td>
+<td>Longitud del cebador menos 2</td>
+</tr>
+<tr>
+<td><strong>Umbral de E-value de ITSx</strong></td>
+<td>Bajarlo descarta los bordes dudosos.</td>
+<td>0,1</td>
+</tr>
+<tr>
+<td><strong>Regiones parciales conservadas (bases)</strong></td>
+<td>Longitud mínima de una región con un solo borde reconocido, de 0 a 500. <code>0</code> las descarta.</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Hebras exploradas por ITSx</strong></td>
+<td><code>T</code> busca en las dos hebras y duplica la duración. NextITS ya ha puesto las lecturas en el mismo sentido.</td>
+<td><code>F</code></td>
+</tr>
+<tr>
+<td><strong>Corrección de homopolímeros</strong></td>
+<td>Une las lecturas que solo difieren en la longitud de una repetición.</td>
+<td>Activa</td>
+</tr>
+<tr>
+<td><strong>Similitud de la corrección de homopolímeros</strong></td>
+<td>De 0,8 a 1. Más abajo, se unen lecturas realmente distintas.</td>
+<td>0,999</td>
+</tr>
+<tr>
+<td><strong>Definición de la identidad (homopolímeros)</strong></td>
+<td>Fórmula del porcentaje de identidad.</td>
+<td>Sin los extremos no alineados</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="quimeras-y-saltos-de-ndice-etapa-1">Quimeras y saltos de índice (etapa 1)<a aria-label="Permalink" class="heading-anchor" href="#quimeras-y-saltos-de-ndice-etapa-1">#</a></h3>
+<p><strong>Detección de quimeras</strong> usa dos métodos. <code>ref</code> compara con una base y retira las quimeras reconocidas. <code>denovo</code> busca los progenitores entre las lecturas y da una puntuación: la retirada se hace en la etapa 2. Los dos están activos si el campo está vacío. La base se elige con <strong>Elegir la base de quimeras</strong> y solo se pide con <code>ref</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Función</th>
+<th>Valor de NextITS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ocurrencia de recuperación de una quimera (muestras)</strong></td>
+<td>Una secuencia descartada por <code>ref</code> se conserva si está presente en más muestras que este número.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Diferencia de abundancia entre progenitor y quimera</strong></td>
+<td>Cuántas veces más abundante debe ser un progenitor, de 1 a 100.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Divergencia mínima respecto al progenitor (%)</strong></td>
+<td>Distancia al progenitor más cercano.</td>
+<td>0,8</td>
+</tr>
+<tr>
+<td><strong>Diferencias mínimas por segmento</strong></td>
+<td>Posiciones que distinguen la secuencia de cada progenitor, de 1 a 100.</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Puntuación UCHIME mínima</strong></td>
+<td>Subirlo anuncia menos quimeras.</td>
+<td>0,28</td>
+</tr>
+<tr>
+<td><strong>Peso de los votos en contra</strong> y <strong>Pseudorrecuento de los votos en contra</strong></td>
+<td>Subirlos hace la detección más prudente.</td>
+<td>8 y 1,4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Eliminación de saltos de índice</strong> retira las presencias muy débiles de una secuencia abundante en otras partes de la ejecución, que suelen venir de una lectura atribuida a la muestra equivocada. Está activo al inicio.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Función</th>
+<th>Valor de NextITS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tasa de contaminación cruzada esperada</strong></td>
+<td>Parte de lecturas mal atribuidas. Subirlo retira más presencias raras, algunas verdaderas.</td>
+<td>0,01</td>
+</tr>
+<tr>
+<td><strong>Potencia de la puntuación UNCROSS</strong></td>
+<td>De 0,1 a 10. Por debajo de 1, el corte es más nítido.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Similitud del agrupamiento previo</strong></td>
+<td><code>1</code> cuenta juntas solo las secuencias idénticas.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Definición de la identidad (saltos de índice)</strong></td>
+<td>Se usa cuando la similitud es inferior a 1.</td>
+<td>Sin los extremos no alineados</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="construir-las-unidades-etapa-2">Construir las unidades (etapa 2)<a aria-label="Permalink" class="heading-anchor" href="#construir-las-unidades-etapa-2">#</a></h3>
+<p><strong>Eliminación de ruido NextITS</strong> corrige los errores y luego <strong>Agrupamiento NextITS</strong> reúne las secuencias cercanas. Sin elección, NextITS no corrige el ruido y agrupa con <code>vsearch</code> al 98 %.</p>
+<p>El agrupamiento <code>none</code> solo conviene después de <code>unoise</code> o <code>dada2</code>, cuyas variantes exactas conserva. Las demás combinaciones con <code>none</code> se señalan como bloqueantes antes del lanzamiento, porque NextITS no sabe ejecutarlas.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Se aplica a</th>
+<th>Función</th>
+<th>Valor de NextITS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Similitud del agrupamiento vsearch (%)</strong></td>
+<td><code>vsearch</code></td>
+<td>El ajuste que más influye en el número de unidades. De 50 a 100 %.</td>
+<td>98</td>
+</tr>
+<tr>
+<td><strong>Definición de la identidad (agrupamiento)</strong></td>
+<td><code>vsearch</code>, <code>unoise</code></td>
+<td>Fórmula del porcentaje de identidad.</td>
+<td>Sin los extremos no alineados</td>
+</tr>
+<tr>
+<td><strong>Enmascaramiento de regiones de baja complejidad</strong></td>
+<td><code>vsearch</code>, <code>unoise</code></td>
+<td>Ignora las regiones repetitivas en la preselección de las secuencias.</td>
+<td><code>dust</code></td>
+</tr>
+<tr>
+<td><strong>Parámetro alfa de UNOISE</strong></td>
+<td><code>unoise</code></td>
+<td>Cuanto mayor es, más variantes se conservan.</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>Abundancia mínima antes de la eliminación de ruido UNOISE</strong></td>
+<td><code>unoise</code></td>
+<td>Descarta las secuencias más raras.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Diferencias toleradas por swarm (d)</strong></td>
+<td><code>swarm</code></td>
+<td>De 0 a 255 bases entre dos secuencias vecinas.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Segunda pasada «fastidious» de swarm</strong></td>
+<td><code>swarm</code> con d = 1</td>
+<td>Une las unidades pequeñas a una grande.</td>
+<td>Activa</td>
+</tr>
+<tr>
+<td><strong>Abundancia de una unidad grande (swarm)</strong></td>
+<td><code>swarm</code> con esta pasada, <code>swarm_d1</code></td>
+<td>A partir de cuántas lecturas una unidad es grande.</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Apertura y extensión de hueco</td>
+<td>Alineamientos de vsearch</td>
+<td>Penalizaciones internas y terminales, de 0 a 6 553.</td>
+<td>Apertura 20 y 2, extensión 2 y 1</td>
+</tr>
+<tr>
+<td><strong>Número de bloques para grandes conjuntos de datos</strong></td>
+<td>Todos</td>
+<td>De 2 a 10 000. Dos secuencias de bloques distintos ya no pueden reunirse.</td>
+<td>Sin división</td>
+</tr>
+<tr>
+<td><strong>Similitud de la división en bloques</strong></td>
+<td>Todos, con división</td>
+<td>Identidad que coloca dos secuencias en el mismo bloque.</td>
+<td>0,6</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="corregir-el-ruido-con-dada2">Corregir el ruido con DADA2<a aria-label="Permalink" class="heading-anchor" href="#corregir-el-ruido-con-dada2">#</a></h3>
+<p>NextITS ejecuta DADA2 sin puntuaciones de calidad, con todas las muestras reunidas. DADA2 reconoce los errores porque se repiten. Si menos de una secuencia de cada diez se ve varias veces, lo que es frecuente con lecturas largas, el método es poco adecuado y el registro de NextITS lo señala.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Valor de NextITS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bases usadas para aprender los errores</strong></td>
+<td>1 000 000</td>
+</tr>
+<tr>
+<td><strong>Iteraciones del aprendizaje de errores</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Umbral de una nueva variante (OMEGA_A)</strong></td>
+<td>1e-20</td>
+</tr>
+<tr>
+<td><strong>Umbral de corrección (OMEGA_C)</strong>: <code>0</code> une todas las secuencias a una variante</td>
+<td>1e-40</td>
+</tr>
+<tr>
+<td><strong>Anchura de banda del alineamiento</strong>: <code>-1</code> retira el límite</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>Permitir una variante sostenida por una sola lectura</strong></td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>Puntuación de una base idéntica</strong></td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Penalización de una base diferente</strong></td>
+<td>-5</td>
+</tr>
+<tr>
+<td><strong>Penalización de un hueco</strong></td>
+<td>-8</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="seleccionar-y-corregir-las-unidades-etapa-2">Seleccionar y corregir las unidades (etapa 2)<a aria-label="Permalink" class="heading-anchor" href="#seleccionar-y-corregir-las-unidades-etapa-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Función</th>
+<th>Valor de NextITS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Puntuación a partir de la cual se descarta una quimera de novo</strong></td>
+<td>De 0 a 1. Bajarlo descarta más secuencias.</td>
+<td>0,6</td>
+</tr>
+<tr>
+<td><strong>Devolver las quimeras desmentidas por otra muestra</strong></td>
+<td>Marcada, una secuencia considerada correcta en una muestra se conserva en todas, y las demás sospechosas se retiran de todas. Desmarcada, la retirada se hace muestra por muestra, según la puntuación.</td>
+<td>Marcada</td>
+</tr>
+<tr>
+<td><strong>Longitud mínima de amplicón (bases)</strong> y <strong>Longitud máxima de amplicón (bases)</strong></td>
+<td>Límites de la región extraída, no de la lectura bruta.</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td><strong>Cribar las unidades vistas una sola vez en lugar de retirarlas</strong></td>
+<td>Conserva las mejores según su calidad. Desmarcada, se retiran todas.</td>
+<td>Marcada</td>
+</tr>
+<tr>
+<td><strong>Puntuación MEEP máxima de una unidad única conservada</strong></td>
+<td>Errores esperados por cada 100 bases. 0,5 corresponde a una calidad media de alrededor de Q22.</td>
+<td>0,5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Curación posterior al agrupamiento (LULU)</strong> une una unidad rara con otra cercana y más abundante, presente en las mismas muestras. Está activa al inicio.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste de LULU</th>
+<th>Función</th>
+<th>Valor de NextITS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Similitud mínima entre la unidad y su parental (%)</strong></td>
+<td>Número entero. Subirlo une menos unidades.</td>
+<td>95</td>
+</tr>
+<tr>
+<td><strong>Relación de abundancia mínima parental/unidad</strong></td>
+<td>Número entero, de 1 a 1 000.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Resumen de la relación de abundancia</strong></td>
+<td><code>min</code> toma la muestra más desfavorable, <code>avg</code> la media.</td>
+<td><code>min</code></td>
+</tr>
+<tr>
+<td><strong>Coocurrencia relativa mínima</strong></td>
+<td>Parte de las muestras de la unidad rara en las que debe estar presente el progenitor.</td>
+<td>0,95</td>
+</tr>
+<tr>
+<td><strong>Parentales candidatos conservados por unidad</strong></td>
+<td>De 0 a 1 000. <code>0</code> no fija ningún límite.</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-13">13. Paso 5: comprobar y lanzar<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
+<p><strong>De los FASTQ al objeto phyloseq</strong> enumera en orden las diez operaciones de la ejecución, con el ajuste de cada una. Una operación no pedida permanece en la lista, en gris. La lista termina con el contenido del objeto phyloseq. El árbol solo figura si se ha pedido, y nunca con NextITS.</p>
+<p><strong>Vista previa de la ejecución</strong> muestra las carpetas, los archivos y los recursos que se pedirán realmente.</p>
+<p>Antes de lanzar, releer sobre todo lo que la aplicación no puede comprobar: el marcador, los cebadores, la base y el tipo de amplicón deben describir la misma región.</p>
+<h3 id="los-controles-autom-ticos">Los controles automáticos<a aria-label="Permalink" class="heading-anchor" href="#los-controles-autom-ticos">#</a></h3>
+<p><strong>Ejecutar el análisis</strong> empieza por consultar el clúster, sin transferir nada. Se abre una ventana si hay algo que señalar.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bloqueante</strong></td>
+<td>Recursos por encima de la partición, partición desconocida, espacio insuficiente, base ilegible, módulo que no se carga, Nextflow, <code>singularity</code> o Java 17 no encontrados, envío rechazado por Slurm</td>
+</tr>
+<tr>
+<td><strong>Atención</strong></td>
+<td>Espacio inferior a tres veces el volumen que enviar, 50 carpetas o más en la raíz, ningún nodo libre, tres trabajos de la cuenta ya en espera, menos de dos horas pedidas para más de 10 GB de lecturas</td>
+</tr>
+<tr>
+<td><strong>Desconocido</strong></td>
+<td>No se ha podido hacer un control, por ejemplo si el clúster no responde en 45 segundos</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lanzar de todos modos</strong> envía la ejecución a pesar de estos puntos, salvo si la base de quimeras es ilegible. Los módulos se prueban en el nodo de conexión: un nodo de cálculo puede ofrecer otros. Los umbrales de espacio y de duración son orientaciones, no mediciones del pipeline.</p>
+<p>Después se comprueban los FASTQ y el diseño: encabezados de los archivos, nombres repetidos, columnas, correspondencia entre ambos, nombres de muestras. Un error detiene el lanzamiento.</p>
+<h3 id="del-clic-al-trabajo">Del clic al trabajo<a aria-label="Permalink" class="heading-anchor" href="#del-clic-al-trabajo">#</a></h3>
+<p>La aplicación comprueba las imágenes de los programas, crea la carpeta de la ejecución, copia en ella el pipeline y el diseño, vincula los FASTQ ya transferidos y envía el trabajo con <code>sbatch</code>. Un panel muestra cada operación.</p>
+<p><strong>Interrumpir</strong> es posible hasta el envío. En ese caso no se crea ningún trabajo, pero la carpeta de la ejecución permanece en el clúster. Después del envío, el trabajo se cancela desde el seguimiento.</p>
+<p>El trabajo de lanzamiento ocupa 2 núcleos y 8 GB durante toda la ejecución, en la misma partición que los cálculos.</p>
+<h3 id="las-im-genes-de-los-programas">Las imágenes de los programas<a aria-label="Permalink" class="heading-anchor" href="#las-im-genes-de-los-programas">#</a></h3>
+<p>Ocho imágenes contienen los programas del pipeline: SeqKit, LotuS3, MiniBar, MAFFT, NextITS, Cutadapt, las herramientas phyloseq y las de los informes. Pesan cerca de 5 GB y se instalan una sola vez en <code>_barcoder_singularity</code>, dentro de la carpeta raíz. Una imagen necesaria para la ruta bloquea el lanzamiento si falta. Interrumpir su instalación detiene el seguimiento, no la descarga, que continúa en el clúster.</p>
+<h2 id="section-14">14. Seguir la ejecución<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
+<p><strong>Etapas del run</strong> muestra primero la preparación, desde la selección de los FASTQ hasta el seguimiento del trabajo. Debajo, <strong>Pasos del pipeline en el clúster</strong> muestra el avance de Nextflow. El estado se vuelve a leer cada 15 segundos, o cada 30 segundos cuando la conexión con biglogin pasa por bigm9.</p>
+<p><strong>Resumen del run</strong> da la ruta, los recursos, las carpetas y el número del trabajo. El perfil de ejecución <code>slurm</code> crea un trabajo por paso. El perfil <code>singularity</code> se usa cuando el clúster prohíbe que un trabajo envíe otros: todo el pipeline funciona entonces con los dos núcleos del trabajo de lanzamiento y la ejecución es mucho más lenta.</p>
+<h3 id="estados-del-trabajo">Estados del trabajo<a aria-label="Permalink" class="heading-anchor" href="#estados-del-trabajo">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PENDING</code></td>
+<td>El trabajo espera recursos. Leer la razón dada por Slurm antes de cambiar los ajustes.</td>
+</tr>
+<tr>
+<td><code>RUNNING</code></td>
+<td>El cálculo está en curso. Un paso puede durar mucho tiempo sin producir ningún archivo.</td>
+</tr>
+<tr>
+<td><code>COMPLETED</code></td>
+<td>El trabajo ha terminado. Quedan por comprobar los resultados y las reservas de LotuS3.</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>Un paso ha fallado. Leer el registro de errores.</td>
+</tr>
+<tr>
+<td><code>OUT_OF_MEMORY</code></td>
+<td>Un paso ha superado su memoria.</td>
+</tr>
+<tr>
+<td><code>TIMEOUT</code></td>
+<td>Un paso ha superado su duración.</td>
+</tr>
+<tr>
+<td><code>CANCELLED</code></td>
+<td>El trabajo se ha cancelado.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nuevos-intentos">Nuevos intentos<a aria-label="Permalink" class="heading-anchor" href="#nuevos-intentos">#</a></h3>
+<p>Un paso detenido por falta de memoria o de tiempo se vuelve a lanzar dos veces como máximo, con más recursos. Ver <code>OUT_OF_MEMORY</code> en un registro no significa por tanto que la ejecución haya fallado. Un error en los datos o en los ajustes detiene la ejecución sin nuevo intento.</p>
+<p>La memoria de LotuS3 no aumenta: es la de <strong>Memoria para LotuS3</strong>. Si se supera, aumentar este campo y volver a lanzar.</p>
+<h3 id="reservas-de-lotus3">Reservas de LotuS3<a aria-label="Permalink" class="heading-anchor" href="#reservas-de-lotus3">#</a></h3>
+<p>LotuS3 puede sustituir un ajuste por su propio valor y terminar con normalidad. Sus avisos aparecen encima del resumen, en inglés, tal como los escribe LotuS3. Compararlos con los ajustes pedidos antes de interpretar las abundancias. Por ejemplo, <code>UPARSE 10 does only support 97% id OTU clusters</code> significa que el agrupamiento se ha hecho al 97 %. No todos se refieren a los datos: LotuS3 procesa las lecturas Nanopore con su modo PacBio y puede dar consejos propios de PacBio.</p>
+<h2 id="section-15">15. Leer los registros<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
+<p><strong>Operaciones locales</strong> contiene lo que hace la aplicación: controles, transferencias, envío. <strong>Monitorización</strong> sigue el trabajo. Estos registros están en inglés en todos los idiomas de la interfaz, para poder transmitirlos tal cual.</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Conexión verde.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Raíz accesible.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Partición correcta.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Memoria con unidad y núcleos realistas.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Módulos válidos y espacio suficiente.</li>
+<li><strong>Copiar</strong> y <strong>Descargar el registro</strong> recogen los dos registros.</li>
+<li><strong>Informe de diagnóstico</strong> añade el estado del clúster, la carpeta de la ejecución, el estado del trabajo, los avisos de LotuS3 y las versiones de R y de los paquetes. Adjuntarlo a una petición de ayuda después de releerlo: contiene también el host, el nombre de la cuenta y las rutas de la ejecución.</li>
 </ul>
-<h3 id="trazabilidad">Trazabilidad<a aria-label="Permalink" class="heading-anchor" href="#trazabilidad">#</a></h3>
+<p>Los registros se vacían al cerrar la aplicación. Descargar el informe antes de cerrar.</p>
+<p>La causa de un fallo del pipeline se encuentra casi siempre en la carpeta de la ejecución, en el clúster:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archivos <code>.o</code> y <code>.e</code> en la raíz</td>
+<td>Salida y errores del script de lanzamiento</td>
+</tr>
+<tr>
+<td><code>nextflow.log</code></td>
+<td>Paso fallido, código de salida y carpeta de trabajo</td>
+</tr>
+<tr>
+<td><code>work/…/.command.sh</code>, <code>.command.err</code>, <code>.command.out</code></td>
+<td>Comando ejecutado y respuesta del programa</td>
+</tr>
+<tr>
+<td><code>results/OMB_logs/</code></td>
+<td>Informes de Nextflow y resumen de la ejecución</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-16">16. Resultados<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
+<p>Según la ruta, <code>results/</code> contiene:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Carpeta</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Steps/files</code></td>
+<td>Archivos preparados</td>
+</tr>
+<tr>
+<td><code>Steps/demultiplexing_files</code></td>
+<td>Demultiplexado</td>
+</tr>
+<tr>
+<td><code>Steps/primer_cut</code>, <code>Steps/primer_free_check</code>, <code>Steps/primer_diagnostic</code></td>
+<td>Balances sobre los cebadores</td>
+</tr>
+<tr>
+<td><code>Steps/filters</code></td>
+<td>Orientación y filtros</td>
+</tr>
+<tr>
+<td><code>Steps/lotus3</code></td>
+<td>Tablas, secuencias, taxonomía y registros de LotuS3</td>
+</tr>
+<tr>
+<td><code>Steps/nextITS</code>, <code>Steps/lotus3_taxo</code>, <code>Steps/phyloseq</code></td>
+<td>Resultados de NextITS, taxonomía y phyloseq</td>
+</tr>
+<tr>
+<td><code>Steps/tax_db</code></td>
+<td>Base limpia y taxonomía</td>
+</tr>
+<tr>
+<td><code>OMB_logs</code></td>
+<td>Resúmenes, versiones e informes de Nextflow</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pueden publicarse archivos antes de que falle un paso posterior. Que un resultado esté presente no demuestra que la ejecución haya llegado al final.</p>
+<h3 id="d-nde-han-ido-mis-lecturas">¿Dónde han ido mis lecturas?<a aria-label="Permalink" class="heading-anchor" href="#d-nde-han-ido-mis-lecturas">#</a></h3>
+<p><strong>¿Dónde han ido mis lecturas?</strong> muestra, paso a paso, cuántas lecturas quedan, por qué se han ido las demás y qué ajuste es la causa. Con lecturas pareadas, la tabla cuenta pares. La tabla aparece al final de la ejecución. Para una ejecución antigua, abrir sus detalles en el historial y hacer clic en <strong>Leer los recuentos</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mención</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>no medido</strong></td>
+<td>El paso tuvo lugar, sin recuento fiable. La pérdida se cuenta con el paso siguiente.</td>
+</tr>
+<tr>
+<td><strong>no hecho</strong></td>
+<td>La ejecución se detuvo antes del final del paso.</td>
+</tr>
+<tr>
+<td><strong>hecho en parte</strong></td>
+<td>No todas las muestras han pasado por este paso.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>¿Y por muestra?</strong> muestra dónde pierde sus lecturas una muestra. <strong>¿Qué ha sido de las unidades?</strong> sigue las quimeras, ITSx y LULU. <strong>¿Qué parte tiene nombre?</strong> da la parte asignada en cada rango. <strong>Descargar los recuentos (TSV)</strong> guarda estos números.</p>
+<p>LotuS3 no escribe el número de pares ensamblados, y los pasos internos de NextITS todavía no se leen.</p>
+<h2 id="section-17">17. Importar el objeto phyloseq<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
+<p><strong>Integrar en la aplicación</strong> descarga el archivo <code>.rds</code>, <code>.rda</code> o <code>.RData</code>, comprueba que contiene un objeto phyloseq, lo añade a los conjuntos de datos y abre la pestaña <strong>Descripción</strong>. Si contiene varios, una ventana pregunta cuál importar, con el número de muestras, de taxones y la parte asignada. Los ajustes de la ejecución se guardan con el objeto cuando se pueden volver a leer.</p>
+<p>Puede existir un objeto aunque la ejecución haya fallado. La importación muestra un aviso: comprobar las muestras, las lecturas y la taxonomía antes de usarlo.</p>
+<p>Un objeto sin taxonomía se importa con un mensaje de error, y las figuras de composición quedan vacías. Si están rellenos menos de la mitad de los rangos, un aviso cita los rangos utilizables. La abundancia sigue siendo utilizable. Para obtener nombres, volver a lanzar con otra base u otros umbrales.</p>
+<h2 id="section-18">18. Volver a lanzar y gestionar las ejecuciones<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
+<h3 id="preparar-otra-ejecuci-n">Preparar otra ejecución<a aria-label="Permalink" class="heading-anchor" href="#preparar-otra-ejecuci-n">#</a></h3>
+<p>Después de un envío, una banda ofrece tres opciones. Ninguna modifica el trabajo en curso.</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Nombre informativo.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Vista previa del design comprobada.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Configuración generada comprobada.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Parámetros guardados con el proyecto.</li>
+<li><strong>Relanzar ajustando</strong> conserva los archivos y los ajustes.</li>
+<li><strong>Nuevo análisis (empezar de cero)</strong> borra los archivos y los ajustes del análisis, y conserva la conexión y los ajustes del clúster.</li>
+<li><strong>No relanzar</strong> cierra la banda. <strong>Relanzar o cambiar de análisis…</strong> la vuelve a abrir.</li>
 </ul>
-<h2 id="section-40">40. Principios de interpretación y reproducibilidad<a aria-label="Permalink" class="heading-anchor" href="#section-40">#</a></h2>
-<p>Los resultados dependen simultáneamente de archivos brutos, demultiplexado, cebadores, filtros, método de agrupamiento, base, algoritmo taxonómico y umbrales. No deben compararse ejecuciones con parámetros distintos sin tener en cuenta esas diferencias.</p>
-<p>Para garantizar la reproducibilidad:</p>
+<p>Los cuatro pasos de preparación pasan a naranja y deben validarse de nuevo. Para los archivos, abrir <strong>Revisar los archivos de la ejecución</strong> y hacer clic en <strong>Validar y transferir</strong>. Un archivo del mismo tamaño ya presente en el clúster no se vuelve a enviar.</p>
+<h3 id="historial">Historial<a aria-label="Permalink" class="heading-anchor" href="#historial">#</a></h3>
+<p><strong>Escanear el clúster</strong> lee las ejecuciones presentes en la carpeta raíz. También aparece una ejecución lanzada desde otro ordenador o desde una sesión cerrada. Un cambio de carpeta raíz o de cuenta puede ocultarla sin eliminarla. La línea encima de la tabla indica la carpeta leída y la hora de la última lectura correcta.</p>
+<p>Para cada ejecución, los botones permiten:</p>
 <ul>
-<li>conservar el design file;</li>
-<li>conservar la base o su versión;</li>
-<li>conservar los parámetros;</li>
-<li>conservar los informes Nextflow;</li>
-<li>documentar cualquier cambio respecto a valores iniciales;</li>
-<li>conservar versiones de software;</li>
-<li>conservar métricas de cada etapa;</li>
-<li>no interpretar únicamente el phyloseq final.</li>
+<li>ver los detalles y el registro de errores;</li>
+<li>recorrer los archivos y leer las últimas 200 líneas de un archivo de texto;</li>
+<li>descargar un ZIP con <code>results/</code>, <code>meta/</code> y los registros, sin los FASTQ ni <code>work/</code> (puede estar incompleto si la ejecución está en curso);</li>
+<li>importar el objeto phyloseq;</li>
+<li>retomar el seguimiento, sin volver a lanzar el cálculo;</li>
+<li>cancelar el trabajo, sin borrar sus archivos;</li>
+<li>limpiar: se elimina todo salvo <code>results/</code>, <code>meta/</code> y los registros, y la ejecución ya no puede retomarse donde se detuvo;</li>
+<li>eliminar toda la carpeta.</li>
 </ul>
+<p>La limpieza y la eliminación son definitivas. <strong>lanzamiento interrumpido</strong> señala una carpeta cuyo trabajo nunca se envió: puede eliminarse.</p>
+<h3 id="liberar-espacio">Liberar espacio<a aria-label="Permalink" class="heading-anchor" href="#liberar-espacio">#</a></h3>
+<p><strong>Zonas de transferencia en el clúster</strong> enumera las copias de FASTQ depositadas por cada sesión. Normalmente se eliminan al final de la ejecución o de la sesión, pero pueden quedar después de un corte. Eliminarlas no quita nada a las ejecuciones existentes. La zona de la sesión en curso está protegida.</p>
+<h3 id="poder-repetir-el-c-lculo">Poder repetir el cálculo<a aria-label="Permalink" class="heading-anchor" href="#poder-repetir-el-c-lculo">#</a></h3>
+<p>Conservar los FASTQ, el diseño, las bases de referencia y de quimeras con su versión, el archivo <code>meta/barcoder_params.json</code> y la carpeta <code>OMB_logs</code>. Con otra versión del pipeline o de la base, los mismos ajustes pueden dar otro resultado.</p>
+<h2 id="section-19">19. En caso de problema<a aria-label="Permalink" class="heading-anchor" href="#section-19">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La conexión se rechaza</td>
+<td>Comprobar el host, el puerto, el nombre de usuario y la clave, y probar los mismos valores en un terminal.</td>
+</tr>
+<tr>
+<td>Hay que comprobar la conexión</td>
+<td>Mirar qué comando falta: <code>bash</code>, <code>find</code>, <code>tar</code> o <code>sbatch</code>.</td>
+</tr>
+<tr>
+<td>La elección de los archivos está bloqueada</td>
+<td>Validar los pasos 1 y 2.</td>
+</tr>
+<tr>
+<td>Dos FASTQ llevan el mismo nombre</td>
+<td>Renombrar uno de los dos.</td>
+</tr>
+<tr>
+<td>El diseño cita un FASTQ ausente</td>
+<td>Comparar los nombres exactos, con la extensión y las mayúsculas.</td>
+</tr>
+<tr>
+<td>El lanzamiento sigue siendo imposible</td>
+<td>Leer el recuadro encima del botón: hay que volver a validar un paso, falta el tipo de amplicón o la respuesta sobre los cebadores, o no se ha elegido una base.</td>
+</tr>
+<tr>
+<td>Falta una imagen</td>
+<td>Comprobar el espacio libre y los módulos contenedor y Go.</td>
+</tr>
+<tr>
+<td>El trabajo sigue en <code>PENDING</code></td>
+<td>Leer la razón dada por Slurm. Pedir menos memoria u otra partición si habla de recursos.</td>
+</tr>
+<tr>
+<td>La ejecución se detiene con <code>Cannot find Java</code></td>
+<td>Elegir un módulo Java 17 o posterior.</td>
+</tr>
+<tr>
+<td>La ejecución se detiene antes de LotuS3</td>
+<td>Leer el balance de los cebadores en el seguimiento (sección 8).</td>
+</tr>
+<tr>
+<td>No queda ninguna lectura</td>
+<td>Buscar en <strong>¿Dónde han ido mis lecturas?</strong> el primer paso que las pierde.</td>
+</tr>
+<tr>
+<td>La longitud descarta todas las lecturas Illumina</td>
+<td>Ajustar la longitud de cada lectura, no la del amplicón.</td>
+</tr>
+<tr>
+<td>La tabla está vacía aunque la ejecución está en <code>COMPLETED</code></td>
+<td>Comparar la longitud de las lecturas con los umbrales de SDM (sección 9).</td>
+</tr>
+<tr>
+<td>LotuS3 supera su memoria</td>
+<td>Aumentar <strong>Memoria para LotuS3</strong> y volver a lanzar.</td>
+</tr>
+<tr>
+<td>No se detecta ningún phyloseq</td>
+<td>Leer <code>nextflow.log</code> y buscar el archivo en <code>results/</code>.</td>
+</tr>
+<tr>
+<td>El historial está vacío</td>
+<td>Comprobar la carpeta raíz y la conexión, y leer de nuevo el clúster.</td>
+</tr>
+</tbody>
+</table></div>
 </article>
   </main>
   <aside class="toc" aria-label="En esta página">
     <div class="toc-title">En esta página</div>
-    <nav><a class="toc-l2" href="#section-1">1. Presentación general</a><a class="toc-l2" href="#section-2">2. Qué hace y qué no hace OpenMetaBar</a><a class="toc-l3" href="#section-2-1">2.1. Qué automatiza OpenMetaBar</a><a class="toc-l3" href="#section-2-2">2.2. Qué sigue siendo responsabilidad del usuario</a><a class="toc-l2" href="#section-3">3. Vista general del recorrido</a><a class="toc-l2" href="#section-4">4. Elegir la ruta de análisis</a><a class="toc-l3" href="#section-4-1">4.1. Rutas disponibles</a><a class="toc-l3" href="#section-4-2">4.2. Consecuencias de la ruta seleccionada</a><a class="toc-l2" href="#section-5">5. Conexión al clúster</a><a class="toc-l3" href="#section-5-1">5.1. Abrir la ventana de conexión</a><a class="toc-l3" href="#section-5-2">5.2. Información necesaria</a><a class="toc-l3" href="#section-5-3">5.3. Comprobaciones realizadas</a><a class="toc-l3" href="#section-5-4">5.4. Caso del clúster biglogin</a><a class="toc-l3" href="#section-5-5">5.5. Desconexión durante una ejecución</a><a class="toc-l2" href="#section-6">6. Definir el contexto del análisis</a><a class="toc-l3" href="#section-6-1">6.1. Tecnología de secuenciación</a><a class="toc-l3" href="#section-6-2">6.2. Marcador o diana</a><a class="toc-l3" href="#section-6-3">6.3. Tipo de base de referencia</a><a class="toc-l3" href="#section-6-4">6.4. Motor de análisis</a><a class="toc-l3" href="#section-6-5">6.5. Validar el contexto</a><a class="toc-l2" href="#section-7">7. Elegir los archivos de la ejecución</a><a class="toc-l3" href="#section-7-1">7.1. Elegir los FASTQ</a><a class="toc-l3" href="#section-7-2">7.2. Elegir el design file</a><a class="toc-l3" href="#section-7-3">7.3. Cebadores en el design file</a><a class="toc-l3" href="#section-7-4">7.4. Barcodes en el design file</a><a class="toc-l3" href="#section-7-5">7.5. Elegir la base de referencia</a><a class="toc-l2" href="#section-8">8. Utilizar el editor de design</a><a class="toc-l3" href="#section-8-1">8.1. Modificar celdas</a><a class="toc-l3" href="#section-8-2">8.2. Añadir o eliminar filas</a><a class="toc-l3" href="#section-8-3">8.3. Añadir, renombrar o eliminar una columna</a><a class="toc-l3" href="#section-8-4">8.4. Corregir nombres de muestra</a><a class="toc-l3" href="#section-8-5">8.5. Generar un design desde los FASTQ</a><a class="toc-l3" href="#section-8-6">8.6. Guardar el design</a><a class="toc-l2" href="#section-9">9. Validar y preparar los archivos</a><a class="toc-l2" href="#section-10">10. Configurar la ejecución y el clúster</a><a class="toc-l3" href="#section-10-1">10.1. Directorio raíz de ejecuciones</a><a class="toc-l3" href="#section-10-2">10.2. Partición Slurm</a><a class="toc-l3" href="#section-10-3">10.3. Memoria para LotuS3</a><a class="toc-l3" href="#section-10-4">10.4. Núcleos para LotuS3</a><a class="toc-l3" href="#section-10-5">10.5. Módulo de contenedores</a><a class="toc-l3" href="#section-10-6">10.6. Módulo Nextflow</a><a class="toc-l3" href="#section-10-7">10.7. Nombre de la ejecución</a><a class="toc-l3" href="#section-10-8">10.8. Conservar archivos intermedios</a><a class="toc-l2" href="#section-11">11. Comprender los valores iniciales</a><a class="toc-l2" href="#section-12">12. Demultiplexado MiniBar — rutas ONT</a><a class="toc-l3" href="#section-12-1">12.1. Activar o desactivar MiniBar</a><a class="toc-l3" href="#section-12-2">12.2. Método de identificación — M</a><a class="toc-l3" href="#section-12-3">12.3. Errores máximos del barcode — e</a><a class="toc-l3" href="#section-12-4">12.4. Errores máximos del cebador — E</a><a class="toc-l3" href="#section-12-5">12.5. Parámetro MiniBar — l</a><a class="toc-l2" href="#section-13">13. Orientación de amplicones</a><a class="toc-l3" href="#section-13-1">13.1. Lecturas single-end</a><a class="toc-l3" href="#section-13-2">13.2. Cebadores no degenerados y degenerados</a><a class="toc-l3" href="#section-13-3">13.3. Lecturas paired-end</a><a class="toc-l3" href="#section-13-4">13.4. Ruta NextITS</a><a class="toc-l3" href="#section-13-5">13.5. Cuándo desactivar la orientación</a><a class="toc-l2" href="#section-14">14. Orden de los filtros</a><a class="toc-l2" href="#section-15">15. Filtro de longitud</a><a class="toc-l3" href="#section-15-1">15.1. Activación y entrada</a><a class="toc-l3" href="#section-15-2">15.2. Intervalo realmente utilizado</a><a class="toc-l3" href="#section-15-3">15.3. Elegir la longitud</a><a class="toc-l3" href="#section-15-4">15.4. Campo vacío o inválido</a><a class="toc-l3" href="#section-15-5">15.5. Lecturas paired-end</a><a class="toc-l3" href="#section-15-6">15.6. Resincronización</a><a class="toc-l2" href="#section-16">16. Filtro de calidad</a><a class="toc-l2" href="#section-17">17. Filtro codificante</a><a class="toc-l2" href="#section-18">18. LotuS3 — agrupamiento y asignación</a><a class="toc-l3" href="#section-18-1">18.1. Plataforma</a><a class="toc-l3" href="#section-18-2">18.2. Tipo de amplicón</a><a class="toc-l3" href="#section-18-3">18.3. Grupo taxonómico</a><a class="toc-l3" href="#section-18-4">18.4. Agrupamiento o denoising</a><a class="toc-l3" href="#section-18-5">18.5. Herramienta de asignación taxonómica</a><a class="toc-l3" href="#section-18-6">18.6. Umbral de confianza RDP</a><a class="toc-l3" href="#section-18-7">18.7. Conservar no clasificados</a><a class="toc-l3" href="#section-18-8">18.8. Exclusión taxonómica</a><a class="toc-l2" href="#section-19">19. Guardar reads demultiplexados</a><a class="toc-l2" href="#section-20">20. LCA y asignación avanzada</a><a class="toc-l3" href="#section-20-1">20.1. Modo de asignación</a><a class="toc-l3" href="#section-20-2">20.2. Cobertura mínima</a><a class="toc-l3" href="#section-20-3">20.3. Umbrales de identidad por rango</a><a class="toc-l3" href="#section-20-4">20.4. Fracción de acuerdo</a><a class="toc-l3" href="#section-20-5">20.5. Árbol filogenético</a><a class="toc-l3" href="#section-20-6">20.6. Solapamiento máximo de reads</a><a class="toc-l2" href="#section-21">21. Ruta ONT estándar</a><a class="toc-l2" href="#section-22">22. Ruta ONT IDMABIO</a><a class="toc-l3" href="#section-22-1">22.1. Tipo de gen</a><a class="toc-l3" href="#section-22-2">22.2. Hits BLAST conservados</a><a class="toc-l3" href="#section-22-3">22.3. Alineamientos por muestra</a><a class="toc-l3" href="#section-22-4">22.4. Idioma del informe</a><a class="toc-l2" href="#section-23">23. Ruta PacBio con LotuS3</a><a class="toc-l2" href="#section-24">24. Ruta PacBio con NextITS</a><a class="toc-l3" href="#section-24-1">24.1. Región ITS</a><a class="toc-l3" href="#section-24-2">24.2. Grupo ITSx</a><a class="toc-l3" href="#section-24-3">24.3. Clustering NextITS</a><a class="toc-l3" href="#section-24-4">24.4. Opción UNOISE</a><a class="toc-l3" href="#section-24-5">24.5. Corrección de homopolímeros</a><a class="toc-l3" href="#section-24-6">24.6. Base de quimeras</a><a class="toc-l3" href="#section-24-7">24.7. Coherencia de cebadores</a><a class="toc-l2" href="#section-25">25. Ruta Illumina con LotuS3</a><a class="toc-l2" href="#section-26">26. Vista previa del design y destino</a><a class="toc-l2" href="#section-27">27. Vista previa de la configuración generada</a><a class="toc-l2" href="#section-28">28. Comprobaciones antes del lanzamiento</a><a class="toc-l3" href="#contexto">Contexto</a><a class="toc-l3" href="#fastq">FASTQ</a><a class="toc-l3" href="#design">Design</a><a class="toc-l3" href="#filtros">Filtros</a><a class="toc-l3" href="#cl-ster">Clúster</a><a class="toc-l3" href="#nextits">NextITS</a><a class="toc-l2" href="#section-29">29. Qué ocurre al lanzar</a><a class="toc-l2" href="#section-30">30. Imágenes Singularity</a><a class="toc-l2" href="#section-31">31. Leer la cronología de la ejecución</a><a class="toc-l2" href="#section-32">32. Comprender los estados Slurm</a><a class="toc-l3" href="#pending">PENDING</a><a class="toc-l3" href="#running">RUNNING</a><a class="toc-l3" href="#completed">COMPLETED</a><a class="toc-l3" href="#failed">FAILED</a><a class="toc-l3" href="#out-of-memory">OUT_OF_MEMORY</a><a class="toc-l3" href="#timeout">TIMEOUT</a><a class="toc-l3" href="#cancelled">CANCELLED</a><a class="toc-l3" href="#estado-desconocido-o-trabajo-ausente">Estado desconocido o trabajo ausente</a><a class="toc-l2" href="#section-33">33. Registro de ejecución</a><a class="toc-l3" href="#section-33-1">33.1. Operaciones locales</a><a class="toc-l3" href="#section-33-2">33.2. Monitoring</a><a class="toc-l3" href="#section-33-3">33.3. Standard output y standard error</a><a class="toc-l3" href="#section-33-4">33.4. .nextflow.log</a><a class="toc-l2" href="#section-34">34. Resultados producidos</a><a class="toc-l2" href="#section-35">35. Integrar un objeto phyloseq</a><a class="toc-l2" href="#section-36">36. Acciones después del envío</a><a class="toc-l3" href="#section-36-1">36.1. Relanzar ajustando</a><a class="toc-l3" href="#section-36-2">36.2. Nuevo análisis — empezar de cero</a><a class="toc-l3" href="#section-36-3">36.3. No relanzar</a><a class="toc-l2" href="#section-37">37. Historial de análisis</a><a class="toc-l3" href="#section-37-1">37.1. Detalles y reanudar seguimiento</a><a class="toc-l3" href="#section-37-2">37.2. Explorar archivos</a><a class="toc-l3" href="#section-37-3">37.3. Cancelar un trabajo</a><a class="toc-l3" href="#section-37-4">37.4. Limpiar una ejecución</a><a class="toc-l3" href="#section-37-5">37.5. Eliminar una ejecución</a><a class="toc-l2" href="#section-38">38. Resolución de problemas</a><a class="toc-l2" href="#section-39">39. Lista de comprobación final</a><a class="toc-l3" href="#contexto-2">Contexto</a><a class="toc-l3" href="#design-2">Design</a><a class="toc-l3" href="#par-metros">Parámetros</a><a class="toc-l3" href="#nextits-2">NextITS</a><a class="toc-l3" href="#cl-ster-2">Clúster</a><a class="toc-l3" href="#trazabilidad">Trazabilidad</a><a class="toc-l2" href="#section-40">40. Principios de interpretación y reproducibilidad</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. Para qué sirve OpenMetaBar</a><a class="toc-l2" href="#section-2">2. Los cinco pasos antes del lanzamiento</a><a class="toc-l2" href="#section-3">3. Conectarse al clúster</a><a class="toc-l3" href="#herramientas-y-m-dulos-encontrados">Herramientas y módulos encontrados</a><a class="toc-l3" href="#guardar-un-servidor">Guardar un servidor</a><a class="toc-l3" href="#si-se-corta-la-conexi-n">Si se corta la conexión</a><a class="toc-l2" href="#section-4">4. Paso 1: contexto técnico</a><a class="toc-l3" href="#ubicaci-n-y-recursos">Ubicación y recursos</a><a class="toc-l3" href="#m-dulos">Módulos</a><a class="toc-l3" href="#nombre-y-archivos-intermedios">Nombre y archivos intermedios</a><a class="toc-l3" href="#recibir-un-aviso-al-final">Recibir un aviso al final</a><a class="toc-l2" href="#section-5">5. Paso 2: contexto científico</a><a class="toc-l3" href="#comprobar-los-encabezados-del-fasta">Comprobar los encabezados del FASTA</a><a class="toc-l2" href="#section-6">6. Paso 3: archivos de la ejecución</a><a class="toc-l3" href="#fastq">FASTQ</a><a class="toc-l3" href="#archivo-de-dise-o">Archivo de diseño</a><a class="toc-l3" href="#crear-o-corregir-el-dise-o">Crear o corregir el diseño</a><a class="toc-l3" href="#base-de-referencia">Base de referencia</a><a class="toc-l3" href="#validar-y-transferir">Validar y transferir</a><a class="toc-l2" href="#section-7">7. Paso 4: lo que tienen en común los ajustes</a><a class="toc-l3" href="#campos-vac-os-y-valores-propuestos">Campos vacíos y valores propuestos</a><a class="toc-l3" href="#releer-los-ajustes-previstos">Releer los ajustes previstos</a><a class="toc-l3" href="#demultiplexado">Demultiplexado</a><a class="toc-l2" href="#section-8">8. Cebadores y sentido de las lecturas</a><a class="toc-l3" href="#responder-a-la-pregunta-sobre-los-cebadores">Responder a la pregunta sobre los cebadores</a><a class="toc-l3" href="#cuando-los-cebadores-est-n-presentes">Cuando los cebadores están presentes</a><a class="toc-l3" href="#cuando-los-cebadores-ya-se-han-retirado">Cuando los cebadores ya se han retirado</a><a class="toc-l3" href="#con-nextits-y-en-la-ruta-interna">Con NextITS y en la ruta interna</a><a class="toc-l2" href="#section-9">9. Filtrar las lecturas</a><a class="toc-l3" href="#calidad">Calidad</a><a class="toc-l3" href="#longitud">Longitud</a><a class="toc-l3" href="#contenido-de-las-secuencias">Contenido de las secuencias</a><a class="toc-l3" href="#umbrales-de-lotus3">Umbrales de LotuS3</a><a class="toc-l3" href="#umbrales-de-nextits">Umbrales de NextITS</a><a class="toc-l2" href="#section-10">10. Elegir los umbrales a partir de las lecturas</a><a class="toc-l3" href="#vista-previa-de-calidad-y-longitud">Vista previa de calidad y longitud</a><a class="toc-l3" href="#medir-las-lecturas-illumina-en-el-cl-ster">Medir las lecturas Illumina en el clúster</a><a class="toc-l2" href="#section-11">11. Ajustes de LotuS3</a><a class="toc-l3" href="#agrupar-las-secuencias">Agrupar las secuencias</a><a class="toc-l3" href="#nombrar-las-unidades">Nombrar las unidades</a><a class="toc-l3" href="#retirar-las-quimeras-y-corregir-las-unidades">Retirar las quimeras y corregir las unidades</a><a class="toc-l3" href="#descartar-o-proteger-secuencias-conocidas">Descartar o proteger secuencias conocidas</a><a class="toc-l3" href="#rbol-solapamiento-y-diagn-stico">Árbol, solapamiento y diagnóstico</a><a class="toc-l2" href="#section-12">12. Ajustes de NextITS</a><a class="toc-l3" href="#regi-n-y-homopol-meros-etapa-1">Región y homopolímeros (etapa 1)</a><a class="toc-l3" href="#quimeras-y-saltos-de-ndice-etapa-1">Quimeras y saltos de índice (etapa 1)</a><a class="toc-l3" href="#construir-las-unidades-etapa-2">Construir las unidades (etapa 2)</a><a class="toc-l3" href="#corregir-el-ruido-con-dada2">Corregir el ruido con DADA2</a><a class="toc-l3" href="#seleccionar-y-corregir-las-unidades-etapa-2">Seleccionar y corregir las unidades (etapa 2)</a><a class="toc-l2" href="#section-13">13. Paso 5: comprobar y lanzar</a><a class="toc-l3" href="#los-controles-autom-ticos">Los controles automáticos</a><a class="toc-l3" href="#del-clic-al-trabajo">Del clic al trabajo</a><a class="toc-l3" href="#las-im-genes-de-los-programas">Las imágenes de los programas</a><a class="toc-l2" href="#section-14">14. Seguir la ejecución</a><a class="toc-l3" href="#estados-del-trabajo">Estados del trabajo</a><a class="toc-l3" href="#nuevos-intentos">Nuevos intentos</a><a class="toc-l3" href="#reservas-de-lotus3">Reservas de LotuS3</a><a class="toc-l2" href="#section-15">15. Leer los registros</a><a class="toc-l2" href="#section-16">16. Resultados</a><a class="toc-l3" href="#d-nde-han-ido-mis-lecturas">¿Dónde han ido mis lecturas?</a><a class="toc-l2" href="#section-17">17. Importar el objeto phyloseq</a><a class="toc-l2" href="#section-18">18. Volver a lanzar y gestionar las ejecuciones</a><a class="toc-l3" href="#preparar-otra-ejecuci-n">Preparar otra ejecución</a><a class="toc-l3" href="#historial">Historial</a><a class="toc-l3" href="#liberar-espacio">Liberar espacio</a><a class="toc-l3" href="#poder-repetir-el-c-lculo">Poder repetir el cálculo</a><a class="toc-l2" href="#section-19">19. En caso de problema</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · OpenMetaBar</span><span>Versión de la documentación 1.9.0</span></footer>
+<footer><span>BarCodeR · OpenMetaBar</span><span>Versión de la documentación 1.11.0</span></footer>
 </body>
 </html>

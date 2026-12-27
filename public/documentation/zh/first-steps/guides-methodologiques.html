@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>入门 — 方法指南 — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="zh" data-kind="guide" data-module="first-steps" data-no-result="本页未找到结果。">
+<a class="skip-link" href="#doc-content">跳到主要内容</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>在线文档</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>返回 BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="zh" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" >English</option><option value="es" >Español</option><option value="zh" selected>中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">模块</div>
+    
+      <a class="module-link active" href="../first-steps/guides-methodologiques.html">入门</a>
+      
+      <nav class="level-nav">
+        <a class="active" href="guides-methodologiques.html">方法指南</a>
+        
+      </nav>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">数据导入</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">数据集</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">描述</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">数据编辑</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">筛选</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">探索</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">分析</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">多视图</a>
+      
+    
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">应用主题</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">参数</a>
+      
+    
+    <div class="version-block"><span>文档版本</span><strong>1.11.0</strong><span>生成日期 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">入门</a><span>›</span><span>方法指南</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="在本页搜索…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>本页未找到结果。</div>
+    <article class="doc-article"><h1 id="top">入门</h1>
+<p>本页介绍一次完整的工作流程，从数据到导出的图。其他指南详细说明每个标签页。</p>
+<p>想边做边学，请打开 <strong>教程</strong>。向导会出现在真实的标签页中，指出点击位置，并检查操作是否完成。它在单独的项目中使用示例数据，其他项目不会改变。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>路线</th>
+<th>时长</th>
+<th>适用对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>快速了解</strong></td>
+<td>10 分钟</td>
+<td>首次使用</td>
+</tr>
+<tr>
+<td><strong>完整教程</strong></td>
+<td>60 分钟</td>
+<td>逐章了解所有标签页</td>
+</tr>
+<tr>
+<td><strong>科学评审</strong></td>
+<td>20 分钟</td>
+<td>评估 BarCodeR：预先已知的结果、R 代码、保护措施和局限</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-1">1. 需要准备什么<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p>有一张计数表就可以开始。另外两张表可以支持更多分析。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>表格</th>
+<th>内容</th>
+<th>缺少时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计数</td>
+<td>每个样本中每个分类单元的读数</td>
+<td>什么都不能做</td>
+</tr>
+<tr>
+<td>分类</td>
+<td>每个分类单元的名称，每个等级一列</td>
+<td>不能按等级归并，也不能使用 Heat Tree 和分类质量</td>
+</tr>
+<tr>
+<td>元数据</td>
+<td>每个样本的说明：地点、处理、日期</td>
+<td>不能比较各组</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有数据时，可以在<strong>主页</strong>或<strong>数据导入</strong>中点击<strong>加载示例数据集</strong>。这些数据是虚构的，其结果没有任何科学价值。</p>
+<h2 id="section-2">2. 加载数据<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>打开<strong>数据导入</strong>。</p>
+<ul>
+<li>从 R 保存的 <code>phyloseq</code> 对象在第一个面板中加载。</li>
+<li>CSV 或 TSV 表格在“从表格创建数据集 (.csv / .tsv / .txt)”中加载。“下载三个文件的模板 (.zip)”提供三个格式正确的文件，可以照着做。</li>
+</ul>
+<p>随后会出现一个窗口，说明数据集的内容和清理了哪些地方。继续之前请阅读其中的提醒：样本没有元数据，往往是因为同一个名称有两种写法。</p>
+<h2 id="section-3">3. 计算之前先查看<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p><strong>描述</strong>显示每个样本的读数、分类单元和元数据。请找出读数远少于其他样本的样本，以及只有一两个样本的组。</p>
+<p>如需去掉某些样本或分类单元，请使用<strong>筛选</strong>。原始数据集保持不变，结果以新名称保存。</p>
+<h2 id="section-4">4. 绘制第一张图<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>打开<strong>探索</strong>，再打开<strong>条形图</strong>。当前数据集已经选好。点击<strong>生成 / 重新计算条形图</strong>。</p>
+<p><strong>探索</strong>和<strong>分析</strong>中几乎所有工具的顺序都一样。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>面板</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>分析背景</strong></td>
+<td>选择数据集</td>
+</tr>
+<tr>
+<td><strong>计算参数</strong></td>
+<td>设置参数，然后开始计算</td>
+</tr>
+<tr>
+<td><strong>视觉呈现</strong></td>
+<td>改变图的外观，无需重新计算</td>
+</tr>
+</tbody>
+</table></div>
+<p>启动按钮不可用时，原因写在按钮旁边。计算之前也可能出现一个窗口，指出会影响结果解读的问题。</p>
+<h2 id="section-5">5. 保存和导出图<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<ul>
+<li>“下载条形图 (.png)”保存图像。</li>
+<li><strong>保存图</strong>把图加入同一工具的<strong>历史记录</strong>。那里有图像、数据和 <strong>R 代码</strong>，这个脚本可以在 BarCodeR 之外重新绘制该图。</li>
+<li><strong>多视图</strong>把多张已保存的图排在同一页上。</li>
+</ul>
+<h2 id="section-6">6. 选择分析<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>样本由哪些分类单元组成？</td>
+<td><strong>探索</strong>，<strong>条形图</strong></td>
+</tr>
+<tr>
+<td>某些组的多样性是否更高？</td>
+<td><strong>探索</strong>，<strong>Alpha 多样性</strong></td>
+</tr>
+<tr>
+<td>哪些分类单元为多个组共有？</td>
+<td><strong>探索</strong>，<strong>维恩图</strong></td>
+</tr>
+<tr>
+<td>同组的样本是否相似？</td>
+<td><strong>分析</strong>，<strong>排序</strong></td>
+</tr>
+<tr>
+<td>各组的组成是否不同？</td>
+<td><strong>分析</strong>，<strong>PERMANOVA / 离散度</strong></td>
+</tr>
+<tr>
+<td>哪些分类单元在组间发生变化？</td>
+<td><strong>分析</strong>，<strong>差异分析</strong></td>
+</tr>
+<tr>
+<td>哪些分类单元一起变化？</td>
+<td><strong>分析</strong>，<strong>关联网络</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>这两个标签页的指南说明了每个工具的适用情况和结果的解读方法。</p>
+<h2 id="section-7">7. 保存工作<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>在保存项目之前，数据集只在内存中。自动保存默认开启，每 10 分钟一次。程序顶部的指示灯会显示是否还有内容需要保存。</p>
+<p>关闭之前，请在<strong>数据集</strong>中点击<strong>保存项目</strong>。下次启动时，BarCodeR 会打开上次使用的项目。</p>
+</article>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <nav><a class="toc-l2" href="#section-1">1. 需要准备什么</a><a class="toc-l2" href="#section-2">2. 加载数据</a><a class="toc-l2" href="#section-3">3. 计算之前先查看</a><a class="toc-l2" href="#section-4">4. 绘制第一张图</a><a class="toc-l2" href="#section-5">5. 保存和导出图</a><a class="toc-l2" href="#section-6">6. 选择分析</a><a class="toc-l2" href="#section-7">7. 保存工作</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · 入门</span><span>文档版本 1.11.0</span></footer>
+</body>
+</html>

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Analysis — Methodological guides — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="en" data-kind="guide" data-module="analyse" data-no-result="No result found on this page.">
-<a class="skip-link" href="#doc-content">Methodological guides</a>
+<a class="skip-link" href="#doc-content">Skip to content</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR documentation</strong><small>Embedded documentation — works offline</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR documentation</strong><small>Online documentation</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>Back to BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">First steps</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>Documentation version</span><strong>1.9.0</strong><span>Generated on 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Parameters</a>
+      
+    
+    <div class="version-block"><span>Documentation version</span><strong>1.11.0</strong><span>Generated on 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,99 +75,1129 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>No result found on this page.</div>
     <article class="doc-article"><h1 id="top">Analysis — Methodological guide</h1>
-<h2 id="section-1">1. Purpose and module structure<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p>The <strong>Analysis</strong> tab contains six statistical families: differential abundance, ordination, matrix comparison, association networks, PERMANOVA/dispersion, and clustering. They answer different questions and are not interchangeable. Every result depends on the dataset, taxonomic level, filtering, transformation, distance, model, covariates and experimental design.</p>
-<h2 id="section-2">2. Shared operating model<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<p>Scientific parameters require a new run; visual settings normally reuse the last result. An old figure may remain visible after a scientific parameter changes, so always check the “recalculation required” state. Differential analysis, ordination, matrix comparison, networks and clustering use independent local staged filters. These filters do not alter <code>datasets()</code> and must be reproduced in the Filtration tab to become persistent. A method can fail because of insufficient samples, replicates or taxa, missing metadata/tree, invalid data type, a non-estimable model or a missing package.</p>
-<h2 id="section-3">3. Differential abundance analysis<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>Available engines are ANCOM-BC2, LinDA, ALDEx2, corncob and MaAsLin 3. They estimate related but non-identical quantities: natural-log fold changes, log2 fold changes, CLR differences or logit coefficients. Models may include a main factor, a reference level, covariates and, where supported, random effects. Changing the reference changes the sign. Complete confounding cannot be corrected by adding a covariate. ALDEx2 and corncob do not support random effects and are excluded when they are requested. These methods primarily expect count data; transformed, negative or proportional data can be invalid.</p>
-<h2 id="section-4">4. Multi-engine consensus<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>Comparison mode applies a shared prevalence filter so all engines test the same taxa. Consensus compares adjusted significance and effect direction, never effect magnitude because scales are incompatible. corncob dispersion and MaAsLin 3 prevalence are separate biological questions and do not enter the abundance vote. Use a consistent multiple-testing correction, usually Benjamini-Hochberg, and interpret q-value, effect, prevalence, abundance and agreement together.</p>
-<h2 id="section-5">5. Ordination methods<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<p>PCA summarizes a transformed Euclidean matrix; PCoA represents a distance matrix; NMDS preserves distance ranks; CCA, RDA and dbRDA constrain community structure by metadata. Raw-count PCA is often driven by library size and dominant taxa. PCoA may have negative eigenvalues for non-Euclidean distances. NMDS requires stress, convergence, goodness and Shepard diagnostics. CCA is generally suited to long unimodal gradients, whereas RDA is suited to shorter linear gradients; DCA length can guide the choice.</p>
-<h2 id="section-6">6. Ordination settings and diagnostics<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>Transformations include relative abundance, Hellinger, log1p, CLR and VST. CLR requires a positive pseudo-count; VST requires DESeq2. Not all transformation-distance combinations are coherent: CLR plus Bray-Curtis is problematic, Aitchison already uses log-ratio geometry, Jaccard fits presence/absence, and UniFrac requires a matched phylogenetic tree. Rarefaction requires integer counts, discards reads and may remove samples. Overlays such as ellipses or <code>envfit</code> vectors aid interpretation but are not causal tests. Saved ordinations can be compared with Procrustes.</p>
-<h2 id="section-7">7. Matrix comparison<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>This module compares datasets measured on the same biological units. Sample matching is mandatory and may use cleaned names or metadata keys. Duplicated or ambiguous keys invalidate the analysis. Mantel tests distance-matrix correlation; Procrustes/PROTEST aligns ordinations and identifies samples with large residuals; co-inertia finds shared axes; MCOA builds a multi-dataset consensus from the intersection of common samples. Additional views include overlap, A/B PCoA, alpha diversity, PERMANOVA, dispersion and taxonomic intersections.</p>
-<h2 id="section-8">8. Association networks<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<p>Nodes are taxa and edges are statistical associations, not proven ecological interactions. Preparation can aggregate taxa, filter prevalence/abundance, remove unassigned taxa, normalize and transform. Methods include CLR correlations, proportionality, SPIEC-EASI, SparCC, gCoda, CCLasso and mixOmics sPLS. Composition-aware methods apply their own processing, so external transformations may be disabled to prevent double correction. Edge robustness can be assessed with q-values and bootstrap stability. Hubs and modules remain hypotheses.</p>
-<h2 id="section-9">9. Network comparison and multi-domain networks<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p>Networks may be inferred separately by metadata group and compared through shared/specific edges, signs, hubs, modules and Jaccard similarity. Unequal group sizes can create apparent differences through unequal power. Multi-domain mode combines matched marker datasets and uses common samples only. Outputs include interactive graphs, domain interaction matrices, Sankey/Chord views, edge tables and GraphML. Cross-domain edges do not demonstrate direct biological interaction.</p>
-<h2 id="section-10">10. PERMANOVA and dispersion<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<p>PERMANOVA (<code>adonis2</code>) tests group-centroid differences in a distance space. PERMDISP (<code>betadisper</code>) tests differences in within-group dispersion. A significant PERMANOVA with significant PERMDISP is potentially confounded by dispersion. Models may include covariates, free formulas, permutation blocks, sequential or marginal tests and pairwise contrasts. Sequential results depend on term order; marginal R² values are not necessarily additive. Permutation strata are essential for paired or repeated designs.</p>
-<h2 id="section-11">11. Clustering<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>Clustering is unsupervised and can group samples, taxa or both. Transformations and distances define similarity. Hierarchical linkage methods are compared using cophenetic correlation; Ward methods are excluded for incompatible distances. Candidate cluster numbers are assessed with silhouette, Dunn index, height jumps and cluster sizes. The statistically preferred <code>k</code> is not automatically biologically meaningful. Heatmap scaling by taxa highlights patterns but removes absolute abundance differences.</p>
-<h2 id="section-12">12. Transformations, distances and data type<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<p>Raw counts plus Bray emphasize absolute abundance; relative abundance plus Bray emphasizes composition; presence/absence plus Jaccard emphasizes shared taxa; CLR/Euclidean or Aitchison emphasizes log-ratios; UniFrac emphasizes phylogeny. Metabarcoding data are compositional. Rarefaction, ALDEx2, ANCOM-BC and several network methods expect counts. Never treat CLR values as reads. A pseudo-count enables logarithms but does not determine the biological meaning of zeros.</p>
-<h2 id="section-13">13. Experimental design and interpretation<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<p>Statistics cannot replace biological replication. Too many covariates for too few samples produce unstable models. Complete confounding prevents separation of effects. Interactions require observations in all relevant combinations. Thousands of taxon-level tests require adjusted p-values. Permutation resolution is limited: 999 permutations give a minimum p-value near 0.001. Biological importance requires effect size, R², stability, prevalence, abundance and ecological plausibility, not significance alone.</p>
-<h2 id="section-14">14. Histories, exports and reproducibility<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
-<p>Each submodule stores snapshots in the current project only after explicit saving. Snapshots may include parameters, results, PNG, RDS, XLSX/TSV, logs and package versions. “R code” exports attempt to reproduce the saved result and may depend on the snapshot RDS, package versions and random seeds. Supported figures can be reused in MultiView. Network GraphML exports can be opened in Cytoscape or Gephi.</p>
-<h2 id="section-15">15. Performance and dependencies<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<p>Expensive cases include multiple differential engines at ASV level, NMDS and many permutations, MCOA, bootstrapped SPIEC-EASI networks, pairwise PERMANOVA and large clustering matrices. Start at an aggregated rank, filter rare taxa, limit engines/contrasts/permutations and reduce network size. Optional packages include ANCOMBC, MicrobiomeStat, ALDEx2, corncob, maaslin3, vegan, ade4, SpiecEasi, propr, gCoda, CCLasso, mixOmics, DESeq2 and openxlsx. Cancellation may only occur between non-interruptible units.</p>
-<h2 id="section-16">16. Troubleshooting<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
+<h2 id="section-1">1. What the tab is for<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>Analysis</strong> brings together six statistical tools. None of them changes the saved data.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Symptom</th>
-<th>Likely reason</th>
-<th>Action</th>
+<th>Sub-tab</th>
+<th>Question</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Old figure</td>
-<td>Run not restarted</td>
-<td>Check dirty state and rerun</td>
+<td><strong>Differential analyses</strong></td>
+<td>Which taxa change between two conditions?</td>
 </tr>
 <tr>
-<td>Engine skipped</td>
-<td>Missing package or incompatible data/model</td>
-<td>Read log and change engine/settings</td>
+<td><strong>Ordinations</strong></td>
+<td>Which samples are alike, and along which gradients?</td>
 </tr>
 <tr>
-<td>CLR + Bray warning</td>
-<td>Incoherent geometry</td>
-<td>Use Aitchison/Euclidean or another transform</td>
+<td><strong>Matrix comparison</strong></td>
+<td>Do two markers or two protocols give the same picture of the samples?</td>
 </tr>
 <tr>
-<td>UniFrac unavailable</td>
-<td>Missing or unmatched tree</td>
-<td>Check tips and rooting</td>
+<td><strong>Association networks</strong></td>
+<td>Which taxa vary together?</td>
 </tr>
 <tr>
-<td>Few common samples</td>
-<td>Bad matching key</td>
-<td>Review duplicates and name cleaning</td>
+<td><strong>PERMANOVA / Dispersion</strong></td>
+<td>Does the composition differ between groups?</td>
 </tr>
 <tr>
-<td>Dense/empty network</td>
-<td>Edge threshold or low power</td>
-<td>Adjust filtering and robustness thresholds</td>
-</tr>
-<tr>
-<td>PERMANOVA and PERMDISP significant</td>
-<td>Dispersion confounding</td>
-<td>Interpret cautiously</td>
-</tr>
-<tr>
-<td>Ward unavailable</td>
-<td>Incompatible distance</td>
-<td>Use a compatible distance or linkage</td>
+<td><strong>Clustering</strong></td>
+<td>Which groups appear without using the metadata?</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-17">17. Checklists and recommended workflow<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
-<p>Validate counts, groups, reference, replicates, missing values, covariates and random effects before differential analysis. For ordination/PERMANOVA, choose transformation and distance together, define permutation blocks and inspect stress/eigenvalues/dispersion. For matrix comparison, validate matching keys and common samples. For networks, limit rare taxa and assess stability. Recommended sequence: Description → persistent filtering → descriptive ordination → dispersion/PERMANOVA → differential abundance → matrix comparison for multi-marker studies → networks/clustering for hypothesis generation → save figures/tables/code → save project.</p>
-<h2 id="section-18">18. Main limitations and verified sources<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>Submodules have independent states and filters; a visible figure may be stale; engine effects use incompatible scales; not all engines support random effects; PERMANOVA can be dispersion-sensitive; matrix comparison depends entirely on matching; networks are associations, not causality; clustering is highly preparation-dependent; heavy methods consume substantial memory/time; histories require manual saving. Sources were verified in <code>modules/analyse/</code> (main, <code>daa_ancombc</code>, <code>ordination</code>, <code>comparaison_matrices</code>, <code>reseaux_d_association</code>, <code>_shared/fct_permanova.R</code>, <code>permanova_dispersion</code>, <code>clustering</code>) and the corresponding architecture files.</p>
+<p>A figure does not replace a test. Two groups that look separate on an ordination are tested with a PERMANOVA. A significant PERMANOVA is read together with the dispersion and the R².</p>
+<p>For a first look at a dataset: an ordination to spot unusual samples, then a PERMANOVA with the dispersion, then a differential analysis. The other tools depend on the question.</p>
+<h2 id="section-2">2. What the six tools have in common<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<h3 id="choose-and-filter-the-datasets">Choose and filter the datasets<a aria-label="Permalink" class="heading-anchor" href="#choose-and-filter-the-datasets">#</a></h3>
+<p><strong>Analysis context</strong> describes the dataset before the calculation: number of OTUs, reads and samples, filters and main settings. When several datasets are selected, <strong>Detailed dataset</strong> chooses the one described, with no effect on the calculation.</p>
+<p><strong>Filter the datasets</strong> (<strong>Filter this dataset</strong> in PERMANOVA) opens the four blocks of the <strong>Filtration</strong> tab. The filter is used only by this sub-tab and for this dataset. It is not saved with the project. To keep it or use it in several analyses, filter in the <strong>Filtration</strong> tab.</p>
+<p>If the dataset is changed in another tab, the local filter is removed and a message says so.</p>
+<h3 id="calculate-then-adjust-the-figure">Calculate, then adjust the figure<a aria-label="Permalink" class="heading-anchor" href="#calculate-then-adjust-the-figure">#</a></h3>
+<p>A change in <strong>Computation parameters</strong> needs a new calculation: until the next launch, the result shown is still the previous one. Display settings change the figure at once, without changing the statistics.</p>
+<p>Before calculating, BarCodeR checks the data and the settings. <strong>Blocking</strong> marks a problem to correct. <strong>Warning</strong> marks a reservation: <strong>Launch anyway</strong> accepts it for this launch only.</p>
+<h3 id="choose-the-rank">Choose the rank<a aria-label="Permalink" class="heading-anchor" href="#choose-the-rank">#</a></h3>
+<p>At genus level, the reads of the ASVs of the same genus are summed. Prevalence, distances and tests then apply to genera. An effect measured on an ASV cannot be compared with an effect measured on a genus.</p>
+<p>ASVs without a name at the chosen rank are kept. They are grouped under their last named ancestor: the ASVs of the family Gemmataceae without a genus form <code>Gemmataceae_?</code>. An ASV with no name at all stays alone, as <code>ASV123_?</code>.</p>
+<h3 id="take-linked-samples-into-account">Take linked samples into account<a aria-label="Permalink" class="heading-anchor" href="#take-linked-samples-into-account">#</a></h3>
+<p>Three subjects followed on three dates give nine samples, but only three independent units. Treating them as nine replicates makes the p-values too small. Each tool has its own solution:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Differential analyses</td>
+<td><strong>Linked / grouped samples by (repeated measures, blocks…)</strong></td>
+</tr>
+<tr>
+<td>CCA, RDA, dbRDA</td>
+<td><strong>Permutation blocks (strata, optional)</strong></td>
+</tr>
+<tr>
+<td>PERMANOVA</td>
+<td><strong>Strata / blocks</strong></td>
+</tr>
+<tr>
+<td>Clustering, networks, matrix comparison, PERMANOVA of the Ordinations tab</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>Several extractions of the same soil are not biological replicates. Merge them before the analysis in <strong>Data Edition</strong>, or declare them as linked.</p>
+<h2 id="section-3">3. Differential analyses<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>This tool looks for the taxa whose abundance changes between the levels of a variable, taking the chosen covariates into account.</p>
+<h3 id="set-up-the-model">Set up the model<a aria-label="Permalink" class="heading-anchor" href="#set-up-the-model">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Role</th>
+<th>At first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Differential analysis engine(s)</strong></td>
+<td>One engine for a simple analysis. Several to compare them (section 4).</td>
+<td>ANCOM-BC2</td>
+</tr>
+<tr>
+<td><strong>Taxonomic level</strong></td>
+<td>The reads are summed at this rank before the test.</td>
+<td>ASV</td>
+</tr>
+<tr>
+<td><strong>Variable of interest (factor)</strong></td>
+<td>Qualitative variable to test.</td>
+<td>The first one available</td>
+</tr>
+<tr>
+<td><strong>Reference level (optional)</strong></td>
+<td>Every other level is compared with this one.</td>
+<td>The first level of the variable</td>
+</tr>
+<tr>
+<td><strong>Covariates (optional)</strong></td>
+<td>Variables whose effect is removed from the comparison.</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Linked / grouped samples by (repeated measures, blocks…)</strong></td>
+<td>Variable that groups the samples of the same subject, site or batch.</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Significance threshold (alpha)</strong></td>
+<td>Limit of the q-value.</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td><strong>Multiple-testing correction (p_adj_method)</strong></td>
+<td>Correction of the p-values.</td>
+<td>BH</td>
+</tr>
+<tr>
+<td><strong>Fix randomness (set.seed)</strong> and <strong>Seed</strong></td>
+<td>Same result from one launch to the next.</td>
+<td>On, 123</td>
+</tr>
+</tbody>
+</table></div>
+<p>A column with a single value, or with a different value for each sample, is not offered. It is listed under the menu with the reason.</p>
+<p>A positive effect means that the taxon is more abundant in the compared level than in the reference. To compare two levels when neither is the reference, change the reference and launch again.</p>
+<p>A text covariate also has a reference: its first level, in alphabetical order or in the order set by the user. This choice does not change the effect measured for the variable of interest. It can shift the q-values of MaAsLin 3 slightly, because it also corrects the tests of the covariates.</p>
+<p>A covariate cannot separate two confounded variables. If all the controls come from site A and all the treated samples from site B, no engine can tell the effect of the treatment from that of the site.</p>
+<h3 id="linked-samples">Linked samples<a aria-label="Permalink" class="heading-anchor" href="#linked-samples">#</a></h3>
+<p>Choosing a variable in <strong>Linked / grouped samples by (repeated measures, blocks…)</strong> adds the random effect <code>(1|variable)</code>. For a more complex design, write the formula in <strong>Random effects formula (lme4)</strong>, for example <code>(1|Subject) + (1|Plate)</code> for two crossed groupings or <code>(1|Site/Subject)</code> for subjects within sites. This formula then replaces the menu.</p>
+<p>ANCOM-BC2, LinDA and MaAsLin 3 accept random effects. ALDEx2 and corncob do not: BarCodeR leaves them out of the launch and says so.</p>
+<h3 id="preparation-of-the-data">Preparation of the data<a aria-label="Permalink" class="heading-anchor" href="#preparation-of-the-data">#</a></h3>
+<ol>
+<li>Samples without a value for the variable of interest or for a covariate are removed. The <strong>Log</strong> gives their number.</li>
+<li>The reads are summed at the chosen rank. An ASV without a name at this rank is grouped with the other ASVs of the same last named ancestor (section 2).</li>
+<li>The prevalence filter is applied: that of the engine, or the shared filter if several engines are ticked.</li>
+</ol>
+<p>The number of samples tested can therefore be smaller than in <strong>Analysis context</strong>. A sample without a value for the random effect is also removed before LinDA. ANCOM-BC2 and MaAsLin 3 receive it and treat it by their own rules.</p>
+<h3 id="the-five-engines">The five engines<a aria-label="Permalink" class="heading-anchor" href="#the-five-engines">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Model</th>
+<th>Effect shown</th>
+<th>A value of 1 means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ANCOM-BC2, <code>ANCOMBC::ancombc2()</code></td>
+<td>Linear on logarithms, with a correction of the sampling bias</td>
+<td>Natural log</td>
+<td>× 2.7</td>
+</tr>
+<tr>
+<td>LinDA, <code>MicrobiomeStat::linda()</code></td>
+<td>Linear on log-ratios, with a bias correction</td>
+<td>log2</td>
+<td>× 2</td>
+</tr>
+<tr>
+<td>ALDEx2, <code>ALDEx2::aldex()</code></td>
+<td>Dirichlet draws, then CLR</td>
+<td>Difference of CLR, in log2</td>
+<td>× 2 relative to the geometric mean of the sample</td>
+</tr>
+<tr>
+<td>corncob, <code>corncob::differentialTest()</code></td>
+<td>Beta-binomial on counts</td>
+<td>Logit coefficient</td>
+<td>Not a multiplying factor</td>
+</tr>
+<tr>
+<td>MaAsLin 3, <code>maaslin3::maaslin3()</code></td>
+<td>Linear on transformed relative abundances</td>
+<td>log2</td>
+<td>× 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>These effects are relative: they do not give the change in the absolute number of organisms. Their values cannot be compared from one engine to another.</p>
+<p>ALDEx2 and corncob require whole counts. The other three calculate on any table, but their correction assumes counts: the check before launch is a reminder of this.</p>
+<h3 id="settings-of-each-engine">Settings of each engine<a aria-label="Permalink" class="heading-anchor" href="#settings-of-each-engine">#</a></h3>
+<p><strong>ANCOM-BC2</strong></p>
+<ul>
+<li><strong>Internal prevalence threshold (prv_cut)</strong> (0.10), then <strong>Internal library-size threshold (lib_cut, reads)</strong> (0). Prevalence is calculated on all samples. Library size is calculated afterwards, on the taxa kept.</li>
+<li><strong>Structural-zero detection (struc_zero)</strong> (on). A taxon never observed in a level is a structural zero. ANCOM-BC2 does not calculate an effect for it. It is listed in the table <strong>Structural zeros (ANCOM-BC2)</strong>, with its reads and its positive samples in each level. Remember to read it: these taxa are often the most different ones. <strong>Broader structural-zero detection (neg_lb)</strong> (off) finds more of them.</li>
+<li><strong>Pseudo-count sensitivity analysis (pseudo_sens)</strong> (on). This is the longest step. In the table, <strong>Pseudo-count sensitivity OK</strong> set to “No” means that the significance depends on the value added to the zeros. The figure and the comparison of engines do not use it.</li>
+<li>Other settings: tolerance 0.01, 20 iterations, pseudo-count 0, <code>s0_perc</code> 0.05.</li>
+</ul>
+<p><strong>LinDA</strong></p>
+<ul>
+<li><strong>Internal prevalence threshold (prev.filter)</strong> (0.10) and <strong>Internal mean abundance threshold (mean.abund.filter)</strong> (0).</li>
+<li><strong>Winsorization of extreme values (is.winsor)</strong> (on): for each taxon, the proportions above the 97% quantile are brought down to this quantile. <strong>Winsorized proportion (outlier.pct)</strong> is 0.03.</li>
+<li><strong>Adaptive choice of zero handling (adaptive)</strong> (on): if the depth depends on the variables of the model (p ≤ 0.1), the zeros are replaced by a value linked to the depth of the sample. Otherwise, 0.5 is added to all values. MicrobiomeStat 1.4 announces this choice without applying it: BarCodeR runs its test again and applies the method selected. The <strong>Log</strong> writes it after <code>zero handling applied</code>. If this setting is off, <strong>Zero handling (zero.handling)</strong> decides.</li>
+<li>The effect of a numeric covariate is given per standard deviation of this covariate.</li>
+</ul>
+<p><strong>ALDEx2</strong></p>
+<ul>
+<li><strong>Monte-Carlo instances (mc.samples)</strong> (128) and <strong>Log-ratio denominator (denom)</strong> (all taxa).</li>
+<li>With two levels and no covariate, the effect is the median of the CLR differences (<code>diff.btw</code>). Otherwise, it is the coefficient of <code>ALDEx2::aldex.glm()</code>. The title of the axis and of the column says which of the two is shown.</li>
+<li>With BH, the q-value is that of ALDEx2: corrected in each draw, then averaged. With another method, it is recalculated from the mean p-value.</li>
+</ul>
+<p><strong>corncob</strong></p>
+<ul>
+<li><strong>Statistical test</strong>: Wald (at first) or likelihood ratio.</li>
+<li><strong>Also test differential dispersion (variability)</strong> (on) looks for taxa whose variability, rather than mean, changes between levels. The results have their own box.</li>
+<li>With more than two levels, the test applies to the whole variable. The same p-value is repeated on each row of the taxon: it says that the variable matters, without saying which level differs from the reference.</li>
+<li>A missing p-value may come from a taxon absent from a level (with Wald) or from a fit that failed.</li>
+</ul>
+<p><strong>MaAsLin 3</strong></p>
+<ul>
+<li><strong>Normalization (normalization)</strong> (TSS) and <strong>Transformation (transform)</strong> (log2).</li>
+<li><strong>Also test differential prevalence (presence/absence)</strong> (on) compares how often the taxa are present. A taxon can be present more often without being more abundant where it is present. The results have their own box.</li>
+<li>Abundance is tested against a zero effect, as in the other engines (<code>median_comparison_abundance = FALSE</code>). By default, the package compares it with the median of all taxa, which can change the list of significant taxa.</li>
+</ul>
+<h3 id="correction-of-the-p-values">Correction of the p-values<a aria-label="Permalink" class="heading-anchor" href="#correction-of-the-p-values">#</a></h3>
+<p>Each engine corrects its own tests. ANCOM-BC2, LinDA and ALDEx2 correct each contrast separately: the number of contrasts is not taken into account. MaAsLin 3 corrects together the abundance and the prevalence of all taxa and all terms: adding a covariate therefore changes its q-values. The column <code>q_value_type</code> of the exports says which correction was applied.</p>
+<h3 id="before-the-calculation">Before the calculation<a aria-label="Permalink" class="heading-anchor" href="#before-the-calculation">#</a></h3>
+<p>A blocked dataset is skipped, and the others are calculated. The check blocks a dataset if the variable of interest or a covariate is missing, if the variable has only one level, or if ALDEx2 or corncob receives anything other than whole counts.</p>
+<p>It warns about:</p>
+<ul>
+<li>a level with fewer than three samples;</li>
+<li>a numeric covariate stored as text, or with too many levels for the number of samples;</li>
+<li>a median depth under 1,000 reads;</li>
+<li>empty samples or samples without a value, which are removed before the calculation.</li>
+</ul>
+<p>It also announces how many taxa will reach the engine.</p>
+<h3 id="read-the-results">Read the results<a aria-label="Permalink" class="heading-anchor" href="#read-the-results">#</a></h3>
+<p><strong>Plot type</strong> offers <strong>Multi-dataset Manhattan (inline)</strong>, with all the datasets side by side, and <strong>Volcano (one contrast)</strong>, for one dataset. A taxon is coloured if its q-value is not above <strong>Visual threshold (alpha, q-value)</strong> (0.05) and if its effect reaches the threshold of the engine, in absolute value (1 at first, in the unit of the engine). These thresholds change the figure without a new calculation. <strong>Top labels</strong> shows the names of the significant taxa with the smallest q-values. <strong>Taxonomic highlighting (circles)</strong> circles the chosen taxa.</p>
+<p>The table follows the chosen contrast. Its <strong>Copy</strong> button copies only the visible page: for all the rows, use <strong>Download displayed TSV</strong> or <strong>Export tables (.xlsx)</strong>.</p>
+<p>To judge a taxon, read its q-value, effect, prevalence and abundance together. Finding no significant taxon is a possible result, especially with few replicates.</p>
+<h2 id="section-4">4. Compare several engines<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>Ticking at least two engines adds the box <strong>Method comparison (consensus)</strong>. For each taxon and each contrast, it shows which engines find a difference and in which direction. Effect sizes are not compared, since their units differ.</p>
+<p><strong>Shared minimum prevalence (consensus)</strong> (0.10) then replaces the internal filters of ANCOM-BC2 and LinDA. The engines therefore receive the same taxa.</p>
+<h3 id="answer-of-each-engine">Answer of each engine<a aria-label="Permalink" class="heading-anchor" href="#answer-of-each-engine">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>↑</code> or <code>↓</code></td>
+<td>q-value at or below the threshold of the calculation, positive or negative effect</td>
+</tr>
+<tr>
+<td><code>ns</code></td>
+<td>Taxon tested, not significant</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Significant, but the engine returned no effect: direction unknown</td>
+</tr>
+<tr>
+<td><code>—</code></td>
+<td>Taxon not tested, or q-value missing</td>
+</tr>
+<tr>
+<td><code>ZS</code></td>
+<td>Structural zero of ANCOM-BC2</td>
+</tr>
+<tr>
+<td><strong>not in vote</strong></td>
+<td>corncob, when the variable has more than two levels in this dataset</td>
+</tr>
+</tbody>
+</table></div>
+<p>No effect threshold is applied: a very weak but significant effect counts.</p>
+<h3 id="classes">Classes<a aria-label="Permalink" class="heading-anchor" href="#classes">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Consensus class</strong></th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Not testable</strong></td>
+<td>An engine did not test the taxon, or a direction is unknown. This class comes before the others.</td>
+</tr>
+<tr>
+<td><strong>Not significant</strong></td>
+<td>All engines tested it, none finds it significant.</td>
+</tr>
+<tr>
+<td><strong>Method-specific</strong></td>
+<td>Only one engine finds it significant.</td>
+</tr>
+<tr>
+<td><strong>Concordant</strong></td>
+<td>At least two engines find it significant, in the same direction.</td>
+</tr>
+<tr>
+<td><strong>Discordant</strong></td>
+<td>At least two engines find it significant, in opposite directions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The structural zeros of ANCOM-BC2 are classed as <strong>Not testable</strong>, even if the other engines find them significant. Their number is shown next to the counter.</p>
+<p>The vote is made by taxon and not by name. Two genera with the same name in two families stay separate, and the table adds the family: “Genus_X (Family_1)”.</p>
+<p>All engines read the same data. A <strong>Concordant</strong> result therefore depends less on the choice of method, but it does not replace a second experiment. A disagreement often comes from the zeros, a low prevalence or the normalisation.</p>
+<h3 id="results">Results<a aria-label="Permalink" class="heading-anchor" href="#results">#</a></h3>
+<ul>
+<li><strong>Contrast</strong> and <strong>Filter by tier</strong> limit the table and the file <strong>Download consensus (.tsv)</strong>.</li>
+<li><strong>Method overlap (UpSet)</strong> counts the significant taxa shared by the engines. It does not look at the direction of the effect.</li>
+<li><strong>Export tables (.xlsx)</strong> puts in one workbook the full table of each engine, the consensus of all contrasts, the dispersion, the prevalence, the settings and the log.</li>
+<li><strong>Differential dispersion (corncob)</strong> and <strong>Differential prevalence (MaAsLin 3)</strong> answer other questions and take no part in the vote.</li>
+</ul>
+<p>The consensus is neither kept in the history nor available as <strong>R code</strong>. Export the workbook to keep it.</p>
+<p>If an engine fails or is left out because of the random effects, only the engines that finished are shown. If only one is left, there is no consensus.</p>
+<h2 id="section-5">5. Ordinations<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>An ordination sums up the differences between samples on a few axes. Two points close together have similar communities, according to the transformation and the distance chosen.</p>
+<h3 id="choose-a-method">Choose a method<a aria-label="Permalink" class="heading-anchor" href="#choose-a-method">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Starts from</th>
+<th>Use it for</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PCA</strong></td>
+<td>The transformed table</td>
+<td>Abundances transformed with CLR or Hellinger. Also gives the contribution of the taxa.</td>
+<td><code>stats::prcomp()</code> or <code>irlba::prcomp_irlba()</code></td>
+</tr>
+<tr>
+<td><strong>PCoA</strong></td>
+<td>A distance</td>
+<td>Bray-Curtis, UniFrac or another ecological distance</td>
+<td><code>ape::pcoa()</code></td>
+</tr>
+<tr>
+<td><strong>NMDS</strong></td>
+<td>The order of the distances</td>
+<td>Showing a distance in two or three dimensions</td>
+<td><code>vegan::metaMDS()</code></td>
+</tr>
+<tr>
+<td><strong>CCA</strong></td>
+<td>The table and metadata</td>
+<td>Taxa that have an optimum along a gradient</td>
+<td><code>vegan::cca()</code></td>
+</tr>
+<tr>
+<td><strong>RDA / dbRDA</strong></td>
+<td>The table (RDA) or a distance (dbRDA), and metadata</td>
+<td>Taxa that vary in a roughly linear way</td>
+<td><code>vegan::rda()</code>, <code>vegan::capscale()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>PCA, PCoA and NMDS describe the data without using the metadata. CCA, RDA and dbRDA show only the part explained by the chosen variables.</p>
+<h3 id="order-of-the-calculation">Order of the calculation<a aria-label="Permalink" class="heading-anchor" href="#order-of-the-calculation">#</a></h3>
+<p>Local filter, removal of empty samples and taxa, rarefaction if chosen, grouping at the chosen rank, transformation, distance, ordination. A prevalence filter therefore counts ASVs, even if the ordination is made at genus level. At least three samples with reads are needed.</p>
+<h3 id="pca">PCA<a aria-label="Permalink" class="heading-anchor" href="#pca">#</a></h3>
+<p>The settings at first are the transformation <strong>CLR (compositional)</strong>, <strong>Center</strong> on and <strong>Scale</strong> off. Scaling gives the same weight to all taxa, including the rarest.</p>
+<p>A high loading means that the taxon contributes to the axis. It is not a test. <strong>Show taxa arrows</strong> draws the 10 main taxa.</p>
+<h3 id="pcoa">PCoA<a aria-label="Permalink" class="heading-anchor" href="#pcoa">#</a></h3>
+<p>Some distances, such as Bray-Curtis, cannot be represented exactly in an ordinary space: the PCoA then gives negative eigenvalues. <strong>Negative eigenvalue correction</strong> offers <strong>Cailliez</strong> (at first), <strong>Lingoes</strong> or <strong>None</strong>. The correction changes the coordinates and the percentages. On one dataset, the first two axes represented 100.1% without correction, 84.6% with Cailliez and 78.8% with Lingoes. Report the correction used with the percentages.</p>
+<p>A total above 100% without correction is not an error: the negative eigenvalues reduce the sum.</p>
+<h3 id="nmds">NMDS<a aria-label="Permalink" class="heading-anchor" href="#nmds">#</a></h3>
+<p>NMDS keeps the order of the distances, not their values. Its axes have no percentage. Read two indicators first:</p>
+<ul>
+<li><strong>The stress</strong>, the gap between the map and the distances: good below 0.10, to be watched from 0.10 to 0.20, poor from 0.20. It rises with the number of samples and falls when dimensions are added (Clarke et al., 2014).</li>
+<li><strong>The convergence</strong>: was the best solution found again from another start? If not, increase <strong>trymax</strong> (50 at first) or change the seed, then compare the maps.</li>
+</ul>
+<p>The Shepard diagram compares the original distances with those of the map. <strong>Sample goodness</strong> finds the samples that are badly placed. <strong>Compute the stress curve over k</strong> helps to choose the number of dimensions (2 at first).</p>
+<h3 id="cca-rda-and-dbrda">CCA, RDA and dbRDA<a aria-label="Permalink" class="heading-anchor" href="#cca-rda-and-dbrda">#</a></h3>
+<p>Choose at least one variable in <strong>Metadata variables for the constraint</strong>. <strong>Covariates to remove (Condition / partial ordination)</strong> first removes the effect of other variables, such as the site or the batch. A variable chosen in both lists remains a constraint.</p>
+<ul>
+<li><strong>CCA</strong>: accepts counts, relative abundances or log1p.</li>
+<li><strong>RDA</strong>: choose Hellinger or CLR. At first, no transformation is applied, and sequencing depth can then dominate the axes.</li>
+<li><strong>dbRDA</strong>: choose <strong>dbRDA (capscale)</strong>, then a distance. Negative eigenvalues are set aside, and their share is displayed.</li>
+</ul>
+<p>To choose between CCA and RDA, <strong>DCA: gradient length</strong> measures the length of the first axis: below 3, rather an RDA; above 4, rather a CCA; in between, compare. This is a guide, not a rule.</p>
+<p>The tests (<code>vegan::anova.cca()</code>, 999 permutations) answer two questions:</p>
+<ul>
+<li><strong>By term</strong>: what does the model gain when this variable is added after the previous ones? The order of the variables matters.</li>
+<li><strong>By axis</strong> (<strong>Per-axis significance (anova by=axis)</strong>): does this axis explain more than chance?</li>
+</ul>
+<p>For a paired design, choose the subject or the site in <strong>Permutation blocks (strata, optional)</strong>. With few samples, all possible permutations are made. Their number is displayed and limits the p-value: with 3 permutations, it cannot go below 0.25.</p>
+<p>Other aids:</p>
+<ul>
+<li><strong>VIF</strong>: redundancy between variables. Below 5, no concern; from 5 to 10, to be watched; above 10, collinear variables. A variable entirely explained by others is “not estimable”.</li>
+<li><strong>Forward selection of variables (ordiR2step)</strong>: keeps the variables that improve the model. Tests made afterwards on these same variables are too favourable.</li>
+<li><strong>Variation partitioning</strong>: share of the constraints alone, share of the covariates alone and shared part. Needs at least one covariate.</li>
+</ul>
+<h2 id="section-6">6. Ordinations: transformations, tests and comparisons<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<h3 id="transformations-and-distances">Transformations and distances<a aria-label="Permalink" class="heading-anchor" href="#transformations-and-distances">#</a></h3>
+<p>Six transformations are offered: <strong>None</strong>, <strong>Relative abundance</strong>, <strong>Hellinger</strong> (square root of the relative abundance), <strong>log1p</strong>, <strong>CLR (compositional)</strong> and <strong>VST (DESeq2)</strong>. CLR adds a pseudo-count of 0.5 to all values.</p>
+<p><strong>The transformation does not apply to every distance:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Distance</th>
+<th>Calculated on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Euclidean, Manhattan</td>
+<td>The transformed table</td>
+</tr>
+<tr>
+<td>Aitchison</td>
+<td>The CLR of the counts, whatever the transformation chosen</td>
+</tr>
+<tr>
+<td>Robust Aitchison (rCLR)</td>
+<td>The counts, without a pseudo-count. Zeros stay at 0.</td>
+</tr>
+<tr>
+<td>Bray-Curtis, Canberra, Gower, Morisita-Horn</td>
+<td>The relative abundances</td>
+</tr>
+<tr>
+<td>Jaccard</td>
+<td>Presence or absence</td>
+</tr>
+<tr>
+<td>Raup-Crick</td>
+<td>Presence or absence, with 999 simulations and seed 2026</td>
+</tr>
+<tr>
+<td>UniFrac, weighted or not</td>
+<td>The counts and the tree with its branch lengths. The taxa of the table and of the tree must be the same.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Jaccard and unweighted UniFrac remain sensitive to depth.</strong> A sample sequenced more deeply shows more rare taxa. Turn on rarefaction if the depths are very unequal. For the distances on relative abundances, depth matters much less: the same community read at 5,000 then 50,000 reads gives a Bray-Curtis distance close to 0.1.</p>
+<p>Bray-Curtis and Jaccard are computed here as in PERMANOVA: the map and the test read the same data.</p>
+<h3 id="rarefaction">Rarefaction<a aria-label="Permalink" class="heading-anchor" href="#rarefaction">#</a></h3>
+<p><strong>Rarefy to equal depth (subsampling)</strong> is off at first. The depth is that of the smallest sample, or a fixed size that removes the samples with too few reads. A fixed size reached by fewer than three samples is refused. The draw depends on the seed: confirm an important result with another seed. If the table does not contain whole counts, no rarefaction is made and a warning is displayed.</p>
+<h3 id="link-with-depth">Link with depth<a aria-label="Permalink" class="heading-anchor" href="#link-with-depth">#</a></h3>
+<p>After the calculation, BarCodeR compares each axis with the depth of the samples (Spearman correlation, 999 permutations). An axis is reported if the correlation reaches 0.5 in absolute value with a p-value below 0.05. In this case, repeat the ordination with rarefaction or another distance before interpreting the map.</p>
+<h3 id="add-information-to-the-map">Add information to the map<a aria-label="Permalink" class="heading-anchor" href="#add-information-to-the-map">#</a></h3>
+<ul>
+<li><strong>Project the variables (envfit)</strong>: arrows for numeric variables, centres for groups, with R² and p-value (<code>vegan::envfit()</code>). Variables above the 0.05 threshold are faded.</li>
+<li><strong>Project the taxa (weighted averages)</strong>: places each taxon at the centre of the samples where it is abundant (<code>vegan::wascores()</code>). Only the taxa present in at least 3 samples are used, and the 15 farthest from the centre are displayed.</li>
+<li><strong>Show envelopes per color group</strong>: ellipse, convex hull or segments towards the centre. An ellipse is not a test.</li>
+<li><strong>Trajectories: link points by (metadata)</strong>: links the points of each group in the order of a variable, time for example.</li>
+<li><strong>Facets: one panel per level of (metadata)</strong>: one panel per level, with the same axes.</li>
+<li><strong>Test a group (adonis2 + betadisper)</strong>: PERMANOVA and dispersion on the distance displayed, with a single factor, without covariate or block. For a full model, use the PERMANOVA tool (section 10).</li>
+</ul>
+<p>Samples without a value for the colour variable are shown in grey.</p>
+<h3 id="launch-and-save">Launch and save<a aria-label="Permalink" class="heading-anchor" href="#launch-and-save">#</a></h3>
+<p>The check before launch displays the points to correct. A serious problem blocks the calculation; a warning leaves the choice with <strong>Launch anyway</strong>. After a setting is changed, <strong>Settings changed since this calculation</strong> is a reminder that the map matches the old settings. An ordination is kept in the history only after a click on <strong>Save to history</strong>.</p>
+<h3 id="comparisons">Comparisons<a aria-label="Permalink" class="heading-anchor" href="#comparisons">#</a></h3>
+<p>This tab compares ordinations saved in the history. At least three shared samples are needed.</p>
+<ul>
+<li><strong>Two ordinations</strong>: Procrustes analysis rotates, moves and scales one map to lay it over the other (<code>vegan::procrustes()</code>). The correlation goes from 0 to 1. <code>vegan::protest()</code> tests whether the agreement is better than chance. The table of residuals shows which samples move the most.</li>
+<li><strong>Three ordinations or more</strong>: a generalised Procrustes analysis (GPA) builds a mean map, then shows the analyses and the samples that depart from it.</li>
+<li><strong>Robustness matrix</strong>: correlation between all pairs. From 0.90, the maps are very close; from 0.75 to 0.90, close; from 0.55 to 0.75, moderately close; below, different.</li>
+</ul>
+<p>Keep <strong>Axis weighting</strong> on <strong>Native</strong> in <strong>Symmetric</strong> mode: with <strong>Standardized</strong>, the axes are scaled twice and the correlation becomes hard to read.</p>
+<p>Two similar maps point to a result that depends little on the settings. This does not prove that both methods are suitable.</p>
+<h2 id="section-7">7. Matrix comparison<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>This tool compares two or more datasets measured on the same samples, for example 16S and ITS, or two protocols. It looks at whether samples that are close in one are also close in the other.</p>
+<h3 id="match-the-samples">Match the samples<a aria-label="Permalink" class="heading-anchor" href="#match-the-samples">#</a></h3>
+<p>Only the samples present in all the compared datasets are used, with a minimum of three. <strong>Sample matching method</strong> offers:</p>
+<ul>
+<li><strong>Sample name cleanup</strong> (at first): removes the pattern given in <strong>Global regex to remove in all datasets</strong> and the FASTQ extensions, then ignores capitals, accents and punctuation. The starting pattern matches the names of the BIOMIMALP project: adapt it to other projects.</li>
+<li><strong>One metadata column</strong>.</li>
+<li><strong>Several metadata columns</strong>, joined into a single key.</li>
+</ul>
+<p><strong>Check the result before launching</strong> with <strong>Refresh the preview</strong>. A wrong pair distorts all the analyses without any error message. Two samples of the same dataset with the same key block the calculation.</p>
+<h3 id="settings">Settings<a aria-label="Permalink" class="heading-anchor" href="#settings">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choice</th>
+<th>At first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minimum taxa prevalence</strong></td>
+<td>Proportion of samples, calculated after the matching</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><strong>Beta metrics to compute</strong></td>
+<td>Aitchison, Bray-Curtis, UniFrac weighted or not</td>
+<td>Aitchison and Bray-Curtis</td>
+</tr>
+<tr>
+<td><strong>Test distance (PERMANOVA / dispersion)</strong></td>
+<td>One of the same distances</td>
+<td>Aitchison</td>
+</tr>
+<tr>
+<td><strong>Zero handling (Aitchison)</strong></td>
+<td>Pseudocount, or CZM (<code>zCompositions::cmultRepl()</code>)</td>
+<td>Pseudocount of 0.5</td>
+</tr>
+<tr>
+<td><strong>Number of permutations</strong></td>
+<td>At least 99</td>
+<td>999</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bray-Curtis is calculated on relative abundances. UniFrac needs a tree with branch lengths in each dataset. If the tree or its lengths are missing, UniFrac is left out of the comparisons, and the launch is blocked if the tests use it.</p>
+<h3 id="agreement-between-two-datasets">Agreement between two datasets<a aria-label="Permalink" class="heading-anchor" href="#agreement-between-two-datasets">#</a></h3>
+<ul>
+<li><strong>Mantel</strong> (<code>vegan::mantel()</code>, Spearman correlation) compares the two distance matrices.</li>
+<li><strong>Procrustes</strong> (<code>vegan::procrustes()</code>, <code>vegan::protest()</code>) lays the two PCoAs over each other, on 8 axes at most. Each arrow links the two positions of a sample: a long arrow marks a sample placed differently.</li>
+<li><strong>Co-inertia</strong> (<code>ade4::coinertia()</code>) looks for the variations shared by the two tables, after CLR. The RV coefficient goes from 0 (no agreement) to 1. It is not tested in the application; the <strong>R code</strong> contains the test.</li>
+</ul>
+<p>BarCodeR sums up the agreement in three levels:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Mantel correlation</th>
+<th>p-value of Procrustes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strong concordance</strong></td>
+<td>At least 0.7</td>
+<td>0.05 or less</td>
+</tr>
+<tr>
+<td><strong>Partial concordance</strong></td>
+<td>At least 0.4</td>
+<td>0.1 or less</td>
+</tr>
+<tr>
+<td><strong>Weak concordance</strong></td>
+<td>Other cases</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>These thresholds are conventions. A strong agreement does not prove that the two communities act on each other: they may respond to the same environment. Do not compare the Procrustes gap (m²) between two studies: it depends on the number of samples.</p>
+<h3 id="three-datasets-or-more">Three datasets or more<a aria-label="Permalink" class="heading-anchor" href="#three-datasets-or-more">#</a></h3>
+<ul>
+<li><strong>Multi-dataset summary</strong> and <strong>Multi-dataset beta</strong> compare all the pairs. Their p-values are not corrected for the number of pairs.</li>
+<li><strong>Multi-dataset co-inertia</strong> (<code>ade4::mcoa()</code>) calculates a common position for each sample, then the gap between each dataset and this position. The analysis uses the samples shared by all the datasets: check that there are enough of them.</li>
+</ul>
+<h3 id="effect-of-a-variable-in-each-dataset">Effect of a variable in each dataset<a aria-label="Permalink" class="heading-anchor" href="#effect-of-a-variable-in-each-dataset">#</a></h3>
+<p><strong>A/B PERMANOVA / Dispersion</strong> tests the same variable in each dataset, with the same distance. The tab says whether the conclusions are the same. It tests one variable at a time, without covariate or block. A low p-value in one dataset and not in the other does not prove that the effect is different.</p>
+<h3 id="other-results">Other results<a aria-label="Permalink" class="heading-anchor" href="#other-results">#</a></h3>
+<ul>
+<li><strong>A/B alpha diversity</strong>: indices calculated after the prevalence filter. Chao1, ACE and Fisher need whole counts and fall when rare taxa are removed.</li>
+<li><strong>Taxonomic overlap</strong>: taxa shared and specific to each dataset, at the chosen rank. Venn diagram up to 4 datasets, UpSet beyond. The ASV rank is offered only if all the datasets contain their sequences.</li>
+</ul>
+<h2 id="section-8">8. Association networks<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>A network links taxa (the nodes) whose abundances vary together (the edges). An edge is not proof of an interaction: two taxa can respond to the same environment, the same host or the same season.</p>
+<h3 id="prepare-the-data">Prepare the data<a aria-label="Permalink" class="heading-anchor" href="#prepare-the-data">#</a></h3>
+<p>BarCodeR applies in this order the chosen rank, the filters, the limit on the number of taxa, the normalisation, then the transformation.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>At first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Max number of taxa</strong> (the most abundant)</td>
+<td>80</td>
+</tr>
+<tr>
+<td><strong>Minimum prevalence</strong> (proportion of samples)</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td><strong>Min. mean relative abundance</strong></td>
+<td>0.001</td>
+</tr>
+<tr>
+<td><strong>Remove unassigned / ambiguous taxa</strong></td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Prior normalization</strong></td>
+<td>Rarefaction to the median</td>
+</tr>
+<tr>
+<td><strong>Transformation for correlations</strong></td>
+<td>CLR, with a pseudocount of 0.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rarefaction to the median reduces the deepest samples and leaves the others as they are: the depths do not become equal. <strong>Rarefaction to the minimum (subsampling without replacement)</strong> makes them equal.</p>
+<p>With <strong>TSS - per-sample proportions</strong>, CLR and VST still start from the counts: the pseudocount of 0.5 is never added to proportions.</p>
+<p>At least four samples are needed. Below 10, the result is mostly noise. Below 20, BarCodeR presents it as exploratory.</p>
+<h3 id="choose-a-method-2">Choose a method<a aria-label="Permalink" class="heading-anchor" href="#choose-a-method-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What an edge measures</th>
+<th>Selection of the edges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CLR + Spearman</strong> (at first)</td>
+<td>Two taxa vary in the same direction or in opposite directions</td>
+<td>Threshold 0.55, q-value of 0.05 and bootstrap</td>
+</tr>
+<tr>
+<td><strong>CLR + Pearson</strong></td>
+<td>Linear relation. Sensitive to extreme values.</td>
+<td>Threshold 0.55, q-value of 0.05 and bootstrap</td>
+</tr>
+<tr>
+<td><strong>Proportionality rho</strong> (<code>propr</code>)</td>
+<td>The ratio between two taxa stays stable</td>
+<td>Threshold 0.55 and bootstrap</td>
+</tr>
+<tr>
+<td><strong>SparCC</strong></td>
+<td>Correlation adapted to compositional data</td>
+<td>Threshold 0.30 and bootstrap</td>
+</tr>
+<tr>
+<td><strong>CCLasso</strong></td>
+<td>Correlation adapted to compositional data, simplified</td>
+<td>Threshold 0.30 and bootstrap</td>
+</tr>
+<tr>
+<td><strong>SPIEC-EASI</strong> (MB or glasso)</td>
+<td>Link between two taxa, taking all the others into account</td>
+<td>Automatic (StARS)</td>
+</tr>
+<tr>
+<td><strong>gCoda</strong></td>
+<td>Link between two taxa, taking all the others into account</td>
+<td>Automatic (EBIC)</td>
+</tr>
+<tr>
+<td><strong>mixOmics sPLS</strong></td>
+<td>Link between a taxon and a numeric metadata variable</td>
+<td>Threshold 0.30 and q-value</td>
+</tr>
+</tbody>
+</table></div>
+<p>SPIEC-EASI and gCoda are better at setting aside indirect links: if A and B both depend on C, a correlation also links A and B. They need more samples.</p>
+<p>Normalisation and transformation are used only by the two correlations and by sPLS (transformation included). The other methods start from the counts.</p>
+<p>Limits of each method:</p>
+<ul>
+<li><strong>CLR + Spearman or Pearson</strong>: can create too many negative links.</li>
+<li><strong>SparCC</strong>: biased with fewer than 20 taxa. Many correlations then reach 1 or −1; they are marked in the table and must not be interpreted.</li>
+<li><strong>gCoda</strong>: needs fewer taxa than samples.</li>
+<li><strong>sPLS</strong>: the p-values are calculated after the taxa have been selected. They are therefore too favourable.</li>
+</ul>
+<h3 id="check-the-stability">Check the stability<a aria-label="Permalink" class="heading-anchor" href="#check-the-stability">#</a></h3>
+<p><strong>Edge bootstrap (sign stability + threshold + q)</strong>, on at first, repeats the calculation on 100 draws of samples. An edge is kept if it appears again with the same sign in at least 70% of the draws. It can be stable without matching a biological link. SPIEC-EASI, gCoda and sPLS do not have this option.</p>
+<p>An empty network is a possible result: with these thresholds, no association is strong enough.</p>
+<h3 id="read-the-network">Read the network<a aria-label="Permalink" class="heading-anchor" href="#read-the-network">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Degree</td>
+<td>Number of edges of the node</td>
+</tr>
+<tr>
+<td>Strength</td>
+<td>Sum of the associations, without their sign</td>
+</tr>
+<tr>
+<td>Betweenness</td>
+<td>The node is often on the shortest path between two others</td>
+</tr>
+<tr>
+<td>Eigenvector</td>
+<td>The node is linked to nodes that are themselves well linked</td>
+</tr>
+<tr>
+<td>Keystoneness</td>
+<td>Mean of the degree, the betweenness and the eigenvector, brought between 0 and 1</td>
+</tr>
+<tr>
+<td>Hub</td>
+<td>Node in the top quarter for these three measures</td>
+</tr>
+<tr>
+<td>Module</td>
+<td>Group of nodes more linked to each other than to the rest (Louvain)</td>
+</tr>
+<tr>
+<td>Modularity</td>
+<td>How distinct the modules are, compared with 50 random networks with the same degrees</td>
+</tr>
+</tbody>
+</table></div>
+<p>A central node in the network is not necessarily a keystone taxon of the ecosystem. A module is not necessarily a functional group.</p>
+<p>The display filters change the figure, without a new calculation. With the same settings and the same seed, the result is identical.</p>
+<h2 id="section-9">9. Compare networks and join several markers<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<h3 id="network-comparison">Network comparison<a aria-label="Permalink" class="heading-anchor" href="#network-comparison">#</a></h3>
+<p>Choose <strong>Dataset to stratify</strong>, <strong>Group variable</strong>, <strong>Group A</strong> and <strong>Group B</strong>. BarCodeR calculates one network per group, with the settings of section 8 and the same taxa in both groups. Each group must have at least 10 samples. This minimum can be changed, but a network needs at least four.</p>
+<ul>
+<li><strong>The list of edges</strong> sorts them into shared edges, shared edges with opposite signs, edges specific to A or specific to B. The Jaccard index gives the share of common edges.</li>
+<li><strong>Differential edges</strong> test whether the correlation changes between A and B, for all pairs of taxa (Fisher’s z test and permutations).</li>
+<li><strong>Differential centralities</strong> test whether the place of a taxon in the network changes.</li>
+</ul>
+<p>An edge present in A and absent from B does not prove a difference: it can be just above the threshold in one group and just below in the other. Use the test. If the group sizes are very different, the larger group often has more edges for that reason alone.</p>
+<p>Both tests exist only for CLR + Spearman and CLR + Pearson. The samples are exchanged freely between the groups: the test is not suitable for paired samples.</p>
+<p><strong>Increase Differential test permutations (0 = disabled) before drawing a conclusion.</strong> With 200 permutations (at first), the p-value cannot go below 0.005. With 80 taxa, that is 3,160 pairs, at least 158 pairs must then reach this minimum for a single one to pass the 0.10 threshold. With 5,000 permutations, 7 are enough. Reducing the number of taxa also helps. BarCodeR warns before the run when there are too few permutations. Allow about one minute for 200 permutations, and 25 times more for 5,000.</p>
+<h3 id="multi-domain">Multi-domain<a aria-label="Permalink" class="heading-anchor" href="#multi-domain">#</a></h3>
+<p>This mode joins several markers measured on the same samples, such as 16S and ITS. It uses SPIEC-EASI (MB at first, or glasso) on the counts of each marker.</p>
+<p>First check the pairs with <strong>Matching preview</strong>. At first, samples are matched by their exact name; cleaning the names or using metadata columns are also offered. At least four shared samples with reads in every marker are needed. The result is exploratory below 20 and not very reliable below 10.</p>
+<p>The filters apply to each marker: prevalence of 0.25, mean abundance of 0.001 and 60 taxa at most.</p>
+<p>The edges link two taxa of the same marker or of two different markers. A cross-domain hub is linked to all the other markers, by at least two edges, and belongs to the quarter of the nodes most linked to other markers. Long names are replaced by <code>D1</code>, <code>D2</code>, with the key in the summary.</p>
+<p>The matrix, the Sankey and the chord diagram sum up the links between markers. A link between a bacterium and a fungus is still an association: it can come from the environment, space, the season or a third organism.</p>
+<h2 id="section-10">10. PERMANOVA / Dispersion<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
+<p>This tool tests whether the composition of the communities differs between the levels of a variable. It answers two questions from the same distance matrix:</p>
+<ul>
+<li><strong>PERMANOVA</strong> (<code>vegan::adonis2()</code>): do the groups differ in position?</li>
+<li><strong>PERMDISP</strong> (<code>vegan::betadisper()</code>, then <code>vegan::permutest()</code>): are some groups more dispersed than others around their centre?</li>
+</ul>
+<p>Read both together. A more dispersed group can be enough to make the PERMANOVA significant, especially if the group sizes are unequal.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>PERMANOVA</th>
+<th>PERMDISP</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Significant</td>
+<td>Not significant</td>
+<td>The groups differ in composition.</td>
+</tr>
+<tr>
+<td>Significant</td>
+<td>Significant</td>
+<td>The difference may come partly from the dispersion. Look at the PCoA.</td>
+</tr>
+<tr>
+<td>Not significant</td>
+<td>Significant</td>
+<td>The groups differ mostly in their internal variability.</td>
+</tr>
+<tr>
+<td>Not significant</td>
+<td>Not significant</td>
+<td>No difference detected.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>Verdict</strong> box gives this reading at the 0.05 threshold.</p>
+<h3 id="settings-2">Settings<a aria-label="Permalink" class="heading-anchor" href="#settings-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choice</th>
+<th>At first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Group factor to test</strong></td>
+<td>A numeric variable is read as groups.</td>
+<td>The first one available</td>
+</tr>
+<tr>
+<td><strong>Distance</strong></td>
+<td>Bray-Curtis, Jaccard, Aitchison, Canberra, Gower, UniFrac weighted or not</td>
+<td>Bray-Curtis</td>
+</tr>
+<tr>
+<td><strong>Model type</strong></td>
+<td><strong>Factor only</strong>, <strong>Additive (+ covariates)</strong> or <strong>Free formula</strong></td>
+<td><strong>Factor only</strong></td>
+</tr>
+<tr>
+<td><strong>Strata / blocks</strong></td>
+<td>Permutations stay inside each block.</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Variance decomposition</strong></td>
+<td><strong>Sequential (by term)</strong> or <strong>Marginal (by adjusted term)</strong></td>
+<td>Sequential</td>
+</tr>
+<tr>
+<td><strong>Taxonomic level</strong></td>
+<td>Rank of the taxa before the distance</td>
+<td>ASV</td>
+</tr>
+<tr>
+<td><strong>Permutations</strong></td>
+<td>At least 999, even if a smaller value is typed</td>
+<td>999</td>
+</tr>
+<tr>
+<td><strong>Random seed</strong></td>
+<td>Same result from one launch to the next</td>
+<td>2026</td>
+</tr>
+<tr>
+<td><strong>Min prevalence (0-1)</strong></td>
+<td>Proportion of samples, not a percentage</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bray-Curtis, Canberra and Gower are calculated on relative abundances. Jaccard is calculated on presence/absence. Aitchison adds 0.5 to all values before the CLR. UniFrac needs a tree with branch lengths. If the tree is not rooted, the root is chosen at random with the seed.</p>
+<h3 id="covariates-and-blocks">Covariates and blocks<a aria-label="Permalink" class="heading-anchor" href="#covariates-and-blocks">#</a></h3>
+<p>With covariates added in <strong>Additive (+ covariates)</strong>, the decomposition becomes marginal: the effect of each term is corrected for the others. The R² values no longer add up.</p>
+<p>In a free formula, such as <code>~ Treatment * Site</code>, the chosen decomposition is kept. In the sequential case, a term is corrected only for the terms written before it: put the variable under study last, or choose <strong>Marginal (by adjusted term)</strong>. If the variable under study is not in the formula, the verdict says that it was not tested.</p>
+<p>A formula accepts the usual operators and common functions, such as <code>log()</code>, <code>sqrt()</code>, <code>scale()</code>, <code>poly()</code>, <code>factor()</code> or <code>I()</code>. Any other function is refused before the computation, with a message.</p>
+<p>For paired or repeated samples, choose the subject in <strong>Strata / blocks</strong>. The tested variable must vary inside the blocks, otherwise the launch is blocked. PERMDISP does not use these blocks.</p>
+<h3 id="results-2">Results<a aria-label="Permalink" class="heading-anchor" href="#results-2">#</a></h3>
+<p>The <strong>R²</strong> is the share of the variation of the distances associated with a term: 0.08 means 8%. A low p-value with a very low R² points to a detectable but small difference. The R² and the p-value depend on the distance chosen.</p>
+<p><strong>Compare levels pairwise</strong> tests each pair of groups, with the same distance and the same blocks, and corrects the p-values (BH at first). These tests apply to the variable alone, without the covariates.</p>
+<p><strong>Mirror ordination (PCoA)</strong> shows the same distance matrix. An ellipse is not a test.</p>
+<h3 id="small-sample-sizes">Small sample sizes<a aria-label="Permalink" class="heading-anchor" href="#small-sample-sizes">#</a></h3>
+<ul>
+<li>With few samples, the number of different permutations is limited. For three samples against three, the smallest possible p-value is 0.1. The check before launch displays a warning if this limit is 0.01 or more.</li>
+<li>With two samples in a group, the p-value of PERMDISP is too small. If no group has three samples, the dispersion is not tested.</li>
+<li>A sample without a value for a variable of the model is removed.</li>
+</ul>
+<p>The launch is also blocked if fewer than three samples or fewer than two groups are left, if a sample has no reads, or if the model has too many terms for the number of samples.</p>
+<h2 id="section-11">11. Clustering<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
+<p>Clustering groups the samples or the taxa that are alike, without using the metadata. It always produces groups, even when the data contain no clear ones.</p>
+<h3 id="two-analyses">Two analyses<a aria-label="Permalink" class="heading-anchor" href="#two-analyses">#</a></h3>
+<ul>
+<li><strong>1. Sample clustering</strong>: which samples are alike? The distance is calculated on ASVs, whatever rank is chosen below. <strong>Agglomerate the samples at the chosen rank first (a distinct analysis)</strong> calculates it at the chosen rank. On a reference 16S dataset, a quarter of the samples then had a different nearest neighbour.</li>
+<li><strong>2. Taxonomic clustering</strong>: which taxa have similar profiles from one sample to another? The ASVs are grouped at the chosen rank. The 50 most abundant taxa are kept at first (<strong>Taxa selection criterion</strong>: total abundance or variance; 0 keeps all taxa).</li>
+</ul>
+<p>Both are ticked at first. The rank and the selection of taxa are also used by the heatmap.</p>
+<h3 id="common-settings">Common settings<a aria-label="Permalink" class="heading-anchor" href="#common-settings">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choice</th>
+<th>At first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data transformation</strong></td>
+<td>Raw abundance, relative, Hellinger, presence/absence, log1p, CLR</td>
+<td>Relative</td>
+</tr>
+<tr>
+<td><strong>Distance</strong></td>
+<td>Euclidean, Bray-Curtis, Jaccard, Manhattan, Canberra, Aitchison</td>
+<td>Bray-Curtis</td>
+</tr>
+<tr>
+<td><strong>Minimum taxa prevalence</strong></td>
+<td>Proportion of samples</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><strong>Pseudocount (CLR / Aitchison)</strong></td>
+<td>Added to all values before the logarithm</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><strong>Heatmap scaling</strong></td>
+<td>None, by taxon, by sample</td>
+<td>By taxon</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aitchison always starts from the counts, whether <strong>Data transformation</strong> is set to <strong>Raw abundance</strong> or <strong>Relative abundance</strong>. The chosen transformation then only changes the heatmap and the profiles.</p>
+<p>Refused combinations: Aitchison after CLR, Hellinger, log1p or presence/absence; Bray-Curtis or Jaccard after CLR. Combinations that raise a warning: Bray-Curtis or Jaccard after Hellinger or log1p; presence/absence with a distance other than Jaccard. Jaccard is always calculated on presence/absence.</p>
+<p>With raw abundances and a distance other than Aitchison, the samples group mostly by depth. The check before launch reports it when the depths are very unequal.</p>
+<h3 id="choose-the-linkage">Choose the linkage<a aria-label="Permalink" class="heading-anchor" href="#choose-the-linkage">#</a></h3>
+<p>BarCodeR builds one tree for each linkage method of <code>stats::hclust()</code>: single, complete, average, mcquitty, median and centroid, plus ward.D and ward.D2 with the Euclidean and Aitchison distances. Single tends to form chains, complete compact groups, average something in between. For Ward’s method, prefer ward.D2: ward.D expects squared distances.</p>
+<p>The <strong>cophenetic correlation</strong> measures how faithful the tree is to the distances. The method with the highest one is displayed first, but another can be chosen. BarCodeR rates it <strong>Very good</strong> from 0.85, <strong>Good</strong> from 0.75, <strong>Fair</strong> from 0.60, <strong>Low</strong> below. A high value means that the tree sums up the distances well. It does not say that the groups exist.</p>
+<h3 id="choose-the-number-of-groups">Choose the number of groups<a aria-label="Permalink" class="heading-anchor" href="#choose-the-number-of-groups">#</a></h3>
+<p>The tree is cut into <code>k</code> groups (3 at first). Changing <strong>k displayed</strong> does not launch the calculation again. The <strong>Diagnostics</strong> tab compares the values from 2 to <strong>Max k for diagnostics</strong> (8):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean silhouette</td>
+<td>Close to 1: groups well separated. Close to 0: samples on the border of two groups. Negative: samples closer to another group.</td>
+</tr>
+<tr>
+<td>Dunn index</td>
+<td>Smallest distance between groups, divided by the largest diameter of a group. The higher, the better. A few extreme samples are enough to change it.</td>
+</tr>
+<tr>
+<td>Jump in height</td>
+<td>A large gap between two merges suggests a cut.</td>
+</tr>
+<tr>
+<td>Size of the groups</td>
+<td>A group with a single sample is often an unusual sample.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These measures can contradict each other. If the groups change a lot with the distance or the linkage, their structure is not very robust.</p>
+<h3 id="figures">Figures<a aria-label="Permalink" class="heading-anchor" href="#figures">#</a></h3>
+<ul>
+<li>The dendrograms of the samples and of the taxa. <strong>Metadata variable to project / summarize</strong> colours the names of the samples and describes each group by this variable.</li>
+<li>The heatmap, ordered by the two trees at first. Scaling by taxon brings out the variations of each taxon and hides the differences in abundance between taxa.</li>
+<li><strong>Cluster composition</strong>: the main taxa of each group.</li>
+</ul>
+<p>Taxa grouped together have similar profiles. This does not prove that they interact.</p>
+<h3 id="saved-runs">Saved runs<a aria-label="Permalink" class="heading-anchor" href="#saved-runs">#</a></h3>
+<p>Each finished clustering is saved in the project and stays available in <strong>History</strong>. A run contains the matrices, the distances and the trees: it shows the data as they were at the time of the calculation. <strong>Delete this run</strong> deletes it after confirmation, without touching the figures already saved.</p>
+<p>A calculation needs at least two samples and two taxa after filtering. A sample without reads is removed.</p>
+<h2 id="section-12">12. Choose a transformation, a distance and a design<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
+<h3 id="the-distance-defines-the-question">The distance defines the question<a aria-label="Permalink" class="heading-anchor" href="#the-distance-defines-the-question">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Do the relative abundances differ?</td>
+<td>Bray-Curtis</td>
+</tr>
+<tr>
+<td>Are the same taxa present?</td>
+<td>Jaccard on presence/absence</td>
+</tr>
+<tr>
+<td>Do the ratios between taxa differ?</td>
+<td>Aitchison (CLR, then Euclidean distance)</td>
+</tr>
+<tr>
+<td>Do the differences concern distant lineages?</td>
+<td>UniFrac, weighted or not</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same name does not always mean the same calculation:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Bray-Curtis</th>
+<th>Jaccard</th>
+<th>Aitchison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinations</td>
+<td>Relative abundances</td>
+<td>Presence/absence</td>
+<td>CLR of the counts</td>
+</tr>
+<tr>
+<td>PERMANOVA</td>
+<td>Relative abundances</td>
+<td>Presence/absence</td>
+<td>CLR of the counts</td>
+</tr>
+<tr>
+<td>Matrix comparison</td>
+<td>Relative abundances</td>
+<td>Not offered</td>
+<td>CLR of the counts</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>Chosen transformation (relative at first)</td>
+<td>Presence/absence</td>
+<td>CLR of the counts</td>
+</tr>
+</tbody>
+</table></div>
+<p>Figures saved before December 2026 keep the former calculation: raw counts for Bray-Curtis and Jaccard in ordinations, chosen transformation for Aitchison in clustering. Their <strong>R code</strong> reproduces it. Run the analysis again to compare them with a recent figure.</p>
+<h3 id="depth-proportions-and-zeros">Depth, proportions and zeros<a aria-label="Permalink" class="heading-anchor" href="#depth-proportions-and-zeros">#</a></h3>
+<p>Sequencing depth does not measure the quantity of microorganisms. When the share of one taxon rises, that of the others falls, even if their quantity has not changed. Methods based on ratios (CLR, Aitchison, ANCOM-BC2, SparCC, SPIEC-EASI) limit this effect.</p>
+<p>A zero can mean that the taxon is absent, too rare to be detected or removed by a filter. CLR cannot use a zero: a pseudo-count has to be added, and it suits counts, not proportions.</p>
+<p>Differential analyses, rarefaction, VST and several network methods need whole counts. Do not give them a table that is already transformed.</p>
+<h3 id="the-experimental-design">The experimental design<a aria-label="Permalink" class="heading-anchor" href="#the-experimental-design">#</a></h3>
+<ul>
+<li><strong>Replicates</strong>: a single sample per condition allows no test.</li>
+<li><strong>Confounded variables</strong>: if all the controls come from one site and all the treated samples from another, no calculation separates the two effects.</li>
+<li><strong>Interaction</strong>: <code>Treatment * Site</code> tests whether the effect of the treatment changes with the site. Each combination must contain several samples.</li>
+<li><strong>Multiple tests</strong>: read the q-value when several taxa, pairs or contrasts are tested. Trying several distances and keeping the most favourable is also a form of multiple testing.</li>
+<li><strong>Permutations</strong>: with 999 permutations, the smallest possible p-value is 0.001.</li>
+<li><strong>Effect size</strong>: a low p-value does not say whether the effect is large. Also report the R², the log2 fold-change or the correlation.</li>
+</ul>
+<h2 id="section-13">13. Save and export<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What is kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Differential analyses, ordinations, PERMANOVA</td>
+<td>The figures saved with a click</td>
+</tr>
+<tr>
+<td>Matrix comparison</td>
+<td>The calculation, after a click on <strong>Save this comparison</strong>; the figures, with a click</td>
+</tr>
+<tr>
+<td>Networks</td>
+<td>The last 25 calculations, automatically; the figures, with a click</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>Each finished calculation, automatically; the figures, with a click</td>
+</tr>
+</tbody>
+</table></div>
+<p>A saved figure keeps the settings and the data of that moment. Changing the analysis afterwards does not change it. It is also available in <strong>MultiView</strong>.</p>
+<p><strong>R code</strong> gives a script in English that draws the figure again from the saved values. At the end, commented lines run the calculation again from the phyloseq object, with the settings of the run.</p>
+<p>For an article, note the dataset and its filters, the rank, the transformation, the distance or the model, the correction of the p-values, the number of permutations, the seed and the versions of the packages. The file <strong>Diagnostic report</strong> in the <strong>Log</strong> tab contains the versions. Save it after the calculation: the log is empty at the next start.</p>
+<p>Two calculations with the same data, the same settings and the same seed give the same result. Repeating an important analysis with another seed shows whether the conclusion depends on the draw.</p>
+<h2 id="section-14">14. Common problems<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The figure does not match the settings displayed</td>
+<td>The calculation has not been launched again since the last change.</td>
+</tr>
+<tr>
+<td>A variable is not offered</td>
+<td>It has a single value, or a different value for each sample. The reason is written under the menu.</td>
+</tr>
+<tr>
+<td>A formula typed by hand fails with a column name that contains a space or a hyphen</td>
+<td>Write this name between backticks, or rename the column in <strong>Data Edition</strong>, for example <code>Soil_type</code>. The lists of the tab accept these names.</td>
+</tr>
+<tr>
+<td>The ordination follows the depth</td>
+<td>Rarefy, or choose another distance (section 6).</td>
+</tr>
+<tr>
+<td>The stress of the NMDS is high</td>
+<td>Increase <strong>trymax</strong> or the number of dimensions. Remove very rare taxa.</td>
+</tr>
+<tr>
+<td>The CCA or the RDA fails</td>
+<td>Missing values, redundant variables, or too many variables for the number of samples.</td>
+</tr>
+<tr>
+<td>The PERMANOVA and the dispersion are both significant</td>
+<td>The difference may come from the dispersion. Look at the PCoA and the size of the groups.</td>
+</tr>
+<tr>
+<td>No taxon is significant</td>
+<td>The result may be right. Check the sample sizes, the model and the filter. Do not loosen the thresholds to obtain taxa.</td>
+</tr>
+<tr>
+<td>The differential engines contradict each other</td>
+<td>Compare the direction of the effect and the taxa tested, not the values of the coefficients (section 4).</td>
+</tr>
+<tr>
+<td>The network is very dense</td>
+<td>Raise the association threshold or reduce the number of taxa.</td>
+</tr>
+<tr>
+<td>The network is empty</td>
+<td>Few samples, strict filters or weak associations.</td>
+</tr>
+<tr>
+<td>The groups of the clustering change with the method</td>
+<td>The groups are not clear-cut.</td>
+</tr>
+<tr>
+<td>A calculation stops without an error message</td>
+<td>Memory is often insufficient. Choose a higher rank or a stricter prevalence filter.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The longest calculations are ANCOM-BC2 with random effects, SparCC with bootstrap, the comparison of networks and networks of more than 100 taxa. The number of pairs grows fast: 4,950 for 100 taxa, 124,750 for 500. The first long calculation of a session takes about 15 seconds more. <strong>Cancel the analysis</strong> stops the calculation without deleting the previous result.</p>
 </article>
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <nav><a class="toc-l2" href="#section-1">1. Purpose and module structure</a><a class="toc-l2" href="#section-2">2. Shared operating model</a><a class="toc-l2" href="#section-3">3. Differential abundance analysis</a><a class="toc-l2" href="#section-4">4. Multi-engine consensus</a><a class="toc-l2" href="#section-5">5. Ordination methods</a><a class="toc-l2" href="#section-6">6. Ordination settings and diagnostics</a><a class="toc-l2" href="#section-7">7. Matrix comparison</a><a class="toc-l2" href="#section-8">8. Association networks</a><a class="toc-l2" href="#section-9">9. Network comparison and multi-domain networks</a><a class="toc-l2" href="#section-10">10. PERMANOVA and dispersion</a><a class="toc-l2" href="#section-11">11. Clustering</a><a class="toc-l2" href="#section-12">12. Transformations, distances and data type</a><a class="toc-l2" href="#section-13">13. Experimental design and interpretation</a><a class="toc-l2" href="#section-14">14. Histories, exports and reproducibility</a><a class="toc-l2" href="#section-15">15. Performance and dependencies</a><a class="toc-l2" href="#section-16">16. Troubleshooting</a><a class="toc-l2" href="#section-17">17. Checklists and recommended workflow</a><a class="toc-l2" href="#section-18">18. Main limitations and verified sources</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. What the tab is for</a><a class="toc-l2" href="#section-2">2. What the six tools have in common</a><a class="toc-l3" href="#choose-and-filter-the-datasets">Choose and filter the datasets</a><a class="toc-l3" href="#calculate-then-adjust-the-figure">Calculate, then adjust the figure</a><a class="toc-l3" href="#choose-the-rank">Choose the rank</a><a class="toc-l3" href="#take-linked-samples-into-account">Take linked samples into account</a><a class="toc-l2" href="#section-3">3. Differential analyses</a><a class="toc-l3" href="#set-up-the-model">Set up the model</a><a class="toc-l3" href="#linked-samples">Linked samples</a><a class="toc-l3" href="#preparation-of-the-data">Preparation of the data</a><a class="toc-l3" href="#the-five-engines">The five engines</a><a class="toc-l3" href="#settings-of-each-engine">Settings of each engine</a><a class="toc-l3" href="#correction-of-the-p-values">Correction of the p-values</a><a class="toc-l3" href="#before-the-calculation">Before the calculation</a><a class="toc-l3" href="#read-the-results">Read the results</a><a class="toc-l2" href="#section-4">4. Compare several engines</a><a class="toc-l3" href="#answer-of-each-engine">Answer of each engine</a><a class="toc-l3" href="#classes">Classes</a><a class="toc-l3" href="#results">Results</a><a class="toc-l2" href="#section-5">5. Ordinations</a><a class="toc-l3" href="#choose-a-method">Choose a method</a><a class="toc-l3" href="#order-of-the-calculation">Order of the calculation</a><a class="toc-l3" href="#pca">PCA</a><a class="toc-l3" href="#pcoa">PCoA</a><a class="toc-l3" href="#nmds">NMDS</a><a class="toc-l3" href="#cca-rda-and-dbrda">CCA, RDA and dbRDA</a><a class="toc-l2" href="#section-6">6. Ordinations: transformations, tests and comparisons</a><a class="toc-l3" href="#transformations-and-distances">Transformations and distances</a><a class="toc-l3" href="#rarefaction">Rarefaction</a><a class="toc-l3" href="#link-with-depth">Link with depth</a><a class="toc-l3" href="#add-information-to-the-map">Add information to the map</a><a class="toc-l3" href="#launch-and-save">Launch and save</a><a class="toc-l3" href="#comparisons">Comparisons</a><a class="toc-l2" href="#section-7">7. Matrix comparison</a><a class="toc-l3" href="#match-the-samples">Match the samples</a><a class="toc-l3" href="#settings">Settings</a><a class="toc-l3" href="#agreement-between-two-datasets">Agreement between two datasets</a><a class="toc-l3" href="#three-datasets-or-more">Three datasets or more</a><a class="toc-l3" href="#effect-of-a-variable-in-each-dataset">Effect of a variable in each dataset</a><a class="toc-l3" href="#other-results">Other results</a><a class="toc-l2" href="#section-8">8. Association networks</a><a class="toc-l3" href="#prepare-the-data">Prepare the data</a><a class="toc-l3" href="#choose-a-method-2">Choose a method</a><a class="toc-l3" href="#check-the-stability">Check the stability</a><a class="toc-l3" href="#read-the-network">Read the network</a><a class="toc-l2" href="#section-9">9. Compare networks and join several markers</a><a class="toc-l3" href="#network-comparison">Network comparison</a><a class="toc-l3" href="#multi-domain">Multi-domain</a><a class="toc-l2" href="#section-10">10. PERMANOVA / Dispersion</a><a class="toc-l3" href="#settings-2">Settings</a><a class="toc-l3" href="#covariates-and-blocks">Covariates and blocks</a><a class="toc-l3" href="#results-2">Results</a><a class="toc-l3" href="#small-sample-sizes">Small sample sizes</a><a class="toc-l2" href="#section-11">11. Clustering</a><a class="toc-l3" href="#two-analyses">Two analyses</a><a class="toc-l3" href="#common-settings">Common settings</a><a class="toc-l3" href="#choose-the-linkage">Choose the linkage</a><a class="toc-l3" href="#choose-the-number-of-groups">Choose the number of groups</a><a class="toc-l3" href="#figures">Figures</a><a class="toc-l3" href="#saved-runs">Saved runs</a><a class="toc-l2" href="#section-12">12. Choose a transformation, a distance and a design</a><a class="toc-l3" href="#the-distance-defines-the-question">The distance defines the question</a><a class="toc-l3" href="#depth-proportions-and-zeros">Depth, proportions and zeros</a><a class="toc-l3" href="#the-experimental-design">The experimental design</a><a class="toc-l2" href="#section-13">13. Save and export</a><a class="toc-l2" href="#section-14">14. Common problems</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · Analysis</span><span>Documentation version 1.9.0</span></footer>
+<footer><span>BarCodeR · Analysis</span><span>Documentation version 1.11.0</span></footer>
 </body>
 </html>

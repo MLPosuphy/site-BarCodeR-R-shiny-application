@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>过滤 — 技术参考 — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <title>筛选 — 技术参考 — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="zh" data-kind="reference" data-module="filtration" data-no-result="本页未找到结果。">
-<a class="skip-link" href="#doc-content">技术参考</a>
+<a class="skip-link" href="#doc-content">跳到主要内容</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>内置文档 — 可离线使用</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>在线文档</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>返回 BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -25,10 +25,13 @@
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">模块</div>
     
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">入门</a>
+      
+    
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
     
-      <a class="module-link " href="../input-data/guides-methodologiques.html">输入数据</a>
+      <a class="module-link " href="../input-data/guides-methodologiques.html">数据导入</a>
       
     
       <a class="module-link " href="../datasets/guides-methodologiques.html">数据集</a>
@@ -40,7 +43,7 @@
       <a class="module-link " href="../data-edition/guides-methodologiques.html">数据编辑</a>
       
     
-      <a class="module-link active" href="../filtration/guides-methodologiques.html">过滤</a>
+      <a class="module-link active" href="../filtration/guides-methodologiques.html">筛选</a>
       
       <nav class="level-nav">
         <a class="" href="guides-methodologiques.html">方法指南</a>
@@ -54,96 +57,88 @@
       <a class="module-link " href="../analyse/guides-methodologiques.html">分析</a>
       
     
-      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      <a class="module-link " href="../multiview/guides-methodologiques.html">多视图</a>
       
     
-    <div class="version-block"><span>文档版本</span><strong>1.9.0</strong><span>生成日期 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">应用主题</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">参数</a>
+      
+    
+    <div class="version-block"><span>文档版本</span><strong>1.11.0</strong><span>生成日期 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
-      <div class="breadcrumbs"><a href="guides-methodologiques.html">过滤</a><span>›</span><span>技术参考</span></div>
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">筛选</a><span>›</span><span>技术参考</span></div>
       <div class="search-wrap"><input id="doc-search" type="search" placeholder="在本页搜索…" autocomplete="off"><kbd>/</kbd></div>
     </div>
     <div id="search-empty" class="search-empty" hidden>本页未找到结果。</div>
-    <article class="doc-article"><h1 id="top">过滤 — 技术参考</h1>
-<p>根据当前 BarCodeR 版本中实际代码自动生成的技术清单。</p>
-<blockquote>
-<p><strong>本页由 documentation-src/build_docs.py 重新生成。函数名、标识符和行号来自当前源代码。</strong></p>
-</blockquote>
+    <article class="doc-article"><h1 id="top">筛选 — 技术参考</h1>
+<p>本页介绍“筛选”选项卡的代码：文件、输入、输出、检查和函数。使用方法见指南。</p>
 <h2 id="section-1">1. 源文件<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>作用</th>
-<th>Path</th>
+<th>路径</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Main filtering interface</td>
+<td>各模块的界面</td>
 <td><code>modules/filtration/mod_filtration_ui.R</code></td>
 </tr>
 <tr>
-<td>Reactive filtering server</td>
+<td>计算、保存前检查和配方</td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
 </tr>
 <tr>
-<td>Registry, inspection and export UI</td>
-<td><code>modules/filtration/io/mod_filtration_io_ui.R</code></td>
+<td>保存、项目表格和导出</td>
+<td><code>modules/filtration/io/</code></td>
 </tr>
 <tr>
-<td>Registry, inspection and export server</td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>配方的 R 脚本</td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
 </tr>
 <tr>
-<td>Provenance carry-over</td>
+<td>复制到结果中的来源信息</td>
 <td><code>modules/_shared/_provenance.R</code></td>
 </tr>
 <tr>
-<td>Dataset naming</td>
+<td>数据集命名规则</td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
 </tr>
 <tr>
-<td>Phyloseq integrity guard</td>
-<td><code>modules/_shared/_ps_guard.R</code></td>
-</tr>
-<tr>
-<td>Active-dataset synchronization</td>
+<td>选择框与活动数据集的联动</td>
 <td><code>modules/_shared/_active_dataset_sync.R</code></td>
 </tr>
 <tr>
-<td>Application integration</td>
-<td><code>app.R</code></td>
-</tr>
-<tr>
-<td>Documentation source</td>
+<td>文档源文件</td>
 <td><code>documentation-src/zh/filtration/</code></td>
 </tr>
 <tr>
-<td>Generated documentation</td>
+<td>生成的文档</td>
 <td><code>www/documentation/zh/filtration/</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="section-2">2. 架构与主要数据流<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<pre tabindex="0"><code class="language-text">datasets() + active_ds()
-  → selected_ds_filtration
-  → reactive block parameters
-  → ps_filtered()
-      taxonomy
-      → abundance
-      → samples
-      → sequences
-  → filtration_log
-  → temporary result
-</code></pre>
-<pre tabindex="0"><code class="language-text">temporary filtered phyloseq
-  → save name normalization
-  → optional overwrite confirmation
-  → bcr_guard_ps()
-  → add_dataset() / datasets()
-  → active_ds()
-  → explicit project save in Datasets
+<p><code>ps_filtered()</code> 始终从父数据集开始，每次更改设置都重新执行四个步骤。<code>datasets()</code> 只在保存时改变。</p>
+<pre tabindex="0"><code class="language-text">settings
+  → ps_raw()                         parent dataset
+  → ps_filtered()                    metadata conditions complete, else NULL
+      steps in filter_order(): step_tax, step_abund, step_samples, step_seq
+      ab_drop_empty_taxa             last, after the four steps
+      attr(ps, "filtration_log"), bcr_carry_provenance()
+  → filtration_effect()              cascade and consequences
+
+save_filtered
+  → filtration_preflight()           blocker, warning or nothing
+  → fl_start_save() → add_dataset() → after_save() → active_ds()
+
+flt_recipe_save
+  → build_params() → filter_recipes.rds in the project folder
 </code></pre>
 <h3 id="section-2-1">2.1. 反应式状态与内存<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
 <div class="table-wrap"><table>
@@ -155,83 +150,81 @@
 </thead>
 <tbody>
 <tr>
-<td><code>selected_ds_filtration</code></td>
-<td>与 active_ds() 同步的父数据集。</td>
+<td><code>filter_order()</code></td>
+<td>步骤的顺序。每次更改时随项目设置一起写入。</td>
 </tr>
 <tr>
-<td><code>ps_filtered()</code></td>
-<td>每个活动参数变化时自动重算的临时 phyloseq。</td>
+<td><code>filter_states()</code></td>
+<td>每个模块的状态：<code>off</code>、<code>ok</code> 或 <code>incomplete</code>。</td>
 </tr>
 <tr>
-<td><code>advanced_conditions</code></td>
-<td>使用 AND 组合的元数据条件反应式列表。</td>
+<td><code>filters_paused()</code></td>
+<td>保存后暂停计算，直到四个模块都取消勾选。</td>
 </tr>
 <tr>
-<td><code>filtration_log</code></td>
-<td>保存维度、文本、参数和删除元素的结果属性。</td>
+<td><code>meta_filters()</code></td>
+<td>添加的元数据条件。</td>
 </tr>
 <tr>
-<td><code>pending_overwrite_name</code></td>
-<td>等待覆盖确认的规范化名称。</td>
+<td><code>recipes_r()</code></td>
+<td>项目的配方，每次写入后从 <code>filter_recipes.rds</code> 重新读取。</td>
 </tr>
 <tr>
-<td><code>datasets()</code> / <code>active_ds()</code></td>
-<td>仅在保存结果时更新的全局注册表。</td>
+<td><code>rv$pending_save</code></td>
+<td>替换前等待确认的数据集和名称。</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-2">2.2. 验证与完整性保护<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<h3 id="section-2-2">2.2. <code>filtration_log</code> 的内容<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>层</th>
-<th>函数</th>
-<th>作用</th>
+<th>元素</th>
+<th>内容</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>固定顺序</td>
-<td><code>ps_filtered()</code></td>
-<td>单次执行分类 → 丰度 → 样本 → 序列。</td>
+<td><code>parent_dataset</code>, <code>origin_dataset</code></td>
+<td>直接父数据集和链条中的第一个数据集。</td>
 </tr>
 <tr>
-<td>分类单元保护</td>
-<td><code>safe_prune_taxa()</code></td>
-<td>拒绝会删除全部分类单元的步骤。</td>
+<td><code>parent_replaced</code></td>
+<td>结果使用了父数据集的名称时为 <code>TRUE</code>。</td>
 </tr>
 <tr>
-<td>样本保护</td>
-<td><code>safe_prune_samples()</code></td>
-<td>拒绝会删除全部样本的步骤。</td>
+<td><code>history</code></td>
+<td>按顺序保存的以往过滤日志。</td>
 </tr>
 <tr>
-<td>序列</td>
-<td><code>get_refseq_aligned()</code></td>
-<td>对齐 RefSeq；部分覆盖时未覆盖 ASV 保留且不检测。</td>
+<td><code>before</code>, <code>after</code>, <code>trace</code></td>
+<td>前后的分类单元数和样本数。<code>trace</code> 还记录每一步之后的读数。</td>
 </tr>
 <tr>
-<td>可追溯性</td>
-<td><code>filtration_log$params</code></td>
-<td>独立于本地化文本保存结构化参数。</td>
+<td><code>params</code></td>
+<td>由 <code>build_params()</code> 生成的四个模块的设置和顺序。</td>
 </tr>
 <tr>
-<td>保存</td>
-<td><code>io</code> 子模块</td>
-<td>添加或覆盖 datasets()；空名称替换父数据集。</td>
+<td><code>lines</code></td>
+<td>英文日志文本，带有级别 <code>STEP</code>、<code>DATA</code>、<code>INFO</code>、<code>WARN</code> 或 <code>FAIL</code>。</td>
 </tr>
 <tr>
-<td>完整性</td>
-<td><code>bcr_guard_ps()</code></td>
-<td>写入前检查 OTU、样本和分类一致性。</td>
+<td><code>removed_taxa</code>, <code>removed_samples</code></td>
+<td>去除的内容及其在父数据集中的数值。</td>
 </tr>
 </tbody>
 </table></div>
+<h3 id="section-2-3">2.3. 缺失计数和逻辑变量<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<p><code>otu_to_mat()</code> 在任何计算之前把缺失的计数替换为 0。保存前的检查会给出其数量。</p>
+<p><code>samp_meta_condition_ui</code> 会列出逻辑列的取值 <code>TRUE</code> 和 <code>FALSE</code>，与文本列的取值一样。</p>
+<h3 id="section-2-4">2.4. 不完整的序列<a aria-label="Permalink" class="heading-anchor" href="#section-2-4">#</a></h3>
+<p>BarCodeR 拒绝没有覆盖全部分类单元的 FASTA 文件。但在别处准备的 <code>.rds</code> 文件可能含有不完整的 <code>refseq()</code>。此时 <code>step_seq()</code> 会放行没有序列的分类单元，并写入日志。然而 <code>phyloseq::prune_taxa()</code> 只保留所有表中都存在的分类单元：只要某一步执行去除，这些分类单元就会消失。</p>
 <h2 id="section-3">3. Shiny 输入<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>标识符</th>
+<th>Shiny 命名空间</th>
 <th>控件</th>
 <th>UI 来源</th>
 <th>服务器引用</th>
@@ -239,220 +232,360 @@
 </thead>
 <tbody>
 <tr>
+<td><code>ab_drop_empty_taxa</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>checkboxInput</code></td>
+<td><code>mod_filtration_ui.R:471</code></td>
+<td><code>mod_filtration_server.R:363</code>, <code>mod_filtration_server.R:592</code>, <code>mod_filtration_server.R:1533</code>, <code>mod_filtration_server.R:2326</code>, <code>mod_filtration_server.R:2534</code>, <code>mod_filtration_server.R:2550</code></td>
+</tr>
+<tr>
 <td><code>ab_min_rel_abund</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:170</code></td>
-<td><code>mod_filtration_server.R:257</code>, <code>mod_filtration_server.R:483</code>, <code>mod_filtration_server.R:1027</code>, <code>mod_filtration_server.R:1437</code>, <code>mod_filtration_server.R:2071</code></td>
+<td><code>mod_filtration_ui.R:459</code></td>
+<td><code>mod_filtration_server.R:361</code>, <code>mod_filtration_server.R:589</code>, <code>mod_filtration_server.R:1191</code>, <code>mod_filtration_server.R:1532</code>, <code>mod_filtration_server.R:1849</code>, <code>mod_filtration_server.R:2521</code></td>
 </tr>
 <tr>
 <td><code>ab_min_samples</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:159</code></td>
-<td><code>mod_filtration_server.R:256</code>, <code>mod_filtration_server.R:482</code>, <code>mod_filtration_server.R:1006</code>, <code>mod_filtration_server.R:1436</code>, <code>mod_filtration_server.R:2070</code></td>
+<td><code>mod_filtration_ui.R:448</code></td>
+<td><code>mod_filtration_server.R:360</code>, <code>mod_filtration_server.R:588</code>, <code>mod_filtration_server.R:1172</code>, <code>mod_filtration_server.R:1531</code>, <code>mod_filtration_server.R:1848</code>, <code>mod_filtration_server.R:2520</code></td>
 </tr>
 <tr>
 <td><code>ab_min_total_reads</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:148</code></td>
-<td><code>mod_filtration_server.R:255</code>, <code>mod_filtration_server.R:481</code>, <code>mod_filtration_server.R:985</code>, <code>mod_filtration_server.R:1435</code>, <code>mod_filtration_server.R:2069</code></td>
+<td><code>mod_filtration_ui.R:437</code></td>
+<td><code>mod_filtration_server.R:359</code>, <code>mod_filtration_server.R:587</code>, <code>mod_filtration_server.R:1153</code>, <code>mod_filtration_server.R:1530</code>, <code>mod_filtration_server.R:1847</code>, <code>mod_filtration_server.R:2519</code></td>
 </tr>
 <tr>
 <td><code>add_meta_filter</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_filtration_ui.R:260</code></td>
-<td><code>mod_filtration_server.R:800</code></td>
-</tr>
-<tr>
-<td><code>confirm_overwrite</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_filtration_io_server.R:234</code></td>
-<td><code>mod_filtration_io_server.R:273</code></td>
+<td><code>mod_filtration_ui.R:556</code></td>
+<td><code>mod_filtration_server.R:933</code></td>
 </tr>
 <tr>
 <td><code>enable_abund</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>checkboxInput</code></td>
-<td><code>mod_filtration_ui.R:137</code></td>
-<td><code>mod_filtration_server.R:253</code>, <code>mod_filtration_server.R:386</code>, <code>mod_filtration_server.R:479</code>, <code>mod_filtration_server.R:1431</code>, <code>mod_filtration_server.R:2068</code></td>
+<td><code>mod_filtration_ui.R:425</code></td>
+<td><code>mod_filtration_server.R:357</code>, <code>mod_filtration_server.R:477</code>, <code>mod_filtration_server.R:478</code>, <code>mod_filtration_server.R:495</code>, <code>mod_filtration_server.R:585</code>, <code>mod_filtration_server.R:1529</code>, <code>mod_filtration_server.R:1843</code>, <code>mod_filtration_server.R:2326</code></td>
 </tr>
 <tr>
 <td><code>enable_samples</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>checkboxInput</code></td>
-<td><code>mod_filtration_ui.R:198</code></td>
-<td><code>mod_filtration_server.R:263</code>, <code>mod_filtration_server.R:389</code>, <code>mod_filtration_server.R:491</code>, <code>mod_filtration_server.R:1173</code>, <code>mod_filtration_server.R:1503</code>, <code>mod_filtration_server.R:2074</code></td>
+<td><code>mod_filtration_ui.R:494</code></td>
+<td><code>mod_filtration_server.R:367</code>, <code>mod_filtration_server.R:477</code>, <code>mod_filtration_server.R:478</code>, <code>mod_filtration_server.R:498</code>, <code>mod_filtration_server.R:598</code>, <code>mod_filtration_server.R:1536</code>, <code>mod_filtration_server.R:1562</code>, <code>mod_filtration_server.R:1919</code></td>
 </tr>
 <tr>
 <td><code>enable_seq</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>checkboxInput</code></td>
-<td><code>mod_filtration_ui.R:282</code></td>
-<td><code>mod_filtration_server.R:358</code>, <code>mod_filtration_server.R:392</code>, <code>mod_filtration_server.R:512</code>, <code>mod_filtration_server.R:1741</code>, <code>mod_filtration_server.R:2082</code></td>
+<td><code>mod_filtration_ui.R:578</code></td>
+<td><code>mod_filtration_server.R:454</code>, <code>mod_filtration_server.R:477</code>, <code>mod_filtration_server.R:478</code>, <code>mod_filtration_server.R:501</code>, <code>mod_filtration_server.R:619</code>, <code>mod_filtration_server.R:1544</code>, <code>mod_filtration_server.R:2154</code>, <code>mod_filtration_server.R:2593</code></td>
 </tr>
 <tr>
 <td><code>enable_tax</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>checkboxInput</code></td>
-<td><code>mod_filtration_ui.R:65</code></td>
-<td><code>mod_filtration_server.R:243</code>, <code>mod_filtration_server.R:383</code>, <code>mod_filtration_server.R:468</code>, <code>mod_filtration_server.R:1359</code>, <code>mod_filtration_server.R:2061</code></td>
+<td><code>mod_filtration_ui.R:344</code></td>
+<td><code>mod_filtration_server.R:347</code>, <code>mod_filtration_server.R:477</code>, <code>mod_filtration_server.R:478</code>, <code>mod_filtration_server.R:492</code>, <code>mod_filtration_server.R:574</code>, <code>mod_filtration_server.R:1522</code>, <code>mod_filtration_server.R:1768</code></td>
 </tr>
 <tr>
-<td><code>export_biom</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:460</code></td>
-<td></td>
+<td><code>flt_move</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_filtration_server.R:2839</code></td>
+<td><code>mod_filtration_server.R:3022</code>, <code>mod_filtration_server.R:3023</code></td>
 </tr>
 <tr>
-<td><code>export_meta</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:459</code></td>
-<td></td>
+<td><code>flt_order_reset</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_filtration_server.R:2877</code></td>
+<td><code>mod_filtration_server.R:3034</code></td>
 </tr>
 <tr>
-<td><code>export_otu</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:457</code></td>
+<td><code>flt_recipe_apply</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
+<td><code>mod_filtration_server.R:2958</code>, <code>mod_filtration_server.R:2960</code></td>
 </tr>
 <tr>
-<td><code>export_tax</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:458</code></td>
+<td><code>flt_recipe_code</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
+<td><code>mod_filtration_server.R:2974</code>, <code>mod_filtration_server.R:2976</code></td>
 </tr>
 <tr>
-<td><code>project_table_rows_selected</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>flt_recipe_del</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_filtration_io_server.R:428</code>, <code>mod_filtration_io_server.R:470</code></td>
+<td><code>mod_filtration_server.R:3011</code>, <code>mod_filtration_server.R:3013</code></td>
+</tr>
+<tr>
+<td><code>flt_recipe_save</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_filtration_ui.R:322</code></td>
+<td><code>mod_filtration_server.R:2926</code></td>
+</tr>
+<tr>
+<td><code>recipe_name</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_filtration_ui.R:315</code></td>
+<td><code>mod_filtration_server.R:2927</code></td>
 </tr>
 <tr>
 <td><code>samp_meta_num_comp</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_filtration_server.R:748</code></td>
-<td><code>mod_filtration_server.R:289</code>, <code>mod_filtration_server.R:734</code>, <code>mod_filtration_server.R:1189</code>, <code>mod_filtration_server.R:1602</code>, <code>mod_filtration_server.R:2008</code></td>
+<td><code>mod_filtration_server.R:872</code></td>
+<td><code>mod_filtration_server.R:388</code>, <code>mod_filtration_server.R:857</code>, <code>mod_filtration_server.R:1466</code>, <code>mod_filtration_server.R:1578</code>, <code>mod_filtration_server.R:2014</code></td>
 </tr>
 <tr>
 <td><code>samp_meta_op</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_filtration_server.R:742</code></td>
-<td><code>mod_filtration_server.R:288</code>, <code>mod_filtration_server.R:298</code>, <code>mod_filtration_server.R:746</code>, <code>mod_filtration_server.R:777</code>, <code>mod_filtration_server.R:1186</code>, <code>mod_filtration_server.R:1599</code>, <code>mod_filtration_server.R:2007</code>, <code>mod_filtration_server.R:2016</code></td>
+<td><code>mod_filtration_server.R:866</code>, <code>mod_filtration_server.R:895</code></td>
+<td><code>mod_filtration_server.R:387</code>, <code>mod_filtration_server.R:397</code>, <code>mod_filtration_server.R:870</code>, <code>mod_filtration_server.R:899</code>, <code>mod_filtration_server.R:1465</code>, <code>mod_filtration_server.R:1474</code>, <code>mod_filtration_server.R:1575</code>, <code>mod_filtration_server.R:2011</code></td>
 </tr>
 <tr>
 <td><code>samp_meta_val</code></td>
-<td><code>numericInput</code></td>
-<td><code>mod_filtration_server.R:754</code></td>
-<td><code>mod_filtration_server.R:290</code>, <code>mod_filtration_server.R:299</code>, <code>mod_filtration_server.R:300</code>, <code>mod_filtration_server.R:735</code>, <code>mod_filtration_server.R:1190</code>, <code>mod_filtration_server.R:1201</code>, <code>mod_filtration_server.R:1603</code>, <code>mod_filtration_server.R:1625</code>…</td>
+<td><code>modules/filtration</code></td>
+<td><code>numericInput / pickerInput</code></td>
+<td><code>mod_filtration_server.R:878</code>, <code>mod_filtration_server.R:901</code></td>
+<td><code>mod_filtration_server.R:389</code>, <code>mod_filtration_server.R:398</code>, <code>mod_filtration_server.R:399</code>, <code>mod_filtration_server.R:858</code>, <code>mod_filtration_server.R:912</code>, <code>mod_filtration_server.R:913</code>, <code>mod_filtration_server.R:1467</code>, <code>mod_filtration_server.R:1475</code>, <code>mod_filtration_server.R:1579</code>, <code>mod_filtration_server.R:1590</code>, <code>mod_filtration_server.R:2015</code>, <code>mod_filtration_server.R:2037</code></td>
 </tr>
 <tr>
 <td><code>samp_meta_val2</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_server.R:759</code></td>
-<td><code>mod_filtration_server.R:291</code>, <code>mod_filtration_server.R:736</code>, <code>mod_filtration_server.R:1191</code>, <code>mod_filtration_server.R:1604</code>, <code>mod_filtration_server.R:2010</code></td>
+<td><code>mod_filtration_server.R:883</code></td>
+<td><code>mod_filtration_server.R:390</code>, <code>mod_filtration_server.R:859</code>, <code>mod_filtration_server.R:1468</code>, <code>mod_filtration_server.R:1580</code>, <code>mod_filtration_server.R:2016</code></td>
 </tr>
 <tr>
 <td><code>samp_meta_var</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_filtration_ui.R:243</code></td>
-<td><code>mod_filtration_server.R:278</code>, <code>mod_filtration_server.R:498</code>, <code>mod_filtration_server.R:716</code>, <code>mod_filtration_server.R:1076</code>, <code>mod_filtration_server.R:1175</code>, <code>mod_filtration_server.R:1555</code>, <code>mod_filtration_server.R:1996</code>, <code>mod_filtration_server.R:1997</code></td>
+<td><code>mod_filtration_ui.R:539</code></td>
+<td><code>mod_filtration_server.R:377</code>, <code>mod_filtration_server.R:605</code>, <code>mod_filtration_server.R:798</code>, <code>mod_filtration_server.R:839</code>, <code>mod_filtration_server.R:1234</code>, <code>mod_filtration_server.R:1454</code>, <code>mod_filtration_server.R:1455</code>, <code>mod_filtration_server.R:1564</code>, <code>mod_filtration_server.R:1967</code></td>
 </tr>
 <tr>
 <td><code>samp_min_reads</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:209</code></td>
-<td><code>mod_filtration_server.R:268</code>, <code>mod_filtration_server.R:494</code>, <code>mod_filtration_server.R:1048</code>, <code>mod_filtration_server.R:1509</code>, <code>mod_filtration_server.R:2075</code></td>
+<td><code>mod_filtration_ui.R:505</code></td>
+<td><code>mod_filtration_server.R:370</code>, <code>mod_filtration_server.R:601</code>, <code>mod_filtration_server.R:1210</code>, <code>mod_filtration_server.R:1537</code>, <code>mod_filtration_server.R:1923</code>, <code>mod_filtration_server.R:2522</code></td>
 </tr>
 <tr>
 <td><code>samp_min_richness</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:218</code></td>
-<td><code>mod_filtration_server.R:268</code>, <code>mod_filtration_server.R:495</code>, <code>mod_filtration_server.R:1068</code>, <code>mod_filtration_server.R:1510</code>, <code>mod_filtration_server.R:2076</code></td>
+<td><code>mod_filtration_ui.R:514</code></td>
+<td><code>mod_filtration_server.R:370</code>, <code>mod_filtration_server.R:602</code>, <code>mod_filtration_server.R:1228</code>, <code>mod_filtration_server.R:1538</code>, <code>mod_filtration_server.R:1924</code>, <code>mod_filtration_server.R:2523</code></td>
 </tr>
 <tr>
 <td><code>samp_name_op</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_filtration_ui.R:231</code></td>
-<td><code>mod_filtration_server.R:695</code>, <code>mod_filtration_server.R:1558</code>, <code>mod_filtration_server.R:1990</code></td>
+<td><code>mod_filtration_ui.R:527</code></td>
+<td><code>mod_filtration_server.R:255</code>, <code>mod_filtration_server.R:809</code>, <code>mod_filtration_server.R:1448</code>, <code>mod_filtration_server.R:1970</code></td>
 </tr>
 <tr>
 <td><code>samp_name_values</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:230</code></td>
-</tr>
-<tr>
-<td><code>save_filtered</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_filtration_io_ui.R:29</code></td>
-<td><code>mod_filtration_io_server.R:144</code></td>
-</tr>
-<tr>
-<td><code>save_label</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_filtration_io_ui.R:16</code></td>
-<td><code>mod_filtration_io_server.R:153</code>, <code>mod_filtration_io_server.R:317</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_filtration_server.R:813</code></td>
+<td><code>mod_filtration_server.R:277</code>, <code>mod_filtration_server.R:820</code></td>
 </tr>
 <tr>
 <td><code>selected_ds_filtration</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_filtration_ui.R:36</code></td>
-<td><code>mod_filtration_server.R:203</code></td>
+<td><code>mod_filtration_ui.R:250</code></td>
+<td><code>mod_filtration_server.R:211</code>, <code>mod_filtration_server.R:220</code>, <code>mod_filtration_server.R:226</code></td>
+</tr>
+<tr>
+<td><code>seq_filter_ambig</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>checkboxInput</code></td>
+<td><code>mod_filtration_ui.R:618</code></td>
+<td><code>mod_filtration_server.R:468</code>, <code>mod_filtration_server.R:633</code>, <code>mod_filtration_server.R:1549</code>, <code>mod_filtration_server.R:2251</code></td>
 </tr>
 <tr>
 <td><code>seq_gc_max</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:312</code></td>
-<td><code>mod_filtration_server.R:363</code>, <code>mod_filtration_server.R:517</code>, <code>mod_filtration_server.R:1157</code>, <code>mod_filtration_server.R:1758</code>, <code>mod_filtration_server.R:2086</code></td>
+<td><code>mod_filtration_ui.R:609</code></td>
+<td><code>mod_filtration_server.R:459</code>, <code>mod_filtration_server.R:624</code>, <code>mod_filtration_server.R:1313</code>, <code>mod_filtration_server.R:1548</code>, <code>mod_filtration_server.R:2171</code></td>
 </tr>
 <tr>
 <td><code>seq_gc_min</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:307</code></td>
-<td><code>mod_filtration_server.R:362</code>, <code>mod_filtration_server.R:516</code>, <code>mod_filtration_server.R:1156</code>, <code>mod_filtration_server.R:1757</code>, <code>mod_filtration_server.R:2085</code></td>
+<td><code>mod_filtration_ui.R:604</code></td>
+<td><code>mod_filtration_server.R:458</code>, <code>mod_filtration_server.R:623</code>, <code>mod_filtration_server.R:1312</code>, <code>mod_filtration_server.R:1547</code>, <code>mod_filtration_server.R:2170</code></td>
 </tr>
 <tr>
 <td><code>seq_len_max</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:298</code></td>
-<td><code>mod_filtration_server.R:361</code>, <code>mod_filtration_server.R:515</code>, <code>mod_filtration_server.R:1129</code>, <code>mod_filtration_server.R:1756</code>, <code>mod_filtration_server.R:2084</code></td>
+<td><code>mod_filtration_ui.R:594</code></td>
+<td><code>mod_filtration_server.R:457</code>, <code>mod_filtration_server.R:622</code>, <code>mod_filtration_server.R:1287</code>, <code>mod_filtration_server.R:1546</code>, <code>mod_filtration_server.R:2169</code></td>
 </tr>
 <tr>
 <td><code>seq_len_min</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:293</code></td>
-<td><code>mod_filtration_server.R:360</code>, <code>mod_filtration_server.R:514</code>, <code>mod_filtration_server.R:1128</code>, <code>mod_filtration_server.R:1755</code>, <code>mod_filtration_server.R:2083</code></td>
+<td><code>mod_filtration_ui.R:589</code></td>
+<td><code>mod_filtration_server.R:456</code>, <code>mod_filtration_server.R:621</code>, <code>mod_filtration_server.R:1286</code>, <code>mod_filtration_server.R:1545</code>, <code>mod_filtration_server.R:2168</code></td>
 </tr>
 <tr>
 <td><code>seq_max_ambig</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:321</code></td>
-<td><code>mod_filtration_server.R:364</code>, <code>mod_filtration_server.R:518</code>, <code>mod_filtration_server.R:1759</code>, <code>mod_filtration_server.R:2087</code></td>
+<td><code>mod_filtration_ui.R:619</code></td>
+<td><code>mod_filtration_server.R:460</code>, <code>mod_filtration_server.R:625</code>, <code>mod_filtration_server.R:1550</code>, <code>mod_filtration_server.R:2172</code></td>
 </tr>
 <tr>
 <td><code>seq_max_homopolymer</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:326</code></td>
-<td><code>mod_filtration_server.R:365</code>, <code>mod_filtration_server.R:519</code>, <code>mod_filtration_server.R:1760</code>, <code>mod_filtration_server.R:2088</code></td>
+<td><code>mod_filtration_ui.R:624</code></td>
+<td><code>mod_filtration_server.R:461</code>, <code>mod_filtration_server.R:626</code>, <code>mod_filtration_server.R:1551</code>, <code>mod_filtration_server.R:2173</code></td>
 </tr>
 <tr>
 <td><code>tax_exclude_keywords</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:247</code>, <code>mod_filtration_server.R:467</code>, <code>mod_filtration_server.R:1405</code>, <code>mod_filtration_server.R:2065</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_filtration_ui.R:398</code></td>
+<td><code>mod_filtration_server.R:351</code>, <code>mod_filtration_server.R:573</code>, <code>mod_filtration_server.R:1526</code>, <code>mod_filtration_server.R:1814</code></td>
 </tr>
 <tr>
 <td><code>tax_exclude_values</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:245</code>, <code>mod_filtration_server.R:465</code>, <code>mod_filtration_server.R:1366</code>, <code>mod_filtration_server.R:2063</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_filtration_ui.R:366</code></td>
+<td><code>mod_filtration_server.R:349</code>, <code>mod_filtration_server.R:571</code>, <code>mod_filtration_server.R:766</code>, <code>mod_filtration_server.R:1524</code>, <code>mod_filtration_server.R:1775</code></td>
 </tr>
 <tr>
 <td><code>tax_keep_values</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:246</code>, <code>mod_filtration_server.R:466</code>, <code>mod_filtration_server.R:1386</code>, <code>mod_filtration_server.R:2064</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_filtration_ui.R:382</code></td>
+<td><code>mod_filtration_server.R:350</code>, <code>mod_filtration_server.R:572</code>, <code>mod_filtration_server.R:775</code>, <code>mod_filtration_server.R:1525</code>, <code>mod_filtration_server.R:1795</code></td>
 </tr>
 <tr>
 <td><code>tax_rank</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_filtration_ui.R:80</code></td>
-<td><code>mod_filtration_server.R:647</code>, <code>mod_filtration_server.R:650</code>, <code>mod_filtration_server.R:1363</code>, <code>mod_filtration_server.R:2062</code></td>
+<td><code>mod_filtration_ui.R:359</code></td>
+<td><code>mod_filtration_server.R:747</code>, <code>mod_filtration_server.R:751</code>, <code>mod_filtration_server.R:754</code>, <code>mod_filtration_server.R:1523</code>, <code>mod_filtration_server.R:1772</code></td>
+</tr>
+<tr>
+<td><code>confirm_overwrite</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_filtration_io_server.R:309</code></td>
+<td><code>mod_filtration_io_server.R:336</code></td>
+</tr>
+<tr>
+<td><code>project_table_rows_selected</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
+<td></td>
+<td><code>mod_filtration_io_server.R:505</code>, <code>mod_filtration_io_server.R:549</code></td>
+</tr>
+<tr>
+<td><code>save_filtered</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_filtration_io_ui.R:29</code></td>
+<td><code>mod_filtration_io_server.R:215</code></td>
+</tr>
+<tr>
+<td><code>save_label</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_filtration_io_ui.R:16</code></td>
+<td><code>mod_filtration_io_server.R:166</code>, <code>mod_filtration_io_server.R:240</code>, <code>mod_filtration_io_server.R:367</code></td>
+</tr>
+<tr>
+<td><code>save_preflight_confirm</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
+<td></td>
+<td><code>mod_filtration_io_server.R:220</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="heading">使用构造标识符的控件<a aria-label="Permalink" class="heading-anchor" href="#heading">#</a></h3>
+<p>这些调用根据参数或表达式构造标识符。扫描不会为其指定字面标识符；没有直接定义的服务端输入仍单独列出。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Shiny 命名空间</th>
+<th>控件</th>
+<th>标识符表达式</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>selectInput</code></td>
+<td><code>ns ( comp_id )</code></td>
+<td><code>mod_filtration_server.R:988</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>numericInput</code></td>
+<td><code>ns ( val_id )</code></td>
+<td><code>mod_filtration_server.R:994</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>numericInput</code></td>
+<td><code>ns ( val2_id )</code></td>
+<td><code>mod_filtration_server.R:999</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>pickerInput</code></td>
+<td><code>ns ( val_id )</code></td>
+<td><code>mod_filtration_server.R:1007</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>selectInput</code></td>
+<td><code>ns ( var_id )</code></td>
+<td><code>mod_filtration_server.R:1033</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>selectInput</code></td>
+<td><code>ns ( op_id )</code></td>
+<td><code>mod_filtration_server.R:1042</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>actionButton</code></td>
+<td><code>ns ( paste0 ( "remove_meta_filter_" , flt $ id ) )</code></td>
+<td><code>mod_filtration_server.R:1055</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration/io</code></td>
+<td><code>actionButton</code></td>
+<td><code>ns ( confirm_id )</code></td>
+<td><code>mod_filtration_io_server.R:199</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -461,6 +594,7 @@
 <thead>
 <tr>
 <th>标识符</th>
+<th>Shiny 命名空间</th>
 <th>控件</th>
 <th>UI 来源</th>
 <th>服务器引用</th>
@@ -468,219 +602,338 @@
 </thead>
 <tbody>
 <tr>
-<td><code>dataset_details</code></td>
-<td><code>uiOutput</code></td>
-<td><code>mod_filtration_io_ui.R:53</code></td>
-<td><code>mod_filtration_io_server.R:423</code></td>
-</tr>
-<tr>
-<td><code>export_biom</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:460</code></td>
-<td><code>mod_filtration_io_server.R:625</code></td>
-</tr>
-<tr>
-<td><code>export_meta</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:459</code></td>
-<td><code>mod_filtration_io_server.R:616</code></td>
-</tr>
-<tr>
-<td><code>export_otu</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:457</code></td>
-<td><code>mod_filtration_io_server.R:598</code></td>
-</tr>
-<tr>
-<td><code>export_tax</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:458</code></td>
-<td><code>mod_filtration_io_server.R:607</code></td>
-</tr>
-<tr>
 <td><code>filter_summary</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:2106</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_filtration_ui.R:667</code></td>
+<td><code>mod_filtration_server.R:3139</code></td>
 </tr>
 <tr>
 <td><code>filtration_box_styles</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:46</code></td>
-<td><code>mod_filtration_server.R:581</code></td>
+<td><code>mod_filtration_ui.R:260</code></td>
+<td><code>mod_filtration_server.R:683</code></td>
 </tr>
 <tr>
-<td><code>filtration_params_view</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_server.R:455</code></td>
-<td><code>mod_filtration_io_server.R:475</code></td>
+<td><code>filtration_cascade</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_filtration_ui.R:277</code></td>
+<td><code>mod_filtration_server.R:3038</code></td>
+</tr>
+<tr>
+<td><code>filtration_consequences</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_filtration_ui.R:646</code></td>
+<td><code>mod_filtration_server.R:3059</code></td>
+</tr>
+<tr>
+<td><code>filtration_diag</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>verbatimTextOutput</code></td>
+<td><code>mod_filtration_ui.R:688</code></td>
+<td><code>mod_filtration_server.R:2703</code></td>
+</tr>
+<tr>
+<td><code>filtration_rail</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_filtration_ui.R:295</code></td>
+<td><code>mod_filtration_server.R:2825</code></td>
+</tr>
+<tr>
+<td><code>filtration_recipes</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_filtration_ui.R:327</code></td>
+<td><code>mod_filtration_server.R:2885</code></td>
 </tr>
 <tr>
 <td><code>filtration_status_local</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:43</code></td>
-<td><code>mod_filtration_server.R:417</code></td>
+<td><code>mod_filtration_ui.R:257</code></td>
+<td><code>mod_filtration_server.R:524</code></td>
+</tr>
+<tr>
+<td><code>flt_recipe_dl</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_filtration_server.R:2993</code></td>
+<td><code>mod_filtration_server.R:2999</code></td>
 </tr>
 <tr>
 <td><code>meta_filters_ui</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:268</code></td>
-<td><code>mod_filtration_server.R:809</code></td>
+<td><code>mod_filtration_ui.R:564</code></td>
+<td><code>mod_filtration_server.R:942</code></td>
 </tr>
 <tr>
 <td><code>msg_abund</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:143</code></td>
-<td><code>mod_filtration_server.R:572</code></td>
+<td><code>mod_filtration_ui.R:431</code></td>
+<td><code>mod_filtration_server.R:677</code></td>
 </tr>
 <tr>
 <td><code>msg_samples</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:204</code></td>
-<td><code>mod_filtration_server.R:573</code></td>
+<td><code>mod_filtration_ui.R:500</code></td>
+<td><code>mod_filtration_server.R:678</code></td>
 </tr>
 <tr>
 <td><code>msg_seq</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:288</code></td>
-<td><code>mod_filtration_server.R:574</code></td>
+<td><code>mod_filtration_ui.R:584</code></td>
+<td><code>mod_filtration_server.R:679</code></td>
 </tr>
 <tr>
 <td><code>msg_tax</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:71</code></td>
-<td><code>mod_filtration_server.R:571</code></td>
-</tr>
-<tr>
-<td><code>otu_table_view</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_server.R:451</code></td>
-<td><code>mod_filtration_io_server.R:559</code></td>
+<td><code>mod_filtration_ui.R:350</code></td>
+<td><code>mod_filtration_server.R:676</code></td>
 </tr>
 <tr>
 <td><code>plot_ab_prev</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:992</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:455</code></td>
+<td><code>mod_filtration_server.R:1158</code></td>
 </tr>
 <tr>
 <td><code>plot_ab_relmax</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:1013</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:467</code></td>
+<td><code>mod_filtration_server.R:1177</code></td>
 </tr>
 <tr>
 <td><code>plot_ab_total</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:970</code></td>
-</tr>
-<tr>
-<td><code>plot_gc</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_io_server.R:538</code></td>
-</tr>
-<tr>
-<td><code>plot_len</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_io_server.R:549</code></td>
-</tr>
-<tr>
-<td><code>plot_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_io_server.R:532</code></td>
-</tr>
-<tr>
-<td><code>plot_reads</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_io_server.R:526</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:444</code></td>
+<td><code>mod_filtration_server.R:1138</code></td>
 </tr>
 <tr>
 <td><code>plot_samp_meta</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:1074</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:548</code></td>
+<td><code>mod_filtration_server.R:1232</code></td>
 </tr>
 <tr>
 <td><code>plot_samp_reads</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:1034</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:510</code></td>
+<td><code>mod_filtration_server.R:1196</code></td>
 </tr>
 <tr>
 <td><code>plot_samp_rich</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:1054</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:519</code></td>
+<td><code>mod_filtration_server.R:1214</code></td>
 </tr>
 <tr>
 <td><code>plot_seq_gc</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:1136</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:614</code></td>
+<td><code>mod_filtration_server.R:1292</code></td>
 </tr>
 <tr>
 <td><code>plot_seq_len</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:1111</code></td>
-</tr>
-<tr>
-<td><code>project_table</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_ui.R:43</code></td>
-<td><code>mod_filtration_io_server.R:346</code></td>
-</tr>
-<tr>
-<td><code>removed_samples_table</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_server.R:455</code></td>
-<td><code>mod_filtration_io_server.R:585</code></td>
-</tr>
-<tr>
-<td><code>removed_taxa_table</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_server.R:454</code></td>
-<td><code>mod_filtration_io_server.R:574</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:600</code></td>
+<td><code>mod_filtration_server.R:1269</code></td>
 </tr>
 <tr>
 <td><code>samp_meta_condition_ui</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:250</code></td>
-<td><code>mod_filtration_server.R:714</code></td>
+<td><code>mod_filtration_ui.R:546</code></td>
+<td><code>mod_filtration_server.R:837</code></td>
 </tr>
 <tr>
 <td><code>samp_name_values_ui</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:238</code></td>
-<td><code>mod_filtration_server.R:687</code></td>
+<td><code>mod_filtration_ui.R:534</code></td>
+<td><code>mod_filtration_server.R:801</code></td>
+</tr>
+<tr>
+<td><code>dataset_details</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_filtration_io_ui.R:53</code></td>
+<td><code>mod_filtration_io_server.R:500</code></td>
+</tr>
+<tr>
+<td><code>export_biom</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_filtration_io_server.R:537</code></td>
+<td><code>mod_filtration_io_server.R:747</code></td>
+</tr>
+<tr>
+<td><code>export_meta</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_filtration_io_server.R:536</code></td>
+<td><code>mod_filtration_io_server.R:736</code></td>
+</tr>
+<tr>
+<td><code>export_otu</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_filtration_io_server.R:534</code></td>
+<td><code>mod_filtration_io_server.R:718</code></td>
+</tr>
+<tr>
+<td><code>export_tax</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_filtration_io_server.R:535</code></td>
+<td><code>mod_filtration_io_server.R:726</code></td>
+</tr>
+<tr>
+<td><code>filtration_params_view</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_filtration_io_server.R:532</code></td>
+<td><code>mod_filtration_io_server.R:554</code></td>
+</tr>
+<tr>
+<td><code>otu_table_view</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_filtration_io_server.R:528</code></td>
+<td><code>mod_filtration_io_server.R:674</code></td>
+</tr>
+<tr>
+<td><code>plot_gc</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_io_server.R:526</code></td>
+<td><code>mod_filtration_io_server.R:651</code></td>
+</tr>
+<tr>
+<td><code>plot_len</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_io_server.R:527</code></td>
+<td><code>mod_filtration_io_server.R:662</code></td>
+</tr>
+<tr>
+<td><code>plot_log</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_io_server.R:525</code></td>
+<td><code>mod_filtration_io_server.R:642</code></td>
+</tr>
+<tr>
+<td><code>plot_reads</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_io_server.R:524</code></td>
+<td><code>mod_filtration_io_server.R:636</code></td>
+</tr>
+<tr>
+<td><code>project_table</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_filtration_io_ui.R:43</code></td>
+<td><code>mod_filtration_io_server.R:391</code></td>
+</tr>
+<tr>
+<td><code>removed_samples_table</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_filtration_io_server.R:532</code></td>
+<td><code>mod_filtration_io_server.R:704</code></td>
+</tr>
+<tr>
+<td><code>removed_taxa_table</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_filtration_io_server.R:531</code></td>
+<td><code>mod_filtration_io_server.R:693</code></td>
 </tr>
 <tr>
 <td><code>sample_table_view</code></td>
+<td><code>modules/filtration/io</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_server.R:453</code></td>
-<td><code>mod_filtration_io_server.R:569</code></td>
+<td><code>mod_filtration_io_server.R:530</code></td>
+<td><code>mod_filtration_io_server.R:686</code></td>
 </tr>
 <tr>
 <td><code>save_label_warning</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_io_server.R:311</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_filtration_io_ui.R:25</code></td>
+<td><code>mod_filtration_io_server.R:361</code></td>
 </tr>
 <tr>
 <td><code>tax_table_view</code></td>
+<td><code>modules/filtration/io</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_server.R:452</code></td>
-<td><code>mod_filtration_io_server.R:564</code></td>
+<td><code>mod_filtration_io_server.R:529</code></td>
+<td><code>mod_filtration_io_server.R:679</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-5">5. 内部函数<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<h3 id="section-5-1">5.1. 配置<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
+<h2 id="section-5">5. 验证与完整性保护<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>检查对象</th>
+<th>函数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会清空数据集的步骤</td>
+<td><code>safe_prune_taxa()</code>, <code>safe_prune_samples()</code></td>
+<td>停止计算并显示消息。<code>ps_filtered()</code> 返回 <code>NULL</code>。</td>
+</tr>
+<tr>
+<td>元数据条件</td>
+<td><code>ps_filtered()</code></td>
+<td>缺少变量或条件不完整时拒绝。</td>
+</tr>
+<tr>
+<td>序列与分类单元</td>
+<td><code>step_seq()</code></td>
+<td>按名称匹配；序列没有名称且数量与分类单元相同时按顺序匹配。</td>
+</tr>
+<tr>
+<td>保存前的结果</td>
+<td><code>filtration_preflight()</code></td>
+<td>没有结果时阻止保存；对报告的问题要求确认。</td>
+</tr>
+<tr>
+<td>另一数据集的名称</td>
+<td><code>fl_start_save()</code></td>
+<td>替换前需要确认。</td>
+</tr>
+<tr>
+<td>从项目或配方读取的顺序</td>
+<td><code>sanitize_order()</code></td>
+<td>忽略未知步骤，把缺少的步骤加到末尾。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-6">6. 内部函数<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<h3 id="section-6-1">6.1. 配置<a aria-label="Permalink" class="heading-anchor" href="#section-6-1">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -692,14 +945,14 @@
 </thead>
 <tbody>
 <tr>
-<td><code>bcr_provenance_snapshot()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>144</td>
-<td>配置 层的内部辅助函数。</td>
+<td><code>build_params()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1442</td>
+<td>汇总四个模块的设置和顺序，用于日志和配方。</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-5-2">5.2. 通用<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
+<h3 id="section-6-2">6.2. 文件与序列化<a aria-label="Permalink" class="heading-anchor" href="#section-6-2">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -707,340 +960,821 @@
 <th>来源</th>
 <th>行号</th>
 <th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pf_design_levels()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2481</td>
+<td>对有 2 到 12 个取值的文本变量，统计前后每个取值的样本数。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-3">6.3. 通用<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>来源</th>
+<th>行号</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>taxa_prev()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>125</td>
+<td>每个分类单元读数大于 0 的样本数。</td>
+</tr>
+<tr>
+<td><code>sample_rich()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>129</td>
+<td>每个样本中存在的分类单元数。</td>
+</tr>
+<tr>
+<td><code>max_rel_abund()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>133</td>
+<td>每个分类单元在单个样本中的最大比例（%）。空样本为 0。</td>
+</tr>
+<tr>
+<td><code>keep_numeric()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>156</td>
+<td>检验数值列上的条件。缺失值永远不满足条件。</td>
+</tr>
+<tr>
+<td><code>get_refseq_aligned()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>176</td>
+<td>按分类单元顺序排列的序列，用于直方图。缺少任何一条时为 <code>NULL</code>。</td>
+</tr>
+<tr>
+<td><code>after_save()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>480</td>
+<td>暂停计算并取消勾选四个模块，不清除其数值。</td>
+</tr>
+<tr>
+<td><code>write_recipes()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1346</td>
+<td>一次写入项目的所有配方。</td>
+</tr>
+<tr>
+<td><code>apply_recipe()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1359</td>
+<td>把配方的设置恢复到屏幕上。忽略数据集中没有的值。</td>
+</tr>
+<tr>
+<td><code>step_tax()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1767</td>
+<td>先排除、再保留所选级别的名称，然后去除包含某个词的分类单元。</td>
+</tr>
+<tr>
+<td><code>step_abund()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1842</td>
+<td>依次应用总数、出现次数和相对丰度的阈值。</td>
+</tr>
+<tr>
+<td><code>step_samples()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1918</td>
+<td>依次应用读数、丰富度、名称、一个元数据变量的规则，然后是添加的条件。</td>
+</tr>
+<tr>
+<td><code>step_seq()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2153</td>
+<td>检查长度、GC、模糊碱基和同聚物。</td>
+</tr>
+<tr>
+<td><code>pf_facts()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2456</td>
+<td>描述数据集，并给出每个样本和每个分类单元的总数，每次更改设置只计算一次。</td>
+</tr>
+<tr>
+<td><code>filtration_preflight()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2506</td>
+<td>比较父数据集和结果，返回需要报告的问题列表。</td>
+</tr>
+<tr>
+<td><code>save_target()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>164</td>
+<td>将要写入的名称，以及是否替换父数据集。</td>
+</tr>
+<tr>
+<td><code>fl_save_launch()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>207</td>
+<td>运行检查，然后保存或显示报告的问题。</td>
+</tr>
+<tr>
+<td><code>fl_start_save()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>231</td>
+<td>把结果写入 <code>datasets()</code> 并设为活动数据集。</td>
+</tr>
+<tr>
+<td><code>otu_oriented()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>608</td>
+<td>按要求的方向返回 OTU 表，用于图形和导出。</td>
+</tr>
+<tr>
+<td><code>filtration_recipe_code()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>192</td>
+<td>写出配方的 R 脚本，步骤按记录的顺序排列。</td>
+</tr>
+<tr>
+<td><code>bcr_carry_provenance()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>29</td>
+<td>把父数据集的 OpenMetaBar 运行信息和编辑日志复制到结果中。</td>
+</tr>
+<tr>
+<td><code>bcr_make_unique_label()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>30</td>
+<td>依次添加 <code>_2</code>、<code>_3</code>……，直到名称可用。</td>
+</tr>
+<tr>
+<td><code>bcr_tax_coverage()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>271</td>
+<td>分类注释中有真实名称的单元格比例，包括总体和各等级。</td>
+</tr>
+<tr>
+<td><code>bcr_tax_coverage_note()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>303</td>
+<td>提示分类注释缺失、为空或填写不足 50% 的语句。OpenMetaBar 在导入运行结果时显示。</td>
+</tr>
+<tr>
+<td><code>bcr_bind_active_picker()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>128</td>
+<td>选择框跟随活动数据集，也可以更改它。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-4">6.4. 界面 / 渲染<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>来源</th>
+<th>行号</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sb_ps_require()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>201</td>
+<td>检查所需的表是否存在，以及名称是否对应。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-5">6.5. 验证 / 格式化<a aria-label="Permalink" class="heading-anchor" href="#section-6-5">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>来源</th>
+<th>行号</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sanitize_order()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>295</td>
+<td>返回四个步骤的有效顺序。</td>
+</tr>
+<tr>
+<td><code>safe_prune_taxa()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1654</td>
+<td>保留所选分类单元。拒绝清空数据集。</td>
+</tr>
+<tr>
+<td><code>safe_prune_samples()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1673</td>
+<td>保留所选样本。拒绝清空数据集。</td>
+</tr>
+<tr>
+<td><code>bcr_clean_label()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>11</td>
+<td>把字母、数字、<code>_</code> 和 <code>-</code> 以外的字符替换为 <code>_</code>；没有剩余字符时返回 <code>dataset</code>。</td>
+</tr>
+<tr>
+<td><code>sb_ps_check_ids()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>159</td>
+<td>比较各表之间的样本名称和分类单元名称，不考虑顺序。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-6">6.6. 其他函数<a aria-label="Permalink" class="heading-anchor" href="#section-6-6">#</a></h3>
+<p>其余函数及其在代码中的位置。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>来源</th>
+<th>行号</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>mod_filtration_server()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>4</td>
-<td>按固定顺序反应式构建过滤后的 phyloseq。</td>
+<td>9</td>
 </tr>
 <tr>
 <td><code>tr()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>17</td>
-<td>通用 层的内部辅助函数。</td>
+<td>16</td>
 </tr>
 <tr>
 <td><code>num_or()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>27</td>
-<td>解析本地化数值输入，无效时使用中性值。</td>
+<td>35</td>
+</tr>
+<tr>
+<td><code>notify_blocked()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>88</td>
 </tr>
 <tr>
 <td><code>int_or()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>80</td>
-<td>规范化并四舍五入 reads 或出现率整数阈值。</td>
+<td>94</td>
 </tr>
 <tr>
 <td><code>otu_to_mat()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>96</td>
-<td>提取 OTU 表矩阵而不修改源对象。</td>
+<td>109</td>
 </tr>
 <tr>
 <td><code>taxa_sums()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>100</td>
-<td>计算每个分类单元的总丰度。</td>
+<td>117</td>
 </tr>
 <tr>
 <td><code>sample_sums()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>104</td>
-<td>计算每个样本的测序深度。</td>
+<td>121</td>
 </tr>
 <tr>
-<td><code>taxa_prev()</code></td>
+<td><code>render_box_msg()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>108</td>
-<td>计算每个分类单元严格出现的样本数。</td>
-</tr>
-<tr>
-<td><code>sample_rich()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>112</td>
-<td>计算每个样本严格出现的分类单元数。</td>
-</tr>
-<tr>
-<td><code>max_rel_abund()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>116</td>
-<td>计算每个分类单元在样本中的最大相对丰度。</td>
-</tr>
-<tr>
-<td><code>keep_numeric()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>139</td>
-<td>为数值元数据比较构建逻辑掩码。</td>
-</tr>
-<tr>
-<td><code>get_refseq_aligned()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>161</td>
-<td>将参考序列与 taxa_names() 对齐并记录部分覆盖。</td>
+<td>640</td>
 </tr>
 <tr>
 <td><code>border_col()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>587</td>
-<td>通用 层的内部辅助函数。</td>
+<td>689</td>
+</tr>
+<tr>
+<td><code>plot_pal()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1092</td>
+</tr>
+<tr>
+<td><code>theme_plot()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1096</td>
 </tr>
 <tr>
 <td><code>add_vline()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>946</td>
-<td>通用 层的内部辅助函数。</td>
+<td>1116</td>
+</tr>
+<tr>
+<td><code>recipes_path()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1326</td>
+</tr>
+<tr>
+<td><code>read_recipes()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1334</td>
 </tr>
 <tr>
 <td><code>add_log()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>1322</td>
-<td>向过滤日志添加本地化描述行。</td>
+<td>1718</td>
+</tr>
+<tr>
+<td><code>log_op()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1725</td>
+</tr>
+<tr>
+<td><code>snap()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1743</td>
+</tr>
+<tr>
+<td><code>filtration_preflight_close()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2442</td>
+</tr>
+<tr>
+<td><code>note()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2508</td>
+</tr>
+<tr>
+<td><code>blk()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2515</td>
+</tr>
+<tr>
+<td><code>step_label()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2712</td>
+</tr>
+<tr>
+<td><code>cascade_track()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2755</td>
+</tr>
+<tr>
+<td><code>step_question()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2789</td>
+</tr>
+<tr>
+<td><code>step_box_id()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2798</td>
+</tr>
+<tr>
+<td><code>step_state()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2803</td>
+</tr>
+<tr>
+<td><code>step_cost()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2809</td>
+</tr>
+<tr>
+<td><code>move_js()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2838</td>
+</tr>
+<tr>
+<td><code>js()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2900</td>
 </tr>
 <tr>
 <td><code>esc()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>2122</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>mod_filtration_io_server()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>3</td>
-<td>将结果保存到注册表、检查过滤数据集并生成导出。</td>
-</tr>
-<tr>
-<td><code>tr()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>9</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>make_code_chip_list()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>59</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>get_log()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>352</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>blocks_from_lines()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>358</td>
-<td>从日志文本推断活动模块，目前依赖法语措辞。</td>
-</tr>
-<tr>
-<td><code>flatten()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>482</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>rec()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>484</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_carry_provenance()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>40</td>
-<td>pruning 后复制明确支持的来源属性。</td>
-</tr>
-<tr>
-<td><code>bcr_provenance_flatten()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>53</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>.bcr_filtration_digest()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>74</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>.bcr_edition_digest()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>96</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>.bcr_prov_one()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>110</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>as_count()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>117</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_provenance_for()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>169</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>pad()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>187</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>ok_num()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>191</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_provenance_code_lines()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>279</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_make_unique_label()</code></td>
-<td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>35</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>sb_try()</code></td>
-<td><code>modules/_shared/_ps_guard.R</code></td>
-<td>11</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>sb_ps_slots()</code></td>
-<td><code>modules/_shared/_ps_guard.R</code></td>
-<td>17</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_bind_active_picker()</code></td>
-<td><code>modules/_shared/_active_dataset_sync.R</code></td>
-<td>30</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_follow_active_picker()</code></td>
-<td><code>modules/_shared/_active_dataset_sync.R</code></td>
-<td>51</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="section-5-3">5.3. 界面 / 渲染<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>标识符</th>
-<th>来源</th>
-<th>行号</th>
-<th>作用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>render_box_msg()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>535</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>27</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>68</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>.bcr_prov_render_one()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>186</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>sb_ps_require()</code></td>
-<td><code>modules/_shared/_ps_guard.R</code></td>
-<td>84</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_guard_message()</code></td>
-<td><code>modules/_shared/_ps_guard.R</code></td>
-<td>142</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="section-5-4">5.4. 验证 / 格式化<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>标识符</th>
-<th>来源</th>
-<th>行号</th>
-<th>作用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>safe_prune_taxa()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>1267</td>
-<td>在 prune_taxa() 前防止删除全部分类单元。</td>
-</tr>
-<tr>
-<td><code>safe_prune_samples()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>1286</td>
-<td>在 prune_samples() 前防止删除全部样本。</td>
+<td>3155</td>
 </tr>
 <tr>
 <td><code>fmt_line()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>2124</td>
-<td>验证 / 格式化 层的内部辅助函数。</td>
+<td>3159</td>
+</tr>
+<tr>
+<td><code>mod_filtration_io_server()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>36</td>
+</tr>
+<tr>
+<td><code>make_code_chip_list()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>68</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>77</td>
 </tr>
 <tr>
 <td><code>format_log_html()</code></td>
 <td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>89</td>
-<td>将 filtration_log 文本转换为可读 HTML。</td>
+<td>98</td>
 </tr>
 <tr>
-<td><code>bcr_clean_label()</code></td>
+<td><code>filtration_preflight_modal()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>173</td>
+</tr>
+<tr>
+<td><code>badge()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>174</td>
+</tr>
+<tr>
+<td><code>get_log()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>397</td>
+</tr>
+<tr>
+<td><code>blocks_from_params()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>406</td>
+</tr>
+<tr>
+<td><code>blocks_from_lines()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>416</td>
+</tr>
+<tr>
+<td><code>block_names()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>427</td>
+</tr>
+<tr>
+<td><code>blocks_label()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>437</td>
+</tr>
+<tr>
+<td><code>flatten()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>561</td>
+</tr>
+<tr>
+<td><code>rec()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>563</td>
+</tr>
+<tr>
+<td><code>plot_pal()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>615</td>
+</tr>
+<tr>
+<td><code>theme_plot()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>617</td>
+</tr>
+<tr>
+<td><code>.flt_lit()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>.flt_step_tax()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>18</td>
+</tr>
+<tr>
+<td><code>.flt_step_abund()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>54</td>
+</tr>
+<tr>
+<td><code>.flt_read_column()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>77</td>
+</tr>
+<tr>
+<td><code>.flt_step_samples()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>82</td>
+</tr>
+<tr>
+<td><code>.flt_step_seq()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>151</td>
+</tr>
+<tr>
+<td><code>.flt_recipe_code()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>198</td>
+</tr>
+<tr>
+<td><code>bcr_omb_engine_label()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>21</td>
+</tr>
+<tr>
+<td><code>bcr_provenance_flatten()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>.bcr_filtration_digest()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>61</td>
+</tr>
+<tr>
+<td><code>.bcr_edition_digest()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>85</td>
+</tr>
+<tr>
+<td><code>.bcr_prov_one()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>101</td>
+</tr>
+<tr>
+<td><code>as_count()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>108</td>
+</tr>
+<tr>
+<td><code>bcr_provenance_snapshot()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>154</td>
+</tr>
+<tr>
+<td><code>local_for()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>160</td>
+</tr>
+<tr>
+<td><code>bcr_provenance_for()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>183</td>
+</tr>
+<tr>
+<td><code>bcr_provenance_staged()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>.bcr_prov_block_labels()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>214</td>
+</tr>
+<tr>
+<td><code>.bcr_prov_render_one()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>222</td>
+</tr>
+<tr>
+<td><code>pad()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>223</td>
+</tr>
+<tr>
+<td><code>ok_num()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>227</td>
+</tr>
+<tr>
+<td><code>bcr_provenance_code_lines()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>346</td>
+</tr>
+<tr>
+<td><code>bcr_target_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>25</td>
-<td>验证 / 格式化 层的内部辅助函数。</td>
+<td>23</td>
 </tr>
 <tr>
-<td><code>sb_ps_check_ids()</code></td>
+<td><code>bcr_trim_dataset_names()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>46</td>
+</tr>
+<tr>
+<td><code>sb_try()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>42</td>
-<td>验证 / 格式化 层的内部辅助函数。</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>bcr_ps_samples()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>bcr_ps_taxa()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>bcr_ps_metadata_df()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>27</td>
+</tr>
+<tr>
+<td><code>bcr_metadata_df()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>33</td>
+</tr>
+<tr>
+<td><code>bcr_sample_data()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>43</td>
+</tr>
+<tr>
+<td><code>bcr_number_sample_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>49</td>
+</tr>
+<tr>
+<td><code>bcr_match_numbered_ids()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>57</td>
+</tr>
+<tr>
+<td><code>bcr_blank_metadata_to_na()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>67</td>
+</tr>
+<tr>
+<td><code>bcr_free_metadata_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>86</td>
+</tr>
+<tr>
+<td><code>bcr_metadata_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>96</td>
+</tr>
+<tr>
+<td><code>bcr_restore_metadata_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>101</td>
+</tr>
+<tr>
+<td><code>bcr_prune_samples()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>114</td>
+</tr>
+<tr>
+<td><code>bcr_tree_has_lengths()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>121</td>
+</tr>
+<tr>
+<td><code>bcr_phy_tree()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>128</td>
+</tr>
+<tr>
+<td><code>sb_ps_slots()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>134</td>
 </tr>
 <tr>
 <td><code>bcr_guard_ps()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>136</td>
-<td>写入 datasets() 前检查 phyloseq 一致性。</td>
+<td>250</td>
+</tr>
+<tr>
+<td><code>bcr_guard_message()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>255</td>
+</tr>
+<tr>
+<td><code>bcr_count_profile()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>335</td>
+</tr>
+<tr>
+<td><code>bcr_count_profile_note()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>368</td>
+</tr>
+<tr>
+<td><code>fmt()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>370</td>
+</tr>
+<tr>
+<td><code>bcr_tax_coverage_short()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>409</td>
+</tr>
+<tr>
+<td><code>.bcr_selector_key()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>bcr_sync_selector()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>as_chr()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>53</td>
+</tr>
+<tr>
+<td><code>same_selection()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>bcr_filter_window_target()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>207</td>
+</tr>
+<tr>
+<td><code>bcr_follow_active_picker()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>216</td>
+</tr>
+<tr>
+<td><code>bcr_default_dataset()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>234</td>
+</tr>
+<tr>
+<td><code>bcr_keep_or_default()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>246</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">7. 使用的外部包与函数<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>该选项卡调用的软件包函数。R 基础函数（<code>sum</code>、<code>merge</code>、<code>data.frame</code> 等）不在此列出。</p>
+<p>本选项卡不做标准化、稀释抽样或统计检验。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>包</th>
+<th>函数</th>
+<th>在 BarCodeR 中的用途</th>
+<th>主要来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对象与数据</td>
+<td><code>phyloseq</code></td>
+<td><code>phyloseq::otu_table()</code>, <code>phyloseq::taxa_are_rows()</code>, <code>phyloseq::tax_table()</code>, <code>phyloseq::sample_data()</code>, <code>phyloseq::taxa_names()</code>, <code>phyloseq::sample_names()</code>, <code>phyloseq::refseq()</code>, <code>phyloseq::prune_taxa()</code>, <code>phyloseq::prune_samples()</code></td>
+<td>读取数据集的各个表，并去除分类单元或样本。树和序列随之更新。</td>
+<td><code>modules/filtration/</code></td>
+</tr>
+<tr>
+<td>科学 / 统计计算</td>
+<td><code>matrixStats</code></td>
+<td><code>matrixStats::rowMaxs()</code>, <code>matrixStats::colMaxs()</code></td>
+<td>每个分类单元的最大相对丰度。没有该包时，<code>apply()</code> 得到相同的值，但较慢。</td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+</tr>
+<tr>
+<td>科学 / 统计计算</td>
+<td><code>Biostrings</code></td>
+<td><code>Biostrings::width()</code>, <code>Biostrings::letterFrequency()</code></td>
+<td>序列长度、GC 和模糊碱基数。</td>
+<td><code>modules/filtration/</code></td>
+</tr>
+<tr>
+<td>科学 / 统计计算</td>
+<td><code>stats</code></td>
+<td><code>stats::median()</code>, <code>stats::quantile()</code></td>
+<td>数值条件的建议值，以及检查中保留读数的中位比例。</td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+</tr>
+<tr>
+<td>可视化 / 界面</td>
+<td><code>plotly</code></td>
+<td><code>plotly::plot_ly()</code>, <code>plotly::layout()</code>, <code>plotly::add_segments()</code></td>
+<td>带有阈值线的父数据集直方图，以及详情中的图形。</td>
+<td><code>modules/filtration/</code></td>
+</tr>
+<tr>
+<td>可视化 / 界面</td>
+<td><code>DT</code></td>
+<td><code>DT::renderDT()</code>, <code>DT::datatable()</code></td>
+<td>项目数据集表格和详情中的表。</td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+</tr>
+<tr>
+<td>文件 / 系统</td>
+<td><code>biomformat</code></td>
+<td><code>biomformat::make_biom()</code>, <code>biomformat::write_biom()</code></td>
+<td>写出只含计数的 BIOM 文件。没有该包时按钮不可用。</td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1048,9 +1782,9 @@
   </main>
   <aside class="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <nav><a class="toc-l2" href="#section-1">1. 源文件</a><a class="toc-l2" href="#section-2">2. 架构与主要数据流</a><a class="toc-l3" href="#section-2-1">2.1. 反应式状态与内存</a><a class="toc-l3" href="#section-2-2">2.2. 验证与完整性保护</a><a class="toc-l2" href="#section-3">3. Shiny 输入</a><a class="toc-l2" href="#section-4">4. Shiny 输出</a><a class="toc-l2" href="#section-5">5. 内部函数</a><a class="toc-l3" href="#section-5-1">5.1. 配置</a><a class="toc-l3" href="#section-5-2">5.2. 通用</a><a class="toc-l3" href="#section-5-3">5.3. 界面 / 渲染</a><a class="toc-l3" href="#section-5-4">5.4. 验证 / 格式化</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. 源文件</a><a class="toc-l2" href="#section-2">2. 架构与主要数据流</a><a class="toc-l3" href="#section-2-1">2.1. 反应式状态与内存</a><a class="toc-l3" href="#section-2-2">2.2. filtration_log 的内容</a><a class="toc-l3" href="#section-2-3">2.3. 缺失计数和逻辑变量</a><a class="toc-l3" href="#section-2-4">2.4. 不完整的序列</a><a class="toc-l2" href="#section-3">3. Shiny 输入</a><a class="toc-l3" href="#heading">使用构造标识符的控件</a><a class="toc-l2" href="#section-4">4. Shiny 输出</a><a class="toc-l2" href="#section-5">5. 验证与完整性保护</a><a class="toc-l2" href="#section-6">6. 内部函数</a><a class="toc-l3" href="#section-6-1">6.1. 配置</a><a class="toc-l3" href="#section-6-2">6.2. 文件与序列化</a><a class="toc-l3" href="#section-6-3">6.3. 通用</a><a class="toc-l3" href="#section-6-4">6.4. 界面 / 渲染</a><a class="toc-l3" href="#section-6-5">6.5. 验证 / 格式化</a><a class="toc-l3" href="#section-6-6">6.6. 其他函数</a><a class="toc-l2" href="#section-7">7. 使用的外部包与函数</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · 过滤</span><span>文档版本 1.9.0</span></footer>
+<footer><span>BarCodeR · 筛选</span><span>文档版本 1.11.0</span></footer>
 </body>
 </html>

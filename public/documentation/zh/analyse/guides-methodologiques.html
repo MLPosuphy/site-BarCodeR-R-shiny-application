@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>分析 — 方法指南 — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="zh" data-kind="guide" data-module="analyse" data-no-result="本页未找到结果。">
-<a class="skip-link" href="#doc-content">方法指南</a>
+<a class="skip-link" href="#doc-content">跳到主要内容</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>内置文档 — 可离线使用</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>在线文档</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>返回 BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -25,10 +25,13 @@
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">模块</div>
     
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">入门</a>
+      
+    
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
     
-      <a class="module-link " href="../input-data/guides-methodologiques.html">输入数据</a>
+      <a class="module-link " href="../input-data/guides-methodologiques.html">数据导入</a>
       
     
       <a class="module-link " href="../datasets/guides-methodologiques.html">数据集</a>
@@ -40,7 +43,7 @@
       <a class="module-link " href="../data-edition/guides-methodologiques.html">数据编辑</a>
       
     
-      <a class="module-link " href="../filtration/guides-methodologiques.html">过滤</a>
+      <a class="module-link " href="../filtration/guides-methodologiques.html">筛选</a>
       
     
       <a class="module-link " href="../exploration/guides-methodologiques.html">探索</a>
@@ -54,10 +57,16 @@
       </nav>
       
     
-      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      <a class="module-link " href="../multiview/guides-methodologiques.html">多视图</a>
       
     
-    <div class="version-block"><span>文档版本</span><strong>1.9.0</strong><span>生成日期 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">应用主题</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">参数</a>
+      
+    
+    <div class="version-block"><span>文档版本</span><strong>1.11.0</strong><span>生成日期 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,99 +75,1129 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>本页未找到结果。</div>
     <article class="doc-article"><h1 id="top">分析 — 方法指南</h1>
-<h2 id="section-1">1. 作用与结构<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p><strong>分析</strong>页包含六类方法：差异丰度、排序、矩阵比较、关联网络、PERMANOVA/离散度和聚类。它们回答不同问题，不能互换。结果由数据集、分类层级、过滤、转换、距离、模型、协变量和实验设计共同决定。</p>
-<h2 id="section-2">2. 通用运行方式<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<p>科学参数改变后必须重新计算；视觉参数通常只重绘上一次结果。旧图可能继续显示，因此需要检查“需要重新计算”。差异分析、排序、矩阵比较、网络和聚类各自具有独立的临时过滤状态，不会修改 <code>datasets()</code>。PERMANOVA 使用自己的层级和流行度设置。样本、重复或分类单元不足，metadata/树缺失，数据类型错误，模型不可估计或依赖包缺失都会使分析失败。</p>
-<h2 id="section-3">3. 差异丰度分析<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>可用引擎：ANCOM-BC2、LinDA、ALDEx2、corncob 和 MaAsLin 3。效应单位不同：自然对数、log2、CLR 差异或 logit 系数。模型可包含主因素、参考水平、协变量以及部分引擎支持的随机效应。更改参考水平会反转效应方向。完全混杂不能通过添加协变量解决。ALDEx2 和 corncob 不支持随机效应。大多数方法要求计数数据；比例、CLR、负值或已转换矩阵可能无效。</p>
-<h2 id="section-4">4. 多引擎共识<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>比较模式使用统一的流行度过滤，使所有引擎检验同一批分类单元。共识只比较校正后的显著性和效应方向，不比较效应幅度。corncob 的离散度和 MaAsLin 3 的出现率是独立问题，不参与丰度共识。通常使用 Benjamini-Hochberg 校正，并同时查看 q 值、效应、流行度、丰度和方法一致性。</p>
-<h2 id="section-5">5. 排序方法<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<p>PCA 总结欧氏转换矩阵；PCoA 表示距离矩阵；NMDS 保留距离排序；CCA、RDA 和 dbRDA 使用 metadata 约束群落结构。原始计数 PCA 常被测序深度和高丰度分类单元主导。非欧氏距离的 PCoA 可能出现负特征值。NMDS 必须检查 stress、收敛、goodness 和 Shepard 图。DCA 梯度长度可帮助在线性和单峰方法之间选择。</p>
-<h2 id="section-6">6. 排序参数与诊断<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>转换包括相对丰度、Hellinger、log1p、CLR 和 VST。CLR 需要正伪计数，VST 需要 DESeq2。不是所有组合都合理：CLR + Bray-Curtis 有问题；Aitchison 已包含 log-ratio；Jaccard 适合存在/缺失；UniFrac 需要匹配的系统发育树。稀释会丢失 reads 并可能删除样本。椭圆和 <code>envfit</code> 向量只是辅助解释，不证明因果。保存的排序可用 Procrustes 比较。</p>
-<h2 id="section-7">7. 矩阵比较<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>用于比较在同一生物单位上测得的多个数据集。必须通过名称或 metadata 构建可靠匹配键；重复或模糊键会使分析无效。Mantel 比较距离矩阵；Procrustes/PROTEST 对齐排序并识别大残差样本；协惯量寻找共同轴；MCOA 使用共有样本交集构建多数据集共识。还提供样本/分类重叠、A/B PCoA、alpha 多样性、PERMANOVA 和 Venn/UpSet。</p>
-<h2 id="section-8">8. 关联网络<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<p>节点代表分类单元，边代表统计关联，不是已证明的生态互作。准备步骤可聚合、过滤、标准化和转换。方法包括 CLR 相关、比例性、SPIEC-EASI、SparCC、gCoda、CCLasso 和 mixOmics sPLS。边可按权重、q 值和 bootstrap 稳定性过滤。hub 和模块只能作为假设，可能受丰度、分组结构或组成效应影响。</p>
-<h2 id="section-9">9. 网络比较与多域网络<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p>可以按 metadata 组分别推断网络并比较共有/特异边、符号、hub 和模块。组间样本量不平衡会造成统计功效差异。多域模式组合配对的 16S、ITS、18S 等数据集，只保留共有样本。输出包括交互网络、域交互矩阵、Sankey、Chord、边表和 GraphML。跨域边不证明直接生物互作。</p>
-<h2 id="section-10">10. PERMANOVA 与离散度<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<p>PERMANOVA (<code>adonis2</code>) 检验组中心差异；PERMDISP (<code>betadisper</code>) 检验组内离散度差异。两者都显著时，PERMANOVA 可能受离散度混杂。模型可包含协变量、自由公式、置换块、顺序/边际检验和 pairwise。顺序检验依赖项顺序；边际 R² 不一定可加。配对或重复设计必须使用 <code>strata</code> 限制置换。</p>
-<h2 id="section-11">11. 聚类<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>聚类是无监督的，可聚类样本、分类单元或两者。转换和距离定义相似性。层次聚类方法通过 cophenetic 相关比较；不兼容距离时排除 Ward。候选 <code>k</code> 可用 silhouette、Dunn、树高跳跃和簇大小评估。统计上最优的 <code>k</code> 不一定有生物意义。按分类单元缩放 heatmap 会隐藏绝对丰度差异。</p>
-<h2 id="section-12">12. 转换、距离与数据类型<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<p>原始计数 + Bray 强调绝对丰度；相对丰度 + Bray 强调组成；存在/缺失 + Jaccard 强调共享分类单元；CLR/欧氏或 Aitchison 强调 log-ratio；UniFrac 强调系统发育。宏条形码数据具有组成性。稀释、ALDEx2、ANCOM-BC 和多种网络方法要求计数。不能把 CLR 当作 reads。伪计数只解决对数计算，不决定零值的生物意义。</p>
-<h2 id="section-13">13. 实验设计与解释<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<p>统计方法不能替代生物重复。样本少而协变量多会导致不稳定模型。完全混杂无法分离效应。交互项需要各组合都有观测。大量分类单元检验必须使用 q 值。999 次置换的最小 p 值约为 0.001。需要结合效应量、R²、稳定性、流行度、丰度和生态合理性。</p>
-<h2 id="section-14">14. 历史记录、导出与可复现性<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
-<p>每个子模块只有在明确保存后才写入当前项目的快照。快照可包含参数、结果、PNG、RDS、XLSX/TSV、日志和包版本。R 代码导出尝试复现保存结果，可能依赖快照 RDS、包版本和随机种子。兼容图可进入 MultiView。GraphML 可用于 Cytoscape 或 Gephi。</p>
-<h2 id="section-15">15. 性能与依赖<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<p>高成本情况包括 ASV 层级多引擎差异分析、NMDS 和大量置换、MCOA、bootstrap 网络、pairwise PERMANOVA 和大矩阵聚类。先使用聚合层级、过滤稀有分类单元并限制引擎、对比、置换和网络规模。可选包包括 ANCOMBC、ALDEx2、corncob、maaslin3、vegan、ade4、SpiecEasi、propr、gCoda、CCLasso、mixOmics、DESeq2 和 openxlsx。取消操作可能只能在不可中断单元之间生效。</p>
-<h2 id="section-16">16. 常见问题<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
+<h2 id="section-1">1. 选项卡的用途<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>分析</strong>汇集六个统计工具。它们都不会修改已保存的数据。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>现象</th>
-<th>原因</th>
-<th>处理</th>
+<th>子选项卡</th>
+<th>问题</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>图是旧结果</td>
-<td>未重新计算</td>
-<td>重新运行</td>
+<td><strong>差异分析</strong></td>
+<td>哪些分类单元在两种条件之间发生变化？</td>
 </tr>
 <tr>
-<td>引擎被跳过</td>
-<td>包/数据/模型不兼容</td>
-<td>查看日志</td>
+<td><strong>排序</strong></td>
+<td>哪些样本彼此相似？沿着什么梯度变化？</td>
 </tr>
 <tr>
-<td>CLR + Bray 警告</td>
-<td>几何不合理</td>
-<td>使用 Aitchison/欧氏</td>
+<td><strong>矩阵比较</strong></td>
+<td>两个标记基因或两种实验流程给出的样本格局是否相同？</td>
 </tr>
 <tr>
-<td>UniFrac 不可用</td>
-<td>树缺失或不匹配</td>
-<td>检查叶节点</td>
+<td><strong>关联网络</strong></td>
+<td>哪些分类单元一起变化？</td>
 </tr>
 <tr>
-<td>共有样本很少</td>
-<td>匹配键错误</td>
-<td>检查重复和名称清理</td>
+<td><strong>PERMANOVA / 离散度</strong></td>
+<td>各组的群落组成是否不同？</td>
 </tr>
 <tr>
-<td>网络过密/过空</td>
-<td>阈值或功效问题</td>
-<td>调整过滤</td>
-</tr>
-<tr>
-<td>PERMANOVA 与 PERMDISP 都显著</td>
-<td>离散度混杂</td>
-<td>谨慎解释</td>
-</tr>
-<tr>
-<td>Ward 不可用</td>
-<td>距离不兼容</td>
-<td>更换距离或连接方法</td>
+<td><strong>聚类</strong></td>
+<td>不使用元数据时会出现哪些分组？</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-17">17. 检查清单与推荐流程<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
-<p>差异分析前检查计数、组、参考、重复、NA、协变量和随机效应。排序/PERMANOVA 前联合选择转换与距离，设置置换块并检查 stress、特征值和离散度。矩阵比较前验证匹配键和共有样本。网络前限制稀有分类单元并评估稳定性。推荐顺序：Description → 持久过滤 → 描述性排序 → PERMDISP/PERMANOVA → 差异分析 → 多标记矩阵比较 → 网络/聚类生成假设 → 保存表、图、代码和项目。</p>
-<h2 id="section-18">18. 主要限制与验证来源<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>各子模块状态独立，图可能过期，引擎效应尺度不可直接比较，PERMANOVA 受离散度影响，矩阵比较完全依赖匹配，网络不证明因果，聚类高度依赖数据准备。来源已在 <code>modules/analyse/</code> 的主模块、<code>daa_ancombc</code>、<code>ordination</code>、<code>comparaison_matrices</code>、<code>reseaux_d_association</code>、<code>permanova_dispersion</code>、<code>clustering</code> 和 <code>_shared/fct_permanova.R</code> 中核对。</p>
+<p>图形不能代替检验。在排序图上分开的两个组，要用 PERMANOVA 检验。PERMANOVA 显著时，要结合离散度和 R² 一起解读。</p>
+<p>第一次分析一个数据集时：先做排序，找出异常样本；再做 PERMANOVA 并检查离散度；然后做差异分析。其他工具视问题而定。</p>
+<h2 id="section-2">2. 六个工具的共同点<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<h3 id="heading">选择和过滤数据集<a aria-label="Permalink" class="heading-anchor" href="#heading">#</a></h3>
+<p><strong>分析背景</strong>在计算之前描述数据集：OTU 数、读数和样本数，过滤条件和主要设置。选择了多个数据集时，<strong>详情数据集</strong>选择要描述的数据集，不影响计算。</p>
+<p><strong>筛选数据集</strong>（在 PERMANOVA 中为<strong>筛选此数据集</strong>）会打开<strong>筛选</strong>选项卡的四个模块。过滤只用于这个子选项卡和这个数据集，不随项目保存。如需保留或用于多个分析，请在<strong>筛选</strong>选项卡中过滤。</p>
+<p>如果数据集在其他选项卡中被修改，本地过滤会被取消，并有消息提示。</p>
+<h3 id="heading-2">先计算，再调整图形<a aria-label="Permalink" class="heading-anchor" href="#heading-2">#</a></h3>
+<p>修改<strong>计算参数</strong>后需要重新计算：在下一次启动之前，显示的仍是上一次的结果。显示设置会立即改变图形，不改变统计结果。</p>
+<p>计算之前，BarCodeR 会检查数据和设置。<strong>阻断</strong>表示必须更正的问题。<strong>注意</strong>表示结果有所保留：<strong>仍然启动</strong>只对本次启动有效。</p>
+<h3 id="heading-3">选择等级<a aria-label="Permalink" class="heading-anchor" href="#heading-3">#</a></h3>
+<p>在属水平，同一个属的 ASV 的读数会相加。流行度、距离和检验都针对属。在 ASV 上测得的效应不能与在属上测得的效应比较。</p>
+<p>在所选等级没有名称的 ASV 会保留，并归到最近的有名称的上级分类下：Gemmataceae 科中没有属名的 ASV 组成 <code>Gemmataceae_?</code>。完全没有名称的 ASV 单独保留，写作 <code>ASV123_?</code>。</p>
+<h3 id="heading-4">考虑相互关联的样本<a aria-label="Permalink" class="heading-anchor" href="#heading-4">#</a></h3>
+<p>三个受试对象各在三个日期取样，得到九个样本，但独立单位只有三个。把它们当作九个重复，p 值会偏小。各工具的处理方式如下：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>差异分析</td>
+<td><strong>关联/分组的样本依据（重复测量、区组……）</strong></td>
+</tr>
+<tr>
+<td>CCA、RDA、dbRDA</td>
+<td><strong>置换分块（strata，可选）</strong></td>
+</tr>
+<tr>
+<td>PERMANOVA</td>
+<td><strong>分层 / 区组</strong></td>
+</tr>
+<tr>
+<td>聚类、网络、矩阵比较、排序选项卡中的 PERMANOVA</td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一份土壤的多次提取不是生物学重复。请在分析之前用<strong>数据编辑</strong>将它们合并，或声明为相互关联。</p>
+<h2 id="section-3">3. 差异分析<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>这个工具查找丰度在某个变量的各水平之间发生变化的分类单元，并考虑所选的协变量。</p>
+<h3 id="heading-5">设置模型<a aria-label="Permalink" class="heading-anchor" href="#heading-5">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+<th>初始值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>差异分析引擎（可多选）</strong></td>
+<td>简单分析选一个引擎。选多个可以相互比较（第 4 节）。</td>
+<td>ANCOM-BC2</td>
+</tr>
+<tr>
+<td><strong>分类级别</strong></td>
+<td>检验之前，读数按这个等级相加。</td>
+<td>ASV</td>
+</tr>
+<tr>
+<td><strong>关注变量（因子）</strong></td>
+<td>要检验的定性变量。</td>
+<td>第一个可用的变量</td>
+</tr>
+<tr>
+<td><strong>参考水平（可选）</strong></td>
+<td>其他每个水平都与它比较。</td>
+<td>变量的第一个水平</td>
+</tr>
+<tr>
+<td><strong>协变量（可选）</strong></td>
+<td>从比较中扣除其效应的变量。</td>
+<td>无</td>
+</tr>
+<tr>
+<td><strong>关联/分组的样本依据（重复测量、区组……）</strong></td>
+<td>把同一对象、地点或批次的样本归为一组的变量。</td>
+<td>无</td>
+</tr>
+<tr>
+<td><strong>显著性阈值 (alpha)</strong></td>
+<td>q 值的界限。</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td><strong>多重检验校正 (p_adj_method)</strong></td>
+<td>p 值的校正方法。</td>
+<td>BH</td>
+</tr>
+<tr>
+<td><strong>固定随机性 (set.seed)</strong> 和<strong>随机种子</strong></td>
+<td>每次启动得到相同的结果。</td>
+<td>启用，123</td>
+</tr>
+</tbody>
+</table></div>
+<p>只有一个值的列，或每个样本的值都不同的列，不会出现在列表中。列表下方会列出它们和原因。</p>
+<p>效应为正，表示该分类单元在所比较的水平中比在参考水平中更丰富。如果要比较的两个水平都不是参考水平，请更换参考水平后重新启动。</p>
+<p>文本型协变量也有参考水平：按字母顺序或按用户设定的顺序排在第一的水平。这个选择不改变目标变量的效应，但可能使 MaAsLin 3 的 q 值略有变化，因为它也校正协变量的检验。</p>
+<p>协变量不能把两个混杂的变量分开。如果对照全部来自地点 A，处理全部来自地点 B，任何引擎都无法区分处理的效应和地点的效应。</p>
+<h3 id="heading-6">相互关联的样本<a aria-label="Permalink" class="heading-anchor" href="#heading-6">#</a></h3>
+<p>在<strong>关联/分组的样本依据（重复测量、区组……）</strong> 中选择一个变量，会加入随机效应 <code>(1|variable)</code>。设计更复杂时，在<strong>随机效应公式 (lme4)</strong> 中写公式，例如两个交叉分组写 <code>(1|Subject) + (1|Plate)</code>，对象嵌套在地点中写 <code>(1|Site/Subject)</code>。这时公式取代列表中的选择。</p>
+<p>ANCOM-BC2、LinDA 和 MaAsLin 3 接受随机效应。ALDEx2 和 corncob 不接受：BarCodeR 会把它们从本次启动中去掉，并给出提示。</p>
+<h3 id="heading-7">数据准备<a aria-label="Permalink" class="heading-anchor" href="#heading-7">#</a></h3>
+<ol>
+<li>去掉在目标变量或协变量上没有值的样本。<strong>日志</strong>中写明数量。</li>
+<li>读数按所选等级相加。在该等级没有名称的 ASV，与最近的有名称的上级分类相同的其他 ASV 合并（第 2 节）。</li>
+<li>应用流行度过滤：用引擎自己的过滤；勾选多个引擎时，用共同的过滤。</li>
+</ol>
+<p>因此，参与检验的样本数可能少于<strong>分析背景</strong>中的数量。在随机效应变量上没有值的样本，在 LinDA 之前也会去掉。ANCOM-BC2 和 MaAsLin 3 会收到这些样本，并按各自的规则处理。</p>
+<h3 id="heading-8">五个引擎<a aria-label="Permalink" class="heading-anchor" href="#heading-8">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>引擎</th>
+<th>模型</th>
+<th>显示的效应</th>
+<th>数值 1 表示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ANCOM-BC2，<code>ANCOMBC::ancombc2()</code></td>
+<td>对数上的线性模型，校正取样偏差</td>
+<td>自然对数</td>
+<td>× 2.7</td>
+</tr>
+<tr>
+<td>LinDA，<code>MicrobiomeStat::linda()</code></td>
+<td>对数比上的线性模型，校正偏差</td>
+<td>log2</td>
+<td>× 2</td>
+</tr>
+<tr>
+<td>ALDEx2，<code>ALDEx2::aldex()</code></td>
+<td>Dirichlet 抽样，然后 CLR</td>
+<td>CLR 之差，以 log2 计</td>
+<td>相对于样本几何平均值 × 2</td>
+</tr>
+<tr>
+<td>corncob，<code>corncob::differentialTest()</code></td>
+<td>计数上的 Beta-二项模型</td>
+<td>logit 系数</td>
+<td>不是倍数</td>
+</tr>
+<tr>
+<td>MaAsLin 3，<code>maaslin3::maaslin3()</code></td>
+<td>转换后相对丰度上的线性模型</td>
+<td>log2</td>
+<td>× 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些效应是相对的：它们不表示生物体绝对数量的变化。不同引擎的数值不能互相比较。</p>
+<p>ALDEx2 和 corncob 要求整数计数。其他三个引擎可以计算任何表格，但它们的校正以计数为前提：启动前的检查会提醒这一点。</p>
+<h3 id="heading-9">各引擎的设置<a aria-label="Permalink" class="heading-anchor" href="#heading-9">#</a></h3>
+<p><strong>ANCOM-BC2</strong></p>
+<ul>
+<li><strong>内部流行率阈值 (prv_cut)</strong>（0.10），然后是<strong>内部文库大小阈值（lib_cut, reads）</strong>（0）。流行度用全部样本计算。文库大小在此之后计算，只用保留下来的分类单元。</li>
+<li><strong>结构零检测 (struc_zero)</strong>（启用）。在某个水平中从未观察到的分类单元是结构零。ANCOM-BC2 不为它计算效应。它列在<strong>结构零（ANCOM-BC2）</strong> 表中，附各水平的读数和阳性样本数。请记得查看：这些分类单元往往差异最大。<strong>扩展结构零检测（neg_lb）</strong>（停用）会找出更多。</li>
+<li><strong>pseudo-count 敏感性分析 (pseudo_sens)</strong>（启用）。这是最耗时的一步。表中<strong>pseudo-count 敏感性 OK</strong>为“否”，表示显著性取决于加在零上的数值。图形和引擎比较不考虑这一点。</li>
+<li>其他设置：容差 0.01，20 次迭代，伪计数 0，<code>s0_perc</code> 0.05。</li>
+</ul>
+<p><strong>LinDA</strong></p>
+<ul>
+<li><strong>内部流行率阈值 (prev.filter)</strong>（0.10）和<strong>内部平均丰度阈值 (mean.abund.filter)</strong>（0）。</li>
+<li><strong>极端值的 Winsor 化 (is.winsor)</strong>（启用）：对每个分类单元，高于 97% 分位数的比例降到该分位数。<strong>Winsor 化比例 (outlier.pct)</strong> 为 0.03。</li>
+<li><strong>零值处理的自适应选择 (adaptive)</strong>（启用）：如果深度取决于模型中的变量（p ≤ 0.1），零会替换为与样本深度有关的数值；否则，所有数值加 0.5。MicrobiomeStat 1.4 会公布这个选择，但并不执行：BarCodeR 重做这项检验，并应用选出的方法。<strong>日志</strong>在 <code>zero handling applied</code> 之后写明所用方法。停用这个设置时，由<strong>零值处理 (zero.handling)</strong> 决定。</li>
+<li>数值型协变量的效应，按该协变量的一个标准差给出。</li>
+</ul>
+<p><strong>ALDEx2</strong></p>
+<ul>
+<li><strong>蒙特卡洛实例数 (mc.samples)</strong>（128）和<strong>对数比分母 (denom)</strong>（全部分类单元）。</li>
+<li>只有两个水平且没有协变量时，效应是 CLR 之差的中位数（<code>diff.btw</code>）。否则，效应是 <code>ALDEx2::aldex.glm()</code> 的系数。坐标轴和列的标题会说明显示的是哪一种。</li>
+<li>使用 BH 时，q 值是 ALDEx2 自己的：在每次抽样中校正，然后取平均。使用其他方法时，由平均 p 值重新计算。</li>
+</ul>
+<p><strong>corncob</strong></p>
+<ul>
+<li><strong>统计检验</strong>：Wald（初始）或似然比。</li>
+<li><strong>同时检验差异离散度（变异性）</strong>（启用）查找变异程度在各水平之间不同的分类单元，与平均值无关。结果有单独的面板。</li>
+<li>超过两个水平时，检验针对整个变量。同一个 p 值会在该分类单元的每一行重复：它说明这个变量有影响，但不说明哪个水平与参考水平不同。</li>
+<li>缺少 p 值，可能是因为该分类单元在某个水平中不存在（使用 Wald 时），或者拟合失败。</li>
+</ul>
+<p><strong>MaAsLin 3</strong></p>
+<ul>
+<li><strong>标准化（normalization）</strong>（TSS）和<strong>变换（transform）</strong>（log2）。</li>
+<li><strong>同时检验差异流行度（存在/缺失）</strong>（启用）比较分类单元出现的频率。一个分类单元可能出现得更频繁，但在出现的样本中并不更丰富。结果有单独的面板。</li>
+<li>丰度与零效应比较，和其他引擎一样（<code>median_comparison_abundance = FALSE</code>）。软件包默认与全部分类单元的中位数比较，这可能改变显著分类单元的名单。</li>
+</ul>
+<h3 id="p">p 值的校正<a aria-label="Permalink" class="heading-anchor" href="#p">#</a></h3>
+<p>每个引擎校正自己的检验。ANCOM-BC2、LinDA 和 ALDEx2 对每个对比分别校正：不考虑对比的数量。MaAsLin 3 把所有分类单元、所有项的丰度和流行度放在一起校正：因此增加一个协变量会改变它的 q 值。导出文件中的 <code>q_value_type</code> 列说明所用的校正。</p>
+<h3 id="heading-10">计算之前<a aria-label="Permalink" class="heading-anchor" href="#heading-10">#</a></h3>
+<p>被阻止的数据集会跳过，其他数据集照常计算。以下情况会阻止一个数据集：缺少目标变量或协变量，变量只有一个水平，或 ALDEx2、corncob 收到的不是整数计数。</p>
+<p>以下情况会发出警告：</p>
+<ul>
+<li>某个水平少于三个样本；</li>
+<li>数值型协变量被保存为文本，或水平数相对于样本数过多；</li>
+<li>深度中位数低于 1,000 条读数；</li>
+<li>有空样本或缺少值的样本，这些样本会在计算前移除。</li>
+</ul>
+<p>检查还会说明有多少分类单元会进入引擎。</p>
+<h3 id="heading-11">解读结果<a aria-label="Permalink" class="heading-anchor" href="#heading-11">#</a></h3>
+<p><strong>图类型</strong>提供<strong>多数据集 Manhattan（inline）</strong>（所有数据集并排显示）和<strong>Volcano（一个对比）</strong>（一个数据集）。当 q 值不超过<strong>视觉阈值（alpha, q-value）</strong>（0.05），并且效应的绝对值达到该引擎的阈值（初始为 1，以引擎的单位计）时，分类单元会着色。这些阈值只改变图形，不重新计算。<strong>Top 标签</strong>显示 q 值最小的显著分类单元的名称。<strong>分类高亮（圆圈）</strong> 圈出所选的分类单元。</p>
+<p>表格随所选对比而变化。它的<strong>复制</strong>按钮只复制当前页：要取得所有行，请使用<strong>下载显示的 TSV</strong>或<strong>导出表格 (.xlsx)</strong>。</p>
+<p>判断一个分类单元时，要把 q 值、效应、流行度和丰度放在一起看。没有显著的分类单元也是可能的结果，尤其是重复很少的时候。</p>
+<h2 id="section-4">4. 比较多个引擎<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>勾选至少两个引擎后，会出现<strong>方法比较（共识）</strong> 面板。它针对每个分类单元和每个对比，说明哪些引擎发现了差异，以及方向如何。效应大小不作比较，因为单位不同。</p>
+<p>这时<strong>共享最小流行率（共识）</strong>（0.10）取代 ANCOM-BC2 和 LinDA 的内部过滤。这样各引擎收到的分类单元相同。</p>
+<h3 id="heading-12">每个引擎的回答<a aria-label="Permalink" class="heading-anchor" href="#heading-12">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>↑</code> 或 <code>↓</code></td>
+<td>q 值小于或等于计算所用的阈值，效应为正或为负</td>
+</tr>
+<tr>
+<td><code>ns</code></td>
+<td>已检验，不显著</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>显著，但引擎没有给出效应：方向未知</td>
+</tr>
+<tr>
+<td><code>—</code></td>
+<td>未检验，或缺少 q 值</td>
+</tr>
+<tr>
+<td><code>ZS</code></td>
+<td>ANCOM-BC2 的结构零</td>
+</tr>
+<tr>
+<td><strong>未参与投票</strong></td>
+<td>corncob，当该变量在这个数据集中超过两个水平时</td>
+</tr>
+</tbody>
+</table></div>
+<p>不使用效应阈值：很弱但显著的效应也计算在内。</p>
+<h3 id="heading-13">类别<a aria-label="Permalink" class="heading-anchor" href="#heading-13">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>共识类别</strong></th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>无法检验</strong></td>
+<td>有引擎没有检验该分类单元，或有一个方向未知。这一类优先于其他类别。</td>
+</tr>
+<tr>
+<td><strong>不显著</strong></td>
+<td>所有引擎都检验了，都不显著。</td>
+</tr>
+<tr>
+<td><strong>方法特异</strong></td>
+<td>只有一个引擎认为显著。</td>
+</tr>
+<tr>
+<td><strong>一致</strong></td>
+<td>至少两个引擎认为显著，方向相同。</td>
+</tr>
+<tr>
+<td><strong>不一致</strong></td>
+<td>至少两个引擎认为显著，方向相反。</td>
+</tr>
+</tbody>
+</table></div>
+<p>ANCOM-BC2 的结构零归为<strong>无法检验</strong>，即使其他引擎认为它们显著。其数量显示在计数器旁边。</p>
+<p>投票按分类单元进行，不按名称。两个科中名称相同的两个属会分开处理，表格中会加上科名：“Genus_X (Family_1)”。</p>
+<p>所有引擎读取的数据相同。因此<strong>一致</strong>的结果较少依赖于方法的选择，但不能代替第二次实验。结果不一致，常常是由于零值、流行度低或标准化方法。</p>
+<h3 id="heading-14">结果<a aria-label="Permalink" class="heading-anchor" href="#heading-14">#</a></h3>
+<ul>
+<li><strong>对比</strong>和<strong>按等级筛选</strong>限定表格和<strong>下载共识 (.tsv)</strong> 文件的内容。</li>
+<li><strong>方法重叠（UpSet）</strong> 统计各引擎共有的显著分类单元，不考虑效应的方向。</li>
+<li><strong>导出表格 (.xlsx)</strong> 把以下内容放入一个工作簿：每个引擎的完整表格、所有对比的共识、离散度、流行度、设置和日志。</li>
+<li><strong>差异离散度（corncob）</strong> 和<strong>差异流行度（MaAsLin 3）</strong> 回答的是其他问题，不参与投票。</li>
+</ul>
+<p>共识不会保存在历史记录中，也没有<strong>R 代码</strong>。如需保留，请导出工作簿。</p>
+<p>如果某个引擎失败，或因随机效应被去掉，则只显示成功完成的引擎。如果只剩一个，就没有共识。</p>
+<h2 id="section-5">5. 排序<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>排序用少数几个轴概括样本之间的差异。两个点靠得近，表示按所选的转换和距离，它们的群落相似。</p>
+<h3 id="heading-15">选择方法<a aria-label="Permalink" class="heading-anchor" href="#heading-15">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>输入</th>
+<th>适用情况</th>
+<th>函数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>主成分分析（PCA）</strong></td>
+<td>转换后的表格</td>
+<td>经 CLR 或 Hellinger 转换的丰度。还会给出分类单元的贡献。</td>
+<td><code>stats::prcomp()</code> 或 <code>irlba::prcomp_irlba()</code></td>
+</tr>
+<tr>
+<td><strong>PCoA</strong></td>
+<td>距离</td>
+<td>Bray-Curtis、UniFrac 或其他生态距离</td>
+<td><code>ape::pcoa()</code></td>
+</tr>
+<tr>
+<td><strong>NMDS</strong></td>
+<td>距离的次序</td>
+<td>用二维或三维表示一种距离</td>
+<td><code>vegan::metaMDS()</code></td>
+</tr>
+<tr>
+<td><strong>CCA</strong></td>
+<td>表格和元数据</td>
+<td>沿梯度有最适点的分类单元</td>
+<td><code>vegan::cca()</code></td>
+</tr>
+<tr>
+<td><strong>RDA / dbRDA</strong></td>
+<td>表格（RDA）或距离（dbRDA），以及元数据</td>
+<td>大致呈线性变化的分类单元</td>
+<td><code>vegan::rda()</code>、<code>vegan::capscale()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>PCA、PCoA 和 NMDS 描述数据时不使用元数据。CCA、RDA 和 dbRDA 只显示由所选变量解释的部分。</p>
+<h3 id="heading-16">计算顺序<a aria-label="Permalink" class="heading-anchor" href="#heading-16">#</a></h3>
+<p>本地过滤，去掉空样本和空分类单元，抽平（如果选择），合并到所选等级，转换，距离，排序。因此，即使在属水平做排序，流行度过滤统计的也是 ASV。至少需要三个有读数的样本。</p>
+<h3 id="pca">PCA<a aria-label="Permalink" class="heading-anchor" href="#pca">#</a></h3>
+<p>初始设置为转换<strong>CLR（成分数据）</strong>，<strong>中心化</strong>启用，<strong>标准化（scale）</strong> 停用。缩放会让所有分类单元的权重相同，包括最稀有的。</p>
+<p>载荷高，表示该分类单元对这个轴有贡献。这不是检验。<strong>显示类群箭头</strong>画出 10 个主要的分类单元。</p>
+<h3 id="pcoa">PCoA<a aria-label="Permalink" class="heading-anchor" href="#pcoa">#</a></h3>
+<p>有些距离（例如 Bray-Curtis）无法在普通空间中精确表示：这时 PCoA 会产生负特征值。<strong>负特征值校正</strong>提供 <strong>Cailliez</strong>（初始）、<strong>Lingoes</strong> 或<strong>无</strong>。校正会改变坐标和百分比。在同一个数据集上，前两个轴不校正时占 100.1%，用 Cailliez 时占 84.6%，用 Lingoes 时占 78.8%。报告百分比时，请注明所用的校正。</p>
+<p>不校正时总和超过 100% 并不是错误：负特征值会使总和变小。</p>
+<h3 id="nmds">NMDS<a aria-label="Permalink" class="heading-anchor" href="#nmds">#</a></h3>
+<p>NMDS 保留距离的次序，不保留数值。它的轴没有百分比。请先看两个指标：</p>
+<ul>
+<li><strong>应力值（stress）</strong>，即图与距离之间的偏差：低于 0.10 为良好，0.10 到 0.20 需要留意，达到 0.20 为较差。它随样本数增加而升高，随维数增加而降低（Clarke et al., 2014）。</li>
+<li><strong>收敛</strong>：从另一个起点能否再次得到最佳解？如果不能，请增大<strong>trymax</strong>（初始 50）或更换种子，然后比较各图。</li>
+</ul>
+<p>Shepard 图比较原始距离和图上的距离。<strong>样本拟合优度</strong>找出位置不准的样本。<strong>计算随 k 变化的应力曲线</strong>帮助选择维数（初始为 2）。</p>
+<h3 id="cca-rda-dbrda">CCA、RDA 和 dbRDA<a aria-label="Permalink" class="heading-anchor" href="#cca-rda-dbrda">#</a></h3>
+<p>在<strong>用于约束的元数据变量</strong>中至少选择一个变量。<strong>要剔除的协变量（Condition / 偏排序）</strong> 先扣除其他变量的效应，例如地点或批次。同时出现在两个列表中的变量仍作为约束变量。</p>
+<ul>
+<li><strong>CCA</strong>：接受计数、相对丰度或 log1p。</li>
+<li><strong>RDA</strong>：选择 Hellinger 或 CLR。初始时不做转换，测序深度可能因此主导各轴。</li>
+<li><strong>dbRDA</strong>：选择 <strong>dbRDA (capscale)</strong>，再选择距离。负特征值不参与计算，其所占份额会显示出来。</li>
+</ul>
+<p>在 CCA 和 RDA 之间选择时，<strong>DCA：梯度长度</strong>测量第一轴的长度：低于 3，倾向于 RDA；高于 4，倾向于 CCA；介于两者之间时，比较两种方法。这只是参考，不是规则。</p>
+<p>检验（<code>vegan::anova.cca()</code>，999 次置换）回答两个问题：</p>
+<ul>
+<li><strong>按项</strong>：在前面的变量之后加入这个变量，模型改善了多少？变量的顺序有影响。</li>
+<li><strong>按轴</strong>（<strong>逐轴显著性 (anova by=axis)</strong>）：这个轴解释的部分是否超过随机水平？</li>
+</ul>
+<p>对于配对设计，在<strong>置换分块（strata，可选）</strong> 中选择对象或地点。样本很少时，会执行所有可能的置换。置换次数会显示出来，并限制 p 值：只有 3 次置换时，p 值不会低于 0.25。</p>
+<p>其他辅助功能：</p>
+<ul>
+<li><strong>VIF</strong>：变量之间的冗余程度。低于 5，没有问题；5 到 10，需要留意；高于 10，变量共线。完全由其他变量解释的变量“无法估计”。</li>
+<li><strong>变量的逐步前向选择（ordiR2step）</strong>：保留能改善模型的变量。之后对这些变量再做的检验会过于有利。</li>
+<li><strong>变异分解</strong>：约束变量单独的份额、协变量单独的份额和共有的份额。至少需要一个协变量。</li>
+</ul>
+<h2 id="section-6">6. 排序：转换、检验和比较<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<h3 id="heading-17">转换和距离<a aria-label="Permalink" class="heading-anchor" href="#heading-17">#</a></h3>
+<p>提供六种转换：<strong>无</strong>、<strong>相对丰度</strong>、<strong>Hellinger</strong>（相对丰度的平方根）、<strong>log1p</strong>、<strong>CLR（成分数据）</strong> 和 <strong>VST (DESeq2)</strong>。CLR 会给所有数值加上 0.5 的伪计数。</p>
+<p><strong>转换并不适用于所有距离：</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>距离</th>
+<th>计算所用的数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>欧氏距离、Manhattan</td>
+<td>转换后的表格</td>
+</tr>
+<tr>
+<td>Aitchison</td>
+<td>计数的 CLR，与所选转换无关</td>
+</tr>
+<tr>
+<td>稳健 Aitchison（rCLR）</td>
+<td>计数，不加伪计数。零保持为 0。</td>
+</tr>
+<tr>
+<td>Bray-Curtis、Canberra、Gower、Morisita-Horn</td>
+<td>相对丰度</td>
+</tr>
+<tr>
+<td>Jaccard</td>
+<td>有或无</td>
+</tr>
+<tr>
+<td>Raup-Crick</td>
+<td>有或无，999 次模拟，种子 2026</td>
+</tr>
+<tr>
+<td>加权或不加权 UniFrac</td>
+<td>计数和带枝长的树。表格和树中的分类单元必须相同。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Jaccard 和不加权 UniFrac 仍然受测序深度影响</strong>。测得更深的样本会出现更多稀有分类单元。如果深度相差很大，请启用抽平。对于基于相对丰度的距离，深度的影响小得多：同一个群落分别测 5,000 条和 50,000 条读数，Bray-Curtis 距离接近 0.1。</p>
+<p>这里的 Bray-Curtis 和 Jaccard 与 PERMANOVA 中的计算方式相同：图和检验读取的是同样的数据。</p>
+<h3 id="heading-18">抽平<a aria-label="Permalink" class="heading-anchor" href="#heading-18">#</a></h3>
+<p><strong>抽平到相同深度（重抽样）</strong> 初始为停用。深度取最小样本的深度，或取一个固定值，去掉读数不足的样本。如果达到固定值的样本少于三个，则不接受该值。抽样取决于种子：重要的结果请换一个种子确认。如果表格不是整数计数，则不做抽平，并显示警告。</p>
+<h3 id="heading-19">与深度的关系<a aria-label="Permalink" class="heading-anchor" href="#heading-19">#</a></h3>
+<p>计算之后，BarCodeR 将每个轴与样本深度比较（Spearman 相关，999 次置换）。如果相关系数的绝对值达到 0.5，且 p 值低于 0.05，该轴会被标出。这时，请先用抽平或其他距离重做排序，再解读图形。</p>
+<h3 id="heading-20">在图上添加信息<a aria-label="Permalink" class="heading-anchor" href="#heading-20">#</a></h3>
+<ul>
+<li><strong>投影变量 (envfit)</strong>：数值变量用箭头，分组用中心点，附 R² 和 p 值（<code>vegan::envfit()</code>）。高于 0.05 阈值的变量显示为淡色。</li>
+<li><strong>投影类群（加权平均）</strong>：把每个分类单元放在它丰度较高的样本的中心（<code>vegan::wascores()</code>）。只使用至少出现在 3 个样本中的分类单元，显示离中心最远的 15 个。</li>
+<li><strong>按颜色分组显示包络</strong>：椭圆、凸包或指向中心的线段。椭圆不是检验。</li>
+<li><strong>轨迹：按 (metadata) 连接点</strong>：按某个变量（例如时间）的顺序连接每组的点。</li>
+<li><strong>分面：每个 (metadata) 等级一个面板</strong>：每个水平一个分图，坐标轴相同。</li>
+<li><strong>检验一个分组 (adonis2 + betadisper)</strong>：对所显示的距离做 PERMANOVA 和离散度检验，只有一个因子，没有协变量和区组。需要完整模型时，请使用 PERMANOVA 工具（第 10 节）。</li>
+</ul>
+<p>在着色变量上没有值的样本显示为灰色。</p>
+<h3 id="heading-21">启动和保存<a aria-label="Permalink" class="heading-anchor" href="#heading-21">#</a></h3>
+<p>启动前的检查会列出需要更正的问题。严重问题会阻止计算；警告则可以用<strong>仍然启动</strong>继续。更改设置后，<strong>自本次计算后已修改设置</strong>提醒图形对应的是旧设置。只有点击<strong>保存到历史记录</strong>后，排序才会保存在历史记录中。</p>
+<h3 id="heading-22">比较<a aria-label="Permalink" class="heading-anchor" href="#heading-22">#</a></h3>
+<p>这个选项卡比较保存在历史记录中的排序。至少需要三个共同的样本。</p>
+<ul>
+<li><strong>两个排序</strong>：Procrustes 分析旋转、平移并缩放一张图，使它与另一张重叠（<code>vegan::procrustes()</code>）。相关系数从 0 到 1。<code>vegan::protest()</code> 检验一致程度是否超过随机水平。残差表指出位置变动最大的样本。</li>
+<li><strong>三个或更多排序</strong>：广义 Procrustes 分析（GPA）构建一张平均图，然后指出偏离它的分析和样本。</li>
+<li><strong>稳健性矩阵</strong>：所有两两组合之间的相关系数。0.90 以上，图非常接近；0.75 到 0.90，接近；0.55 到 0.75，中等；更低，则不同。</li>
+</ul>
+<p>在<strong>对称</strong>模式下，请让<strong>轴权重</strong>保持为<strong>原生</strong>：选择<strong>标准化</strong>时，各轴会缩放两次，相关系数难以解读。</p>
+<p>两张图接近，说明结果受设置影响较小，但不能证明这两种方法都合适。</p>
+<h2 id="section-7">7. 矩阵比较<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>这个工具比较在相同样本上测得的两个或更多数据集，例如 16S 和 ITS，或两种实验流程。它查看在一个数据集中接近的样本，在另一个中是否也接近。</p>
+<h3 id="heading-23">样本配对<a aria-label="Permalink" class="heading-anchor" href="#heading-23">#</a></h3>
+<p>只使用在所有参与比较的数据集中都存在的样本，至少三个。<strong>样本匹配方法</strong>提供：</p>
+<ul>
+<li><strong>清理样本名称</strong>（初始）：去掉<strong>在所有数据集中要移除的全局正则</strong>中的模式和 FASTQ 扩展名，然后忽略大小写、重音符号和标点。初始模式对应 BIOMIMALP 项目的名称：用于其他项目时请修改。</li>
+<li><strong>一个元数据列</strong>。</li>
+<li><strong>多个元数据列</strong>，合并为一个键。</li>
+</ul>
+<p><strong>启动前请检查配对结果</strong>，点击<strong>刷新预览</strong>。错误的配对会使所有分析失真，而且没有任何错误消息。同一数据集中有两个样本的键相同时，计算会被阻止。</p>
+<h3 id="heading-24">设置<a aria-label="Permalink" class="heading-anchor" href="#heading-24">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>选项</th>
+<th>初始值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>类群最低流行度</strong></td>
+<td>样本比例，在配对之后计算</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><strong>要计算的 beta 指标</strong></td>
+<td>Aitchison、Bray-Curtis、加权或不加权 UniFrac</td>
+<td>Aitchison 和 Bray-Curtis</td>
+</tr>
+<tr>
+<td><strong>检验所用距离（PERMANOVA / 离散度）</strong></td>
+<td>上述距离之一</td>
+<td>Aitchison</td>
+</tr>
+<tr>
+<td><strong>零值处理 (Aitchison)</strong></td>
+<td>伪计数，或 CZM（<code>zCompositions::cmultRepl()</code>）</td>
+<td>伪计数 0.5</td>
+</tr>
+<tr>
+<td><strong>置换次数</strong></td>
+<td>至少 99</td>
+<td>999</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bray-Curtis 用相对丰度计算。UniFrac 要求每个数据集都有带枝长的树。如果缺少树或枝长，UniFrac 会从比较中去掉；如果检验要用它，则阻止启动。</p>
+<h3 id="heading-25">两个数据集之间的一致性<a aria-label="Permalink" class="heading-anchor" href="#heading-25">#</a></h3>
+<ul>
+<li><strong>Mantel</strong>（<code>vegan::mantel()</code>，Spearman 相关）比较两个距离矩阵。</li>
+<li><strong>Procrustes</strong>（<code>vegan::procrustes()</code>、<code>vegan::protest()</code>）把两个 PCoA 重叠，最多用 8 个轴。每个箭头连接同一样本的两个位置：箭头长，说明该样本的位置不同。</li>
+<li><strong>共惯量分析</strong>（<code>ade4::coinertia()</code>）在 CLR 之后查找两个表格共有的变化。RV 系数从 0（完全不一致）到 1。应用中不对它做检验；<strong>R 代码</strong>中包含该检验。</li>
+</ul>
+<p>BarCodeR 把一致性归纳为三级：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>级别</th>
+<th>Mantel 相关系数</th>
+<th>Procrustes 的 p 值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>高度一致</strong></td>
+<td>至少 0.7</td>
+<td>0.05 或更低</td>
+</tr>
+<tr>
+<td><strong>部分一致</strong></td>
+<td>至少 0.4</td>
+<td>0.1 或更低</td>
+</tr>
+<tr>
+<td><strong>一致性较弱</strong></td>
+<td>其他情况</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>这些阈值是约定的。高度一致并不能证明两个群落相互作用：它们可能响应同一环境。不要在两项研究之间比较 Procrustes 偏差（m²）：它取决于样本数。</p>
+<h3 id="heading-26">三个或更多数据集<a aria-label="Permalink" class="heading-anchor" href="#heading-26">#</a></h3>
+<ul>
+<li><strong>多数据集汇总</strong>和<strong>多数据集 beta</strong>比较所有两两组合。它们的 p 值没有按组合数校正。</li>
+<li><strong>多数据集协惯量</strong>（<code>ade4::mcoa()</code>）为每个样本计算一个共同位置，再计算每个数据集与该位置的偏差。分析使用所有数据集共有的样本：请确认数量足够。</li>
+</ul>
+<h3 id="heading-27">一个变量在各数据集中的效应<a aria-label="Permalink" class="heading-anchor" href="#heading-27">#</a></h3>
+<p><strong>A/B PERMANOVA / 离散度</strong>用相同的距离，在每个数据集中检验同一个变量。该选项卡说明结论是否相同。它一次检验一个变量，没有协变量和区组。p 值在一个数据集中低、在另一个中不低，并不能证明效应不同。</p>
+<h3 id="heading-28">其他结果<a aria-label="Permalink" class="heading-anchor" href="#heading-28">#</a></h3>
+<ul>
+<li><strong>A/B Alpha 多样性</strong>：在流行度过滤之后计算的指数。Chao1、ACE 和 Fisher 需要整数计数，去掉稀有分类单元后会降低。</li>
+<li><strong>分类学重叠</strong>：在所选等级，各数据集共有和特有的分类单元。最多 4 个数据集用 Venn 图，更多则用 UpSet。只有当所有数据集都包含序列时，才提供 ASV 等级。</li>
+</ul>
+<h2 id="section-8">8. 关联网络<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>网络把丰度一起变化的分类单元（节点）用边连接起来。一条边并不证明存在相互作用：两个分类单元可能响应同一环境、同一宿主或同一季节。</p>
+<h3 id="heading-29">准备数据<a aria-label="Permalink" class="heading-anchor" href="#heading-29">#</a></h3>
+<p>BarCodeR 依次应用所选等级、过滤、分类单元数量上限、标准化和转换。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>初始值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>最大分类单元数</strong>（最丰富的）</td>
+<td>80</td>
+</tr>
+<tr>
+<td><strong>最小流行度</strong>（样本比例）</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td><strong>最小平均相对丰度</strong></td>
+<td>0.001</td>
+</tr>
+<tr>
+<td><strong>移除未分配 / 含糊的类群</strong></td>
+<td>停用</td>
+</tr>
+<tr>
+<td><strong>预先标准化</strong></td>
+<td>抽平到中位数</td>
+</tr>
+<tr>
+<td><strong>用于相关性的变换</strong></td>
+<td>CLR，伪计数 0.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>抽平到中位数会减少最深的样本，其他样本保持不变：各样本的深度并不会相等。<strong>稀释至最小值（无放回抽样）</strong> 会使深度相等。</p>
+<p>即使选择<strong>TSS - 每样本比例</strong>，CLR 和 VST 仍然从计数开始计算：0.5 的伪计数不会加到比例上。</p>
+<p>至少需要四个样本。少于 10 个时，结果主要是噪声。少于 20 个时，BarCodeR 将结果标为探索性。</p>
+<h3 id="heading-30">选择方法<a aria-label="Permalink" class="heading-anchor" href="#heading-30">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>边表示什么</th>
+<th>边的筛选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CLR + Spearman</strong>（初始）</td>
+<td>两个分类单元同向或反向变化</td>
+<td>阈值 0.55，q 值 0.05 和 bootstrap</td>
+</tr>
+<tr>
+<td><strong>CLR + Pearson</strong></td>
+<td>线性关系。对极端值敏感。</td>
+<td>阈值 0.55，q 值 0.05 和 bootstrap</td>
+</tr>
+<tr>
+<td><strong>比例性 rho</strong>（<code>propr</code>）</td>
+<td>两个分类单元的比值保持稳定</td>
+<td>阈值 0.55 和 bootstrap</td>
+</tr>
+<tr>
+<td><strong>SparCC</strong></td>
+<td>适合成分数据的相关系数</td>
+<td>阈值 0.30 和 bootstrap</td>
+</tr>
+<tr>
+<td><strong>CCLasso</strong></td>
+<td>适合成分数据的相关系数，经过简化</td>
+<td>阈值 0.30 和 bootstrap</td>
+</tr>
+<tr>
+<td><strong>SPIEC-EASI</strong>（MB 或 glasso）</td>
+<td>考虑所有其他分类单元之后，两个分类单元之间的联系</td>
+<td>自动（StARS）</td>
+</tr>
+<tr>
+<td><strong>gCoda</strong></td>
+<td>考虑所有其他分类单元之后，两个分类单元之间的联系</td>
+<td>自动（EBIC）</td>
+</tr>
+<tr>
+<td><strong>mixOmics sPLS</strong></td>
+<td>分类单元与数值型元数据之间的联系</td>
+<td>阈值 0.30 和 q 值</td>
+</tr>
+</tbody>
+</table></div>
+<p>SPIEC-EASI 和 gCoda 更能排除间接联系：如果 A 和 B 都取决于 C，相关分析也会把 A 和 B 连起来。它们需要更多样本。</p>
+<p>标准化和转换只用于两种相关分析和 sPLS（包括转换）。其他方法从计数开始。</p>
+<p>各方法的局限：</p>
+<ul>
+<li><strong>CLR + Spearman 或 Pearson</strong>：可能产生过多的负联系。</li>
+<li><strong>SparCC</strong>：少于 20 个分类单元时有偏差。这时许多相关系数达到 1 或 −1；它们在表格中有标记，不应解读。</li>
+<li><strong>gCoda</strong>：分类单元数必须少于样本数。</li>
+<li><strong>sPLS</strong>：p 值在选出分类单元之后计算，因此过于有利。</li>
+</ul>
+<h3 id="heading-31">检查稳定性<a aria-label="Permalink" class="heading-anchor" href="#heading-31">#</a></h3>
+<p><strong>边的 bootstrap（符号稳定性 + 阈值 + q）</strong> 初始为启用，用 100 次样本抽样重复计算。如果一条边在至少 70% 的抽样中以相同符号再次出现，就保留它。边可以稳定，却不对应生物学联系。SPIEC-EASI、gCoda 和 sPLS 没有这个选项。</p>
+<p>空网络也是可能的结果：按这些阈值，没有足够强的关联。</p>
+<h3 id="heading-32">解读网络<a aria-label="Permalink" class="heading-anchor" href="#heading-32">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>度</td>
+<td>节点的边数</td>
+</tr>
+<tr>
+<td>强度</td>
+<td>关联值之和，不计符号</td>
+</tr>
+<tr>
+<td>Betweenness</td>
+<td>节点常位于另外两个节点之间的最短路径上</td>
+</tr>
+<tr>
+<td>Eigenvector</td>
+<td>节点与本身联系很多的节点相连</td>
+</tr>
+<tr>
+<td>Keystoneness</td>
+<td>度、betweenness 和 eigenvector 换算到 0 与 1 之间后的平均值</td>
+</tr>
+<tr>
+<td>Hub</td>
+<td>这三个指标都位于前四分之一的节点</td>
+</tr>
+<tr>
+<td>模块</td>
+<td>彼此之间的联系多于与其他节点联系的一组节点（Louvain）</td>
+</tr>
+<tr>
+<td>模块度</td>
+<td>模块的清晰程度，与 50 个度相同的随机网络比较</td>
+</tr>
+</tbody>
+</table></div>
+<p>网络中的中心节点不一定是生态系统的关键分类单元。模块也不一定是功能群。</p>
+<p>显示过滤只改变图形，不重新计算。设置和种子相同时，结果完全相同。</p>
+<h2 id="section-9">9. 比较网络和合并多个标记基因<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<h3 id="heading-33">网络比较<a aria-label="Permalink" class="heading-anchor" href="#heading-33">#</a></h3>
+<p>选择<strong>要分层的数据集</strong>、<strong>分组变量</strong>、<strong>A 组</strong>和<strong>B 组</strong>。BarCodeR 按第 8 节的设置为每组计算一个网络，两组使用相同的分类单元。每组至少要有 10 个样本。这个下限可以修改，但一个网络至少需要四个样本。</p>
+<ul>
+<li><strong>边的列表</strong>把边分为共有、共有但符号相反、A 特有或 B 特有。Jaccard 指数给出共有边的份额。</li>
+<li><strong>差异边</strong>检验每一对分类单元的相关系数在 A 和 B 之间是否改变（Fisher z 检验和置换）。</li>
+<li><strong>差异中心性</strong>检验一个分类单元在网络中的位置是否改变。</li>
+</ul>
+<p>一条边在 A 中有、在 B 中没有，并不能证明存在差异：它可能在一组中刚好高于阈值，在另一组中刚好低于阈值。请使用检验。如果两组样本数相差很大，仅仅因为这一点，较大的组往往就有更多的边。</p>
+<p>这两种检验只适用于 CLR + Spearman 和 CLR + Pearson。样本在两组之间自由交换：该检验不适合配对样本。</p>
+<p><strong>下结论之前，请增大差异检验置换次数（0 = 禁用）</strong>。使用 200 次置换（初始）时，p 值不会低于 0.005。80 个分类单元共有 3,160 对，这时至少要有 158 对达到这个最小值，才可能有一对通过 0.10 的阈值。使用 5,000 次置换时，7 对就够。减少分类单元的数量也有帮助。置换次数太少时，BarCodeR 会在计算前发出警告。200 次置换大约需要一分钟，5,000 次则需要 25 倍的时间。</p>
+<h3 id="heading-34">多域<a aria-label="Permalink" class="heading-anchor" href="#heading-34">#</a></h3>
+<p>这种模式合并在相同样本上测得的多个标记基因，例如 16S 和 ITS。它对每个标记基因的计数使用 SPIEC-EASI（初始为 MB，也可选 glasso）。</p>
+<p>先用<strong>配对预览</strong>检查配对。初始时按完全相同的名称配对样本；也可以先清理名称，或使用元数据列。至少需要四个在所有标记基因中都有读数的共同样本。少于 20 个时，结果为探索性；少于 10 个时，不太可靠。</p>
+<p>过滤分别用于每个标记基因：流行度 0.25，平均丰度 0.001，最多 60 个分类单元。</p>
+<p>边连接同一标记基因或两个不同标记基因的两个分类单元。跨域 hub 与所有其他标记基因相连，至少有两条边，并属于与其他标记基因联系最多的四分之一节点。较长的名称用 <code>D1</code>、<code>D2</code> 代替，对应关系见汇总表。</p>
+<p>矩阵、桑基图和弦图概括各标记基因之间的联系。细菌与真菌之间的联系仍然只是关联：它可能来自环境、空间、季节或第三种生物。</p>
+<h2 id="section-10">10. PERMANOVA / 离散度<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
+<p>这个工具检验群落组成在一个变量的各水平之间是否不同。它用同一个距离矩阵回答两个问题：</p>
+<ul>
+<li><strong>PERMANOVA</strong>（<code>vegan::adonis2()</code>）：各组的位置是否不同？</li>
+<li><strong>PERMDISP</strong>（<code>vegan::betadisper()</code>，然后 <code>vegan::permutest()</code>）：某些组在其中心周围是否比其他组更分散？</li>
+</ul>
+<p>两者要一起看。只要有一个组更分散，就可能使 PERMANOVA 显著，尤其是各组样本数不等的时候。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>PERMANOVA</th>
+<th>PERMDISP</th>
+<th>解读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>显著</td>
+<td>不显著</td>
+<td>各组的组成不同。</td>
+</tr>
+<tr>
+<td>显著</td>
+<td>显著</td>
+<td>差异可能部分来自离散度。请查看 PCoA。</td>
+</tr>
+<tr>
+<td>不显著</td>
+<td>显著</td>
+<td>各组的差别主要在内部变异。</td>
+</tr>
+<tr>
+<td>不显著</td>
+<td>不显著</td>
+<td>没有检测到差异。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>面板按 0.05 的阈值给出这一解读。</p>
+<h3 id="heading-35">设置<a aria-label="Permalink" class="heading-anchor" href="#heading-35">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>选项</th>
+<th>初始值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>要检验的分组因子</strong></td>
+<td>数值变量会当作分组处理。</td>
+<td>第一个可用的变量</td>
+</tr>
+<tr>
+<td><strong>距离</strong></td>
+<td>Bray-Curtis、Jaccard、Aitchison、Canberra、Gower、加权或不加权 UniFrac</td>
+<td>Bray-Curtis</td>
+</tr>
+<tr>
+<td><strong>模型类型</strong></td>
+<td><strong>仅因子</strong>、<strong>加性（+ 协变量）</strong> 或<strong>自由公式</strong></td>
+<td><strong>仅因子</strong></td>
+</tr>
+<tr>
+<td><strong>分层 / 区组</strong></td>
+<td>置换只在每个区组内进行。</td>
+<td>无</td>
+</tr>
+<tr>
+<td><strong>方差分解</strong></td>
+<td><strong>顺序（按项）</strong> 或<strong>边际（按校正项）</strong></td>
+<td>顺序</td>
+</tr>
+<tr>
+<td><strong>分类级别</strong></td>
+<td>计算距离之前分类单元的等级</td>
+<td>ASV</td>
+</tr>
+<tr>
+<td><strong>置换</strong></td>
+<td>至少 999，即使输入的数值更小</td>
+<td>999</td>
+</tr>
+<tr>
+<td><strong>随机种子</strong></td>
+<td>每次启动得到相同的结果</td>
+<td>2026</td>
+</tr>
+<tr>
+<td><strong>最小流行度 (0-1)</strong></td>
+<td>样本比例，不是百分比</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bray-Curtis、Canberra 和 Gower 用相对丰度计算。Jaccard 用有无数据计算。Aitchison 在 CLR 之前给所有数值加 0.5。UniFrac 需要带枝长的树。如果树没有根，则用种子随机选择根。</p>
+<h3 id="heading-36">协变量和区组<a aria-label="Permalink" class="heading-anchor" href="#heading-36">#</a></h3>
+<p>在<strong>加性（+ 协变量）</strong> 中加入协变量后，分解变为边际分解：每一项的效应都按其他项校正。这时各 R² 不再能相加。</p>
+<p>在自由公式中，例如 <code>~ Treatment * Site</code>，保留所选的分解方式。顺序分解时，一项只按写在它前面的项校正：请把要研究的变量放在最后，或选择<strong>边际（按校正项）</strong>。如果公式中没有要研究的变量，结论会说明它没有检验。</p>
+<p>公式接受常用运算符和常用函数，例如 <code>log()</code>、<code>sqrt()</code>、<code>scale()</code>、<code>poly()</code>、<code>factor()</code> 或 <code>I()</code>。其他函数会在计算前被拒绝，并显示提示。</p>
+<p>对于配对或重复取样的样本，在<strong>分层 / 区组</strong>中选择对象。要检验的变量必须在区组内有变化，否则会阻止启动。PERMDISP 不使用这些区组。</p>
+<h3 id="heading-37">结果<a aria-label="Permalink" class="heading-anchor" href="#heading-37">#</a></h3>
+<p><strong>R²</strong> 是距离变异中与某一项有关的份额：0.08 表示 8%。p 值低而 R² 很低，说明差异可以检测到，但很小。R² 和 p 值取决于所选的距离。</p>
+<p><strong>两两比较各类别</strong>用相同的距离和区组检验每一对组，并校正 p 值（初始为 BH）。这些检验只针对该变量，不含协变量。</p>
+<p><strong>镜像排序 (PCoA)</strong> 显示同一个距离矩阵。椭圆不是检验。</p>
+<h3 id="heading-38">样本很少时<a aria-label="Permalink" class="heading-anchor" href="#heading-38">#</a></h3>
+<ul>
+<li>样本很少时，不同的置换次数有限。三个样本对三个样本时，可能的最小 p 值为 0.1。如果这个下限达到 0.01 或更高，启动前的检查会显示警告。</li>
+<li>某组只有两个样本时，PERMDISP 的 p 值偏小。如果没有一个组有三个样本，则不检验离散度。</li>
+<li>在模型的某个变量上没有值的样本会去掉。</li>
+</ul>
+<p>以下情况也会阻止启动：剩下的样本少于三个或组少于两个，某个样本没有任何读数，或模型的项数相对于样本数过多。</p>
+<h2 id="section-11">11. 聚类<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
+<p>聚类把相似的样本或分类单元归在一起，不使用元数据。即使数据中没有清晰的分组，它也总会给出分组。</p>
+<h3 id="heading-39">两种分析<a aria-label="Permalink" class="heading-anchor" href="#heading-39">#</a></h3>
+<ul>
+<li><strong>1. 样本聚类</strong>：哪些样本相似？距离用 ASV 计算，与下面所选的等级无关。<strong>先将样本聚合到所选等级（另一项分析）</strong> 则在所选等级计算。在一个 16S 参考数据集上，这样做使四分之一的样本换了最近的邻居。</li>
+<li><strong>2. 分类单元聚类</strong>：哪些分类单元在各样本中的变化相似？ASV 合并到所选等级。初始保留 50 个最丰富的分类单元（<strong>类群选择标准</strong>：总丰度或方差；0 表示保留全部）。</li>
+</ul>
+<p>初始时两者都已勾选。等级和分类单元的选择也用于热图。</p>
+<h3 id="heading-40">共同设置<a aria-label="Permalink" class="heading-anchor" href="#heading-40">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>选项</th>
+<th>初始值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据变换</strong></td>
+<td>原始丰度、相对丰度、Hellinger、有/无、log1p、CLR</td>
+<td>相对丰度</td>
+</tr>
+<tr>
+<td><strong>距离</strong></td>
+<td>欧氏距离、Bray-Curtis、Jaccard、Manhattan、Canberra、Aitchison</td>
+<td>Bray-Curtis</td>
+</tr>
+<tr>
+<td><strong>类群最低流行度</strong></td>
+<td>样本比例</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><strong>伪计数 (CLR / Aitchison)</strong></td>
+<td>取对数之前加到所有数值上</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><strong>热图缩放</strong></td>
+<td>无、按分类单元、按样本</td>
+<td>按分类单元</td>
+</tr>
+</tbody>
+</table></div>
+<p>无论<strong>数据变换</strong>设为<strong>原始丰度</strong>还是<strong>相对丰度</strong>，Aitchison 始终从计数开始计算。这时所选转换只影响热图和分布图。</p>
+<p>不接受的组合：CLR、Hellinger、log1p 或有/无之后用 Aitchison；CLR 之后用 Bray-Curtis 或 Jaccard。会提示的组合：Hellinger 或 log1p 之后用 Bray-Curtis 或 Jaccard；有/无与 Jaccard 以外的距离。Jaccard 始终用有无数据计算。</p>
+<p>使用原始丰度和 Aitchison 以外的距离时，样本主要按深度分组。深度相差很大时，启动前的检查会提示。</p>
+<h3 id="heading-41">选择连接方法<a aria-label="Permalink" class="heading-anchor" href="#heading-41">#</a></h3>
+<p>BarCodeR 对 <code>stats::hclust()</code> 的每种连接方法各建一棵树：single、complete、average、mcquitty、median 和 centroid；使用欧氏距离和 Aitchison 时，还有 ward.D 和 ward.D2。single 容易形成链状，complete 形成紧凑的组，average 介于两者之间。使用 Ward 方法时，优先选 ward.D2：ward.D 需要距离的平方。</p>
+<p><strong>共表型相关系数</strong>衡量树对距离的忠实程度。首先显示该系数最高的方法，但可以选择其他方法。BarCodeR 的评级为：0.85 以上<strong>很好</strong>，0.75 以上<strong>良好</strong>，0.60 以上<strong>尚可</strong>，更低为<strong>低</strong>。数值高，说明树很好地概括了距离，但不说明这些组真实存在。</p>
+<h3 id="heading-42">选择组数<a aria-label="Permalink" class="heading-anchor" href="#heading-42">#</a></h3>
+<p>树被切成 <code>k</code> 个组（初始为 3）。更改<strong>显示的 k</strong>不会重新计算。<strong>诊断</strong>选项卡比较从 2 到<strong>诊断的最大 k</strong>（8）的各个值：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>解读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平均轮廓系数</td>
+<td>接近 1：组间分得很开。接近 0：样本位于两组的边界。负值：样本更接近另一组。</td>
+</tr>
+<tr>
+<td>Dunn 指数</td>
+<td>组间最小距离除以组的最大直径。越高越好。少数极端样本就足以改变它。</td>
+</tr>
+<tr>
+<td>高度跳跃</td>
+<td>两次合并之间差距很大，提示可以在此切开。</td>
+</tr>
+<tr>
+<td>组的大小</td>
+<td>只有一个样本的组，往往是异常样本。</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些指标可能互相矛盾。如果分组随距离或连接方法变化很大，说明其结构不够稳健。</p>
+<h3 id="heading-43">图形<a aria-label="Permalink" class="heading-anchor" href="#heading-43">#</a></h3>
+<ul>
+<li>样本和分类单元的树状图。<strong>用于投影 / 汇总的元数据变量</strong>为样本名称着色，并按该元数据描述每个组。</li>
+<li>热图，初始时按两棵树排列。按分类单元缩放会突出每个分类单元的变化，但掩盖分类单元之间的丰度差距。</li>
+<li><strong>簇的组成</strong>：每个组的主要分类单元。</li>
+</ul>
+<p>归在一起的分类单元变化相似，但这不能证明它们相互作用。</p>
+<h3 id="heading-44">已保存的运行<a aria-label="Permalink" class="heading-anchor" href="#heading-44">#</a></h3>
+<p>每次完成的聚类都会保存在项目中，可在<strong>历史记录</strong>中查看。一次运行包含矩阵、距离和树：它显示计算当时的数据。<strong>删除此运行</strong>经确认后将其删除，不影响已保存的图形。</p>
+<p>过滤后至少需要两个样本和两个分类单元才能计算。没有读数的样本会去掉。</p>
+<h2 id="section-12">12. 选择转换、距离和实验设计<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
+<h3 id="heading-45">距离决定问题<a aria-label="Permalink" class="heading-anchor" href="#heading-45">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相对丰度是否不同？</td>
+<td>Bray-Curtis</td>
+</tr>
+<tr>
+<td>出现的分类单元是否相同？</td>
+<td>有/无数据上的 Jaccard</td>
+</tr>
+<tr>
+<td>分类单元之间的比值是否不同？</td>
+<td>Aitchison（先 CLR，再欧氏距离）</td>
+</tr>
+<tr>
+<td>差异是否涉及亲缘较远的谱系？</td>
+<td>UniFrac，加权或不加权</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一个名称并不总是同一种计算：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>Bray-Curtis</th>
+<th>Jaccard</th>
+<th>Aitchison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>排序</td>
+<td>相对丰度</td>
+<td>有/无</td>
+<td>计数的 CLR</td>
+</tr>
+<tr>
+<td>PERMANOVA</td>
+<td>相对丰度</td>
+<td>有/无</td>
+<td>计数的 CLR</td>
+</tr>
+<tr>
+<td>矩阵比较</td>
+<td>相对丰度</td>
+<td>不提供</td>
+<td>计数的 CLR</td>
+</tr>
+<tr>
+<td>聚类</td>
+<td>所选转换（初始为相对丰度）</td>
+<td>有/无</td>
+<td>计数的 CLR</td>
+</tr>
+</tbody>
+</table></div>
+<p>2026 年 12 月之前保存的图保留原来的计算方式：排序中的 Bray-Curtis 和 Jaccard 使用原始计数，聚类中的 Aitchison 使用所选转换。它们的<strong>R 代码</strong>会重现这种计算。要与新图比较，请重新运行分析。</p>
+<h3 id="heading-46">深度、比例和零<a aria-label="Permalink" class="heading-anchor" href="#heading-46">#</a></h3>
+<p>测序深度不反映微生物的数量。一个分类单元的份额上升时，其他分类单元的份额就下降，即使它们的数量没有变。基于比值的方法（CLR、Aitchison、ANCOM-BC2、SparCC、SPIEC-EASI）可以减轻这种影响。</p>
+<p>零可能表示该分类单元不存在，太稀有而未检测到，或被过滤去掉。CLR 不能使用零：必须加上伪计数，它适合计数，不适合比例。</p>
+<p>差异分析、抽平、VST 和多种网络方法需要整数计数。请不要给它们已经转换过的表格。</p>
+<h3 id="heading-47">实验设计<a aria-label="Permalink" class="heading-anchor" href="#heading-47">#</a></h3>
+<ul>
+<li><strong>重复</strong>：每种条件只有一个样本时，无法做任何检验。</li>
+<li><strong>混杂变量</strong>：如果对照全部来自一个地点，处理全部来自另一个地点，任何计算都无法把两种效应分开。</li>
+<li><strong>交互作用</strong>：<code>Treatment * Site</code> 检验处理的效应是否随地点改变。每种组合都要有多个样本。</li>
+<li><strong>多重检验</strong>：检验多个分类单元、多对组或多个对比时，看 q 值。尝试多种距离，只保留最有利的一种，也是一种多重检验。</li>
+<li><strong>置换</strong>：使用 999 次置换时，可能的最小 p 值为 0.001。</li>
+<li><strong>效应大小</strong>：p 值低并不说明效应大。还要给出 R²、log2 fold-change 或相关系数。</li>
+</ul>
+<h2 id="section-13">13. 保存和导出<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>保存的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>差异分析、排序、PERMANOVA</td>
+<td>点击保存的图形</td>
+</tr>
+<tr>
+<td>矩阵比较</td>
+<td>点击<strong>保存此次比较</strong>后保存计算；图形需点击保存</td>
+</tr>
+<tr>
+<td>网络</td>
+<td>自动保存最近 25 次计算；图形需点击保存</td>
+</tr>
+<tr>
+<td>聚类</td>
+<td>自动保存每次完成的计算；图形需点击保存</td>
+</tr>
+</tbody>
+</table></div>
+<p>保存的图形保留当时的设置和数据。之后修改分析不会改变它。它也可以在<strong>多视图</strong>中使用。</p>
+<p><strong>R 代码</strong>给出一个英文脚本，用已保存的数值重新绘制图形。脚本末尾的注释行可按本次运行的设置，从 phyloseq 对象重新计算。</p>
+<p>写论文时，请记录数据集及其过滤、等级、转换、距离或模型、p 值校正方法、置换次数、种子和各软件包的版本。<strong>日志</strong>选项卡中<strong>诊断报告</strong>生成的文件包含这些版本。请在计算之后保存它：下次启动时日志是空的。</p>
+<p>数据、设置和种子都相同时，两次计算的结果相同。对重要的分析换一个种子重做，可以看出结论是否取决于抽样。</p>
+<h2 id="section-14">14. 常见问题<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>检查内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图形与显示的设置不符</td>
+<td>上次更改之后没有重新计算。</td>
+</tr>
+<tr>
+<td>列表中没有某个变量</td>
+<td>它只有一个值，或每个样本的值都不同。原因写在列表下方。</td>
+</tr>
+<tr>
+<td>手动输入的公式在列名包含空格或连字符时失败</td>
+<td>把该列名放在反引号之间，或在<strong>数据编辑</strong>中重命名该列，例如 <code>Soil_type</code>。标签页中的列表接受这类名称。</td>
+</tr>
+<tr>
+<td>排序随深度变化</td>
+<td>做抽平，或选择其他距离（第 6 节）。</td>
+</tr>
+<tr>
+<td>NMDS 的应力值高</td>
+<td>增大<strong>trymax</strong>或维数。去掉非常稀有的分类单元。</td>
+</tr>
+<tr>
+<td>CCA 或 RDA 失败</td>
+<td>有缺失值、变量冗余，或变量数相对于样本数过多。</td>
+</tr>
+<tr>
+<td>PERMANOVA 和离散度都显著</td>
+<td>差异可能来自离散度。请查看 PCoA 和各组的样本数。</td>
+</tr>
+<tr>
+<td>没有显著的分类单元</td>
+<td>结果可能是正确的。请检查样本数、模型和过滤。不要为了得到分类单元而放宽阈值。</td>
+</tr>
+<tr>
+<td>各差异分析引擎的结果矛盾</td>
+<td>比较效应的方向和检验过的分类单元，不要比较系数的数值（第 4 节）。</td>
+</tr>
+<tr>
+<td>网络非常密集</td>
+<td>提高关联阈值，或减少分类单元的数量。</td>
+</tr>
+<tr>
+<td>网络为空</td>
+<td>样本少、过滤严格或关联弱。</td>
+</tr>
+<tr>
+<td>聚类的分组随方法变化</td>
+<td>分组不清晰。</td>
+</tr>
+<tr>
+<td>计算停止而没有错误消息</td>
+<td>常常是内存不足。请选择更高的等级或更严格的流行度过滤。</td>
+</tr>
+</tbody>
+</table></div>
+<p>最耗时的计算是带随机效应的 ANCOM-BC2、带 bootstrap 的 SparCC、网络比较，以及超过 100 个分类单元的网络。成对数增长很快：100 个分类单元有 4,950 对，500 个有 124,750 对。每次会话的第一个长时间计算大约多用 15 秒。<strong>取消分析</strong>停止计算，不会删除之前的结果。</p>
 </article>
   </main>
   <aside class="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <nav><a class="toc-l2" href="#section-1">1. 作用与结构</a><a class="toc-l2" href="#section-2">2. 通用运行方式</a><a class="toc-l2" href="#section-3">3. 差异丰度分析</a><a class="toc-l2" href="#section-4">4. 多引擎共识</a><a class="toc-l2" href="#section-5">5. 排序方法</a><a class="toc-l2" href="#section-6">6. 排序参数与诊断</a><a class="toc-l2" href="#section-7">7. 矩阵比较</a><a class="toc-l2" href="#section-8">8. 关联网络</a><a class="toc-l2" href="#section-9">9. 网络比较与多域网络</a><a class="toc-l2" href="#section-10">10. PERMANOVA 与离散度</a><a class="toc-l2" href="#section-11">11. 聚类</a><a class="toc-l2" href="#section-12">12. 转换、距离与数据类型</a><a class="toc-l2" href="#section-13">13. 实验设计与解释</a><a class="toc-l2" href="#section-14">14. 历史记录、导出与可复现性</a><a class="toc-l2" href="#section-15">15. 性能与依赖</a><a class="toc-l2" href="#section-16">16. 常见问题</a><a class="toc-l2" href="#section-17">17. 检查清单与推荐流程</a><a class="toc-l2" href="#section-18">18. 主要限制与验证来源</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. 选项卡的用途</a><a class="toc-l2" href="#section-2">2. 六个工具的共同点</a><a class="toc-l3" href="#heading">选择和过滤数据集</a><a class="toc-l3" href="#heading-2">先计算，再调整图形</a><a class="toc-l3" href="#heading-3">选择等级</a><a class="toc-l3" href="#heading-4">考虑相互关联的样本</a><a class="toc-l2" href="#section-3">3. 差异分析</a><a class="toc-l3" href="#heading-5">设置模型</a><a class="toc-l3" href="#heading-6">相互关联的样本</a><a class="toc-l3" href="#heading-7">数据准备</a><a class="toc-l3" href="#heading-8">五个引擎</a><a class="toc-l3" href="#heading-9">各引擎的设置</a><a class="toc-l3" href="#p">p 值的校正</a><a class="toc-l3" href="#heading-10">计算之前</a><a class="toc-l3" href="#heading-11">解读结果</a><a class="toc-l2" href="#section-4">4. 比较多个引擎</a><a class="toc-l3" href="#heading-12">每个引擎的回答</a><a class="toc-l3" href="#heading-13">类别</a><a class="toc-l3" href="#heading-14">结果</a><a class="toc-l2" href="#section-5">5. 排序</a><a class="toc-l3" href="#heading-15">选择方法</a><a class="toc-l3" href="#heading-16">计算顺序</a><a class="toc-l3" href="#pca">PCA</a><a class="toc-l3" href="#pcoa">PCoA</a><a class="toc-l3" href="#nmds">NMDS</a><a class="toc-l3" href="#cca-rda-dbrda">CCA、RDA 和 dbRDA</a><a class="toc-l2" href="#section-6">6. 排序：转换、检验和比较</a><a class="toc-l3" href="#heading-17">转换和距离</a><a class="toc-l3" href="#heading-18">抽平</a><a class="toc-l3" href="#heading-19">与深度的关系</a><a class="toc-l3" href="#heading-20">在图上添加信息</a><a class="toc-l3" href="#heading-21">启动和保存</a><a class="toc-l3" href="#heading-22">比较</a><a class="toc-l2" href="#section-7">7. 矩阵比较</a><a class="toc-l3" href="#heading-23">样本配对</a><a class="toc-l3" href="#heading-24">设置</a><a class="toc-l3" href="#heading-25">两个数据集之间的一致性</a><a class="toc-l3" href="#heading-26">三个或更多数据集</a><a class="toc-l3" href="#heading-27">一个变量在各数据集中的效应</a><a class="toc-l3" href="#heading-28">其他结果</a><a class="toc-l2" href="#section-8">8. 关联网络</a><a class="toc-l3" href="#heading-29">准备数据</a><a class="toc-l3" href="#heading-30">选择方法</a><a class="toc-l3" href="#heading-31">检查稳定性</a><a class="toc-l3" href="#heading-32">解读网络</a><a class="toc-l2" href="#section-9">9. 比较网络和合并多个标记基因</a><a class="toc-l3" href="#heading-33">网络比较</a><a class="toc-l3" href="#heading-34">多域</a><a class="toc-l2" href="#section-10">10. PERMANOVA / 离散度</a><a class="toc-l3" href="#heading-35">设置</a><a class="toc-l3" href="#heading-36">协变量和区组</a><a class="toc-l3" href="#heading-37">结果</a><a class="toc-l3" href="#heading-38">样本很少时</a><a class="toc-l2" href="#section-11">11. 聚类</a><a class="toc-l3" href="#heading-39">两种分析</a><a class="toc-l3" href="#heading-40">共同设置</a><a class="toc-l3" href="#heading-41">选择连接方法</a><a class="toc-l3" href="#heading-42">选择组数</a><a class="toc-l3" href="#heading-43">图形</a><a class="toc-l3" href="#heading-44">已保存的运行</a><a class="toc-l2" href="#section-12">12. 选择转换、距离和实验设计</a><a class="toc-l3" href="#heading-45">距离决定问题</a><a class="toc-l3" href="#heading-46">深度、比例和零</a><a class="toc-l3" href="#heading-47">实验设计</a><a class="toc-l2" href="#section-13">13. 保存和导出</a><a class="toc-l2" href="#section-14">14. 常见问题</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · 分析</span><span>文档版本 1.9.0</span></footer>
+<footer><span>BarCodeR · 分析</span><span>文档版本 1.11.0</span></footer>
 </body>
 </html>

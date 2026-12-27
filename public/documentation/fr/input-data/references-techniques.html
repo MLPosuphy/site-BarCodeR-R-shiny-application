@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Input data — Références techniques — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="fr" data-kind="reference" data-module="input-data" data-no-result="Aucun résultat trouvé dans cette page.">
-<a class="skip-link" href="#doc-content">Références techniques</a>
+<a class="skip-link" href="#doc-content">Aller au contenu</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentation BarCodeR</strong><small>Documentation embarquée — fonctionne hors connexion</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentation BarCodeR</strong><small>Documentation en ligne</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>Retour à BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">Premiers pas</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>Version de la documentation</span><strong>1.9.0</strong><span>Générée le 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Paramètres</a>
+      
+    
+    <div class="version-block"><span>Version de la documentation</span><strong>1.11.0</strong><span>Générée le 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,41 +75,42 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>Aucun résultat trouvé dans cette page.</div>
     <article class="doc-article"><h1 id="top">Input data — Références techniques</h1>
-<p>Inventaire technique généré à partir du code réellement embarqué dans cette version de BarCodeR.</p>
-<blockquote>
-<p><strong>Cette page est régénérée par documentation-src/build_docs.py. Les noms de fonctions, identifiants et lignes proviennent du code source actuel.</strong></p>
-</blockquote>
+<p>Cette page décrit le code de l’onglet Input data : fichiers, entrées, messages, contrôles et fonctions. L’utilisation de l’onglet est décrite dans le guide.</p>
 <h2 id="section-1">1. Fichiers sources<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Rôle</th>
-<th>Path</th>
+<th>Chemin</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Interface du chargeur</td>
+<td>Interface de l’onglet</td>
 <td><code>modules/data/mod_data_loader_ui.R</code></td>
 </tr>
 <tr>
-<td>Lecture, détection, modales et insertion</td>
+<td>Lecture du fichier, fenêtres, nettoyage et chargement</td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
 </tr>
 <tr>
-<td>Nettoyage des noms de datasets</td>
+<td>Lecture des tableaux, jeu d’exemple et modèle</td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+</tr>
+<tr>
+<td>Règles des noms de datasets</td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
 </tr>
 <tr>
-<td>Garde d’intégrité phyloseq</td>
+<td>Contrôle des tables et description des comptages</td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
 </tr>
 <tr>
-<td>Registre global et limite de téléversement</td>
+<td>Taille maximale des fichiers, sauvegarde du projet</td>
 <td><code>app.R</code></td>
 </tr>
 <tr>
-<td>Documentation source</td>
+<td>Source de la documentation</td>
 <td><code>documentation-src/fr/input-data/</code></td>
 </tr>
 <tr>
@@ -110,16 +120,30 @@
 </tbody>
 </table></div>
 <h2 id="section-2">2. Architecture et flux principaux<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<pre tabindex="0"><code class="language-text">fileInput rds_input
+<p>Le fichier est lu dès qu’il est choisi. L’objet reste en attente jusqu’à la confirmation de l’utilisateur, puis rejoint <code>datasets()</code>. Un projet est chargé sans confirmation si la mémoire est vide.</p>
+<pre tabindex="0"><code class="language-text">rds_input
   → read_serialized_input()
   → detect_supported_object_type()
-  → pending_obj / pending_type / pending_candidates
-  → selection or confirmation modal
+
+dataset
+  → build_dataset_load_modal()
+  → bcr_guard_ps()
   → mt_prepare_loaded_phyloseq()
-  → bcr_guard_ps() for a single dataset
-  → datasets() registry
-  → active_ds()
-  → unsaved project state
+  → bcr_guard_ps()
+  → datasets(), active_ds()
+  → build_dataset_report_modal()
+
+project
+  → build_project_load_modal()
+  → load_pending_project()
+  → clean_project_phyloseq_list()
+  → datasets(), active_ds()
+  → build_project_report_modal()
+
+tab_counts, tab_tax, tab_meta
+  → bcr_read_id_table()
+  → bcr_assemble_tables()
+  → build_dataset_load_modal()
 </code></pre>
 <h3 id="section-2-1">2.1. État réactif et mémoire<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
 <div class="table-wrap"><table>
@@ -131,208 +155,303 @@
 </thead>
 <tbody>
 <tr>
-<td><code>pending_obj()</code></td>
-<td>Objet chargé en attente de confirmation.</td>
+<td><code>tables</code></td>
+<td>Tableaux lus dans la boîte des tableaux, chacun avec son contenu ou son erreur.</td>
 </tr>
 <tr>
-<td><code>pending_type()</code></td>
-<td>Type détecté : dataset ou projet.</td>
+<td><code>pending_obj()</code>, <code>pending_type()</code></td>
+<td>Objet en attente de confirmation et son type : dataset ou projet.</td>
 </tr>
 <tr>
-<td><code>pending_file_name()</code></td>
-<td>Nom original du fichier téléversé.</td>
-</tr>
-<tr>
-<td><code>pending_object_name()</code></td>
-<td>Nom de l’objet choisi dans un fichier RData.</td>
+<td><code>pending_file_name()</code>, <code>pending_object_name()</code></td>
+<td>Nom du fichier et nom de l’objet R, repris dans le rapport.</td>
 </tr>
 <tr>
 <td><code>pending_candidates()</code></td>
-<td>Objets compatibles trouvés dans un RData multi-objets.</td>
+<td>Objets utilisables d’un <code>.RData</code> qui en contient plusieurs.</td>
 </tr>
 <tr>
-<td><code>datasets()</code></td>
-<td>Registre réactif de tous les datasets du projet BarCodeR courant.</td>
-</tr>
-<tr>
-<td><code>active_ds()</code></td>
-<td>Nom du dataset utilisé par défaut dans les modules aval.</td>
+<td><code>datasets()</code>, <code>active_ds()</code></td>
+<td>Datasets en mémoire et nom du dataset actif, partagés par tous les onglets.</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-2">2.2. Chaînes de traçabilité<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
-<pre tabindex="0"><code class="language-text">single phyloseq
-  → proposed label
-  → add or replace modal
-  → mt_prepare_loaded_phyloseq()
-  → bcr_guard_ps()
-  → datasets(new_registry)
-  → active_ds(final_label)
-  → detailed cleaning report
-</code></pre>
-<pre tabindex="0"><code class="language-text">project object
-  → datasets / ps_registry / list-of-phyloseq extraction
-  → clean_project_phyloseq_list()
-  → name collision resolution
-  → merge or replace datasets()
-  → active dataset restoration
-  → aggregate restoration report
-</code></pre>
+<h3 id="section-2-2">2.2. Nom d’un dataset et nom d’un échantillon<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Fonction</th>
+<th>Caractères gardés</th>
+<th>Doublons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dataset</td>
+<td><code>bcr_clean_label()</code>, <code>bcr_make_unique_label()</code></td>
+<td>Lettres, chiffres, <code>_</code> et <code>-</code></td>
+<td><code>COI</code>, <code>COI_2</code>, <code>COI_3</code></td>
+</tr>
+<tr>
+<td>Échantillon</td>
+<td><code>sanitize_sample_names()</code></td>
+<td>Lettres et signes associés de toutes les écritures, chiffres et <code>_</code></td>
+<td><code>S_1</code>, <code>S_1_1</code>, <code>S_1_2</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-3">2.3. Contrôle avant et après le nettoyage<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<p><code>bcr_guard_ps()</code> est appelé deux fois, pour un dataset seul comme pour chaque dataset d’un projet. Un échec avant le nettoyage écarte le dataset. Un échec après le nettoyage vient du changement de noms : l’objet d’origine est alors chargé, avec le rapport de <code>untouched_report()</code>.</p>
+<p>Un dataset de projet qui échoue n’arrête pas les autres. Si aucun ne passe, <code>datasets()</code> n’est pas modifié.</p>
+<h3 id="section-2-4">2.4. Enregistrement<a aria-label="Permalink" class="heading-anchor" href="#section-2-4">#</a></h3>
+<p>L’onglet n’écrit rien sur le disque. <code>app.R</code> voit que <code>datasets()</code> ou <code>active_ds()</code> a changé et note que le projet n’est plus enregistré. L’écriture se fait à la sauvegarde suivante, manuelle ou automatique.</p>
 <h2 id="section-3">3. Entrées Shiny<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Identifiant</th>
+<th>Espace Shiny</th>
 <th>Widget</th>
-<th>UI Source</th>
+<th>Source UI</th>
 <th>Références serveur</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>cancel_load_dataset</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:629</code></td>
-<td><code>mod_data_loader_server.R:1082</code></td>
+<td><code>mod_data_loader_server.R:698</code></td>
+<td><code>mod_data_loader_server.R:1310</code></td>
 </tr>
 <tr>
 <td><code>cancel_project_load</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:772</code></td>
-<td><code>mod_data_loader_server.R:1158</code></td>
+<td><code>mod_data_loader_server.R:889</code></td>
+<td><code>mod_data_loader_server.R:1402</code></td>
 </tr>
 <tr>
 <td><code>cancel_rdata_choice</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:574</code></td>
-<td><code>mod_data_loader_server.R:1032</code></td>
+<td><code>mod_data_loader_server.R:637</code></td>
+<td><code>mod_data_loader_server.R:1260</code></td>
 </tr>
 <tr>
 <td><code>close_dataset_report</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:730</code></td>
-<td><code>mod_data_loader_server.R:735</code></td>
+<td><code>mod_data_loader_server.R:813</code></td>
+<td><code>mod_data_loader_server.R:824</code></td>
 </tr>
 <tr>
 <td><code>close_info_modal</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:539</code></td>
-<td><code>mod_data_loader_server.R:544</code></td>
+<td><code>mod_data_loader_server.R:598</code></td>
+<td><code>mod_data_loader_server.R:603</code></td>
 </tr>
 <tr>
 <td><code>close_loader_modal_top</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_data_loader_server.R:548</code></td>
+<td><code>modules/data</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_data_loader_server.R:490</code></td>
+<td><code>mod_data_loader_server.R:609</code></td>
 </tr>
 <tr>
 <td><code>close_project_report</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:832</code></td>
-<td><code>mod_data_loader_server.R:837</code></td>
+<td><code>mod_data_loader_server.R:996</code></td>
+<td><code>mod_data_loader_server.R:1001</code></td>
 </tr>
 <tr>
 <td><code>confirm_load_dataset</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:630</code></td>
-<td><code>mod_data_loader_server.R:1088</code></td>
+<td><code>mod_data_loader_server.R:699</code></td>
+<td><code>mod_data_loader_server.R:1316</code></td>
 </tr>
 <tr>
 <td><code>confirm_project_load</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:773</code></td>
-<td><code>mod_data_loader_server.R:1164</code></td>
+<td><code>mod_data_loader_server.R:890</code></td>
+<td><code>mod_data_loader_server.R:1408</code></td>
 </tr>
 <tr>
 <td><code>confirm_rdata_choice</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:575</code></td>
-<td><code>mod_data_loader_server.R:1038</code></td>
+<td><code>mod_data_loader_server.R:638</code></td>
+<td><code>mod_data_loader_server.R:1266</code></td>
 </tr>
 <tr>
 <td><code>dataset_import_mode</code></td>
+<td><code>modules/data</code></td>
 <td><code>radioButtons</code></td>
-<td><code>mod_data_loader_server.R:606</code></td>
-<td><code>mod_data_loader_server.R:1095</code></td>
+<td><code>mod_data_loader_server.R:670</code></td>
+<td><code>mod_data_loader_server.R:1323</code></td>
 </tr>
 <tr>
 <td><code>dataset_label_modal</code></td>
+<td><code>modules/data</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_data_loader_server.R:596</code></td>
-<td><code>mod_data_loader_server.R:1096</code></td>
+<td><code>mod_data_loader_server.R:660</code></td>
+<td><code>mod_data_loader_server.R:1324</code></td>
+</tr>
+<tr>
+<td><code>load_example</code></td>
+<td><code>modules/data</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_data_loader_ui.R:463</code></td>
+<td><code>mod_data_loader_server.R:1499</code></td>
+</tr>
+<tr>
+<td><code>next_after_report</code></td>
+<td><code>modules/data</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_data_loader_server.R:816</code></td>
+<td><code>mod_data_loader_server.R:827</code></td>
 </tr>
 <tr>
 <td><code>project_import_mode</code></td>
+<td><code>modules/data</code></td>
 <td><code>radioButtons</code></td>
-<td><code>mod_data_loader_server.R:756</code></td>
-<td><code>mod_data_loader_server.R:1165</code></td>
+<td><code>mod_data_loader_server.R:874</code></td>
+<td><code>mod_data_loader_server.R:1409</code></td>
 </tr>
 <tr>
 <td><code>rdata_object_choice</code></td>
+<td><code>modules/data</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_data_loader_server.R:562</code></td>
-<td><code>mod_data_loader_server.R:1039</code>, <code>mod_data_loader_server.R:1042</code>, <code>mod_data_loader_server.R:1044</code>, <code>mod_data_loader_server.R:1047</code>, <code>mod_data_loader_server.R:1055</code></td>
+<td><code>mod_data_loader_server.R:625</code></td>
+<td><code>mod_data_loader_server.R:1267</code>, <code>mod_data_loader_server.R:1270</code>, <code>mod_data_loader_server.R:1272</code>, <code>mod_data_loader_server.R:1275</code>, <code>mod_data_loader_server.R:1283</code></td>
 </tr>
 <tr>
 <td><code>rds_input</code></td>
+<td><code>modules/data</code></td>
 <td><code>fileInput</code></td>
-<td><code>mod_data_loader_ui.R:314</code></td>
-<td><code>mod_data_loader_server.R:968</code>, <code>mod_data_loader_server.R:969</code>, <code>mod_data_loader_server.R:973</code>, <code>mod_data_loader_server.R:988</code>, <code>mod_data_loader_server.R:999</code>, <code>mod_data_loader_server.R:1005</code></td>
+<td><code>mod_data_loader_ui.R:399</code></td>
+<td><code>mod_data_loader_server.R:1196</code>, <code>mod_data_loader_server.R:1197</code>, <code>mod_data_loader_server.R:1201</code>, <code>mod_data_loader_server.R:1216</code>, <code>mod_data_loader_server.R:1227</code>, <code>mod_data_loader_server.R:1233</code></td>
+</tr>
+<tr>
+<td><code>tab_counts</code></td>
+<td><code>modules/data</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_data_loader_ui.R:431</code></td>
+<td><code>mod_data_loader_server.R:1421</code></td>
+</tr>
+<tr>
+<td><code>tab_meta</code></td>
+<td><code>modules/data</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_data_loader_ui.R:437</code></td>
+<td><code>mod_data_loader_server.R:1423</code></td>
+</tr>
+<tr>
+<td><code>tab_side</code></td>
+<td><code>modules/data</code></td>
+<td><code>radioButtons</code></td>
+<td><code>mod_data_loader_ui.R:441</code></td>
+<td><code>mod_data_loader_server.R:1438</code></td>
+</tr>
+<tr>
+<td><code>tab_tax</code></td>
+<td><code>modules/data</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_data_loader_ui.R:434</code></td>
+<td><code>mod_data_loader_server.R:1422</code></td>
+</tr>
+<tr>
+<td><code>tables_build</code></td>
+<td><code>modules/data</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_data_loader_server.R:1474</code></td>
+<td><code>mod_data_loader_server.R:1479</code></td>
+</tr>
+<tr>
+<td><code>tables_clear</code></td>
+<td><code>modules/data</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_data_loader_server.R:1445</code></td>
+<td><code>mod_data_loader_server.R:1430</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="section-4">4. Sorties Shiny<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>L’onglet a deux sorties Shiny : <code>tables_state</code>, l’état de la boîte des tableaux, et <code>tables_model</code>, le modèle à télécharger. Le reste s’affiche dans des fenêtres.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifiant</th>
-<th>Widget</th>
-<th>UI Source</th>
-<th>Références serveur</th>
+<th>Fonction</th>
+<th>Affichage</th>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>build_rdata_choice_modal()</code></td>
+<td>Choix de l’objet dans un <code>.RData</code>.</td>
+</tr>
+<tr>
+<td><code>build_dataset_load_modal()</code>, <code>build_project_load_modal()</code></td>
+<td>Nom, et choix entre ajouter et remplacer.</td>
+</tr>
+<tr>
+<td><code>build_dataset_report_modal()</code>, <code>build_project_report_modal()</code></td>
+<td>Rapport après le chargement.</td>
+</tr>
+<tr>
+<td><code>show_message_modal()</code></td>
+<td>Erreur ou refus.</td>
+</tr>
+<tr>
+<td><code>showNotification()</code>, <code>app.R</code></td>
+<td>Avertissement si le dataset actif est incohérent.</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="section-5">5. Validation et garde d’intégrité<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Couche</th>
+<th>Élément contrôlé</th>
 <th>Fonction</th>
 <th>Effet</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Fichier sérialisé</td>
-<td><code>readRDS()</code> / <code>load()</code></td>
-<td>Lit l’objet ; un RData est chargé dans un environnement isolé.</td>
+<td>Lecture</td>
+<td><code>read_serialized_input()</code></td>
+<td>Lit un <code>.rds</code>, ou un <code>.RData</code> dans un environnement séparé.</td>
 </tr>
 <tr>
-<td>Détection</td>
+<td>Type d’objet</td>
 <td><code>detect_supported_object_type()</code></td>
-<td>Reconnaît un phyloseq, un projet datasets/ps_registry ou une liste de phyloseq.</td>
+<td>Reconnaît un objet <code>phyloseq</code>, une liste avec <code>datasets</code> ou <code>ps_registry</code>, ou une liste d’objets <code>phyloseq</code>.</td>
 </tr>
 <tr>
-<td>Identifiants d’échantillons</td>
-<td><code>sanitize_sample_names()</code></td>
-<td>Translittère, remplace les caractères non sûrs et résout les doublons.</td>
-</tr>
-<tr>
-<td>Cellules metadata vides</td>
-<td><code>replace_empty_metadata_with_na()</code></td>
-<td>Convertit les colonnes en caractères puis remplace les chaînes vides par NA.</td>
-</tr>
-<tr>
-<td>Structure phyloseq</td>
+<td>Tables</td>
 <td><code>bcr_guard_ps()</code></td>
-<td>Exige un phyloseq avec OTU table et vérifie les identifiants échantillons/taxons.</td>
+<td>Demande une table d’abondance, et les mêmes noms d’échantillons et de taxons dans toutes les tables.</td>
 </tr>
 <tr>
-<td>Nom du dataset</td>
-<td><code>bcr_clean_label()</code> / <code>bcr_make_unique_label()</code></td>
-<td>Produit une clé sûre et unique dans le registre.</td>
+<td>Noms d’échantillons</td>
+<td><code>sanitize_sample_names()</code></td>
+<td>Remplace les espaces, les tirets et les autres signes par <code>_</code>, puis numérote les doublons.</td>
+</tr>
+<tr>
+<td>Cellules vides</td>
+<td><code>bcr_blank_metadata_to_na()</code></td>
+<td>Les remplace par <code>NA</code> dans les colonnes de texte et les facteurs. Les autres colonnes gardent leur type.</td>
+</tr>
+<tr>
+<td>Comptages</td>
+<td><code>bcr_count_profile()</code></td>
+<td>Signale des valeurs négatives, non entières ou des sommes identiques. N’empêche pas le chargement.</td>
 </tr>
 </tbody>
 </table></div>
@@ -351,26 +470,32 @@
 <tr>
 <td><code>default_label_from_fileinput()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>42</td>
-<td>Construit le nom proposé depuis le fichier ou le nom de l'objet R.</td>
+<td>39</td>
+<td>Propose un nom tiré de l’objet R ou du fichier.</td>
 </tr>
 <tr>
 <td><code>reset_fileinput()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>84</td>
-<td>Réinitialise le fileInput afin que le même fichier puisse être sélectionné à nouveau.</td>
+<td>98</td>
+<td>Vide le champ du fichier dans le navigateur, pour pouvoir reprendre le même fichier.</td>
 </tr>
 <tr>
 <td><code>read_serialized_input()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>352</td>
-<td>Lit un RDS/RData dans un environnement isolé et inventorie les objets compatibles.</td>
+<td>388</td>
+<td>Lit le fichier et relève les objets utilisables.</td>
 </tr>
 <tr>
-<td><code>build_rdata_choice_modal()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>552</td>
-<td>Construit la modale de sélection lorsqu'un RData contient plusieurs objets compatibles.</td>
+<td><code>bcr_count_profile()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>335</td>
+<td>Lit dans les valeurs si la table contient des comptages bruts, normalisés, transformés ou raréfiés.</td>
+</tr>
+<tr>
+<td><code>bcr_count_profile_note()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>368</td>
+<td>Phrase du rapport qui décrit ces comptages.</td>
 </tr>
 </tbody>
 </table></div>
@@ -386,80 +511,146 @@
 </thead>
 <tbody>
 <tr>
-<td><code>mod_data_loader_server()</code></td>
+<td><code>untouched_report()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>1</td>
-<td>Initialise le serveur du module et relie le registre datasets() au dataset actif.</td>
-</tr>
-<tr>
-<td><code>tr()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>12</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>make_unique_label()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>40</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>mode_label()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>80</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>is_same_string()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>91</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>empty_change_df()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>160</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>summarize_report()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>324</td>
-<td>Fonction interne de la couche Général.</td>
+<td>333</td>
+<td>Rapport d’un dataset chargé sans nettoyage, avec la raison.</td>
 </tr>
 <tr>
 <td><code>detect_supported_object_type()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>337</td>
-<td>Classe un objet comme dataset phyloseq, projet ou objet non pris en charge.</td>
+<td>368</td>
+<td>Renvoie <code>dataset</code>, <code>project</code> ou <code>unknown</code>.</td>
 </tr>
 <tr>
-<td><code>make_table_rows()</code></td>
+<td><code>autosave_consequence_text()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>478</td>
-<td>Fonction interne de la couche Général.</td>
+<td>505</td>
+<td>Dit dans la fenêtre quand la sauvegarde automatique écrira l’import sur le disque.</td>
+</tr>
+<tr>
+<td><code>bcr_read_text_lines()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>12</td>
+<td>Lit les lignes d’un fichier texte et reconnaît son encodage.</td>
+</tr>
+<tr>
+<td><code>bcr_read_id_table()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>33</td>
+<td>Lit un tableau dont la première colonne porte les identifiants. Renvoie le tableau, ou une phrase qui dit pourquoi il est refusé.</td>
+</tr>
+<tr>
+<td><code>bcr_some_ids()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>116</td>
+<td>Écrit les premiers identifiants d’une liste, pour un message.</td>
+</tr>
+<tr>
+<td><code>bcr_split_taxonomy()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>127</td>
+<td>Sépare en rangs une taxonomie écrite dans une seule colonne.</td>
+</tr>
+<tr>
+<td><code>bcr_type_metadata()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>159</td>
+<td>Donne leur type aux colonnes de métadonnées. <code>T</code> et <code>01</code> restent du texte.</td>
+</tr>
+<tr>
+<td><code>bcr_almost_numeric()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>174</td>
+<td>Signale les colonnes lues comme du texte alors qu’au moins la moitié des valeurs sont des nombres, par exemple un pH avec un « ND ». Ne les convertit pas.</td>
+</tr>
+<tr>
+<td><code>bcr_drop_totals()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>187</td>
+<td>Retire une ligne ou une colonne de totaux, si elle en porte le nom et vaut la somme des autres.</td>
+</tr>
+<tr>
+<td><code>bcr_guess_samples_side()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>205</td>
+<td>Trouve si les échantillons sont en colonnes ou en lignes, d’après les noms des autres tableaux.</td>
+</tr>
+<tr>
+<td><code>bcr_assemble_tables()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>221</td>
+<td>Réunit les tableaux dans un objet <code>phyloseq</code>, sans retirer ni échantillon ni taxon des comptages, et liste les différences entre eux.</td>
+</tr>
+<tr>
+<td><code>bcr_example_tables_zip()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>389</td>
+<td>Écrit ce jeu en trois fichiers CSV, dans un ZIP.</td>
 </tr>
 <tr>
 <td><code>bcr_make_unique_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>35</td>
-<td>Ajoute un suffixe numérique lorsqu'un nom de dataset existe déjà.</td>
+<td>30</td>
+<td>Ajoute <code>_2</code>, <code>_3</code>… jusqu’à trouver un nom libre.</td>
 </tr>
 <tr>
-<td><code>sb_try()</code></td>
+<td><code>bcr_ps_metadata_df()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>11</td>
-<td>Fonction interne de la couche Général.</td>
+<td>27</td>
+<td>Métadonnées en <code>data.frame</code>, avec les noms de colonnes d’origine.</td>
 </tr>
 <tr>
-<td><code>sb_ps_slots()</code></td>
+<td><code>bcr_metadata_df()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>17</td>
-<td>Fonction interne de la couche Général.</td>
+<td>33</td>
+<td>La même chose à partir des métadonnées seules. À employer avant de choisir des lignes : phyloseq renomme sinon « Type sol » en « Type.sol ».</td>
+</tr>
+<tr>
+<td><code>bcr_sample_data()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>43</td>
+<td>Prépare un tableau de métadonnées pour un objet phyloseq, sans changer les noms de colonnes.</td>
+</tr>
+<tr>
+<td><code>bcr_number_sample_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>49</td>
+<td>Ajoute « S » aux échantillons nommés 1, 2, 3, que <code>phyloseq</code> renomme sinon dans les métadonnées.</td>
+</tr>
+<tr>
+<td><code>bcr_blank_metadata_to_na()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>67</td>
+<td>Remplace les cellules vides par <code>NA</code> dans les colonnes de texte et les facteurs.</td>
+</tr>
+<tr>
+<td><code>bcr_free_metadata_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>86</td>
+<td>Donne un autre nom aux métadonnées qui portent celui d’une colonne déjà présente : « Sample » devient « Sample (metadata) ». Le dataset n’est pas modifié.</td>
+</tr>
+<tr>
+<td><code>bcr_prune_samples()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>114</td>
+<td>Retire des échantillons et garde les noms de colonnes d’origine. Remplace <code>phyloseq::prune_samples()</code>, qui écrit « Type.sol » pour « Type sol ».</td>
+</tr>
+<tr>
+<td><code>bcr_tax_coverage()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>271</td>
+<td>Part des cases de taxonomie qui portent un vrai nom, au total et par rang.</td>
+</tr>
+<tr>
+<td><code>bcr_tax_coverage_note()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>303</td>
+<td>Phrase qui signale une taxonomie absente, vide ou remplie à moins de 50 %. OpenMetaBar l’affiche à l’import d’un run.</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-6-3">6.3. État / nettoyage<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
+<h3 id="section-6-3">6.3. Interface / rendu<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -470,64 +661,15 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>clear_pending()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>26</td>
-<td>Efface l'objet, le type, le fichier et les candidats temporairement en attente d'une décision utilisateur.</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="section-6-4">6.4. Interface / rendu<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Identifiant</th>
-<th>Source</th>
-<th>Ligne</th>
-<th>Rôle</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>426</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>make_kpi_card()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>469</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>make_change_card()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>490</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>show_message_modal()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>527</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
 <tr>
 <td><code>sb_ps_require()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>84</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>bcr_guard_message()</code></td>
-<td><code>modules/_shared/_ps_guard.R</code></td>
-<td>142</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
+<td>201</td>
+<td>Vérifie que les tables demandées existent et que leurs noms correspondent.</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-6-5">6.5. Validation / formatage<a aria-label="Permalink" class="heading-anchor" href="#section-6-5">#</a></h3>
+<h3 id="section-6-4">6.4. Validation / formatage<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -539,44 +681,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>clean_label()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>39</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
-</tr>
-<tr>
 <td><code>sanitize_sample_names()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>97</td>
-<td>Standardise les identifiants d'échantillons et résout les doublons.</td>
-</tr>
-<tr>
-<td><code>replace_empty_metadata_with_na()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>140</td>
-<td>Remplace les cellules metadata vides par NA après conversion en caractères.</td>
+<td>109</td>
+<td>Nettoie les noms d’échantillons et garde la liste des noms changés pour le rapport.</td>
 </tr>
 <tr>
 <td><code>bcr_clean_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>25</td>
-<td>Nettoie le nom d'un dataset destiné au registre BarCodeR.</td>
+<td>11</td>
+<td>Remplace par <code>_</code> tout caractère autre qu’une lettre, un chiffre, <code>_</code> ou <code>-</code>. Donne <code>dataset</code> s’il ne reste rien.</td>
 </tr>
 <tr>
 <td><code>sb_ps_check_ids()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>42</td>
-<td>Compare les identifiants des échantillons et taxons entre les composants phyloseq.</td>
+<td>159</td>
+<td>Compare les noms d’échantillons et de taxons entre les tables, sans tenir compte de l’ordre.</td>
 </tr>
 <tr>
 <td><code>bcr_guard_ps()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>136</td>
-<td>Vérifie la classe phyloseq, l'OTU table et la cohérence des identifiants avant insertion.</td>
+<td>250</td>
+<td>Contrôle fait à l’entrée d’un dataset, puis quand le dataset actif change.</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-6-6">6.6. Phyloseq / datasets<a aria-label="Permalink" class="heading-anchor" href="#section-6-6">#</a></h3>
+<h3 id="section-6-5">6.5. Phyloseq / datasets<a aria-label="Permalink" class="heading-anchor" href="#section-6-5">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -591,55 +721,332 @@
 <td><code>prepare_named_phyloseq_list()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
 <td>51</td>
-<td>Conserve les objets phyloseq d'une liste et produit des noms utilisables.</td>
-</tr>
-<tr>
-<td><code>extract_project_dataset_names()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>59</td>
-<td>Extrait les noms présentés dans la modale de projet avant import.</td>
+<td>Donne <code>dataset_n</code> aux datasets sans nom et numérote les noms répétés. Les autres noms ne changent pas.</td>
 </tr>
 <tr>
 <td><code>mt_prepare_loaded_phyloseq()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>164</td>
-<td>Nettoie et synchronise les identifiants OTU/metadata, puis produit le rapport de modifications.</td>
-</tr>
-<tr>
-<td><code>build_dataset_load_modal()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>580</td>
-<td>Construit la confirmation du nom et du mode ajout/remplacement pour un dataset.</td>
-</tr>
-<tr>
-<td><code>build_dataset_report_modal()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>635</td>
-<td>Construit le rapport détaillé affiché après l'import d'un dataset.</td>
-</tr>
-<tr>
-<td><code>build_project_load_modal()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>739</td>
-<td>Construit la confirmation ajout/remplacement d'un projet de datasets.</td>
-</tr>
-<tr>
-<td><code>build_project_report_modal()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>778</td>
-<td>Construit le bilan agrégé après restauration d'un projet.</td>
+<td>154</td>
+<td>Nettoie un dataset et prépare son rapport. Les métadonnées reçoivent les mêmes noms que la table d’abondance.</td>
 </tr>
 <tr>
 <td><code>load_pending_project()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>849</td>
-<td>Nettoie les phyloseq du projet, fusionne ou remplace le registre et restaure le dataset actif.</td>
+<td>1008</td>
+<td>Charge un projet : ajoute ou remplace les datasets, met à jour les parents et choisit le dataset actif.</td>
 </tr>
 <tr>
 <td><code>clean_project_phyloseq_list()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>866</td>
-<td>Fonction interne de la couche Phyloseq / datasets.</td>
+<td>1027</td>
+<td>Contrôle et nettoie chaque dataset d’un projet. Donne aussi la liste des datasets écartés et des éléments ignorés.</td>
+</tr>
+<tr>
+<td><code>bcr_example_dataset()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>336</td>
+<td>Construit le jeu d’exemple fictif, toujours le même.</td>
+</tr>
+<tr>
+<td><code>bcr_add_example_dataset()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>405</td>
+<td>Ajoute ce jeu aux datasets en mémoire et le rend actif.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-6">6.6. Autres fonctions<a aria-label="Permalink" class="heading-anchor" href="#section-6-6">#</a></h3>
+<p>Le reste des fonctions, avec leur emplacement dans le code.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifiant</th>
+<th>Source</th>
+<th>Ligne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mod_data_loader_server()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>clear_pending()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>25</td>
+</tr>
+<tr>
+<td><code>clean_label()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>36</td>
+</tr>
+<tr>
+<td><code>make_unique_label()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>37</td>
+</tr>
+<tr>
+<td><code>extract_project_dataset_names()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>73</td>
+</tr>
+<tr>
+<td><code>mode_label()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>94</td>
+</tr>
+<tr>
+<td><code>is_same_string()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>103</td>
+</tr>
+<tr>
+<td><code>empty_change_df()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>150</td>
+</tr>
+<tr>
+<td><code>summarize_report()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>352</td>
+</tr>
+<tr>
+<td><code>what_to_do()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>384</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>460</td>
+</tr>
+<tr>
+<td><code>make_kpi_card()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>516</td>
+</tr>
+<tr>
+<td><code>quoted_id()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>527</td>
+</tr>
+<tr>
+<td><code>show_edge_blanks()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>531</td>
+</tr>
+<tr>
+<td><code>make_table_rows()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>537</td>
+</tr>
+<tr>
+<td><code>make_change_card()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>549</td>
+</tr>
+<tr>
+<td><code>show_message_modal()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>586</td>
+</tr>
+<tr>
+<td><code>build_rdata_choice_modal()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>615</td>
+</tr>
+<tr>
+<td><code>build_dataset_load_modal()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>643</td>
+</tr>
+<tr>
+<td><code>build_dataset_report_modal()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>704</td>
+</tr>
+<tr>
+<td><code>dataset_content()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>833</td>
+</tr>
+<tr>
+<td><code>row()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>834</td>
+</tr>
+<tr>
+<td><code>build_project_load_modal()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>857</td>
+</tr>
+<tr>
+<td><code>build_project_report_modal()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>895</td>
+</tr>
+<tr>
+<td><code>read_table_input()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>1418</td>
+</tr>
+<tr>
+<td><code>clear_tables()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>1424</td>
+</tr>
+<tr>
+<td><code>n()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>1455</td>
+</tr>
+<tr>
+<td><code>width()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>45</td>
+</tr>
+<tr>
+<td><code>filled()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>93</td>
+</tr>
+<tr>
+<td><code>packed_by()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>128</td>
+</tr>
+<tr>
+<td><code>is_total()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>188</td>
+</tr>
+<tr>
+<td><code>one_side()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>189</td>
+</tr>
+<tr>
+<td><code>bcr_numbered_note()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>213</td>
+</tr>
+<tr>
+<td><code>put()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>393</td>
+</tr>
+<tr>
+<td><code>bcr_target_label()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>bcr_trim_dataset_names()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>46</td>
+</tr>
+<tr>
+<td><code>sb_try()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>bcr_ps_samples()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>bcr_ps_taxa()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>bcr_match_numbered_ids()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>57</td>
+</tr>
+<tr>
+<td><code>bcr_metadata_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>96</td>
+</tr>
+<tr>
+<td><code>bcr_restore_metadata_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>101</td>
+</tr>
+<tr>
+<td><code>bcr_tree_has_lengths()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>121</td>
+</tr>
+<tr>
+<td><code>bcr_phy_tree()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>128</td>
+</tr>
+<tr>
+<td><code>sb_ps_slots()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>134</td>
+</tr>
+<tr>
+<td><code>bcr_guard_message()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>255</td>
+</tr>
+<tr>
+<td><code>fmt()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>370</td>
+</tr>
+<tr>
+<td><code>bcr_tax_coverage_short()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>409</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">7. Packages et fonctions externes utilisées<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>Fonctions de packages appelées par cet onglet. Les fonctions de base R (<code>sum</code>, <code>merge</code>, <code>data.frame</code>, etc.) ne sont pas listées.</p>
+<p>L’onglet ne normalise pas les données et ne fait aucun test statistique.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Catégorie</th>
+<th>Paquet</th>
+<th>Fonction(s)</th>
+<th>Utilisation dans BarCodeR</th>
+<th>Source principale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objets et données</td>
+<td><code>phyloseq</code></td>
+<td><code>phyloseq::otu_table()</code>, <code>phyloseq::taxa_are_rows()</code>, <code>phyloseq::sample_data()</code>, <code>phyloseq::sample_names()</code>, <code>phyloseq::tax_table()</code>, <code>phyloseq::taxa_names()</code>, <code>phyloseq::phy_tree()</code>, <code>phyloseq::refseq()</code>, <code>phyloseq::access()</code>, <code>phyloseq::nsamples()</code>, <code>phyloseq::ntaxa()</code></td>
+<td>Lit les tables, compare leurs noms et compte les échantillons et les taxons.</td>
+<td><code>modules/data/mod_data_loader_server.R / modules/_shared/_ps_guard.R</code></td>
+</tr>
+<tr>
+<td>Objets et données</td>
+<td><code>methods</code></td>
+<td><code>methods::slot()</code></td>
+<td>Remet les métadonnées et la table d’abondance nettoyées dans l’objet.</td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+</tr>
+<tr>
+<td>Fichiers / système</td>
+<td><code>tools</code></td>
+<td><code>tools::file_ext()</code>, <code>tools::file_path_sans_ext()</code></td>
+<td>Donne l’extension du fichier et son nom sans extension.</td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -647,9 +1054,9 @@
   </main>
   <aside class="toc" aria-label="Sur cette page">
     <div class="toc-title">Sur cette page</div>
-    <nav><a class="toc-l2" href="#section-1">1. Fichiers sources</a><a class="toc-l2" href="#section-2">2. Architecture et flux principaux</a><a class="toc-l3" href="#section-2-1">2.1. État réactif et mémoire</a><a class="toc-l3" href="#section-2-2">2.2. Chaînes de traçabilité</a><a class="toc-l2" href="#section-3">3. Entrées Shiny</a><a class="toc-l2" href="#section-4">4. Sorties Shiny</a><a class="toc-l2" href="#section-5">5. Validation et garde d’intégrité</a><a class="toc-l2" href="#section-6">6. Fonctions internes</a><a class="toc-l3" href="#section-6-1">6.1. Fichiers et sérialisation</a><a class="toc-l3" href="#section-6-2">6.2. Général</a><a class="toc-l3" href="#section-6-3">6.3. État / nettoyage</a><a class="toc-l3" href="#section-6-4">6.4. Interface / rendu</a><a class="toc-l3" href="#section-6-5">6.5. Validation / formatage</a><a class="toc-l3" href="#section-6-6">6.6. Phyloseq / datasets</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. Fichiers sources</a><a class="toc-l2" href="#section-2">2. Architecture et flux principaux</a><a class="toc-l3" href="#section-2-1">2.1. État réactif et mémoire</a><a class="toc-l3" href="#section-2-2">2.2. Nom d’un dataset et nom d’un échantillon</a><a class="toc-l3" href="#section-2-3">2.3. Contrôle avant et après le nettoyage</a><a class="toc-l3" href="#section-2-4">2.4. Enregistrement</a><a class="toc-l2" href="#section-3">3. Entrées Shiny</a><a class="toc-l2" href="#section-4">4. Sorties Shiny</a><a class="toc-l2" href="#section-5">5. Validation et garde d’intégrité</a><a class="toc-l2" href="#section-6">6. Fonctions internes</a><a class="toc-l3" href="#section-6-1">6.1. Fichiers et sérialisation</a><a class="toc-l3" href="#section-6-2">6.2. Général</a><a class="toc-l3" href="#section-6-3">6.3. Interface / rendu</a><a class="toc-l3" href="#section-6-4">6.4. Validation / formatage</a><a class="toc-l3" href="#section-6-5">6.5. Phyloseq / datasets</a><a class="toc-l3" href="#section-6-6">6.6. Autres fonctions</a><a class="toc-l2" href="#section-7">7. Packages et fonctions externes utilisées</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · Input data</span><span>Version de la documentation 1.9.0</span></footer>
+<footer><span>BarCodeR · Input data</span><span>Version de la documentation 1.11.0</span></footer>
 </body>
 </html>

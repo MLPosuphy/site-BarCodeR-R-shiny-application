@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>विश्लेषण — पद्धति संबंधी मार्गदर्शिकाएँ — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="hi" data-kind="guide" data-module="analyse" data-no-result="इस पृष्ठ पर कोई परिणाम नहीं मिला।">
-<a class="skip-link" href="#doc-content">पद्धति संबंधी मार्गदर्शिकाएँ</a>
+<a class="skip-link" href="#doc-content">मुख्य सामग्री पर जाएँ</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>एम्बेडेड दस्तावेज़ — ऑफ़लाइन कार्य करता है</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>ऑनलाइन दस्तावेज़</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>BarCodeR पर वापस जाएँ</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">मॉड्यूल</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">पहले कदम</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -43,7 +46,7 @@
       <a class="module-link " href="../filtration/guides-methodologiques.html">फ़िल्ट्रेशन</a>
       
     
-      <a class="module-link " href="../exploration/guides-methodologiques.html">एक्सप्लोरेशन</a>
+      <a class="module-link " href="../exploration/guides-methodologiques.html">अन्वेषण</a>
       
     
       <a class="module-link active" href="../analyse/guides-methodologiques.html">विश्लेषण</a>
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.9.0</strong><span>निर्माण तिथि 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">ऐप थीम</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">पैरामीटर</a>
+      
+    
+    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.11.0</strong><span>निर्माण तिथि 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,99 +75,1129 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>इस पृष्ठ पर कोई परिणाम नहीं मिला।</div>
     <article class="doc-article"><h1 id="top">विश्लेषण — पद्धति मार्गदर्शिका</h1>
-<h2 id="section-1">1. उद्देश्य और संरचना<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p><strong>विश्लेषण</strong> tab में छह families हैं: differential abundance, ordination, matrix comparison, association networks, PERMANOVA/dispersion और clustering। ये अलग questions के लिए हैं और interchangeable नहीं हैं। Result dataset, taxonomic rank, filtering, transformation, distance, model, covariates और experimental design पर निर्भर करता है।</p>
-<h2 id="section-2">2. Common workflow<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<p>Scientific parameters बदलने पर analysis दोबारा run करना पड़ता है; visual settings सामान्यतः last result को redraw करते हैं। पुरानी figure visible रह सकती है। DAA, ordination, matrix comparison, networks और clustering के independent local staged filters हैं जो <code>datasets()</code> को नहीं बदलते। PERMANOVA अपने rank/prevalence controls उपयोग करता है। Samples, replicates या taxa कम होने, metadata/tree missing होने, data type गलत होने, model non-estimable होने या package missing होने पर run fail हो सकता है।</p>
-<h2 id="section-3">3. Differential abundance<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>Engines: ANCOM-BC2, LinDA, ALDEx2, corncob और MaAsLin 3। Effect scales अलग हैं: natural log, log2, CLR difference या logit coefficient। Model में main group, reference, covariates और supported engines में random effects हो सकते हैं। Reference बदलने से sign बदलता है। Complete confounding covariate जोड़कर solve नहीं होता। ALDEx2 और corncob random effects support नहीं करते। Methods मुख्यतः count data अपेक्षित करते हैं; proportions, CLR या negative values invalid हो सकते हैं।</p>
-<h2 id="section-4">4. Multi-engine consensus<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>Comparison mode shared prevalence filter लागू करता है ताकि सभी engines same taxa test करें। Consensus adjusted significance और direction compare करता है, magnitude नहीं। corncob dispersion और MaAsLin 3 prevalence अलग outputs हैं और abundance vote में शामिल नहीं होते। Benjamini-Hochberg जैसी consistent correction उपयोग करें और q-value, effect, prevalence, abundance और agreement साथ पढ़ें।</p>
-<h2 id="section-5">5. Ordinations<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<p>PCA transformed Euclidean matrix summarize करता है; PCoA distance matrix; NMDS distance ranks; CCA/RDA/dbRDA metadata-constrained structure। Raw-count PCA depth और abundant taxa से dominate हो सकता है। PCoA में negative eigenvalues आ सकते हैं। NMDS के लिए stress, convergence, goodness और Shepard diagnostics देखें। DCA gradient length linear बनाम unimodal method चुनने में सहायता कर सकती है।</p>
-<h2 id="section-6">6. Ordination settings and diagnostics<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>Transformations: relative abundance, Hellinger, log1p, CLR, VST। CLR को positive pseudo-count और VST को DESeq2 चाहिए। CLR + Bray problematic है; Aitchison पहले से log-ratio geometry है; Jaccard presence/absence के लिए; UniFrac को matched tree चाहिए। Rarefaction reads हटाती और samples drop कर सकती है। Ellipses और <code>envfit</code> causal tests नहीं हैं। Saved ordinations Procrustes से compare हो सकती हैं।</p>
-<h2 id="section-7">7. Matrix comparison<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>Same biological units पर measured datasets compare करता है। Names या metadata से reliable matching key अनिवार्य है; duplicates analysis invalidate करते हैं। Mantel distance correlation, Procrustes/PROTEST configuration alignment, co-inertia shared axes, और MCOA common-sample intersection से multi-dataset consensus देता है। Overlap, A/B PCoA, alpha, PERMANOVA और Venn/UpSet भी उपलब्ध हैं।</p>
-<h2 id="section-8">8. Association networks<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<p>Nodes taxa और edges statistical associations हैं, proven interactions नहीं। Preparation aggregation, filtering, normalization और transformation कर सकती है। Methods में CLR correlations, proportionality, SPIEC-EASI, SparCC, gCoda, CCLasso और mixOmics sPLS हैं। Edges weight, q-value और bootstrap stability से filter हो सकती हैं। Hubs/modules hypotheses हैं और abundance या compositional artifacts दर्शा सकते हैं।</p>
-<h2 id="section-9">9. Network comparison and multi-domain<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p>Metadata groups के लिए अलग networks बनाकर shared/specific edges, signs, hubs और modules compare किए जा सकते हैं। Unequal group sizes power differences पैदा करते हैं। Multi-domain mode matched 16S/ITS/18S datasets जोड़ता है और केवल common samples रखता है। Outputs interactive graph, domain matrix, Sankey, Chord, edge tables और GraphML हैं। Cross-domain edge direct interaction prove नहीं करती।</p>
-<h2 id="section-10">10. PERMANOVA and dispersion<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<p>PERMANOVA (<code>adonis2</code>) group centroids और PERMDISP (<code>betadisper</code>) within-group dispersion test करता है। दोनों significant हों तो location effect dispersion से confounded हो सकता है। Model covariates, free formula, permutation blocks, sequential/marginal tests और pairwise शामिल कर सकता है। Sequential result term order पर निर्भर है; marginal R² additive होना जरूरी नहीं। Paired/repeated designs में <code>strata</code> आवश्यक है।</p>
-<h2 id="section-11">11. Clustering<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>Clustering unsupervised है। Transformation और distance similarity define करते हैं। Linkage methods cophenetic correlation से compare होते हैं; incompatible distances पर Ward हटता है। Candidate <code>k</code> silhouette, Dunn, height jumps और cluster sizes से evaluate होता है। Statistically best <code>k</code> biological truth नहीं है। Taxon-wise heatmap scaling absolute abundance differences छिपाती है।</p>
-<h2 id="section-12">12. Transformations, distances and data type<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<p>Raw counts + Bray absolute abundance, relative + Bray composition, presence/absence + Jaccard shared taxa, CLR/Euclidean या Aitchison log-ratios, UniFrac phylogeny emphasize करते हैं। Metabarcoding data compositional है। Rarefaction, ALDEx2, ANCOM-BC और कई network methods counts अपेक्षित करते हैं। CLR को reads की तरह उपयोग न करें। Pseudo-count log सक्षम करता है, zero का biological meaning तय नहीं करता।</p>
-<h2 id="section-13">13. Experimental design and interpretation<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<p>Statistics biological replication का substitute नहीं है। Few samples के साथ many covariates unstable model बनाते हैं। Complete confounding effects अलग नहीं होने देता। Interactions को सभी combinations में observations चाहिए। Many taxa tests के लिए q-values आवश्यक हैं। 999 permutations में minimum p लगभग 0.001 है। Effect size, R², stability, prevalence, abundance और ecological plausibility देखें।</p>
-<h2 id="section-14">14. Histories, exports and reproducibility<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
-<p>हर submodule explicit save के बाद current project में snapshot लिखता है। Snapshots parameters, results, PNG, RDS, XLSX/TSV, logs और package versions रख सकते हैं। R code export snapshot RDS, versions और seed पर निर्भर हो सकता है। Compatible figures MultiView में जा सकती हैं। GraphML Cytoscape/Gephi में network analysis के लिए उपयोगी है।</p>
-<h2 id="section-15">15. Performance and dependencies<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<p>Heavy cases: ASV level पर multiple differential engines, NMDS/many permutations, MCOA, bootstrap networks, pairwise PERMANOVA और large clustering matrices। Aggregated ranks से शुरू करें, rare taxa filter करें और engines/contrasts/permutations/network size सीमित रखें। Optional packages में ANCOMBC, ALDEx2, corncob, maaslin3, vegan, ade4, SpiecEasi, propr, gCoda, CCLasso, mixOmics, DESeq2 और openxlsx शामिल हैं। Cancellation non-interruptible unit के बीच ही हो सकती है।</p>
-<h2 id="section-16">16. Troubleshooting<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
+<h2 id="section-1">1. यह टैब किस काम आता है<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>विश्लेषण</strong> में छह सांख्यिकीय उपकरण हैं। इनमें से कोई भी सहेजा हुआ डेटा नहीं बदलता।</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>समस्या</th>
-<th>कारण</th>
-<th>कार्रवाई</th>
+<th>उप-टैब</th>
+<th>सवाल</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>पुरानी figure</td>
-<td>Run restart नहीं हुआ</td>
-<td>Analysis rerun करें</td>
+<td><strong>विभेदक विश्लेषण</strong></td>
+<td>दो स्थितियों के बीच कौन-से टैक्सॉन बदलते हैं?</td>
 </tr>
 <tr>
-<td>Engine skipped</td>
-<td>Package/data/model incompatible</td>
-<td>Log पढ़ें</td>
+<td><strong>Ordinations</strong></td>
+<td>कौन-से नमूने एक जैसे हैं, और किन बदलावों के साथ?</td>
 </tr>
 <tr>
-<td>CLR + Bray warning</td>
-<td>Geometry incoherent</td>
-<td>Aitchison/Euclidean उपयोग करें</td>
+<td><strong>मैट्रिक्स तुलना</strong></td>
+<td>क्या दो मार्कर या दो प्रोटोकॉल नमूनों की एक जैसी तस्वीर देते हैं?</td>
 </tr>
 <tr>
-<td>UniFrac unavailable</td>
-<td>Tree missing/mismatched</td>
-<td>Tips जाँचें</td>
+<td><strong>संबंध नेटवर्क</strong></td>
+<td>कौन-से टैक्सॉन साथ-साथ बदलते हैं?</td>
 </tr>
 <tr>
-<td>Common samples कम</td>
-<td>Matching key गलत</td>
-<td>Duplicates जाँचें</td>
+<td><strong>PERMANOVA / प्रसरण</strong></td>
+<td>क्या समूहों के बीच संरचना अलग है?</td>
 </tr>
 <tr>
-<td>Network dense/empty</td>
-<td>Threshold या power</td>
-<td>Filters adjust करें</td>
-</tr>
-<tr>
-<td>PERMANOVA और PERMDISP significant</td>
-<td>Dispersion confounding</td>
-<td>सावधानी से interpret करें</td>
-</tr>
-<tr>
-<td>Ward unavailable</td>
-<td>Distance incompatible</td>
-<td>Distance/linkage बदलें</td>
+<td><strong>क्लस्टरिंग</strong></td>
+<td>मेटाडेटा का उपयोग किए बिना कौन-से समूह बनते हैं?</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-17">17. Checklists and recommended workflow<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
-<p>DAA से पहले counts, group, reference, replicates, NA, covariates और random effects verify करें। Ordination/PERMANOVA से पहले transformation-distance साथ चुनें, permutation blocks और diagnostics देखें। Matrix comparison में matching keys/common samples validate करें। Networks में rare taxa limit और stability assess करें। Recommended flow: Description → persistent filtration → descriptive ordination → PERMDISP/PERMANOVA → differential abundance → multi-marker matrix comparison → networks/clustering for hypotheses → tables/figures/code/project save करें।</p>
-<h2 id="section-18">18. Main limitations and verified sources<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>Submodule states independent हैं, figures stale हो सकती हैं, engine effect scales directly comparable नहीं, PERMANOVA dispersion-sensitive है, matrix comparison matching पर निर्भर है, networks causality prove नहीं करते और clustering preparation-sensitive है। Sources <code>modules/analyse/</code> के main, <code>daa_ancombc</code>, <code>ordination</code>, <code>comparaison_matrices</code>, <code>reseaux_d_association</code>, <code>permanova_dispersion</code>, <code>clustering</code> और <code>_shared/fct_permanova.R</code> में verify किए गए हैं।</p>
+<p>चित्र परीक्षण की जगह नहीं लेता। ऑर्डिनेशन में अलग दिखने वाले दो समूहों की जाँच PERMANOVA से होती है। सार्थक PERMANOVA को फैलाव और R² के साथ पढ़ा जाता है।</p>
+<p>किसी डेटासेट को पहली बार देखना हो तो पहले ऑर्डिनेशन करें, ताकि असामान्य नमूने दिखें, फिर फैलाव के साथ PERMANOVA, फिर विभेदक विश्लेषण। बाकी उपकरण सवाल पर निर्भर हैं।</p>
+<h2 id="section-2">2. छहों उपकरणों में क्या समान है<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<h3 id="heading">डेटासेट चुनना और फ़िल्टर करना<a aria-label="Permalink" class="heading-anchor" href="#heading">#</a></h3>
+<p><strong>विश्लेषण का संदर्भ</strong> गणना से पहले डेटासेट का वर्णन करता है: OTU, रीड और नमूनों की संख्या, फ़िल्टर और मुख्य सेटिंग। कई डेटासेट चुने हों तो <strong>विस्तृत dataset</strong> से वह डेटासेट चुना जाता है जिसका वर्णन दिखे। गणना पर इसका असर नहीं पड़ता।</p>
+<p><strong>डेटासेट फ़िल्टर करें</strong> (PERMANOVA में <strong>इस डेटासेट को फ़िल्टर करें</strong>) <strong>फ़िल्ट्रेशन</strong> टैब के चारों खंड खोलता है। यह फ़िल्टर केवल इसी उप-टैब और इसी डेटासेट के काम आता है। वह परियोजना के साथ नहीं सहेजा जाता। उसे रखने या कई विश्लेषणों में लगाने के लिए <strong>फ़िल्ट्रेशन</strong> टैब में फ़िल्टर करें।</p>
+<p>डेटासेट किसी दूसरे टैब में बदला जाए तो यहाँ का फ़िल्टर हट जाता है और एक संदेश यह बताता है।</p>
+<h3 id="heading-2">पहले गणना, फिर चित्र की सेटिंग<a aria-label="Permalink" class="heading-anchor" href="#heading-2">#</a></h3>
+<p><strong>गणना पैरामीटर</strong> में बदलाव के बाद नई गणना चाहिए: दोबारा शुरू करने तक पिछली गणना का नतीजा ही दिखता है। दिखावट की सेटिंग चित्र तुरंत बदलती हैं, आँकड़े नहीं।</p>
+<p>गणना से पहले BarCodeR डेटा और सेटिंग जाँचता है। <strong>अवरोधक</strong> ऐसी समस्या है जिसे सुधारना ज़रूरी है। <strong>ध्यान दें</strong> एक सावधानी है: <strong>फिर भी चलाएँ</strong> उसे केवल इसी बार के लिए स्वीकार करता है।</p>
+<h3 id="heading-3">रैंक चुनना<a aria-label="Permalink" class="heading-anchor" href="#heading-3">#</a></h3>
+<p>वंश के रैंक पर एक ही वंश के ASV के रीड जोड़े जाते हैं। तब प्रचलन, दूरियाँ और परीक्षण वंशों के होते हैं। ASV पर मापा गया असर वंश पर मापे गए असर से नहीं मिलाया जाता।</p>
+<p>जिन ASV का चुने हुए रैंक पर नाम नहीं है, वे बने रहते हैं। वे अपने आखिरी नाम वाले पूर्वज के नीचे जोड़े जाते हैं: Gemmataceae कुल के बिना वंश वाले ASV से <code>Gemmataceae_?</code> बनता है। जिस ASV का कोई नाम नहीं, वह अकेला रहता है, <code>ASV123_?</code> के रूप में।</p>
+<h3 id="heading-4">जुड़े हुए नमूनों का ध्यान रखना<a aria-label="Permalink" class="heading-anchor" href="#heading-4">#</a></h3>
+<p>तीन विषयों को तीन तारीखों पर देखने से नौ नमूने मिलते हैं, पर स्वतंत्र इकाइयाँ केवल तीन हैं। इन्हें नौ प्रतिकृतियाँ मानने से p-मान बहुत छोटे निकलते हैं। हर उपकरण का अपना हल है:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>उपकरण</th>
+<th>सेटिंग</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>विभेदक विश्लेषण</td>
+<td><strong>जुड़े/समूहित नमूने इसके अनुसार (दोहराए गए माप, ब्लॉक…)</strong></td>
+</tr>
+<tr>
+<td>CCA, RDA, dbRDA</td>
+<td><strong>क्रमचय ब्लॉक (strata, वैकल्पिक)</strong></td>
+</tr>
+<tr>
+<td>PERMANOVA</td>
+<td><strong>स्तर / ब्लॉक</strong></td>
+</tr>
+<tr>
+<td>क्लस्टरिंग, नेटवर्क, मैट्रिक्स तुलना, ऑर्डिनेशन टैब का PERMANOVA</td>
+<td>कोई नहीं</td>
+</tr>
+</tbody>
+</table></div>
+<p>एक ही मिट्टी के कई निष्कर्षण जैविक प्रतिकृतियाँ नहीं हैं। विश्लेषण से पहले उन्हें <strong>डेटा संपादन</strong> में मिला दें, या जुड़ा हुआ घोषित करें।</p>
+<h2 id="section-3">3. विभेदक विश्लेषण<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>यह उपकरण ऐसे टैक्सॉन खोजता है जिनकी प्रचुरता किसी चर के स्तरों के बीच बदलती है, चुने हुए सहचरों का ध्यान रखते हुए।</p>
+<h3 id="heading-5">मॉडल तय करना<a aria-label="Permalink" class="heading-anchor" href="#heading-5">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>भूमिका</th>
+<th>शुरू में</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>विभेदक विश्लेषण इंजन</strong></td>
+<td>सरल विश्लेषण के लिए एक इंजन। तुलना के लिए कई (अनुभाग 4)।</td>
+<td>ANCOM-BC2</td>
+</tr>
+<tr>
+<td><strong>टैक्सोनॉमिक स्तर</strong></td>
+<td>परीक्षण से पहले रीड इस रैंक पर जोड़े जाते हैं।</td>
+<td>ASV</td>
+</tr>
+<tr>
+<td><strong>रुचि का चर (कारक)</strong></td>
+<td>जिस गुणात्मक चर का परीक्षण करना है।</td>
+<td>पहला उपलब्ध चर</td>
+</tr>
+<tr>
+<td><strong>संदर्भ स्तर (वैकल्पिक)</strong></td>
+<td>बाकी हर स्तर की तुलना इसी से होती है।</td>
+<td>चर का पहला स्तर</td>
+</tr>
+<tr>
+<td><strong>सहचर (वैकल्पिक)</strong></td>
+<td>वे चर जिनका असर तुलना से हटाया जाता है।</td>
+<td>कोई नहीं</td>
+</tr>
+<tr>
+<td><strong>जुड़े/समूहित नमूने इसके अनुसार (दोहराए गए माप, ब्लॉक…)</strong></td>
+<td>वह चर जो एक ही विषय, स्थान या बैच के नमूनों को जोड़ता है।</td>
+<td>कोई नहीं</td>
+</tr>
+<tr>
+<td><strong>सार्थकता सीमा (alpha)</strong></td>
+<td>q-मान की सीमा।</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td><strong>बहु-परीक्षण सुधार (p_adj_method)</strong></td>
+<td>p-मानों का सुधार।</td>
+<td>BH</td>
+</tr>
+<tr>
+<td><strong>यादृच्छिकता निश्चित करें (set.seed)</strong> और <strong>यादृच्छिक बीज (seed)</strong></td>
+<td>हर बार वही नतीजा।</td>
+<td>चालू, 123</td>
+</tr>
+</tbody>
+</table></div>
+<p>जिस कॉलम में एक ही मान हो, या हर नमूने का मान अलग हो, वह सूची में नहीं आता। सूची के नीचे उसका नाम और कारण लिखा होता है।</p>
+<p>धनात्मक असर का मतलब है कि टैक्सॉन संदर्भ की तुलना में दूसरे स्तर में अधिक प्रचुर है। ऐसे दो स्तरों की तुलना के लिए जिनमें कोई संदर्भ न हो, संदर्भ बदलें और दोबारा चलाएँ।</p>
+<p>पाठ वाले सहचर का भी एक संदर्भ होता है: उसका पहला स्तर, वर्णक्रम में या उपयोगकर्ता के तय किए क्रम में। इस चुनाव से मुख्य चर का मापा गया असर नहीं बदलता। MaAsLin 3 के q-मान थोड़े बदल सकते हैं, क्योंकि वह सहचरों के परीक्षणों का भी सुधार करता है।</p>
+<p>आपस में उलझे दो चरों को सहचर अलग नहीं कर सकता। सभी नियंत्रण नमूने स्थान A से हों और सभी उपचारित स्थान B से, तो कोई इंजन उपचार का असर स्थान के असर से अलग नहीं कर सकता।</p>
+<h3 id="heading-6">जुड़े हुए नमूने<a aria-label="Permalink" class="heading-anchor" href="#heading-6">#</a></h3>
+<p><strong>जुड़े/समूहित नमूने इसके अनुसार (दोहराए गए माप, ब्लॉक…)</strong> में चर चुनने से यादृच्छिक प्रभाव <code>(1|variable)</code> जुड़ता है। अधिक जटिल योजना के लिए <strong>यादृच्छिक प्रभाव सूत्र (lme4)</strong> में सूत्र लिखें, जैसे एक-दूसरे को काटते दो समूहों के लिए <code>(1|Subject) + (1|Plate)</code>, या स्थानों के भीतर विषयों के लिए <code>(1|Site/Subject)</code>। तब सूची की जगह यही सूत्र लिया जाता है।</p>
+<p>ANCOM-BC2, LinDA और MaAsLin 3 यादृच्छिक प्रभाव स्वीकार करते हैं। ALDEx2 और corncob नहीं करते: BarCodeR उन्हें इस गणना से हटाता और यह बताता है।</p>
+<h3 id="heading-7">डेटा की तैयारी<a aria-label="Permalink" class="heading-anchor" href="#heading-7">#</a></h3>
+<ol>
+<li>जिन नमूनों में मुख्य चर या किसी सहचर का मान नहीं है, वे हटाए जाते हैं। उनकी संख्या <strong>लॉग</strong> में मिलती है।</li>
+<li>रीड चुने हुए रैंक पर जोड़े जाते हैं। जिस ASV का इस रैंक पर नाम नहीं है, वह उसी आखिरी नाम वाले पूर्वज के बाकी ASV के साथ जोड़ा जाता है (अनुभाग 2)।</li>
+<li>प्रचलन का फ़िल्टर लगता है: इंजन का अपना, या कई इंजन चुने हों तो साझा फ़िल्टर।</li>
+</ol>
+<p>इसलिए परीक्षण में नमूनों की संख्या <strong>विश्लेषण का संदर्भ</strong> से कम हो सकती है। जिस नमूने में यादृच्छिक प्रभाव का मान नहीं है, वह LinDA से पहले भी हटाया जाता है। ANCOM-BC2 और MaAsLin 3 को वह मिलता है और वे उसे अपने नियमों से सँभालते हैं।</p>
+<h3 id="heading-8">पाँच इंजन<a aria-label="Permalink" class="heading-anchor" href="#heading-8">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>इंजन</th>
+<th>मॉडल</th>
+<th>दिखाया गया असर</th>
+<th>मान 1 का मतलब</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ANCOM-BC2, <code>ANCOMBC::ancombc2()</code></td>
+<td>लघुगणक पर रैखिक, नमूना लेने के झुकाव के सुधार के साथ</td>
+<td>प्राकृतिक लघुगणक</td>
+<td>× 2.7</td>
+</tr>
+<tr>
+<td>LinDA, <code>MicrobiomeStat::linda()</code></td>
+<td>log-ratio पर रैखिक, झुकाव के सुधार के साथ</td>
+<td>log2</td>
+<td>× 2</td>
+</tr>
+<tr>
+<td>ALDEx2, <code>ALDEx2::aldex()</code></td>
+<td>डिरिख़ले ड्रॉ, फिर CLR</td>
+<td>CLR का अंतर, log2 में</td>
+<td>नमूने के ज्यामितीय माध्य के मुकाबले × 2</td>
+</tr>
+<tr>
+<td>corncob, <code>corncob::differentialTest()</code></td>
+<td>गिनतियों पर बीटा-द्विपद</td>
+<td>logit गुणांक</td>
+<td>यह गुणक नहीं है</td>
+</tr>
+<tr>
+<td>MaAsLin 3, <code>maaslin3::maaslin3()</code></td>
+<td>रूपांतरित सापेक्ष प्रचुरता पर रैखिक</td>
+<td>log2</td>
+<td>× 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>ये असर सापेक्ष हैं: इनसे जीवों की असली संख्या का बदलाव पता नहीं चलता। एक इंजन के मान दूसरे इंजन के मानों से नहीं मिलाए जाते।</p>
+<p>ALDEx2 और corncob को पूर्णांक गिनतियाँ चाहिए। बाकी तीन किसी भी तालिका पर गणना करते हैं, पर उनका सुधार गिनतियाँ मानकर चलता है: शुरू करने से पहले की जाँच यह याद दिलाती है।</p>
+<h3 id="heading-9">हर इंजन की अपनी सेटिंग<a aria-label="Permalink" class="heading-anchor" href="#heading-9">#</a></h3>
+<p><strong>ANCOM-BC2</strong></p>
+<ul>
+<li><strong>आंतरिक प्रचलन सीमा (prv_cut)</strong> (0.10), फिर <strong>आंतरिक लाइब्रेरी-आकार सीमा (lib_cut, रीड)</strong> (0)। प्रचलन सभी नमूनों पर निकाला जाता है। लाइब्रेरी का आकार उसके बाद, बचे हुए टैक्सॉन पर निकलता है।</li>
+<li><strong>संरचनात्मक शून्य पहचान (struc_zero)</strong> (चालू)। जो टैक्सॉन किसी स्तर में कभी नहीं दिखा, वह संरचनात्मक शून्य है। ANCOM-BC2 उसका असर नहीं निकालता। वह <strong>संरचनात्मक शून्य (ANCOM-BC2)</strong> तालिका में रहता है, हर स्तर के रीड और धनात्मक नमूनों के साथ। इसे ज़रूर पढ़ें: सबसे बड़े अंतर अक्सर इन्हीं टैक्सॉन में होते हैं। <strong>विस्तृत संरचनात्मक शून्य पहचान (neg_lb)</strong> (बंद) ऐसे और टैक्सॉन चुनता है।</li>
+<li><strong>स्यूडो-काउंट संवेदनशीलता विश्लेषण (pseudo_sens)</strong> (चालू)। यह सबसे लंबा चरण है। तालिका में <strong>स्यूडो-काउंट संवेदनशीलता ठीक</strong> पर “नहीं” हो तो सार्थकता उस मान पर निर्भर है जो शून्यों में जोड़ा गया। चित्र और इंजनों की तुलना में इसका उपयोग नहीं होता।</li>
+<li>बाकी सेटिंग: सहनशीलता 0.01, 20 पुनरावृत्तियाँ, स्यूडोकाउंट 0, <code>s0_perc</code> 0.05।</li>
+</ul>
+<p><strong>LinDA</strong></p>
+<ul>
+<li><strong>आंतरिक प्रचलन सीमा (prev.filter)</strong> (0.10) और <strong>आंतरिक औसत प्रचुरता सीमा (mean.abund.filter)</strong> (0)।</li>
+<li><strong>चरम मानों का विंसराइज़ेशन (is.winsor)</strong> (चालू): हर टैक्सॉन में 97 % क्वांटाइल से ऊपर के अनुपात उसी क्वांटाइल पर ला दिए जाते हैं। <strong>विंसराइज़्ड अनुपात (outlier.pct)</strong> 0.03 है।</li>
+<li><strong>शून्य प्रबंधन का अनुकूली चयन (adaptive)</strong> (चालू): गहराई मॉडल के चरों पर निर्भर हो (p ≤ 0.1) तो शून्यों की जगह नमूने की गहराई से जुड़ा मान रखा जाता है। वरना सभी मानों में 0.5 जोड़ा जाता है। MicrobiomeStat 1.4 यह चुनाव बताता है, पर लागू नहीं करता: BarCodeR उसका परीक्षण दोहराता है और चुना गया तरीका लागू करता है। <strong>लॉग</strong> में यह <code>zero handling applied</code> के बाद लिखा होता है। यह सेटिंग बंद हो तो फ़ैसला <strong>शून्य प्रबंधन (zero.handling)</strong> से होता है।</li>
+<li>संख्यात्मक सहचर का असर उसके एक मानक विचलन के हिसाब से दिया जाता है।</li>
+</ul>
+<p><strong>ALDEx2</strong></p>
+<ul>
+<li><strong>मोंटे-कार्लो इंस्टेंस (mc.samples)</strong> (128) और <strong>लॉग-अनुपात हर (denom)</strong> (सभी टैक्सॉन)।</li>
+<li>दो स्तर हों और सहचर न हो तो असर CLR के अंतरों की माध्यिका है (<code>diff.btw</code>)। वरना यह <code>ALDEx2::aldex.glm()</code> का गुणांक है। अक्ष और कॉलम का शीर्षक बताता है कि दोनों में से कौन-सा दिखाया गया है।</li>
+<li>BH के साथ q-मान ALDEx2 का अपना होता है: हर ड्रॉ में सुधारा गया, फिर औसत। दूसरे तरीके में वह औसत p-मान से दोबारा निकाला जाता है।</li>
+</ul>
+<p><strong>corncob</strong></p>
+<ul>
+<li><strong>सांख्यिकीय परीक्षण</strong>: Wald (शुरू में) या संभाविता अनुपात।</li>
+<li><strong>विभेदक परिक्षेपण (परिवर्तनशीलता) का भी परीक्षण करें</strong> (चालू) ऐसे टैक्सॉन खोजता है जिनका औसत नहीं, उतार-चढ़ाव स्तरों के बीच बदलता है। इन नतीजों का अलग खंड है।</li>
+<li>दो से अधिक स्तर हों तो परीक्षण पूरे चर का होता है। टैक्सॉन की हर पंक्ति में वही p-मान दोहराया जाता है: उससे पता चलता है कि चर का असर है, यह नहीं कि कौन-सा स्तर संदर्भ से अलग है।</li>
+<li>p-मान न हो तो या टैक्सॉन किसी स्तर में अनुपस्थित है (Wald के साथ), या मॉडल नहीं बन पाया।</li>
+</ul>
+<p><strong>MaAsLin 3</strong></p>
+<ul>
+<li><strong>सामान्यीकरण (normalization)</strong> (TSS) और <strong>रूपांतरण (transform)</strong> (log2)।</li>
+<li><strong>विभेदक प्रचलन का भी परीक्षण करें (उपस्थिति/अनुपस्थिति)</strong> (चालू) टैक्सॉन कितनी बार मौजूद हैं, इसकी तुलना करता है। कोई टैक्सॉन अधिक नमूनों में हो सकता है, पर जहाँ है वहाँ अधिक प्रचुर न हो। इन नतीजों का अलग खंड है।</li>
+<li>प्रचुरता का परीक्षण शून्य असर के मुकाबले होता है, जैसे बाकी इंजनों में (<code>median_comparison_abundance = FALSE</code>)। पैकेज अपने आप सभी टैक्सॉन की माध्यिका से तुलना करता है, जिससे सार्थक टैक्सॉन की सूची बदल सकती है।</li>
+</ul>
+<h3 id="p">p-मानों का सुधार<a aria-label="Permalink" class="heading-anchor" href="#p">#</a></h3>
+<p>हर इंजन अपने परीक्षणों का सुधार करता है। ANCOM-BC2, LinDA और ALDEx2 हर तुलना का अलग सुधार करते हैं: तुलनाओं की संख्या का ध्यान नहीं रखा जाता। MaAsLin 3 सभी टैक्सॉन और सभी पदों की प्रचुरता और प्रचलन का सुधार एक साथ करता है: इसलिए सहचर जोड़ने से उसके q-मान बदलते हैं। निर्यात के <code>q_value_type</code> कॉलम में लगाया गया सुधार लिखा होता है।</p>
+<h3 id="heading-10">गणना से पहले<a aria-label="Permalink" class="heading-anchor" href="#heading-10">#</a></h3>
+<p>रोका गया डेटासेट छोड़ दिया जाता है और बाकी की गणना होती है। जाँच डेटासेट को तब रोकती है जब मुख्य चर या सहचर न हो, चर का एक ही स्तर हो, या ALDEx2 या corncob को पूर्णांक गिनतियों के अलावा कुछ मिले।</p>
+<p>इन बातों पर चेतावनी मिलती है:</p>
+<ul>
+<li>तीन से कम नमूनों वाला स्तर;</li>
+<li>पाठ के रूप में रखा संख्यात्मक सहचर, या नमूनों की संख्या के हिसाब से बहुत अधिक स्तर;</li>
+<li>1 000 रीड से कम माध्यिका गहराई;</li>
+<li>खाली या बिना मान वाले नमूने, जो गणना से पहले हटा दिए जाते हैं।</li>
+</ul>
+<p>जाँच यह भी बताती है कि कितने टैक्सॉन इंजन तक पहुँचेंगे।</p>
+<h3 id="heading-11">नतीजे पढ़ना<a aria-label="Permalink" class="heading-anchor" href="#heading-11">#</a></h3>
+<p><strong>प्लॉट प्रकार</strong> में <strong>बहु-डेटासेट Manhattan (inline)</strong> है, जिसमें सभी डेटासेट साथ-साथ दिखते हैं, और एक डेटासेट के लिए <strong>Volcano (एक कंट्रास्ट)</strong>। टैक्सॉन तब रंगा जाता है जब उसका q-मान <strong>दृश्य सीमा (alpha, q-मान)</strong> (0.05) से अधिक न हो और उसका असर, चिह्न छोड़कर, इंजन की सीमा तक पहुँचे (शुरू में 1, इंजन की इकाई में)। ये सीमाएँ नई गणना के बिना चित्र बदलती हैं। <strong>शीर्ष लेबल</strong> सबसे छोटे q-मान वाले सार्थक टैक्सॉन के नाम दिखाता है। <strong>टैक्सोनॉमिक हाइलाइटिंग (वृत्त)</strong> चुने हुए टैक्सॉन पर घेरा बनाता है।</p>
+<p>तालिका चुनी हुई तुलना के साथ बदलती है। उसका <strong>कॉपी करें</strong> बटन केवल सामने वाला पृष्ठ कॉपी करता है: सभी पंक्तियों के लिए <strong>प्रदर्शित TSV डाउनलोड करें</strong> या <strong>तालिकाएँ निर्यात करें (.xlsx)</strong> लें।</p>
+<p>किसी टैक्सॉन को परखने के लिए उसका q-मान, असर, प्रचलन और प्रचुरता साथ पढ़ें। कोई सार्थक टैक्सॉन न मिलना भी संभव नतीजा है, खासकर जब प्रतिकृतियाँ कम हों।</p>
+<h2 id="section-4">4. कई इंजनों की तुलना<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>कम से कम दो इंजन चुनने पर <strong>विधि तुलना (सहमति)</strong> खंड जुड़ता है। वह हर टैक्सॉन और हर तुलना के लिए बताता है कि किन इंजनों को अंतर मिला और किस दिशा में। असर के आकार की तुलना नहीं होती, क्योंकि इकाइयाँ अलग हैं।</p>
+<p>तब <strong>साझा न्यूनतम प्रचलन (सहमति)</strong> (0.10) ANCOM-BC2 और LinDA के अपने फ़िल्टर की जगह लेता है। इस तरह इंजनों को एक जैसे टैक्सॉन मिलते हैं।</p>
+<h3 id="heading-12">हर इंजन का जवाब<a aria-label="Permalink" class="heading-anchor" href="#heading-12">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>चिह्न</th>
+<th>अर्थ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>↑</code> या <code>↓</code></td>
+<td>q-मान गणना की सीमा के बराबर या उससे कम, असर धनात्मक या ऋणात्मक</td>
+</tr>
+<tr>
+<td><code>ns</code></td>
+<td>परीक्षण हुआ, सार्थक नहीं</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>सार्थक, पर इंजन ने असर नहीं दिया: दिशा पता नहीं</td>
+</tr>
+<tr>
+<td><code>—</code></td>
+<td>परीक्षण नहीं हुआ, या q-मान नहीं है</td>
+</tr>
+<tr>
+<td><code>ZS</code></td>
+<td>ANCOM-BC2 का संरचनात्मक शून्य</td>
+</tr>
+<tr>
+<td><strong>मतदान से बाहर</strong></td>
+<td>corncob, जब इस डेटासेट में चर के दो से अधिक स्तर हों</td>
+</tr>
+</tbody>
+</table></div>
+<p>असर की कोई सीमा नहीं लगती: बहुत कमज़ोर पर सार्थक असर भी गिना जाता है।</p>
+<h3 id="heading-13">वर्ग<a aria-label="Permalink" class="heading-anchor" href="#heading-13">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>सर्वसम्मति वर्ग</strong></th>
+<th>नियम</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>अपरीक्षणीय</strong></td>
+<td>किसी इंजन ने टैक्सॉन का परीक्षण नहीं किया, या कोई दिशा पता नहीं। यह वर्ग बाकी सबसे पहले आता है।</td>
+</tr>
+<tr>
+<td><strong>सार्थक नहीं</strong></td>
+<td>सभी इंजनों ने परीक्षण किया, किसी में सार्थक नहीं।</td>
+</tr>
+<tr>
+<td><strong>विधि-विशिष्ट</strong></td>
+<td>केवल एक इंजन में सार्थक।</td>
+</tr>
+<tr>
+<td><strong>संगत</strong></td>
+<td>कम से कम दो इंजनों में सार्थक, एक ही दिशा में।</td>
+</tr>
+<tr>
+<td><strong>असंगत</strong></td>
+<td>कम से कम दो इंजनों में सार्थक, उलटी दिशाओं में।</td>
+</tr>
+</tbody>
+</table></div>
+<p>ANCOM-BC2 के संरचनात्मक शून्य <strong>अपरीक्षणीय</strong> में रखे जाते हैं, भले ही बाकी इंजनों में वे सार्थक हों। उनकी संख्या काउंटर के पास दिखती है।</p>
+<p>मतदान टैक्सॉन के हिसाब से होता है, नाम के हिसाब से नहीं। दो कुलों में एक ही नाम के दो वंश अलग रहते हैं, और तालिका में कुल का नाम जुड़ता है: “Genus_X (Family_1)”।</p>
+<p>सभी इंजन एक ही डेटा पढ़ते हैं। इसलिए <strong>संगत</strong> नतीजा तरीके के चुनाव पर कम निर्भर है, पर वह दूसरे प्रयोग की जगह नहीं लेता। असहमति अक्सर शून्यों, कम प्रचलन या सामान्यीकरण से आती है।</p>
+<h3 id="heading-14">नतीजे<a aria-label="Permalink" class="heading-anchor" href="#heading-14">#</a></h3>
+<ul>
+<li><strong>कंट्रास्ट</strong> और <strong>स्तर के अनुसार फ़िल्टर करें</strong> तालिका और <strong>सहमति डाउनलोड करें (.tsv)</strong> फ़ाइल को सीमित करते हैं।</li>
+<li><strong>विधि ओवरलैप (UpSet)</strong> इंजनों में साझा सार्थक टैक्सॉन गिनता है। वह असर की दिशा नहीं देखता।</li>
+<li><strong>तालिकाएँ निर्यात करें (.xlsx)</strong> एक ही वर्कबुक में हर इंजन की पूरी तालिका, सभी तुलनाओं की सहमति, फैलाव, प्रचलन, सेटिंग और लॉग रखता है।</li>
+<li><strong>विभेदक परिक्षेपण (corncob)</strong> और <strong>विभेदक प्रचलन (MaAsLin 3)</strong> दूसरे सवालों के जवाब हैं और मतदान में शामिल नहीं होते।</li>
+</ul>
+<p>सहमति न इतिहास में रहती है, न <strong>R कोड</strong> में मिलती है। उसे रखने के लिए वर्कबुक निर्यात करें।</p>
+<p>कोई इंजन विफल हो, या यादृच्छिक प्रभाव के कारण हटाया जाए, तो केवल पूरे हुए इंजन दिखते हैं। एक ही बचे तो सहमति नहीं बनती।</p>
+<h2 id="section-5">5. Ordinations<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>ऑर्डिनेशन नमूनों के बीच के अंतर कुछ अक्षों पर समेटता है। पास-पास के दो बिंदुओं के समुदाय, चुने हुए रूपांतरण और दूरी के हिसाब से, एक जैसे होते हैं।</p>
+<h3 id="heading-15">तरीका चुनना<a aria-label="Permalink" class="heading-anchor" href="#heading-15">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>तरीका</th>
+<th>किससे शुरू होता है</th>
+<th>कब लें</th>
+<th>फ़ंक्शन</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PCA</strong></td>
+<td>रूपांतरित तालिका</td>
+<td>CLR या Hellinger से रूपांतरित प्रचुरता। टैक्सॉन का योगदान भी मिलता है।</td>
+<td><code>stats::prcomp()</code> या <code>irlba::prcomp_irlba()</code></td>
+</tr>
+<tr>
+<td><strong>PCoA</strong></td>
+<td>दूरी</td>
+<td>Bray-Curtis, UniFrac या कोई दूसरी पारिस्थितिक दूरी</td>
+<td><code>ape::pcoa()</code></td>
+</tr>
+<tr>
+<td><strong>NMDS</strong></td>
+<td>दूरियों का क्रम</td>
+<td>किसी दूरी को दो या तीन आयामों में दिखाना</td>
+<td><code>vegan::metaMDS()</code></td>
+</tr>
+<tr>
+<td><strong>CCA</strong></td>
+<td>तालिका और मेटाडेटा</td>
+<td>ऐसे टैक्सॉन जो किसी क्रमिक बदलाव के बीच में कहीं सबसे अधिक हों</td>
+<td><code>vegan::cca()</code></td>
+</tr>
+<tr>
+<td><strong>RDA / dbRDA</strong></td>
+<td>तालिका (RDA) या दूरी (dbRDA), और मेटाडेटा</td>
+<td>ऐसे टैक्सॉन जो लगभग सीधी रेखा में बदलें</td>
+<td><code>vegan::rda()</code>, <code>vegan::capscale()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>PCA, PCoA और NMDS मेटाडेटा का उपयोग किए बिना डेटा का वर्णन करते हैं। CCA, RDA और dbRDA केवल वही हिस्सा दिखाते हैं जो चुने हुए चर समझाते हैं।</p>
+<h3 id="heading-16">गणना का क्रम<a aria-label="Permalink" class="heading-anchor" href="#heading-16">#</a></h3>
+<p>यहाँ का फ़िल्टर, खाली नमूनों और टैक्सॉन को हटाना, चुना हो तो रेयरफाई, चुने हुए रैंक पर जोड़ना, रूपांतरण, दूरी, ऑर्डिनेशन। इसलिए प्रचलन का फ़िल्टर ASV गिनता है, भले ही ऑर्डिनेशन वंश पर हो। रीड वाले कम से कम तीन नमूने चाहिए।</p>
+<h3 id="pca">PCA<a aria-label="Permalink" class="heading-anchor" href="#pca">#</a></h3>
+<p>शुरू में रूपांतरण <strong>CLR (संघटनात्मक)</strong> है, <strong>केंद्रित करें</strong> चालू और <strong>घटाएँ (scale)</strong> बंद। स्केल करने से सभी टैक्सॉन को बराबर वज़न मिलता है, सबसे दुर्लभ को भी।</p>
+<p>लोडिंग ऊँची हो तो टैक्सॉन का उस अक्ष में योगदान है। यह परीक्षण नहीं है। <strong>taxa तीर दिखाएँ</strong> 10 मुख्य टैक्सॉन बनाता है।</p>
+<h3 id="pcoa">PCoA<a aria-label="Permalink" class="heading-anchor" href="#pcoa">#</a></h3>
+<p>Bray-Curtis जैसी कुछ दूरियाँ साधारण स्थान में ठीक-ठीक नहीं दिखाई जा सकतीं: तब PCoA में ऋणात्मक आइगेनमान आते हैं। <strong>ऋणात्मक आइगेनमान सुधार</strong> में <strong>Cailliez</strong> (शुरू में), <strong>Lingoes</strong> या <strong>कोई नहीं</strong> है। सुधार से निर्देशांक और प्रतिशत बदलते हैं। एक ही डेटासेट पर पहले दो अक्ष बिना सुधार के 100.1 %, Cailliez के साथ 84.6 % और Lingoes के साथ 78.8 % दिखाते थे। प्रतिशत के साथ लगाया गया सुधार भी लिखें।</p>
+<p>सुधार के बिना कुल 100 % से अधिक होना गलती नहीं है: ऋणात्मक आइगेनमान योग घटा देते हैं।</p>
+<h3 id="nmds">NMDS<a aria-label="Permalink" class="heading-anchor" href="#nmds">#</a></h3>
+<p>NMDS दूरियों का क्रम रखता है, उनके मान नहीं। उसके अक्षों का प्रतिशत नहीं होता। पहले दो सूचक पढ़ें:</p>
+<ul>
+<li><strong>स्ट्रेस</strong>, यानी नक्शे और दूरियों के बीच का फ़र्क: 0.10 से नीचे अच्छा, 0.10 से 0.20 तक ध्यान देने लायक, 0.20 से खराब। वह नमूनों की संख्या के साथ बढ़ता है और आयाम जोड़ने पर घटता है (Clarke et al., 2014)।</li>
+<li><strong>अभिसरण</strong>: क्या सबसे अच्छा हल किसी दूसरी शुरुआत से फिर मिला? नहीं, तो <strong>trymax</strong> (शुरू में 50) बढ़ाएँ या बीज बदलें, फिर नक्शों की तुलना करें।</li>
+</ul>
+<p>शेपर्ड चित्र मूल दूरियों की तुलना नक्शे की दूरियों से करता है। <strong>नमूनों की Goodness</strong> से वे नमूने मिलते हैं जो ठीक जगह पर नहीं हैं। <strong>k के अनुसार stress वक्र गणना करें</strong> से आयामों की संख्या चुनने में मदद मिलती है (शुरू में 2)।</p>
+<h3 id="cca-rda-dbrda">CCA, RDA और dbRDA<a aria-label="Permalink" class="heading-anchor" href="#cca-rda-dbrda">#</a></h3>
+<p><strong>बाधा के लिए metadata चर</strong> में कम से कम एक चर चुनें। <strong>हटाने योग्य सहचर (Condition / आंशिक ऑर्डिनेशन)</strong> पहले बाकी चरों का असर हटाता है, जैसे स्थान या बैच। दोनों सूचियों में चुना गया चर व्याख्या करने वाला चर ही रहता है।</p>
+<ul>
+<li><strong>CCA</strong>: गिनतियाँ, सापेक्ष प्रचुरता या log1p ले सकता है।</li>
+<li><strong>RDA</strong>: Hellinger या CLR चुनें। शुरू में कोई रूपांतरण नहीं लगता, और तब अक्षों पर सीक्वेंसिंग की गहराई हावी हो सकती है।</li>
+<li><strong>dbRDA</strong>: <strong>dbRDA (capscale)</strong> चुनें, फिर दूरी। ऋणात्मक आइगेनमान अलग रखे जाते हैं और उनका हिस्सा दिखाया जाता है।</li>
+</ul>
+<p>CCA और RDA में से चुनने के लिए <strong>DCA : प्रवणता लंबाई</strong> पहले अक्ष की लंबाई मापता है: 3 से कम हो तो RDA बेहतर, 4 से अधिक हो तो CCA, बीच में हो तो दोनों की तुलना करें। यह एक संकेत है, नियम नहीं।</p>
+<p>परीक्षण (<code>vegan::anova.cca()</code>, 999 क्रमचय) दो सवालों के जवाब देते हैं:</p>
+<ul>
+<li><strong>पद के अनुसार</strong>: पहले के चरों के बाद यह चर जोड़ने से मॉडल कितना सुधरता है? चरों का क्रम मायने रखता है।</li>
+<li><strong>अक्ष के अनुसार</strong> (<strong>प्रति अक्ष सार्थकता (anova by=axis)</strong>): क्या यह अक्ष संयोग से अधिक समझाता है?</li>
+</ul>
+<p>युग्मित योजना में <strong>क्रमचय ब्लॉक (strata, वैकल्पिक)</strong> में विषय या स्थान चुनें। नमूने कम हों तो सभी संभव क्रमचय किए जाते हैं। उनकी संख्या दिखाई जाती है और p-मान की सीमा तय करती है: 3 क्रमचयों में वह 0.25 से नीचे नहीं जाता।</p>
+<p>दूसरी मदद:</p>
+<ul>
+<li><strong>VIF</strong>: चरों में दोहराव। 5 से नीचे चिंता नहीं, 5 से 10 तक ध्यान दें, 10 से ऊपर चर एक-दूसरे पर निर्भर हैं। जो चर पूरी तरह दूसरों से समझाया जा सके, उसका अनुमान नहीं लगाया जा सकता।</li>
+<li><strong>चरों का अग्रवर्ती चयन (ordiR2step)</strong>: वे चर रखता है जो मॉडल सुधारते हैं। इन्हीं चरों पर बाद में किए गए परीक्षण ज़रूरत से ज़्यादा अनुकूल होते हैं।</li>
+<li><strong>Variation partitioning</strong>: व्याख्या करने वाले चरों का अपना हिस्सा, सहचरों का अपना हिस्सा और साझा हिस्सा। कम से कम एक सहचर चाहिए।</li>
+</ul>
+<h2 id="section-6">6. ऑर्डिनेशन: रूपांतरण, परीक्षण और तुलना<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<h3 id="heading-17">रूपांतरण और दूरियाँ<a aria-label="Permalink" class="heading-anchor" href="#heading-17">#</a></h3>
+<p>छह रूपांतरण हैं: <strong>कोई नहीं</strong>, <strong>सापेक्ष प्रचुरता</strong>, <strong>Hellinger</strong> (सापेक्ष प्रचुरता का वर्गमूल), <strong>log1p</strong>, <strong>CLR (संघटनात्मक)</strong> और <strong>VST (DESeq2)</strong>। CLR सभी मानों में 0.5 का स्यूडोकाउंट जोड़ता है।</p>
+<p><strong>रूपांतरण हर दूरी पर लागू नहीं होता:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>दूरी</th>
+<th>किस पर निकलती है</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>यूक्लिडीय, Manhattan</td>
+<td>रूपांतरित तालिका</td>
+</tr>
+<tr>
+<td>Aitchison</td>
+<td>गिनतियों का CLR, चुना हुआ रूपांतरण कुछ भी हो</td>
+</tr>
+<tr>
+<td>मज़बूत Aitchison (rCLR)</td>
+<td>गिनतियाँ, स्यूडोकाउंट के बिना। शून्य 0 ही रहते हैं।</td>
+</tr>
+<tr>
+<td>Bray-Curtis, Canberra, Gower, Morisita-Horn</td>
+<td>सापेक्ष प्रचुरता</td>
+</tr>
+<tr>
+<td>Jaccard</td>
+<td>मौजूदगी या गैर-मौजूदगी</td>
+</tr>
+<tr>
+<td>Raup-Crick</td>
+<td>मौजूदगी या गैर-मौजूदगी, 999 सिमुलेशन और बीज 2026 के साथ</td>
+</tr>
+<tr>
+<td>UniFrac, भारित या अभारित</td>
+<td>गिनतियाँ और शाखाओं की लंबाई वाला वृक्ष। तालिका और वृक्ष के टैक्सॉन एक ही होने चाहिए।</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Jaccard और बिना भार वाला UniFrac गहराई पर अब भी निर्भर रहते हैं।</strong> ज़्यादा गहराई से पढ़े गए नमूने में ज़्यादा दुर्लभ टैक्सॉन दिखते हैं। गहराइयाँ बहुत असमान हों तो रेयरफाई चालू करें। सापेक्ष प्रचुरता वाली दूरियों में गहराई का असर बहुत कम है: एक ही समुदाय को 5 000 और फिर 50 000 रीड पर पढ़ा जाए तो Bray-Curtis दूरी 0.1 के आसपास होती है।</p>
+<p>Bray-Curtis और Jaccard यहाँ PERMANOVA की तरह ही निकाले जाते हैं: नक्शा और परीक्षण एक ही डेटा पढ़ते हैं।</p>
+<h3 id="heading-18">रेयरफाई<a aria-label="Permalink" class="heading-anchor" href="#heading-18">#</a></h3>
+<p><strong>समान गहराई तक रेयरफाई करें (सबसैंपलिंग)</strong> शुरू में बंद है। गहराई सबसे छोटे नमूने की होती है, या एक तय आकार की, जो कम रीड वाले नमूने हटा देता है। जिस तय आकार तक तीन से कम नमूने पहुँचें, वह नहीं लिया जाता। ड्रॉ बीज पर निर्भर है: महत्वपूर्ण नतीजे की पुष्टि दूसरे बीज से करें। तालिका में पूर्णांक गिनतियाँ न हों तो रेयरफाई नहीं होता और चेतावनी दिखती है।</p>
+<h3 id="heading-19">गहराई से संबंध<a aria-label="Permalink" class="heading-anchor" href="#heading-19">#</a></h3>
+<p>गणना के बाद BarCodeR हर अक्ष की तुलना नमूनों की गहराई से करता है (स्पीयरमैन सहसंबंध, 999 क्रमचय)। सहसंबंध, चिह्न छोड़कर, 0.5 तक पहुँचे और p-मान 0.05 से कम हो तो अक्ष के बारे में बताया जाता है। ऐसे में नक्शे की व्याख्या से पहले रेयरफाई या दूसरी दूरी के साथ ऑर्डिनेशन दोहराएँ।</p>
+<h3 id="heading-20">नक्शे पर जानकारी जोड़ना<a aria-label="Permalink" class="heading-anchor" href="#heading-20">#</a></h3>
+<ul>
+<li><strong>चर प्रक्षेपित करें (envfit)</strong>: संख्यात्मक चरों के लिए तीर, समूहों के लिए केंद्र, R² और p-मान के साथ (<code>vegan::envfit()</code>)। 0.05 की सीमा से ऊपर के चर हल्के दिखते हैं।</li>
+<li><strong>taxa प्रक्षेपित करें (भारित औसत)</strong>: हर टैक्सॉन को उन नमूनों के केंद्र में रखता है जहाँ वह प्रचुर है (<code>vegan::wascores()</code>)। कम से कम 3 नमूनों में मौजूद टैक्सॉन ही लिए जाते हैं, और केंद्र से सबसे दूर के 15 दिखाए जाते हैं।</li>
+<li><strong>रंग समूह द्वारा आवरण दिखाएँ</strong>: दीर्घवृत्त, उत्तल घेरा या केंद्र की ओर रेखाएँ। दीर्घवृत्त परीक्षण नहीं है।</li>
+<li><strong>मार्गक्रम : (metadata) के अनुसार बिंदु जोड़ें</strong>: हर समूह के बिंदुओं को किसी चर के क्रम में जोड़ता है, जैसे समय।</li>
+<li><strong>फ़ेसेट : (metadata) के प्रत्येक स्तर के लिए एक पैनल</strong>: हर स्तर का एक पैनल, अक्ष वही।</li>
+<li><strong>एक समूह का परीक्षण करें (adonis2 + betadisper)</strong>: दिखाई गई दूरी पर PERMANOVA और फैलाव, एक ही कारक के साथ, बिना सहचर और बिना ब्लॉक। पूरे मॉडल के लिए PERMANOVA उपकरण लें (अनुभाग 10)।</li>
+</ul>
+<p>रंग वाले चर का मान न हो तो नमूना स्लेटी दिखता है।</p>
+<h3 id="heading-21">चलाना और सहेजना<a aria-label="Permalink" class="heading-anchor" href="#heading-21">#</a></h3>
+<p>शुरू करने से पहले की जाँच सुधारने लायक बातें दिखाती है। गंभीर समस्या गणना रोकती है; चेतावनी में <strong>फिर भी चलाएँ</strong> से आगे बढ़ा जा सकता है। सेटिंग बदलने के बाद <strong>इस गणना के बाद सेटिंग बदली हैं</strong> याद दिलाता है कि नक्शा पुरानी सेटिंग का है। ऑर्डिनेशन इतिहास में तभी रहता है जब <strong>इतिहास में सहेजें</strong> पर क्लिक किया जाए।</p>
+<h3 id="heading-22">तुलनाएँ<a aria-label="Permalink" class="heading-anchor" href="#heading-22">#</a></h3>
+<p>यह टैब इतिहास में सहेजे गए ऑर्डिनेशन की तुलना करता है। कम से कम तीन साझा नमूने चाहिए।</p>
+<ul>
+<li><strong>दो ऑर्डिनेशन</strong>: Procrustes विश्लेषण एक नक्शे को घुमाकर, खिसकाकर और छोटा-बड़ा करके दूसरे पर रखता है (<code>vegan::procrustes()</code>)। सहसंबंध 0 से 1 तक होता है। <code>vegan::protest()</code> जाँचता है कि मेल संयोग से बेहतर है या नहीं। अवशिष्टों की तालिका बताती है कि किन नमूनों की जगह सबसे अधिक बदली।</li>
+<li><strong>तीन या अधिक ऑर्डिनेशन</strong>: सामान्यीकृत Procrustes विश्लेषण (GPA) एक औसत नक्शा बनाता है, फिर उससे दूर जाने वाले विश्लेषण और नमूने बताता है।</li>
+<li><strong>सुदृढ़ता मैट्रिक्स</strong>: सभी जोड़ों के बीच सहसंबंध। 0.90 से नक्शे बहुत मिलते-जुलते हैं; 0.75 से 0.90 तक मिलते-जुलते; 0.55 से 0.75 तक मध्यम; उससे नीचे अलग।</li>
+</ul>
+<p><strong>सममित</strong> मोड में <strong>अक्षों का भारण</strong> को <strong>मूल</strong> पर रखें: <strong>मानकीकृत</strong> में अक्ष दो बार स्केल होते हैं और सहसंबंध पढ़ना मुश्किल हो जाता है।</p>
+<p>दो मिलते-जुलते नक्शे बताते हैं कि नतीजा सेटिंग पर कम निर्भर है। इससे यह साबित नहीं होता कि दोनों तरीके उपयुक्त हैं।</p>
+<h2 id="section-7">7. मैट्रिक्स तुलना<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>यह उपकरण एक ही नमूनों पर मापे गए दो या अधिक डेटासेट की तुलना करता है, जैसे 16S और ITS, या दो प्रोटोकॉल। वह देखता है कि जो नमूने एक में पास हैं, क्या वे दूसरे में भी पास हैं।</p>
+<h3 id="heading-23">नमूनों का मिलान<a aria-label="Permalink" class="heading-anchor" href="#heading-23">#</a></h3>
+<p>केवल वे नमूने लिए जाते हैं जो तुलना के सभी डेटासेट में हों, कम से कम तीन। <strong>नमूना मिलान विधि</strong> में ये विकल्प हैं:</p>
+<ul>
+<li><strong>नमूना नामों की सफ़ाई</strong> (शुरू में): <strong>सभी डेटासेट में हटाने हेतु वैश्विक regex</strong> में लिखा पैटर्न और FASTQ एक्सटेंशन हटाता है, फिर बड़े अक्षर, उच्चारण चिह्न और विराम चिह्न अनदेखे करता है। शुरू का पैटर्न BIOMIMALP परियोजना के नामों के लिए है: दूसरी परियोजना में उसे बदलें।</li>
+<li><strong>एक मेटाडेटा स्तंभ</strong>।</li>
+<li><strong>कई मेटाडेटा स्तंभ</strong>, जो मिलकर एक कुंजी बनाते हैं।</li>
+</ul>
+<p><strong>चलाने से पहले नतीजा जाँचें</strong>, <strong>पूर्वावलोकन ताज़ा करें</strong> से। गलत जोड़ा बिना किसी त्रुटि संदेश के सारे विश्लेषण बिगाड़ देता है। एक ही डेटासेट के दो नमूनों की कुंजी एक हो तो गणना रुक जाती है।</p>
+<h3 id="heading-24">सेटिंग<a aria-label="Permalink" class="heading-anchor" href="#heading-24">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>विकल्प</th>
+<th>शुरू में</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>टैक्सा का न्यूनतम प्रचलन</strong></td>
+<td>नमूनों का अनुपात, मिलान के बाद निकाला गया</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><strong>गणना हेतु बीटा मीट्रिक</strong></td>
+<td>Aitchison, Bray-Curtis, UniFrac भारित या अभारित</td>
+<td>Aitchison और Bray-Curtis</td>
+</tr>
+<tr>
+<td><strong>परीक्षणों की दूरी (PERMANOVA / dispersion)</strong></td>
+<td>इन्हीं में से एक दूरी</td>
+<td>Aitchison</td>
+</tr>
+<tr>
+<td><strong>शून्य प्रबंधन (Aitchison)</strong></td>
+<td>स्यूडोकाउंट, या CZM (<code>zCompositions::cmultRepl()</code>)</td>
+<td>0.5 का स्यूडोकाउंट</td>
+</tr>
+<tr>
+<td><strong>क्रमचयों की संख्या</strong></td>
+<td>कम से कम 99</td>
+<td>999</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bray-Curtis सापेक्ष प्रचुरता पर निकलता है। UniFrac के लिए हर डेटासेट में शाखाओं की लंबाई वाला वृक्ष चाहिए। वृक्ष या उसकी लंबाइयाँ न हों तो UniFrac तुलनाओं से हटा दिया जाता है, और परीक्षणों में वही चुना हो तो गणना शुरू नहीं होती।</p>
+<h3 id="heading-25">दो डेटासेट के बीच मेल<a aria-label="Permalink" class="heading-anchor" href="#heading-25">#</a></h3>
+<ul>
+<li><strong>Mantel</strong> (<code>vegan::mantel()</code>, स्पीयरमैन सहसंबंध) दोनों दूरी मैट्रिक्स की तुलना करता है।</li>
+<li><strong>Procrustes</strong> (<code>vegan::procrustes()</code>, <code>vegan::protest()</code>) दोनों PCoA को एक-दूसरे पर रखता है, अधिकतम 8 अक्षों पर। हर तीर एक नमूने की दो जगहें जोड़ता है: लंबा तीर बताता है कि नमूना अलग जगह पर है।</li>
+<li><strong>Co-inertia</strong> (<code>ade4::coinertia()</code>) CLR के बाद दोनों तालिकाओं के साझा बदलाव खोजता है। RV गुणांक 0 (कोई मेल नहीं) से 1 तक होता है। ऐप में उसका परीक्षण नहीं होता; <strong>R कोड</strong> में परीक्षण है।</li>
+</ul>
+<p>BarCodeR मेल को तीन स्तरों में बताता है:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>स्तर</th>
+<th>Mantel सहसंबंध</th>
+<th>Procrustes का p-मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>मजबूत संगति</strong></td>
+<td>कम से कम 0.7</td>
+<td>0.05 या कम</td>
+</tr>
+<tr>
+<td><strong>आंशिक संगति</strong></td>
+<td>कम से कम 0.4</td>
+<td>0.1 या कम</td>
+</tr>
+<tr>
+<td><strong>कमज़ोर संगति</strong></td>
+<td>बाकी मामले</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>ये सीमाएँ मान ली गई हैं। मज़बूत मेल से यह साबित नहीं होता कि दोनों समुदाय एक-दूसरे पर असर डालते हैं: हो सकता है दोनों एक ही पर्यावरण के हिसाब से बदल रहे हों। Procrustes के अंतर (m²) की तुलना दो अध्ययनों के बीच न करें: वह नमूनों की संख्या पर निर्भर है।</p>
+<h3 id="heading-26">तीन या अधिक डेटासेट<a aria-label="Permalink" class="heading-anchor" href="#heading-26">#</a></h3>
+<ul>
+<li><strong>बहु-डेटासेट सारांश</strong> और <strong>बहु-डेटासेट बीटा</strong> सभी जोड़ों की तुलना करते हैं। उनके p-मान जोड़ों की संख्या के लिए सुधारे नहीं जाते।</li>
+<li><strong>बहु-डेटासेट सह-जड़त्व</strong> (<code>ade4::mcoa()</code>) हर नमूने की एक साझा जगह निकालता है, फिर हर डेटासेट की उससे दूरी। विश्लेषण सभी डेटासेट के साझा नमूनों पर होता है: देख लें कि वे काफ़ी हों।</li>
+</ul>
+<h3 id="heading-27">हर डेटासेट में किसी चर का असर<a aria-label="Permalink" class="heading-anchor" href="#heading-27">#</a></h3>
+<p><strong>A/B PERMANOVA / प्रसरण</strong> हर डेटासेट में एक ही चर का परीक्षण एक ही दूरी से करता है। टैब बताता है कि निष्कर्ष एक जैसे हैं या नहीं। एक बार में एक चर का परीक्षण होता है, बिना सहचर और बिना ब्लॉक। एक डेटासेट में p-मान छोटा हो और दूसरे में नहीं, तो इससे यह साबित नहीं होता कि असर अलग है।</p>
+<h3 id="heading-28">दूसरे नतीजे<a aria-label="Permalink" class="heading-anchor" href="#heading-28">#</a></h3>
+<ul>
+<li><strong>A/B अल्फा-विविधता</strong>: प्रचलन के फ़िल्टर के बाद निकाले गए सूचकांक। Chao1, ACE और Fisher को पूर्णांक गिनतियाँ चाहिए, और दुर्लभ टैक्सॉन हटाने पर वे घटते हैं।</li>
+<li><strong>टैक्सोनॉमिक अतिव्यापन</strong>: चुने हुए रैंक पर साझा और हर डेटासेट के अपने टैक्सॉन। 4 डेटासेट तक वेन चित्र, उससे अधिक पर UpSet। ASV रैंक तभी मिलता है जब सभी डेटासेट में उनके अनुक्रम हों।</li>
+</ul>
+<h2 id="section-8">8. संबंध नेटवर्क<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>नेटवर्क उन टैक्सॉन (नोड) को जोड़ता है जिनकी प्रचुरता साथ-साथ बदलती है (किनारे)। किनारा परस्पर क्रिया का सबूत नहीं है: दो टैक्सॉन एक ही पर्यावरण, एक ही पोषी या एक ही मौसम के हिसाब से बदल सकते हैं।</p>
+<h3 id="heading-29">डेटा तैयार करना<a aria-label="Permalink" class="heading-anchor" href="#heading-29">#</a></h3>
+<p>BarCodeR इस क्रम में लागू करता है: चुना हुआ रैंक, फ़िल्टर, टैक्सॉन की संख्या की सीमा, सामान्यीकरण, फिर रूपांतरण।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>शुरू में</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>टैक्सा की अधिकतम संख्या</strong> (सबसे प्रचुर)</td>
+<td>80</td>
+</tr>
+<tr>
+<td><strong>न्यूनतम प्रचलन</strong> (नमूनों का अनुपात)</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td><strong>न्यूनतम औसत सापेक्ष प्रचुरता</strong></td>
+<td>0.001</td>
+</tr>
+<tr>
+<td><strong>अनिर्धारित / अस्पष्ट taxa हटाएँ</strong></td>
+<td>बंद</td>
+</tr>
+<tr>
+<td><strong>पूर्व सामान्यीकरण</strong></td>
+<td>माध्यिका तक रेयरफाई</td>
+</tr>
+<tr>
+<td><strong>सहसंबंधों के लिए रूपांतरण</strong></td>
+<td>CLR, 0.5 के स्यूडोकाउंट के साथ</td>
+</tr>
+</tbody>
+</table></div>
+<p>माध्यिका तक रेयरफाई सबसे गहरे नमूनों को घटाता है और बाकी को वैसे ही छोड़ता है: गहराइयाँ बराबर नहीं होतीं। <strong>न्यूनतम तक विरलीकरण (बिना प्रतिस्थापन उप-नमूनाकरण)</strong> उन्हें बराबर करता है।</p>
+<p><strong>TSS - प्रति नमूना अनुपात</strong> चुनने पर भी CLR और VST गिनतियों से शुरू होते हैं: 0.5 का स्यूडोकाउंट कभी अनुपातों में नहीं जुड़ता।</p>
+<p>कम से कम चार नमूने चाहिए। 10 से कम हों तो नतीजा ज़्यादातर शोर है। 20 से कम हों तो BarCodeR उसे शुरुआती खोज बताता है।</p>
+<h3 id="heading-30">तरीका चुनना<a aria-label="Permalink" class="heading-anchor" href="#heading-30">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>तरीका</th>
+<th>किनारा क्या मापता है</th>
+<th>किनारे कैसे चुने जाते हैं</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CLR + Spearman</strong> (शुरू में)</td>
+<td>दो टैक्सॉन एक ही या उलटी दिशा में बदलते हैं</td>
+<td>सीमा 0.55, q-मान 0.05 और bootstrap</td>
+</tr>
+<tr>
+<td><strong>CLR + Pearson</strong></td>
+<td>रैखिक संबंध। चरम मानों का असर पड़ता है।</td>
+<td>सीमा 0.55, q-मान 0.05 और bootstrap</td>
+</tr>
+<tr>
+<td><strong>समानुपातिकता rho</strong> (<code>propr</code>)</td>
+<td>दो टैक्सॉन का अनुपात स्थिर रहता है</td>
+<td>सीमा 0.55 और bootstrap</td>
+</tr>
+<tr>
+<td><strong>SparCC</strong></td>
+<td>संरचनात्मक डेटा के लिए बना सहसंबंध</td>
+<td>सीमा 0.30 और bootstrap</td>
+</tr>
+<tr>
+<td><strong>CCLasso</strong></td>
+<td>संरचनात्मक डेटा के लिए बना सहसंबंध, सरल किया हुआ</td>
+<td>सीमा 0.30 और bootstrap</td>
+</tr>
+<tr>
+<td><strong>SPIEC-EASI</strong> (MB या glasso)</td>
+<td>बाकी सभी टैक्सॉन का ध्यान रखते हुए दो टैक्सॉन का संबंध</td>
+<td>अपने आप (StARS)</td>
+</tr>
+<tr>
+<td><strong>gCoda</strong></td>
+<td>बाकी सभी टैक्सॉन का ध्यान रखते हुए दो टैक्सॉन का संबंध</td>
+<td>अपने आप (EBIC)</td>
+</tr>
+<tr>
+<td><strong>mixOmics sPLS</strong></td>
+<td>टैक्सॉन और संख्यात्मक मेटाडेटा का संबंध</td>
+<td>सीमा 0.30 और q-मान</td>
+</tr>
+</tbody>
+</table></div>
+<p>SPIEC-EASI और gCoda परोक्ष संबंध बेहतर हटाते हैं: A और B दोनों C पर निर्भर हों तो सहसंबंध A और B को भी जोड़ देता है। इन तरीकों को अधिक नमूने चाहिए।</p>
+<p>सामान्यीकरण और रूपांतरण केवल दोनों सहसंबंधों और sPLS में लगते हैं (रूपांतरण समेत)। बाकी तरीके गिनतियों से शुरू होते हैं।</p>
+<p>हर तरीके की सीमाएँ:</p>
+<ul>
+<li><strong>CLR + Spearman या Pearson</strong>: बहुत अधिक ऋणात्मक संबंध बना सकता है।</li>
+<li><strong>SparCC</strong>: 20 से कम टैक्सॉन में झुका हुआ। तब कई सहसंबंध 1 या −1 तक पहुँच जाते हैं; तालिका में उन पर निशान होता है और उनकी व्याख्या नहीं करनी चाहिए।</li>
+<li><strong>gCoda</strong>: टैक्सॉन नमूनों से कम होने चाहिए।</li>
+<li><strong>sPLS</strong>: p-मान टैक्सॉन चुनने के बाद निकाले जाते हैं। इसलिए वे ज़रूरत से ज़्यादा अनुकूल होते हैं।</li>
+</ul>
+<h3 id="heading-31">स्थिरता जाँचना<a aria-label="Permalink" class="heading-anchor" href="#heading-31">#</a></h3>
+<p><strong>किनारों का bootstrap (चिह्न स्थिरता + सीमा + q)</strong>, जो शुरू में चालू है, नमूनों के 100 ड्रॉ पर गणना दोहराता है। किनारा तब रखा जाता है जब वह कम से कम 70 % ड्रॉ में उसी चिह्न के साथ फिर मिले। स्थिर किनारे के पीछे जैविक संबंध न हो, यह भी संभव है। SPIEC-EASI, gCoda और sPLS में यह विकल्प नहीं है।</p>
+<p>खाली नेटवर्क भी संभव नतीजा है: इन सीमाओं पर कोई संबंध काफ़ी मज़बूत नहीं है।</p>
+<h3 id="heading-32">नेटवर्क पढ़ना<a aria-label="Permalink" class="heading-anchor" href="#heading-32">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>माप</th>
+<th>अर्थ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>डिग्री</td>
+<td>नोड के किनारों की संख्या</td>
+</tr>
+<tr>
+<td>ताकत</td>
+<td>संबंधों का योग, चिह्न छोड़कर</td>
+</tr>
+<tr>
+<td>Betweenness</td>
+<td>नोड अक्सर दूसरे दो नोड के बीच के सबसे छोटे रास्ते पर होता है</td>
+</tr>
+<tr>
+<td>Eigenvector</td>
+<td>नोड ऐसे नोड से जुड़ा है जो खुद बहुत जुड़े हुए हैं</td>
+</tr>
+<tr>
+<td>Keystoneness</td>
+<td>डिग्री, betweenness और eigenvector का औसत, 0 से 1 के बीच लाकर</td>
+</tr>
+<tr>
+<td>Hub</td>
+<td>इन तीनों मापों में ऊपर के एक चौथाई में आने वाला नोड</td>
+</tr>
+<tr>
+<td>मॉड्यूल</td>
+<td>नोड का समूह जो बाकी से अधिक आपस में जुड़ा हो (Louvain)</td>
+</tr>
+<tr>
+<td>मॉड्यूलैरिटी</td>
+<td>मॉड्यूल कितने साफ़ हैं, समान डिग्री वाले 50 यादृच्छिक नेटवर्क से तुलना करके</td>
+</tr>
+</tbody>
+</table></div>
+<p>नेटवर्क का केंद्रीय नोड ज़रूरी नहीं कि पारितंत्र का मुख्य टैक्सॉन हो। मॉड्यूल भी ज़रूरी नहीं कि कार्यात्मक समूह हो।</p>
+<p>दिखावट के फ़िल्टर नई गणना के बिना चित्र बदलते हैं। सेटिंग और बीज वही हों तो नतीजा बिल्कुल वही रहता है।</p>
+<h2 id="section-9">9. नेटवर्क की तुलना और कई मार्कर जोड़ना<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<h3 id="heading-33">नेटवर्क तुलना<a aria-label="Permalink" class="heading-anchor" href="#heading-33">#</a></h3>
+<p><strong>स्तरीकृत करने के लिए डेटासेट</strong>, <strong>समूह चर</strong>, <strong>समूह A</strong> और <strong>समूह B</strong> चुनें। BarCodeR हर समूह का एक नेटवर्क बनाता है, अनुभाग 8 की सेटिंग और दोनों समूहों में एक ही टैक्सॉन के साथ। हर समूह में कम से कम 10 नमूने होने चाहिए। यह न्यूनतम संख्या बदली जा सकती है, पर नेटवर्क के लिए कम से कम चार नमूने चाहिए।</p>
+<ul>
+<li><strong>किनारों की सूची</strong> उन्हें साझा, उलटे चिह्न वाले साझा, केवल A के या केवल B के किनारों में बाँटती है। Jaccard सूचकांक साझा किनारों का हिस्सा बताता है।</li>
+<li><strong>विभेदक किनारे</strong> जाँचते हैं कि A और B के बीच सहसंबंध बदलता है या नहीं, टैक्सॉन के सभी जोड़ों के लिए (फ़िशर का z परीक्षण और क्रमचय)।</li>
+<li><strong>विभेदक केंद्रीयता</strong> जाँचती है कि नेटवर्क में टैक्सॉन की जगह बदलती है या नहीं।</li>
+</ul>
+<p>A में मौजूद और B में अनुपस्थित किनारा अंतर का सबूत नहीं है: वह एक समूह में सीमा से ज़रा ऊपर और दूसरे में ज़रा नीचे हो सकता है। परीक्षण का उपयोग करें। समूहों के आकार बहुत अलग हों तो केवल इसी वजह से बड़े समूह में अक्सर अधिक किनारे होते हैं।</p>
+<p>दोनों परीक्षण केवल CLR + Spearman और CLR + Pearson के लिए हैं। नमूने समूहों के बीच खुलकर बदले जाते हैं: यह परीक्षण युग्मित नमूनों के लिए ठीक नहीं है।</p>
+<p><strong>निष्कर्ष निकालने से पहले विभेदक परीक्षण क्रमचय (0 = निष्क्रिय) बढ़ाएँ।</strong> 200 क्रमचयों (शुरू में) के साथ p-मान 0.005 से नीचे नहीं जाता। 80 टैक्सॉन यानी 3 160 जोड़े हों तो कम से कम 158 जोड़े इस न्यूनतम मान पर होने चाहिए, तभी एक भी जोड़ा 0.10 की सीमा पार करेगा। 5 000 क्रमचयों में 7 काफ़ी हैं। टैक्सॉन की संख्या घटाने से भी मदद मिलती है। क्रमचय बहुत कम हों तो BarCodeR गणना से पहले चेतावनी देता है। 200 क्रमचयों में लगभग एक मिनट लगता है, और 5 000 में 25 गुना ज़्यादा।</p>
+<h3 id="heading-34">बहु-डोमेन<a aria-label="Permalink" class="heading-anchor" href="#heading-34">#</a></h3>
+<p>यह मोड एक ही नमूनों पर मापे गए कई मार्कर जोड़ता है, जैसे 16S और ITS। वह हर मार्कर की गिनतियों पर SPIEC-EASI (शुरू में MB, या glasso) लगाता है।</p>
+<p>पहले <strong>मिलान पूर्वावलोकन</strong> से जोड़े जाँचें। शुरू में नमूने अपने हूबहू नाम से मिलाए जाते हैं; नामों की सफ़ाई या मेटाडेटा के कॉलम भी चुने जा सकते हैं। कम से कम चार साझा नमूने चाहिए जिनमें सभी मार्कर के रीड हों। 20 से कम हों तो नतीजा शुरुआती खोज है, 10 से कम हों तो भरोसे लायक नहीं।</p>
+<p>फ़िल्टर हर मार्कर पर लगते हैं: प्रचलन 0.25, औसत प्रचुरता 0.001 और अधिकतम 60 टैक्सॉन।</p>
+<p>किनारे एक ही मार्कर के या दो अलग मार्कर के दो टैक्सॉन जोड़ते हैं। डोमेनों के बीच का hub बाकी सभी मार्कर से जुड़ा होता है, कम से कम दो किनारों से, और दूसरे मार्कर से सबसे अधिक जुड़े एक चौथाई नोड में आता है। लंबे नामों की जगह <code>D1</code>, <code>D2</code> लिखा जाता है, और उनका मिलान सारांश में है।</p>
+<p>मैट्रिक्स, Sankey और कॉर्ड चित्र मार्कर के बीच के संबंध समेटते हैं। जीवाणु और कवक के बीच का संबंध भी केवल साथ-साथ बदलना है: वह पर्यावरण, जगह, मौसम या किसी तीसरे जीव से आ सकता है।</p>
+<h2 id="section-10">10. PERMANOVA / प्रसरण<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
+<p>यह उपकरण जाँचता है कि समुदायों की संरचना किसी चर के स्तरों के बीच अलग है या नहीं। एक ही दूरी मैट्रिक्स से दो सवालों के जवाब मिलते हैं:</p>
+<ul>
+<li><strong>PERMANOVA</strong> (<code>vegan::adonis2()</code>): क्या समूहों की जगह अलग है?</li>
+<li><strong>PERMDISP</strong> (<code>vegan::betadisper()</code>, फिर <code>vegan::permutest()</code>): क्या कुछ समूह अपने केंद्र के आसपास दूसरों से अधिक फैले हुए हैं?</li>
+</ul>
+<p>दोनों को साथ पढ़ें। अधिक फैला हुआ एक समूह भी PERMANOVA को सार्थक बना सकता है, खासकर जब समूहों के आकार बराबर न हों।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>PERMANOVA</th>
+<th>PERMDISP</th>
+<th>मतलब</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>सार्थक</td>
+<td>सार्थक नहीं</td>
+<td>समूहों की संरचना अलग है।</td>
+</tr>
+<tr>
+<td>सार्थक</td>
+<td>सार्थक</td>
+<td>अंतर कुछ हद तक फैलाव से आ सकता है। PCoA देखें।</td>
+</tr>
+<tr>
+<td>सार्थक नहीं</td>
+<td>सार्थक</td>
+<td>समूह मुख्यतः अपने भीतर के उतार-चढ़ाव में अलग हैं।</td>
+</tr>
+<tr>
+<td>सार्थक नहीं</td>
+<td>सार्थक नहीं</td>
+<td>कोई अंतर नहीं मिला।</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>फैसला</strong> खंड 0.05 की सीमा पर यही बताता है।</p>
+<h3 id="heading-35">सेटिंग<a aria-label="Permalink" class="heading-anchor" href="#heading-35">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>विकल्प</th>
+<th>शुरू में</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>परीक्षण हेतु समूह कारक</strong></td>
+<td>संख्यात्मक चर को समूहों की तरह पढ़ा जाता है।</td>
+<td>पहला उपलब्ध चर</td>
+</tr>
+<tr>
+<td><strong>दूरी</strong></td>
+<td>Bray-Curtis, Jaccard, Aitchison, Canberra, Gower, UniFrac भारित या अभारित</td>
+<td>Bray-Curtis</td>
+</tr>
+<tr>
+<td><strong>मॉडल प्रकार</strong></td>
+<td><strong>केवल कारक</strong>, <strong>योगात्मक (+ सहचर)</strong> या <strong>मुक्त सूत्र</strong></td>
+<td><strong>केवल कारक</strong></td>
+</tr>
+<tr>
+<td><strong>स्तर / ब्लॉक</strong></td>
+<td>क्रमचय हर ब्लॉक के भीतर ही होते हैं।</td>
+<td>कोई नहीं</td>
+</tr>
+<tr>
+<td><strong>प्रसरण का अपघटन</strong></td>
+<td><strong>क्रमिक (पद अनुसार)</strong> या <strong>सीमांत (समायोजित पद अनुसार)</strong></td>
+<td>क्रमिक</td>
+</tr>
+<tr>
+<td><strong>टैक्सोनॉमिक स्तर</strong></td>
+<td>दूरी से पहले टैक्सॉन का रैंक</td>
+<td>ASV</td>
+</tr>
+<tr>
+<td><strong>क्रमचय</strong></td>
+<td>कम से कम 999, भले ही छोटा मान लिखा हो</td>
+<td>999</td>
+</tr>
+<tr>
+<td><strong>यादृच्छिक बीज</strong></td>
+<td>हर बार वही नतीजा</td>
+<td>2026</td>
+</tr>
+<tr>
+<td><strong>न्यूनतम प्रचलन (0-1)</strong></td>
+<td>नमूनों का अनुपात, प्रतिशत नहीं</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bray-Curtis, Canberra और Gower सापेक्ष प्रचुरता पर निकलते हैं। Jaccard मौजूदगी/गैर-मौजूदगी पर निकलता है। Aitchison CLR से पहले सभी मानों में 0.5 जोड़ता है। UniFrac को शाखाओं की लंबाई वाला वृक्ष चाहिए। वृक्ष की जड़ न हो तो बीज के साथ यादृच्छिक जड़ चुनी जाती है।</p>
+<h3 id="heading-36">सहचर और ब्लॉक<a aria-label="Permalink" class="heading-anchor" href="#heading-36">#</a></h3>
+<p><strong>योगात्मक (+ सहचर)</strong> में सहचर जोड़ने पर विभाजन सीमांत हो जाता है: हर पद का असर बाकी पदों के लिए समायोजित होता है। तब R² जोड़े नहीं जा सकते।</p>
+<p><code>~ Treatment * Site</code> जैसे अपने सूत्र में चुना हुआ विभाजन बना रहता है। क्रमिक विभाजन में पद केवल अपने से पहले लिखे पदों के लिए समायोजित होता है: जिस चर का अध्ययन हो उसे आखिर में रखें, या <strong>सीमांत (समायोजित पद अनुसार)</strong> चुनें। वह चर सूत्र में न हो तो निष्कर्ष में लिखा होता है कि उसका परीक्षण नहीं हुआ।</p>
+<p>सूत्र में सामान्य संकेत और आम फ़ंक्शन चलते हैं, जैसे <code>log()</code>, <code>sqrt()</code>, <code>scale()</code>, <code>poly()</code>, <code>factor()</code> या <code>I()</code>। कोई दूसरा फ़ंक्शन गणना से पहले ही संदेश के साथ रोक दिया जाता है।</p>
+<p>युग्मित या दोहराए गए नमूनों के लिए <strong>स्तर / ब्लॉक</strong> में विषय चुनें। जिस चर का परीक्षण हो, उसे ब्लॉक के भीतर बदलना चाहिए, वरना गणना शुरू नहीं होती। PERMDISP इन ब्लॉकों का उपयोग नहीं करता।</p>
+<h3 id="heading-37">नतीजे<a aria-label="Permalink" class="heading-anchor" href="#heading-37">#</a></h3>
+<p><strong>R²</strong> दूरियों के बदलाव का वह हिस्सा है जो किसी पद से जुड़ा है: 0.08 यानी 8 %। p-मान छोटा और R² बहुत कम हो तो अंतर पकड़ में आता है, पर छोटा है। R² और p-मान चुनी हुई दूरी पर निर्भर हैं।</p>
+<p><strong>श्रेणियों की दो-दो कर तुलना करें</strong> समूहों के हर जोड़े का परीक्षण उसी दूरी और उन्हीं ब्लॉकों के साथ करता है और p-मान सुधारता है (शुरू में BH)। ये परीक्षण केवल उस चर के हैं, सहचरों के बिना।</p>
+<p><strong>दर्पण ordination (PCoA)</strong> वही दूरी मैट्रिक्स दिखाता है। दीर्घवृत्त परीक्षण नहीं है।</p>
+<h3 id="heading-38">कम नमूने<a aria-label="Permalink" class="heading-anchor" href="#heading-38">#</a></h3>
+<ul>
+<li>नमूने कम हों तो अलग-अलग क्रमचयों की संख्या सीमित होती है। तीन के मुकाबले तीन नमूनों में सबसे छोटा संभव p-मान 0.1 है। यह सीमा 0.01 या अधिक हो तो शुरू करने से पहले की जाँच चेतावनी देती है।</li>
+<li>किसी समूह में दो नमूने हों तो PERMDISP का p-मान बहुत छोटा निकलता है। किसी भी समूह में तीन नमूने न हों तो फैलाव का परीक्षण नहीं होता।</li>
+<li>जिस नमूने में मॉडल के किसी चर का मान नहीं है, वह हटाया जाता है।</li>
+</ul>
+<p>गणना तब भी शुरू नहीं होती जब तीन से कम नमूने या दो से कम समूह बचें, किसी नमूने में कोई रीड न हो, या मॉडल में नमूनों की संख्या के हिसाब से बहुत अधिक पद हों।</p>
+<h2 id="section-11">11. क्लस्टरिंग<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
+<p>क्लस्टरिंग मेटाडेटा का उपयोग किए बिना एक जैसे नमूनों या टैक्सॉन को साथ रखता है। वह हमेशा समूह बनाता है, तब भी जब डेटा में साफ़ समूह न हों।</p>
+<h3 id="heading-39">दो विश्लेषण<a aria-label="Permalink" class="heading-anchor" href="#heading-39">#</a></h3>
+<ul>
+<li><strong>1. नमूनों का क्लस्टरिंग</strong>: कौन-से नमूने एक जैसे हैं? दूरी ASV पर निकलती है, नीचे कोई भी रैंक चुना हो। <strong>पहले नमूनों को चुने गए रैंक पर समूहित करें (एक अलग विश्लेषण)</strong> उसे चुने हुए रैंक पर निकालता है। 16S के एक संदर्भ डेटासेट में तब एक चौथाई नमूनों का सबसे नज़दीकी पड़ोसी बदल गया।</li>
+<li><strong>2. वर्गिकीय क्लस्टरिंग</strong>: किन टैक्सॉन का नमूनों में उतार-चढ़ाव एक जैसा है? ASV चुने हुए रैंक पर जोड़े जाते हैं। शुरू में 50 सबसे प्रचुर टैक्सॉन रखे जाते हैं (<strong>टैक्सा चयन मानदंड</strong>: कुल प्रचुरता या प्रसरण; 0 से सभी टैक्सॉन रहते हैं)।</li>
+</ul>
+<p>शुरू में दोनों चुने होते हैं। रैंक और टैक्सॉन का चुनाव हीटमैप में भी लगता है।</p>
+<h3 id="heading-40">साझा सेटिंग<a aria-label="Permalink" class="heading-anchor" href="#heading-40">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>विकल्प</th>
+<th>शुरू में</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>डेटा का रूपांतरण</strong></td>
+<td>मूल प्रचुरता, सापेक्ष, Hellinger, मौजूदगी/गैर-मौजूदगी, log1p, CLR</td>
+<td>सापेक्ष</td>
+</tr>
+<tr>
+<td><strong>दूरी</strong></td>
+<td>यूक्लिडीय, Bray-Curtis, Jaccard, Manhattan, Canberra, Aitchison</td>
+<td>Bray-Curtis</td>
+</tr>
+<tr>
+<td><strong>टैक्सा का न्यूनतम प्रचलन</strong></td>
+<td>नमूनों का अनुपात</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><strong>स्यूडोकाउंट (CLR / Aitchison)</strong></td>
+<td>लघुगणक से पहले सभी मानों में जोड़ा जाता है</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><strong>हीटमैप का स्केलिंग</strong></td>
+<td>कोई नहीं, टैक्सॉन के अनुसार, नमूने के अनुसार</td>
+<td>टैक्सॉन के अनुसार</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>डेटा का रूपांतरण</strong> चाहे <strong>कच्ची प्रचुरता</strong> पर हो या <strong>सापेक्ष प्रचुरता</strong> पर, Aitchison हमेशा गिनतियों से शुरू होता है। तब चुना हुआ रूपांतरण केवल हीटमैप और प्रोफ़ाइल बदलता है।</p>
+<p>न लिए जाने वाले मेल: CLR, Hellinger, log1p या मौजूदगी/गैर-मौजूदगी के बाद Aitchison; CLR के बाद Bray-Curtis या Jaccard। चेतावनी वाले मेल: Hellinger या log1p के बाद Bray-Curtis या Jaccard; Jaccard के अलावा किसी दूरी के साथ मौजूदगी/गैर-मौजूदगी। Jaccard हमेशा मौजूदगी/गैर-मौजूदगी पर निकलता है।</p>
+<p>मूल प्रचुरता और Aitchison के अलावा कोई दूरी हो तो नमूने मुख्यतः गहराई के हिसाब से जुड़ते हैं। गहराइयाँ बहुत असमान हों तो शुरू करने से पहले की जाँच यह बताती है।</p>
+<h3 id="heading-41">जोड़ने का तरीका चुनना<a aria-label="Permalink" class="heading-anchor" href="#heading-41">#</a></h3>
+<p>BarCodeR <code>stats::hclust()</code> के हर तरीके का एक वृक्ष बनाता है: single, complete, average, mcquitty, median और centroid, और यूक्लिडीय और Aitchison दूरियों के साथ ward.D और ward.D2 भी। single में अक्सर शृंखलाएँ बनती हैं, complete में गठे हुए समूह, average इनके बीच का है। वार्ड के तरीके के लिए ward.D2 बेहतर है: ward.D को दूरियों के वर्ग चाहिए।</p>
+<p><strong>कोफ़ेनेटिक सहसंबंध</strong> बताता है कि वृक्ष दूरियों को कितना ठीक दिखाता है। जिस तरीके में वह सबसे ऊँचा हो, वह पहले दिखता है, पर दूसरा चुना जा सकता है। BarCodeR उसे 0.85 से <strong>बहुत अच्छी</strong>, 0.75 से <strong>अच्छी</strong>, 0.60 से <strong>ठीक-ठाक</strong> और उससे नीचे <strong>कम</strong> कहता है। ऊँचा मान बताता है कि वृक्ष दूरियाँ अच्छी तरह समेटता है। वह यह नहीं बताता कि समूह सच में हैं।</p>
+<h3 id="heading-42">समूहों की संख्या चुनना<a aria-label="Permalink" class="heading-anchor" href="#heading-42">#</a></h3>
+<p>वृक्ष <code>k</code> समूहों में काटा जाता है (शुरू में 3)। <strong>प्रदर्शित k</strong> बदलने से गणना दोबारा नहीं होती। <strong>निदान</strong> टैब 2 से <strong>निदान के लिए अधिकतम k</strong> (8) तक के मानों की तुलना करता है:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>माप</th>
+<th>कैसे पढ़ें</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>औसत सिलुएट</td>
+<td>1 के पास: समूह अच्छी तरह अलग। 0 के पास: नमूने दो समूहों की सीमा पर। ऋणात्मक: नमूने किसी दूसरे समूह के अधिक पास।</td>
+</tr>
+<tr>
+<td>Dunn सूचकांक</td>
+<td>समूहों के बीच सबसे छोटी दूरी, किसी समूह के सबसे बड़े व्यास से भाग देकर। जितना ऊँचा, उतना अच्छा। कुछ चरम नमूने ही उसे बदल देते हैं।</td>
+</tr>
+<tr>
+<td>ऊँचाई में छलाँग</td>
+<td>दो जोड़ों के बीच बड़ा अंतर बताता है कि वहाँ काटा जा सकता है।</td>
+</tr>
+<tr>
+<td>समूहों का आकार</td>
+<td>एक ही नमूने वाला समूह अक्सर असामान्य नमूना होता है।</td>
+</tr>
+</tbody>
+</table></div>
+<p>ये माप एक-दूसरे से अलग बात कह सकते हैं। दूरी या जोड़ने के तरीके के साथ समूह बहुत बदलें तो उनकी बनावट मज़बूत नहीं है।</p>
+<h3 id="heading-43">चित्र<a aria-label="Permalink" class="heading-anchor" href="#heading-43">#</a></h3>
+<ul>
+<li>नमूनों और टैक्सॉन के वृक्ष-चित्र। <strong>प्रक्षेपित / सारांशित करने हेतु मेटाडेटा चर</strong> नमूनों के नाम रंगता है और हर समूह का वर्णन उसी मेटाडेटा से करता है।</li>
+<li>हीटमैप, शुरू में दोनों वृक्षों के क्रम में। टैक्सॉन के अनुसार स्केल करने से हर टैक्सॉन का उतार-चढ़ाव उभरता है और टैक्सॉन के बीच प्रचुरता का फ़र्क छिप जाता है।</li>
+<li><strong>क्लस्टरों की संरचना</strong>: हर समूह के मुख्य टैक्सॉन।</li>
+</ul>
+<p>साथ रखे गए टैक्सॉन का उतार-चढ़ाव एक जैसा होता है। इससे यह साबित नहीं होता कि वे एक-दूसरे पर असर डालते हैं।</p>
+<h3 id="heading-44">सहेजी गई गणनाएँ<a aria-label="Permalink" class="heading-anchor" href="#heading-44">#</a></h3>
+<p>पूरी हुई हर क्लस्टरिंग परियोजना में सहेजी जाती है और <strong>इतिहास</strong> में मिलती है। उसमें मैट्रिक्स, दूरियाँ और वृक्ष होते हैं: डेटा वैसा ही दिखता है जैसा गणना के समय था। <strong>इस रन को हटाएँ</strong> पुष्टि के बाद उसे मिटाता है, पहले सहेजे गए चित्र नहीं।</p>
+<p>फ़िल्टर के बाद गणना के लिए कम से कम दो नमूने और दो टैक्सॉन चाहिए। बिना रीड वाला नमूना हटाया जाता है।</p>
+<h2 id="section-12">12. रूपांतरण, दूरी और प्रयोग की योजना चुनना<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
+<h3 id="heading-45">दूरी से सवाल तय होता है<a aria-label="Permalink" class="heading-anchor" href="#heading-45">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सवाल</th>
+<th>चुनाव</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>क्या सापेक्ष प्रचुरता अलग है?</td>
+<td>Bray-Curtis</td>
+</tr>
+<tr>
+<td>क्या वही टैक्सॉन मौजूद हैं?</td>
+<td>मौजूदगी/गैर-मौजूदगी पर Jaccard</td>
+</tr>
+<tr>
+<td>क्या टैक्सॉन के बीच के अनुपात अलग हैं?</td>
+<td>Aitchison (CLR, फिर यूक्लिडीय दूरी)</td>
+</tr>
+<tr>
+<td>क्या अंतर दूर की वंशावलियों में हैं?</td>
+<td>UniFrac, भारित या अभारित</td>
+</tr>
+</tbody>
+</table></div>
+<p>एक ही नाम का मतलब हमेशा एक ही गणना नहीं होता:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>उपकरण</th>
+<th>Bray-Curtis</th>
+<th>Jaccard</th>
+<th>Aitchison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ऑर्डिनेशन</td>
+<td>सापेक्ष प्रचुरता</td>
+<td>मौजूदगी/गैर-मौजूदगी</td>
+<td>गिनतियों का CLR</td>
+</tr>
+<tr>
+<td>PERMANOVA</td>
+<td>सापेक्ष प्रचुरता</td>
+<td>मौजूदगी/गैर-मौजूदगी</td>
+<td>गिनतियों का CLR</td>
+</tr>
+<tr>
+<td>मैट्रिक्स तुलना</td>
+<td>सापेक्ष प्रचुरता</td>
+<td>उपलब्ध नहीं</td>
+<td>गिनतियों का CLR</td>
+</tr>
+<tr>
+<td>क्लस्टरिंग</td>
+<td>चुना हुआ रूपांतरण (शुरू में सापेक्ष)</td>
+<td>मौजूदगी/गैर-मौजूदगी</td>
+<td>गिनतियों का CLR</td>
+</tr>
+</tbody>
+</table></div>
+<p>दिसंबर 2026 से पहले सहेजे गए चित्र पुरानी गणना रखते हैं: ऑर्डिनेशन में Bray-Curtis और Jaccard के लिए कच्ची गिनतियाँ, क्लस्टरिंग में Aitchison के लिए चुना हुआ रूपांतरण। उनका <strong>R कोड</strong> वही गणना दोहराता है। नए चित्र से तुलना के लिए विश्लेषण फिर से चलाएँ।</p>
+<h3 id="heading-46">गहराई, अनुपात और शून्य<a aria-label="Permalink" class="heading-anchor" href="#heading-46">#</a></h3>
+<p>सीक्वेंसिंग की गहराई सूक्ष्मजीवों की मात्रा नहीं मापती। एक टैक्सॉन का हिस्सा बढ़े तो बाकी का हिस्सा घटता है, भले ही उनकी मात्रा न बदली हो। अनुपातों पर बने तरीके (CLR, Aitchison, ANCOM-BC2, SparCC, SPIEC-EASI) यह असर कम करते हैं।</p>
+<p>शून्य का मतलब हो सकता है कि टैक्सॉन अनुपस्थित है, इतना दुर्लभ है कि पकड़ में नहीं आया, या फ़िल्टर ने हटा दिया। CLR शून्य नहीं ले सकता: स्यूडोकाउंट जोड़ना पड़ता है, जो गिनतियों के लिए ठीक है, अनुपातों के लिए नहीं।</p>
+<p>विभेदक विश्लेषण, रेयरफाई, VST और नेटवर्क के कई तरीकों को पूर्णांक गिनतियाँ चाहिए। उन्हें पहले से रूपांतरित तालिका न दें।</p>
+<h3 id="heading-47">प्रयोग की योजना<a aria-label="Permalink" class="heading-anchor" href="#heading-47">#</a></h3>
+<ul>
+<li><strong>प्रतिकृतियाँ</strong>: हर स्थिति का एक ही नमूना हो तो कोई परीक्षण संभव नहीं।</li>
+<li><strong>उलझे हुए चर</strong>: सभी नियंत्रण एक स्थान से और सभी उपचारित दूसरे स्थान से हों तो कोई गणना दोनों असर अलग नहीं कर सकती।</li>
+<li><strong>परस्पर प्रभाव</strong>: <code>Treatment * Site</code> जाँचता है कि उपचार का असर स्थान के साथ बदलता है या नहीं। हर मेल में कई नमूने होने चाहिए।</li>
+<li><strong>कई परीक्षण</strong>: कई टैक्सॉन, जोड़ों या तुलनाओं का परीक्षण हो तो q-मान पढ़ें। कई दूरियाँ आज़माकर सबसे अनुकूल वाली रखना भी कई परीक्षण करने जैसा है।</li>
+<li><strong>क्रमचय</strong>: 999 क्रमचयों में सबसे छोटा संभव p-मान 0.001 है।</li>
+<li><strong>असर का आकार</strong>: छोटा p-मान यह नहीं बताता कि असर बड़ा है या नहीं। R², log2 fold-change या सहसंबंध भी दें।</li>
+</ul>
+<h2 id="section-13">13. सहेजना और निर्यात करना<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>उपकरण</th>
+<th>क्या रखा जाता है</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>विभेदक विश्लेषण, ऑर्डिनेशन, PERMANOVA</td>
+<td>क्लिक करके सहेजे गए चित्र</td>
+</tr>
+<tr>
+<td>मैट्रिक्स तुलना</td>
+<td><strong>इस तुलना को सहेजें</strong> पर क्लिक के बाद गणना; चित्र क्लिक से</td>
+</tr>
+<tr>
+<td>नेटवर्क</td>
+<td>आखिरी 25 गणनाएँ, अपने आप; चित्र क्लिक से</td>
+</tr>
+<tr>
+<td>क्लस्टरिंग</td>
+<td>पूरी हुई हर गणना, अपने आप; चित्र क्लिक से</td>
+</tr>
+</tbody>
+</table></div>
+<p>सहेजा हुआ चित्र उस समय की सेटिंग और डेटा रखता है। बाद में विश्लेषण बदलने से वह नहीं बदलता। वह <strong>MultiView</strong> में भी मिलता है।</p>
+<p><strong>R कोड</strong> अंग्रेज़ी में एक स्क्रिप्ट देता है जो सहेजे गए मानों से चित्र दोबारा बनाती है। अंत में टिप्पणी वाली पंक्तियाँ phyloseq ऑब्जेक्ट से, रन की सेटिंग के साथ, गणना दोबारा करती हैं।</p>
+<p>लेख के लिए डेटासेट और उसके फ़िल्टर, रैंक, रूपांतरण, दूरी या मॉडल, p-मानों का सुधार, क्रमचयों की संख्या, बीज और पैकेजों के संस्करण लिख लें। संस्करण <strong>लॉग</strong> टैब की <strong>निदान रिपोर्ट</strong> फ़ाइल में हैं। उसे गणना के बाद सहेजें: अगली बार ऐप खुलने पर लॉग खाली होता है।</p>
+<p>डेटा, सेटिंग और बीज वही हों तो दो गणनाओं का नतीजा वही आता है। महत्वपूर्ण विश्लेषण दूसरे बीज से दोहराने पर दिखता है कि निष्कर्ष ड्रॉ पर निर्भर है या नहीं।</p>
+<h2 id="section-14">14. आम समस्याएँ<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>समस्या</th>
+<th>क्या जाँचें</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>चित्र सामने दिख रही सेटिंग से मेल नहीं खाता</td>
+<td>आखिरी बदलाव के बाद गणना दोबारा नहीं हुई।</td>
+</tr>
+<tr>
+<td>कोई चर सूची में नहीं है</td>
+<td>उसमें एक ही मान है, या हर नमूने का मान अलग है। कारण सूची के नीचे लिखा है।</td>
+</tr>
+<tr>
+<td>हाथ से लिखा सूत्र तब विफल होता है जब कॉलम के नाम में खाली जगह या हाइफ़न हो</td>
+<td>यह नाम बैकटिक के बीच लिखें, या <strong>डेटा संपादन</strong> में कॉलम का नाम बदलें, जैसे <code>Soil_type</code>। टैब की सूचियाँ ऐसे नाम स्वीकार करती हैं।</td>
+</tr>
+<tr>
+<td>ऑर्डिनेशन गहराई के साथ चलता है</td>
+<td>रेयरफाई करें, या दूसरी दूरी चुनें (अनुभाग 6)।</td>
+</tr>
+<tr>
+<td>NMDS का स्ट्रेस ऊँचा है</td>
+<td><strong>trymax</strong> या आयामों की संख्या बढ़ाएँ। बहुत दुर्लभ टैक्सॉन हटाएँ।</td>
+</tr>
+<tr>
+<td>CCA या RDA विफल होता है</td>
+<td>मान नहीं हैं, चरों में दोहराव है, या नमूनों के हिसाब से चर बहुत अधिक हैं।</td>
+</tr>
+<tr>
+<td>PERMANOVA और फैलाव दोनों सार्थक हैं</td>
+<td>अंतर फैलाव से आ सकता है। PCoA और समूहों का आकार देखें।</td>
+</tr>
+<tr>
+<td>कोई टैक्सॉन सार्थक नहीं है</td>
+<td>नतीजा सही हो सकता है। नमूनों की संख्या, मॉडल और फ़िल्टर जाँचें। टैक्सॉन पाने के लिए सीमाएँ ढीली न करें।</td>
+</tr>
+<tr>
+<td>विभेदक इंजनों के नतीजे आपस में नहीं मिलते</td>
+<td>असर की दिशा और परीक्षण किए गए टैक्सॉन मिलाएँ, गुणांकों के मान नहीं (अनुभाग 4)।</td>
+</tr>
+<tr>
+<td>नेटवर्क बहुत घना है</td>
+<td>संबंध की सीमा बढ़ाएँ या टैक्सॉन की संख्या घटाएँ।</td>
+</tr>
+<tr>
+<td>नेटवर्क खाली है</td>
+<td>नमूने कम हैं, फ़िल्टर सख़्त हैं या संबंध कमज़ोर हैं।</td>
+</tr>
+<tr>
+<td>क्लस्टरिंग के समूह तरीके के साथ बदलते हैं</td>
+<td>समूह साफ़ नहीं हैं।</td>
+</tr>
+<tr>
+<td>गणना बिना त्रुटि संदेश के रुक जाती है</td>
+<td>अक्सर मेमोरी कम पड़ती है। ऊपर का रैंक या प्रचलन का सख़्त फ़िल्टर चुनें।</td>
+</tr>
+</tbody>
+</table></div>
+<p>सबसे लंबी गणनाएँ हैं: यादृच्छिक प्रभाव के साथ ANCOM-BC2, bootstrap के साथ SparCC, नेटवर्क की तुलना, और 100 से अधिक टैक्सॉन वाले नेटवर्क। जोड़ों की संख्या तेज़ी से बढ़ती है: 100 टैक्सॉन में 4 950, 500 में 124 750। सत्र की पहली लंबी गणना में लगभग 15 सेकंड अधिक लगते हैं। <strong>विश्लेषण रद्द करें</strong> पिछला नतीजा मिटाए बिना गणना रोकता है।</p>
 </article>
   </main>
   <aside class="toc" aria-label="इस पृष्ठ पर">
     <div class="toc-title">इस पृष्ठ पर</div>
-    <nav><a class="toc-l2" href="#section-1">1. उद्देश्य और संरचना</a><a class="toc-l2" href="#section-2">2. Common workflow</a><a class="toc-l2" href="#section-3">3. Differential abundance</a><a class="toc-l2" href="#section-4">4. Multi-engine consensus</a><a class="toc-l2" href="#section-5">5. Ordinations</a><a class="toc-l2" href="#section-6">6. Ordination settings and diagnostics</a><a class="toc-l2" href="#section-7">7. Matrix comparison</a><a class="toc-l2" href="#section-8">8. Association networks</a><a class="toc-l2" href="#section-9">9. Network comparison and multi-domain</a><a class="toc-l2" href="#section-10">10. PERMANOVA and dispersion</a><a class="toc-l2" href="#section-11">11. Clustering</a><a class="toc-l2" href="#section-12">12. Transformations, distances and data type</a><a class="toc-l2" href="#section-13">13. Experimental design and interpretation</a><a class="toc-l2" href="#section-14">14. Histories, exports and reproducibility</a><a class="toc-l2" href="#section-15">15. Performance and dependencies</a><a class="toc-l2" href="#section-16">16. Troubleshooting</a><a class="toc-l2" href="#section-17">17. Checklists and recommended workflow</a><a class="toc-l2" href="#section-18">18. Main limitations and verified sources</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. यह टैब किस काम आता है</a><a class="toc-l2" href="#section-2">2. छहों उपकरणों में क्या समान है</a><a class="toc-l3" href="#heading">डेटासेट चुनना और फ़िल्टर करना</a><a class="toc-l3" href="#heading-2">पहले गणना, फिर चित्र की सेटिंग</a><a class="toc-l3" href="#heading-3">रैंक चुनना</a><a class="toc-l3" href="#heading-4">जुड़े हुए नमूनों का ध्यान रखना</a><a class="toc-l2" href="#section-3">3. विभेदक विश्लेषण</a><a class="toc-l3" href="#heading-5">मॉडल तय करना</a><a class="toc-l3" href="#heading-6">जुड़े हुए नमूने</a><a class="toc-l3" href="#heading-7">डेटा की तैयारी</a><a class="toc-l3" href="#heading-8">पाँच इंजन</a><a class="toc-l3" href="#heading-9">हर इंजन की अपनी सेटिंग</a><a class="toc-l3" href="#p">p-मानों का सुधार</a><a class="toc-l3" href="#heading-10">गणना से पहले</a><a class="toc-l3" href="#heading-11">नतीजे पढ़ना</a><a class="toc-l2" href="#section-4">4. कई इंजनों की तुलना</a><a class="toc-l3" href="#heading-12">हर इंजन का जवाब</a><a class="toc-l3" href="#heading-13">वर्ग</a><a class="toc-l3" href="#heading-14">नतीजे</a><a class="toc-l2" href="#section-5">5. Ordinations</a><a class="toc-l3" href="#heading-15">तरीका चुनना</a><a class="toc-l3" href="#heading-16">गणना का क्रम</a><a class="toc-l3" href="#pca">PCA</a><a class="toc-l3" href="#pcoa">PCoA</a><a class="toc-l3" href="#nmds">NMDS</a><a class="toc-l3" href="#cca-rda-dbrda">CCA, RDA और dbRDA</a><a class="toc-l2" href="#section-6">6. ऑर्डिनेशन: रूपांतरण, परीक्षण और तुलना</a><a class="toc-l3" href="#heading-17">रूपांतरण और दूरियाँ</a><a class="toc-l3" href="#heading-18">रेयरफाई</a><a class="toc-l3" href="#heading-19">गहराई से संबंध</a><a class="toc-l3" href="#heading-20">नक्शे पर जानकारी जोड़ना</a><a class="toc-l3" href="#heading-21">चलाना और सहेजना</a><a class="toc-l3" href="#heading-22">तुलनाएँ</a><a class="toc-l2" href="#section-7">7. मैट्रिक्स तुलना</a><a class="toc-l3" href="#heading-23">नमूनों का मिलान</a><a class="toc-l3" href="#heading-24">सेटिंग</a><a class="toc-l3" href="#heading-25">दो डेटासेट के बीच मेल</a><a class="toc-l3" href="#heading-26">तीन या अधिक डेटासेट</a><a class="toc-l3" href="#heading-27">हर डेटासेट में किसी चर का असर</a><a class="toc-l3" href="#heading-28">दूसरे नतीजे</a><a class="toc-l2" href="#section-8">8. संबंध नेटवर्क</a><a class="toc-l3" href="#heading-29">डेटा तैयार करना</a><a class="toc-l3" href="#heading-30">तरीका चुनना</a><a class="toc-l3" href="#heading-31">स्थिरता जाँचना</a><a class="toc-l3" href="#heading-32">नेटवर्क पढ़ना</a><a class="toc-l2" href="#section-9">9. नेटवर्क की तुलना और कई मार्कर जोड़ना</a><a class="toc-l3" href="#heading-33">नेटवर्क तुलना</a><a class="toc-l3" href="#heading-34">बहु-डोमेन</a><a class="toc-l2" href="#section-10">10. PERMANOVA / प्रसरण</a><a class="toc-l3" href="#heading-35">सेटिंग</a><a class="toc-l3" href="#heading-36">सहचर और ब्लॉक</a><a class="toc-l3" href="#heading-37">नतीजे</a><a class="toc-l3" href="#heading-38">कम नमूने</a><a class="toc-l2" href="#section-11">11. क्लस्टरिंग</a><a class="toc-l3" href="#heading-39">दो विश्लेषण</a><a class="toc-l3" href="#heading-40">साझा सेटिंग</a><a class="toc-l3" href="#heading-41">जोड़ने का तरीका चुनना</a><a class="toc-l3" href="#heading-42">समूहों की संख्या चुनना</a><a class="toc-l3" href="#heading-43">चित्र</a><a class="toc-l3" href="#heading-44">सहेजी गई गणनाएँ</a><a class="toc-l2" href="#section-12">12. रूपांतरण, दूरी और प्रयोग की योजना चुनना</a><a class="toc-l3" href="#heading-45">दूरी से सवाल तय होता है</a><a class="toc-l3" href="#heading-46">गहराई, अनुपात और शून्य</a><a class="toc-l3" href="#heading-47">प्रयोग की योजना</a><a class="toc-l2" href="#section-13">13. सहेजना और निर्यात करना</a><a class="toc-l2" href="#section-14">14. आम समस्याएँ</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · विश्लेषण</span><span>दस्तावेज़ संस्करण 1.9.0</span></footer>
+<footer><span>BarCodeR · विश्लेषण</span><span>दस्तावेज़ संस्करण 1.11.0</span></footer>
 </body>
 </html>

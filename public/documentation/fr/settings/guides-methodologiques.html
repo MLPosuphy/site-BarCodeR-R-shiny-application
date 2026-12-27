@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Paramètres — Guides méthodologiques — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="fr" data-kind="guide" data-module="settings" data-no-result="Aucun résultat trouvé dans cette page.">
+<a class="skip-link" href="#doc-content">Aller au contenu</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentation BarCodeR</strong><small>Documentation en ligne</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>Retour à BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="fr" aria-label="Language">
+    <option value="fr" selected>Français</option><option value="en" >English</option><option value="es" >Español</option><option value="zh" >中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">Premiers pas</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">Input data</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">Datasets</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">Description</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">Data Edition</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtration</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">Exploration</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">Analyse</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      
+    
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+    
+      <a class="module-link active" href="../settings/guides-methodologiques.html">Paramètres</a>
+      
+      <nav class="level-nav">
+        <a class="active" href="guides-methodologiques.html">Guides méthodologiques</a>
+        <a class="" href="references-techniques.html">Références techniques</a>
+      </nav>
+      
+    
+    <div class="version-block"><span>Version de la documentation</span><strong>1.11.0</strong><span>Générée le 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">Paramètres</a><span>›</span><span>Guides méthodologiques</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="Rechercher dans cette page…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>Aucun résultat trouvé dans cette page.</div>
+    <article class="doc-article"><h1 id="top">Paramètres — Guide méthodologique</h1>
+<h2 id="section-1">1. Ce que règle l’onglet<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p>L’onglet <strong>Paramètres</strong> réunit les réglages communs à tous les projets : sauvegarde automatique, reprise du travail, langue et thème au démarrage, graine, résolution des figures, stockage et compteur d’utilisation. Les réglages d’une analyse (distance, seuil, permutations) restent dans l’onglet de cette analyse. Changer un paramètre ne modifie aucun résultat déjà calculé.</p>
+<p>Il n’y a pas de bouton d’enregistrement : chaque changement est enregistré aussitôt. Si l’enregistrement échoue, un message s’affiche et la valeur précédente revient.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Valeur par défaut</th>
+<th>Prend effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sauvegarde automatique</td>
+<td>activée, 10 minutes</td>
+<td>tout de suite</td>
+</tr>
+<tr>
+<td>Reprise de l’onglet et des réglages</td>
+<td>activée</td>
+<td>à la prochaine ouverture du projet</td>
+</tr>
+<tr>
+<td>Langue</td>
+<td>français</td>
+<td>au prochain démarrage</td>
+</tr>
+<tr>
+<td>Thème</td>
+<td>dernier thème utilisé</td>
+<td>au prochain démarrage</td>
+</tr>
+<tr>
+<td>Graine</td>
+<td>2026</td>
+<td>à la première ouverture de chaque onglet</td>
+</tr>
+<tr>
+<td>Résolution des PNG</td>
+<td>150 dpi</td>
+<td>à la prochaine figure exportée ou enregistrée</td>
+</tr>
+<tr>
+<td>Figures conservées par historique</td>
+<td>toutes</td>
+<td>seulement avec <strong>Appliquer le plafond maintenant</strong></td>
+</tr>
+<tr>
+<td>Compteur d’utilisation</td>
+<td>activé</td>
+<td>tout de suite</td>
+</tr>
+</tbody>
+</table></div>
+<p>Deux fenêtres de BarCodeR ouvertes sur la même installation partagent ces réglages. Mieux vaut les changer depuis une seule à la fois.</p>
+<h2 id="section-2">2. Sauvegarde automatique<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>À chaque échéance, BarCodeR sauvegarde le projet ouvert s’il contient des modifications non enregistrées. Sinon, rien n’est réécrit. L’intervalle se choisit entre 1, 5, 10, 15, 30 et 60 minutes.</p>
+<p>Activer la sauvegarde automatique ou changer l’intervalle relance le compte à rebours. Il s’affiche à côté du voyant, en haut de l’application, dès qu’il y a quelque chose à sauvegarder. La date de la dernière sauvegarde automatique, écrite sous le réglage, concerne seulement la session en cours et ignore les sauvegardes manuelles.</p>
+<p>Sont sauvegardés les jeux de données du projet, l’onglet ouvert et les réglages. Aucun calcul n’est lancé et aucune figure n’est ajoutée aux historiques.</p>
+<p>Une sauvegarde automatique qui échoue n’affiche pas de message, car il reviendrait à chaque intervalle. Si le voyant reste sur <strong>Modifications non enregistrées</strong> après l’échéance, sauvegarder à la main : l’erreur s’affichera.</p>
+<h2 id="section-3">3. Reprendre un projet là où il était<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>Avec <strong>Restaurer le dernier onglet et les réglages</strong>, un projet rouvre sur le dernier onglet visité, avec ses sous-onglets et ses réglages. Les réglages d’un onglet reviennent à sa première ouverture et restent modifiables. Certains champs ne sont pas mémorisés, et un calcul interrompu n’est pas relancé.</p>
+<p>Un projet ouvert depuis le gestionnaire de projets s’affiche d’abord sur <strong>Datasets</strong>, pour vérifier que c’est le bon.</p>
+<p>Rouvrir directement <strong>Exploration</strong> ou <strong>Analyse</strong> rallonge le démarrage, parce que ces onglets sont longs à charger. Désactiver l’option l’évite. Les réglages déjà mémorisés restent dans le projet et reviennent si l’option est réactivée.</p>
+<h2 id="section-4">4. Langue et thème au démarrage<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p><strong>Langue de l'interface au démarrage</strong> fixe la langue d’ouverture : français, anglais, espagnol, chinois ou hindi. Pendant la session, le sélecteur en haut à droite la change à tout moment.</p>
+<p>Pour le thème, il y a deux possibilités :</p>
+<ul>
+<li><strong>Reprendre le dernier thème utilisé</strong> rouvre le dernier thème choisi dans <strong>App Theme</strong>.</li>
+<li><strong>Toujours démarrer sur un thème précis</strong> ouvre toujours le même thème. Le dernier choix fait dans <strong>App Theme</strong> reste mémorisé et revient en repassant à la première option.</li>
+</ul>
+<h2 id="section-5">5. Graine aléatoire<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>La raréfaction, les tests par permutation, la NMDS et le rééchantillonnage font appel au hasard. Avec les mêmes données et la même graine, ils redonnent le même résultat, sauf si la version des packages ou le nombre de cœurs change.</p>
+<p>La graine fixée ici est un entier à partir de 1, <strong>2026</strong> par défaut. Elle est proposée à la première ouverture de chaque onglet ; un onglet déjà ouvert garde la sienne. Elle reste modifiable dans chaque analyse, et c’est la valeur affichée au lancement qui sert. Une ancienne valeur 0 est lue comme 2026.</p>
+<h2 id="section-6">6. Résolution des figures<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p><strong>Résolution d'export</strong> s’applique à tous les PNG téléchargés ou enregistrés dans un historique. La taille de la figure, ses proportions et celle du texte ne changent pas, seul le nombre de pixels augmente. Entre 150 et 300 dpi, il double sur chaque côté, donc quadruple au total.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Valeur</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>96 dpi</td>
+<td>écran, fichiers légers</td>
+</tr>
+<tr>
+<td>150 dpi</td>
+<td>valeur par défaut</td>
+</tr>
+<tr>
+<td>300 dpi</td>
+<td>publication</td>
+</tr>
+<tr>
+<td>600 dpi</td>
+<td>très haute résolution, fichiers lourds et davantage de mémoire</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les vignettes des galeries gardent une taille fixe.</p>
+<h2 id="section-7">7. Stockage<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>Le panneau additionne la place prise par les projets (jeux de données et figures) et par les fichiers de session. L’application, R et ses packages ne sont pas comptés. Après avoir enregistré des figures, cliquer sur <strong>Actualiser</strong> pour refaire le calcul.</p>
+<h3 id="limiter-le-nombre-de-figures">Limiter le nombre de figures<a aria-label="Permalink" class="heading-anchor" href="#limiter-le-nombre-de-figures">#</a></h3>
+<p><strong>Nombre de figures conservées par historique</strong> propose <strong>Tout conserver</strong> (par défaut), 10, 25, 50 ou 100. Ce choix n’efface rien à lui seul. Le bouton <strong>Appliquer le plafond maintenant</strong> cherche les figures en trop dans tous les projets, les nomme, indique l’espace libéré et attend la confirmation. La suppression est définitive.</p>
+<ul>
+<li>Chaque galerie garde ses figures les plus récentes, tous types de graphiques confondus. La date est celle inscrite dans le nom du fichier.</li>
+<li>Dans les Ordinations, les figures principales et additionnelles d’une méthode comptent ensemble. La galerie Procrustes / GPA réunit les deux modes.</li>
+<li>Les favorites de <strong>MultiView</strong> sont toujours gardées et ne comptent pas dans le plafond. Si le fichier des favoris d’un projet est illisible, ce projet n’est pas touché et son nom s’affiche.</li>
+<li>L’image, les données et les tableaux d’une figure sont supprimés ensemble, avec ses tags. Les compositions <strong>MultiView</strong> et les fichiers incomplets des Ordinations sont conservés.</li>
+<li>Si un des fichiers annoncés a changé entre-temps, rien n’est supprimé et il faut recommencer. Une figure enregistrée après l’annonce est gardée.</li>
+</ul>
+<p>Au-delà de 100 figures dans un historique de Barplot, Alpha, Venn, Heat Tree, Qualité taxonomique ou DAA, un message le signale à chaque enregistrement.</p>
+<h3 id="anciens-fichiers-de-statistiques">Anciens fichiers de statistiques<a aria-label="Permalink" class="heading-anchor" href="#anciens-fichiers-de-statistiques">#</a></h3>
+<p>Les versions précédentes préparaient des statistiques destinées à être envoyées. S’il en reste dans <code>save/telemetry</code>, le panneau indique leur taille et affiche le bouton <strong>Supprimer les anciens fichiers de statistiques</strong>, avec une confirmation. Ils ne sont plus envoyés.</p>
+<h2 id="section-8">8. Compteur d’utilisation<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>Pour le panneau <strong>Statistiques d'utilisation</strong> de l’<strong>Accueil</strong>, BarCodeR note pour chaque projet le temps passé, le nombre d’ouvertures et les jours d’utilisation. Rien n’est envoyé. Ces valeurs sont rangées dans <code>save/usage_stats.rds</code>, à part des projets : elles n’accompagnent pas un projet exporté et disparaissent avec un projet supprimé.</p>
+<p>Le temps est estimé d’après les clics, la frappe et le défilement. Une pause de plus de 5 minutes n’est pas comptée. Un long calcul sans action ne l’est donc pas non plus.</p>
+<p>L’interrupteur <strong>Compter le temps passé et les ouvertures</strong> agit tout de suite, et les valeurs déjà comptées restent affichées. <strong>Effacer les compteurs</strong> remet à zéro ceux de tous les projets, après confirmation. Les jours actifs affichés ensuite viennent des dates des figures. Si l’envoi de statistiques avait été refusé dans une version précédente, le compteur est arrêté au départ.</p>
+<h2 id="section-9">9. En cas de problème<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Explication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La sauvegarde automatique ne fait rien</td>
+<td>Il n’y a rien à enregistrer : le voyant indique <strong>Projet enregistré</strong>.</td>
+</tr>
+<tr>
+<td>Le dernier onglet ne revient pas</td>
+<td>La reprise est désactivée, ou le projet a été ouvert depuis le gestionnaire de projets.</td>
+</tr>
+<tr>
+<td>La langue ou le thème choisi n’apparaît pas</td>
+<td>Il faut redémarrer BarCodeR.</td>
+</tr>
+<tr>
+<td>Un onglet garde l’ancienne graine</td>
+<td>Il était déjà ouvert. Changer la graine dans l’onglet, ou redémarrer.</td>
+</tr>
+<tr>
+<td>Un message parle d’un fichier de réglages illisible</td>
+<td>L’ancien fichier est mis de côté dans le dossier <code>save</code>. Vérifier les réglages, puis réactiver le compteur d’utilisation si besoin.</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="Sur cette page">
+    <div class="toc-title">Sur cette page</div>
+    <nav><a class="toc-l2" href="#section-1">1. Ce que règle l’onglet</a><a class="toc-l2" href="#section-2">2. Sauvegarde automatique</a><a class="toc-l2" href="#section-3">3. Reprendre un projet là où il était</a><a class="toc-l2" href="#section-4">4. Langue et thème au démarrage</a><a class="toc-l2" href="#section-5">5. Graine aléatoire</a><a class="toc-l2" href="#section-6">6. Résolution des figures</a><a class="toc-l2" href="#section-7">7. Stockage</a><a class="toc-l3" href="#limiter-le-nombre-de-figures">Limiter le nombre de figures</a><a class="toc-l3" href="#anciens-fichiers-de-statistiques">Anciens fichiers de statistiques</a><a class="toc-l2" href="#section-8">8. Compteur d’utilisation</a><a class="toc-l2" href="#section-9">9. En cas de problème</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · Paramètres</span><span>Version de la documentation 1.11.0</span></footer>
+</body>
+</html>

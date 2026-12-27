@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Conjuntos de datos — Referencias técnicas — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="es" data-kind="reference" data-module="datasets" data-no-result="No se encontró ningún resultado en esta página.">
-<a class="skip-link" href="#doc-content">Referencias técnicas</a>
+<a class="skip-link" href="#doc-content">Ir al contenido</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentación de BarCodeR</strong><small>Documentación integrada — funciona sin conexión</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentación de BarCodeR</strong><small>Documentación en línea</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>Volver a BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">Módulos</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">Primeros pasos</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -45,7 +48,7 @@
       <a class="module-link " href="../data-edition/guides-methodologiques.html">Edición de datos</a>
       
     
-      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtración</a>
+      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtrado</a>
       
     
       <a class="module-link " href="../exploration/guides-methodologiques.html">Exploración</a>
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>Versión de la documentación</span><strong>1.9.0</strong><span>Generada el 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">Tema de la app</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Parámetros</a>
+      
+    
+    <div class="version-block"><span>Versión de la documentación</span><strong>1.11.0</strong><span>Generada el 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,67 +75,73 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>No se encontró ningún resultado en esta página.</div>
     <article class="doc-article"><h1 id="top">Conjuntos de datos — Referencias técnicas</h1>
-<p>Inventario técnico generado a partir del código incluido en esta versión de BarCodeR.</p>
-<blockquote>
-<p><strong>Esta página se regenera mediante documentation-src/build_docs.py. Los nombres de funciones, identificadores y líneas proceden del código fuente actual.</strong></p>
-</blockquote>
+<p>Esta página describe el código de la pestaña Conjuntos de datos: archivos, entradas, salidas, funciones y datos guardados. El uso de la pestaña se explica en la guía.</p>
 <h2 id="section-1">1. Archivos fuente<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Función</th>
-<th>Path</th>
+<th>Ruta</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Interface Shiny</td>
+<td>Interfaz de la pestaña</td>
 <td><code>modules/datasets/mod_datasets_ui.R</code></td>
 </tr>
 <tr>
-<td>Dataset and project actions</td>
+<td>Acciones sobre los conjuntos y los proyectos</td>
 <td><code>modules/datasets/mod_datasets_server.R</code></td>
 </tr>
 <tr>
-<td>Dataset naming</td>
+<td>Reglas de los nombres de conjuntos</td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
 </tr>
 <tr>
-<td>Persistent project store</td>
+<td>Vínculo entre los selectores y el conjunto activo</td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+</tr>
+<tr>
+<td>Carpetas de proyecto: lectura, escritura, copia, archivo</td>
 <td><code>modules/_shared/_project_store.R</code></td>
 </tr>
 <tr>
-<td>UI state persistence</td>
+<td>Pestaña abierta y ajustes guardados con el proyecto</td>
 <td><code>modules/_shared/_ui_state.R</code></td>
 </tr>
 <tr>
-<td>Application integration</td>
+<td>Guardado, guardado automático y cambio de proyecto</td>
 <td><code>app.R</code></td>
 </tr>
 <tr>
-<td>Documentation source</td>
+<td>Fuente de la documentación</td>
 <td><code>documentation-src/es/datasets/</code></td>
 </tr>
 <tr>
-<td>Generated documentation</td>
+<td>Documentación generada</td>
 <td><code>www/documentation/es/datasets/</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="section-2">2. Arquitectura y flujos principales<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<pre tabindex="0"><code class="language-text">datasets() + active_ds()
-  → registry rendering
-  → activate / rename / duplicate / reorder / delete
-  → unsaved-state marker
+<p>Los conjuntos están en la lista reactiva <code>datasets()</code> y el nombre del activo en <code>active_ds()</code>. Todas las pestañas comparten estos dos objetos. Cada acción de la pestaña los modifica, y <code>app.R</code> anota entonces que el proyecto ya no está guardado.</p>
+<pre tabindex="0"><code class="language-text">ds_act, global_active
+  → datasets(), active_ds()
+  → session_dirty(TRUE)              app.R
+
+save_session, autosave, switch_to_project(), export_zip
+  → persist_current_project()        app.R
   → bcr_save_registry()
-  → save/projects/&lt;slug&gt;/registry.rds
-</code></pre>
-<pre tabindex="0"><code class="language-text">project manager
-  → manifest + .current pointer
-  → save / restore / create / open / rename
-  → duplicate / delete
-  → ZIP export / import
-  → full-session reload on project switch
+  → save/projects/&lt;slug&gt;/
+
+open_project, new_project
+  → switch_to_project()              app.R
+  → bcr_write_current_slug()
+  → session$reload()
+  → bcr_load_registry()
+
+export_zip         → bcr_export_project_zip()
+import_project_zip → bcr_import_project_zip()
 </code></pre>
 <h3 id="section-2-1">2.1. Estado reactivo y memoria<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
 <div class="table-wrap"><table>
@@ -139,53 +154,131 @@
 <tbody>
 <tr>
 <td><code>datasets()</code></td>
-<td>Lista reactiva con nombre que contiene los objetos phyloseq presentes en memoria.</td>
+<td>Lista con nombres de los objetos <code>phyloseq</code> en memoria.</td>
 </tr>
 <tr>
 <td><code>active_ds()</code></td>
-<td>Nombre del dataset utilizado como referencia global de la aplicación.</td>
+<td>Nombre del conjunto activo.</td>
 </tr>
 <tr>
-<td><code>vals$persist_project()</code></td>
-<td>Callback global que guarda el registro actual.</td>
+<td><code>rv$edit_target</code>, <code>rv$dup_target</code>, <code>rv$del_target</code>, <code>rv$del_project_slug</code></td>
+<td>Conjunto o proyecto al que se refiere la ventana abierta.</td>
 </tr>
 <tr>
-<td><code>vals$switch_project()</code></td>
-<td>Callback global que cambia de proyecto y recarga la sesión.</td>
+<td><code>export_target()</code></td>
+<td>Conjunto que se escribe en el archivo <code>.rds</code>.</td>
 </tr>
 <tr>
-<td><code>proj_tick()</code></td>
-<td>Contador reactivo que actualiza la lista y el tamaño de los proyectos.</td>
+<td><code>refresh_tick()</code>, <code>proj_tick()</code></td>
+<td>Contadores que hacen recalcular el registro y la lista de proyectos.</td>
 </tr>
 <tr>
-<td><code>rv$export_name</code></td>
-<td>Dataset seleccionado para la exportación individual.</td>
+<td><code>vals$session_dirty</code></td>
+<td><code>TRUE</code> si los conjuntos o el activo han cambiado desde el último guardado.</td>
 </tr>
 <tr>
-<td><code>rv$del_project_slug</code></td>
-<td>Slug del proyecto pendiente de confirmación de eliminación.</td>
+<td><code>vals$session_dirty_suppress</code></td>
+<td>Evita marcar como modificado un proyecto recién cargado.</td>
+</tr>
+<tr>
+<td><code>vals$persist_project()</code>, <code>vals$switch_project()</code></td>
+<td>Funciones de <code>app.R</code>: guardar el proyecto abierto, abrir otro.</td>
+</tr>
+<tr>
+<td><code>vals$project_tick</code></td>
+<td>Aumenta cuando el proyecto se escribe desde otro lugar de la aplicación.</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-2">2.2. Cadenas de trazabilidad<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
-<pre tabindex="0"><code class="language-text">row action
-  → Shiny input (activate/edit/duplicate/export/reorder/delete)
-  → datasets() and/or active_ds() mutation
-  → project marked unsaved
-  → explicit Save project
-  → registry.rds + manifest.rds
-</code></pre>
-<pre tabindex="0"><code class="language-text">Open project
-  → attempt to persist current project
-  → bcr_write_current_slug()
-  → session reload
-  → bcr_load_registry() + UI-state restoration
-</code></pre>
+<h3 id="section-2-2">2.2. Selectores y conjunto activo<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Efecto</th>
+<th>Usada en</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bcr_bind_active_picker()</code></td>
+<td>El selector sigue al conjunto activo y lo cambia.</td>
+<td><code>description</code>, <code>dataedition</code>, <code>filtration</code></td>
+</tr>
+<tr>
+<td><code>bcr_follow_active_picker()</code></td>
+<td>El selector sigue al conjunto activo. Una elección en él solo cambia la figura.</td>
+<td><code>barplot</code>, <code>heattree</code>, <code>phylotree</code>, <code>tax_quality</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-3">2.3. Guardado del proyecto<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<p><code>persist_current_project()</code> llama a <code>bcr_save_registry()</code> y después guarda la pestaña abierta y los ajustes si la escritura ha funcionado. Cuando disminuye el número de conjuntos, <code>registry.rds</code> se copia antes en <code>registry.backup.rds</code>; si esa copia falla, no se escribe nada.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Valor de <code>bcr_save_registry()</code></th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TRUE</code></td>
+<td>El registro y <code>manifest.rds</code> están escritos.</td>
+</tr>
+<tr>
+<td><code>FALSE</code></td>
+<td>No se escribe nada. El <code>registry.rds</code> anterior queda intacto.</td>
+</tr>
+<tr>
+<td><code>"refused-empty"</code></td>
+<td>La memoria está vacía y el registro del disco contiene conjuntos o es ilegible. Se conserva, salvo con <code>allow_empty = TRUE</code>.</td>
+</tr>
+<tr>
+<td><code>"manifest-failed"</code></td>
+<td>El registro está escrito, <code>manifest.rds</code> no. El cambio de proyecto queda bloqueado.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-4">2.4. Cambio de proyecto<a aria-label="Permalink" class="heading-anchor" href="#section-2-4">#</a></h3>
+<p><code>switch_to_project()</code> rechaza el cambio si otra ventana usa el mismo proceso de R. Después guarda el proyecto abierto, escribe la nueva carpeta en <code>save/projects/.current</code> y recarga la página. Un fallo en cualquiera de estos pasos detiene el cambio.</p>
+<p>Solo un guardado rechazado deja continuar el cambio: la memoria está vacía y el registro del disco se ha conservado. La sesión siguiente lo indica con <code>bcr_take_pending_left_intact()</code>.</p>
+<h3 id="section-2-5">2.5. Exportación ZIP y copia de proyecto<a aria-label="Permalink" class="heading-anchor" href="#section-2-5">#</a></h3>
+<p>La exportación y la copia del proyecto abierto empiezan por un guardado. Si falla, la exportación muestra el error y archiva el último estado guardado. La copia también toma el último estado guardado, sin ningún mensaje.</p>
+<p>La importación extrae el archivo en <code>save/projects/</code>, busca la carpeta del proyecto con <code>bcr_find_project_root()</code> y la renombra con un nombre libre.</p>
+<h3 id="section-2-6">2.6. De dónde salen las columnas del registro<a aria-label="Permalink" class="heading-anchor" href="#section-2-6">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Atributo del objeto</th>
+<th>Lo que se muestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filtration_log$parent_dataset</code></td>
+<td>Procedencia «Filtrado» y columna del padre.</td>
+</tr>
+<tr>
+<td><code>openmetabar_run</code></td>
+<td>Procedencia «OpenMetaBar», si no hay padre.</td>
+</tr>
+<tr>
+<td><code>dataset_meta</code></td>
+<td>Nota y etiquetas.</td>
+</tr>
+<tr>
+<td><code>edit_log</code>, <code>filtration_log$timestamp</code></td>
+<td>Fecha de modificación.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="section-3">3. Entradas Shiny<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Identificador</th>
+<th>Espacio Shiny</th>
 <th>Widget</th>
 <th>UI Fuente</th>
 <th>Referencias del servidor</th>
@@ -194,171 +287,178 @@
 <tbody>
 <tr>
 <td><code>ask_delete_project</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>entrada del servidor / identificador dinámico</code></td>
 <td></td>
-<td><code>mod_datasets_server.R:727</code>, <code>mod_datasets_server.R:728</code></td>
+<td><code>mod_datasets_server.R:805</code>, <code>mod_datasets_server.R:806</code></td>
 </tr>
 <tr>
 <td><code>ask_rename_project</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:598</code></td>
-<td><code>mod_datasets_server.R:689</code></td>
+<td><code>mod_datasets_server.R:655</code></td>
+<td><code>mod_datasets_server.R:757</code></td>
 </tr>
 <tr>
 <td><code>close_ds_modal_top</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_datasets_server.R:81</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_datasets_server.R:53</code></td>
+<td><code>mod_datasets_server.R:71</code></td>
 </tr>
 <tr>
 <td><code>confirm_delete_project</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:744</code></td>
-<td><code>mod_datasets_server.R:749</code></td>
+<td><code>mod_datasets_server.R:822</code></td>
+<td><code>mod_datasets_server.R:827</code></td>
 </tr>
 <tr>
 <td><code>confirm_new_project</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:662</code></td>
-<td><code>mod_datasets_server.R:667</code></td>
+<td><code>mod_datasets_server.R:724</code></td>
+<td><code>mod_datasets_server.R:729</code></td>
 </tr>
 <tr>
 <td><code>confirm_rename_project</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:697</code></td>
-<td><code>mod_datasets_server.R:701</code></td>
+<td><code>mod_datasets_server.R:765</code></td>
+<td><code>mod_datasets_server.R:769</code></td>
 </tr>
 <tr>
 <td><code>confirm_restore</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:511</code></td>
-<td><code>mod_datasets_server.R:517</code></td>
+<td><code>mod_datasets_server.R:576</code></td>
+<td><code>mod_datasets_server.R:582</code></td>
 </tr>
 <tr>
 <td><code>del_confirm</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:403</code></td>
-<td><code>mod_datasets_server.R:408</code></td>
-</tr>
-<tr>
-<td><code>do_export_dl</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_datasets_ui.R:155</code></td>
-<td></td>
+<td><code>mod_datasets_server.R:442</code></td>
+<td><code>mod_datasets_server.R:447</code></td>
 </tr>
 <tr>
 <td><code>ds_act</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>entrada del servidor / identificador dinámico</code></td>
 <td></td>
-<td><code>mod_datasets_server.R:248</code>, <code>mod_datasets_server.R:249</code>, <code>mod_datasets_server.R:250</code></td>
+<td><code>mod_datasets_server.R:275</code>, <code>mod_datasets_server.R:276</code>, <code>mod_datasets_server.R:277</code></td>
 </tr>
 <tr>
 <td><code>dup_confirm</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:373</code></td>
-<td><code>mod_datasets_server.R:378</code></td>
+<td><code>mod_datasets_server.R:401</code></td>
+<td><code>mod_datasets_server.R:406</code></td>
 </tr>
 <tr>
 <td><code>dup_name</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_datasets_server.R:369</code></td>
-<td><code>mod_datasets_server.R:381</code></td>
+<td><code>mod_datasets_server.R:395</code></td>
+<td><code>mod_datasets_server.R:410</code></td>
 </tr>
 <tr>
 <td><code>duplicate_project</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>entrada del servidor / identificador dinámico</code></td>
 <td></td>
-<td><code>mod_datasets_server.R:713</code>, <code>mod_datasets_server.R:714</code></td>
+<td><code>mod_datasets_server.R:784</code>, <code>mod_datasets_server.R:785</code></td>
 </tr>
 <tr>
 <td><code>edit_confirm</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:306</code></td>
-<td><code>mod_datasets_server.R:327</code></td>
+<td><code>mod_datasets_server.R:333</code></td>
+<td><code>mod_datasets_server.R:353</code></td>
 </tr>
 <tr>
 <td><code>edit_name</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_datasets_server.R:292</code></td>
-<td><code>mod_datasets_server.R:338</code></td>
+<td><code>mod_datasets_server.R:319</code></td>
+<td><code>mod_datasets_server.R:364</code></td>
 </tr>
 <tr>
 <td><code>edit_note</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>entrada del servidor / identificador dinámico</code></td>
 <td></td>
-<td><code>mod_datasets_server.R:332</code></td>
+<td><code>mod_datasets_server.R:358</code></td>
 </tr>
 <tr>
 <td><code>edit_tags</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_datasets_server.R:300</code></td>
-<td><code>mod_datasets_server.R:333</code></td>
-</tr>
-<tr>
-<td><code>export_project</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_datasets_ui.R:215</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>export_zip</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_datasets_ui.R:204</code></td>
-<td></td>
+<td><code>mod_datasets_server.R:327</code></td>
+<td><code>mod_datasets_server.R:359</code></td>
 </tr>
 <tr>
 <td><code>global_active</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_datasets_server.R:432</code>, <code>mod_datasets_server.R:433</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_datasets_ui.R:113</code></td>
+<td><code>mod_datasets_server.R:472</code>, <code>mod_datasets_server.R:479</code></td>
 </tr>
 <tr>
 <td><code>import_project_zip</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>fileInput</code></td>
-<td><code>mod_datasets_ui.R:211</code></td>
-<td><code>mod_datasets_server.R:798</code>, <code>mod_datasets_server.R:799</code></td>
+<td><code>mod_datasets_server.R:877</code></td>
+<td><code>mod_datasets_server.R:882</code>, <code>mod_datasets_server.R:883</code></td>
 </tr>
 <tr>
 <td><code>new_project</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_ui.R:186</code></td>
-<td><code>mod_datasets_server.R:650</code></td>
+<td><code>mod_datasets_ui.R:179</code></td>
+<td><code>mod_datasets_server.R:712</code></td>
 </tr>
 <tr>
 <td><code>new_project_name</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_datasets_server.R:657</code></td>
-<td><code>mod_datasets_server.R:668</code></td>
+<td><code>mod_datasets_server.R:719</code></td>
+<td><code>mod_datasets_server.R:730</code></td>
 </tr>
 <tr>
 <td><code>open_project</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>entrada del servidor / identificador dinámico</code></td>
 <td></td>
-<td><code>mod_datasets_server.R:682</code>, <code>mod_datasets_server.R:683</code></td>
+<td><code>mod_datasets_server.R:750</code>, <code>mod_datasets_server.R:751</code></td>
 </tr>
 <tr>
 <td><code>refresh_registry</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_ui.R:145</code></td>
-<td><code>mod_datasets_server.R:437</code></td>
+<td><code>mod_datasets_ui.R:138</code></td>
+<td><code>mod_datasets_server.R:485</code></td>
 </tr>
 <tr>
 <td><code>rename_project_name</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_datasets_server.R:693</code></td>
-<td><code>mod_datasets_server.R:702</code></td>
+<td><code>mod_datasets_server.R:761</code></td>
+<td><code>mod_datasets_server.R:770</code></td>
 </tr>
 <tr>
 <td><code>restore_session</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_ui.R:191</code></td>
-<td><code>mod_datasets_server.R:497</code></td>
+<td><code>mod_datasets_ui.R:184</code></td>
+<td><code>mod_datasets_server.R:553</code></td>
 </tr>
 <tr>
 <td><code>save_session</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_ui.R:181</code></td>
-<td><code>mod_datasets_server.R:475</code></td>
+<td><code>mod_datasets_ui.R:174</code></td>
+<td><code>mod_datasets_server.R:532</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -367,6 +467,7 @@
 <thead>
 <tr>
 <th>Identificador</th>
+<th>Espacio Shiny</th>
 <th>Widget</th>
 <th>UI Fuente</th>
 <th>Referencias del servidor</th>
@@ -375,57 +476,80 @@
 <tbody>
 <tr>
 <td><code>current_project_line</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_datasets_ui.R:178</code></td>
-<td><code>mod_datasets_server.R:591</code></td>
+<td><code>mod_datasets_ui.R:171</code></td>
+<td><code>mod_datasets_server.R:648</code></td>
 </tr>
 <tr>
 <td><code>do_export_dl</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>downloadButton</code></td>
-<td><code>mod_datasets_ui.R:155</code></td>
-<td><code>mod_datasets_server.R:442</code></td>
+<td><code>mod_datasets_ui.R:148</code></td>
+<td><code>mod_datasets_server.R:498</code></td>
 </tr>
 <tr>
 <td><code>export_project</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>downloadButton</code></td>
-<td><code>mod_datasets_ui.R:215</code></td>
-<td><code>mod_datasets_server.R:454</code></td>
+<td><code>mod_datasets_ui.R:205</code></td>
+<td><code>mod_datasets_server.R:513</code></td>
 </tr>
 <tr>
 <td><code>export_size_note</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_datasets_ui.R:222</code></td>
-<td><code>mod_datasets_server.R:771</code></td>
+<td><code>mod_datasets_ui.R:214</code></td>
+<td><code>mod_datasets_server.R:847</code></td>
 </tr>
 <tr>
 <td><code>export_zip</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>downloadButton</code></td>
+<td><code>mod_datasets_ui.R:197</code></td>
+<td><code>mod_datasets_server.R:857</code></td>
+</tr>
+<tr>
+<td><code>import_zip_ui</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>uiOutput</code></td>
 <td><code>mod_datasets_ui.R:204</code></td>
-<td><code>mod_datasets_server.R:781</code></td>
+<td><code>mod_datasets_server.R:875</code></td>
 </tr>
 <tr>
 <td><code>project_list</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_datasets_ui.R:226</code></td>
-<td><code>mod_datasets_server.R:604</code></td>
+<td><code>mod_datasets_ui.R:218</code></td>
+<td><code>mod_datasets_server.R:661</code></td>
+</tr>
+<tr>
+<td><code>registry_notice</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_datasets_ui.R:137</code></td>
+<td><code>mod_datasets_server.R:174</code></td>
 </tr>
 <tr>
 <td><code>registry_table</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_datasets_server.R:190</code></td>
-<td><code>mod_datasets_server.R:193</code></td>
+<td><code>mod_datasets_server.R:195</code></td>
+<td><code>mod_datasets_server.R:198</code></td>
 </tr>
 <tr>
 <td><code>registry_wrap</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_datasets_ui.R:151</code></td>
-<td><code>mod_datasets_server.R:180</code></td>
+<td><code>mod_datasets_ui.R:144</code></td>
+<td><code>mod_datasets_server.R:185</code></td>
 </tr>
 <tr>
 <td><code>session_status</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_datasets_ui.R:197</code></td>
-<td><code>mod_datasets_server.R:537</code></td>
+<td><code>mod_datasets_ui.R:190</code></td>
+<td><code>mod_datasets_server.R:600</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -433,41 +557,46 @@
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Capa</th>
+<th>Elemento comprobado</th>
 <th>Función</th>
 <th>Efecto</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Nombre del dataset</td>
-<td><code>bcr_clean_label()</code> / <code>bcr_make_unique_label()</code></td>
-<td>Genera una clave segura y evita sobrescrituras silenciosas.</td>
+<td>Nombre de un conjunto</td>
+<td><code>bcr_clean_label()</code>, <code>bcr_make_unique_label()</code></td>
+<td>Sustituyen los caracteres no admitidos y añaden un número si el nombre está en uso.</td>
 </tr>
 <tr>
-<td>Linaje filtrado</td>
-<td><code>relabel_dataset_parents()</code></td>
-<td>Actualiza o borra parent_dataset en los descendientes reconocidos.</td>
+<td>Nombre de un proyecto</td>
+<td><code>bcr_project_name_taken()</code></td>
+<td>Rechaza un nombre ya usado, sin tener en cuenta mayúsculas ni espacios exteriores.</td>
 </tr>
 <tr>
-<td>Persistencia</td>
-<td><code>bcr_save_registry()</code></td>
-<td>Escribe el registro de forma atómica y protege una copia no vacía frente a memoria vacía.</td>
+<td>Carpeta de proyecto</td>
+<td><code>bcr_resolve_project_slug()</code></td>
+<td>Solo acepta una carpeta visible situada directamente en <code>save/projects/</code>.</td>
 </tr>
 <tr>
-<td>Proyecto actual</td>
-<td><code>.current</code> + <code>bcr_write_current_slug()</code></td>
-<td>Guarda el slug que se reabrirá al iniciar.</td>
+<td>Registro ilegible</td>
+<td><code>bcr_registry_status()</code></td>
+<td>Devuelve <code>broken</code> al iniciar, lo que muestra un mensaje de error.</td>
+</tr>
+<tr>
+<td>Proyecto abierto</td>
+<td><code>bcr_write_current_slug()</code></td>
+<td>Vuelve a leer <code>.current</code> tras escribirlo y devuelve <code>FALSE</code> si el contenido difiere.</td>
 </tr>
 <tr>
 <td>Archivo ZIP</td>
 <td><code>bcr_find_project_root()</code></td>
-<td>Busca registry.rds, manifest.rds o carpetas de historial conocidas.</td>
+<td>Busca <code>registry.rds</code>, <code>manifest.rds</code> o una carpeta de historial, en la raíz o un nivel más abajo.</td>
 </tr>
 <tr>
-<td>Eliminación de proyecto</td>
+<td>Eliminación de un proyecto</td>
 <td><code>bcr_delete_project()</code></td>
-<td>Rechaza el proyecto actual y comprueba que la carpeta desapareció.</td>
+<td>La pestaña rechaza el proyecto abierto. La función devuelve <code>FALSE</code> si la carpeta sigue existiendo.</td>
 </tr>
 </tbody>
 </table></div>
@@ -484,16 +613,10 @@
 </thead>
 <tbody>
 <tr>
-<td><code>bcr_read_ui_params()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>60</td>
-<td>Función interna de la capa Configuración.</td>
-</tr>
-<tr>
 <td><code>bcr_capture_params()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>96</td>
-<td>Función interna de la capa Configuración.</td>
+<td>70</td>
+<td>Recoge los ajustes que se guardan con el proyecto.</td>
 </tr>
 </tbody>
 </table></div>
@@ -509,28 +632,10 @@
 </thead>
 <tbody>
 <tr>
-<td><code>session_path()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>469</td>
-<td>Función interna de la capa Archivos y serialización.</td>
-</tr>
-<tr>
-<td><code>bcr_current_pointer_path()</code></td>
+<td><code>bcr_write_rds_atomic()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>271</td>
-<td>Función interna de la capa Archivos y serialización.</td>
-</tr>
-<tr>
-<td><code>bcr_manifest_path()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>311</td>
-<td>Función interna de la capa Archivos y serialización.</td>
-</tr>
-<tr>
-<td><code>bcr_ui_state_path()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>26</td>
-<td>Función interna de la capa Archivos y serialización.</td>
+<td>374</td>
+<td>Escribe un archivo temporal en la misma carpeta y luego lo renombra. Una interrupción deja entero el archivo anterior.</td>
 </tr>
 </tbody>
 </table></div>
@@ -546,220 +651,148 @@
 </thead>
 <tbody>
 <tr>
-<td><code>tr()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>27</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>fa_html()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>35</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
 <td><code>ds_kind()</code></td>
 <td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>89</td>
-<td>Deduce la procedencia mostrada a partir de filtration_log y openmetabar_run.</td>
-</tr>
-<tr>
-<td><code>ds_parent()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>95</td>
-<td>Función interna de la capa General.</td>
+<td>76</td>
+<td>Procedencia de un conjunto: filtrado, OpenMetaBar o cargado.</td>
 </tr>
 <tr>
 <td><code>ds_last_modified()</code></td>
 <td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>100</td>
-<td>Función interna de la capa General.</td>
+<td>87</td>
+<td>Fecha de la última línea de <code>edit_log</code> o, si no, de <code>filtration_log</code>.</td>
 </tr>
 <tr>
 <td><code>ds_meta()</code></td>
 <td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>110</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>kind_badge()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>115</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>action_buttons()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>159</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>btn()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>160</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>row_slug()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>589</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>set_iv()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>612</td>
-<td>Función interna de la capa General.</td>
+<td>97</td>
+<td>Lee la nota y las etiquetas en el atributo <code>dataset_meta</code>.</td>
 </tr>
 <tr>
 <td><code>bcr_make_unique_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>35</td>
-<td>Función interna de la capa General.</td>
+<td>30</td>
+<td>Añade <code>_2</code>, <code>_3</code>… hasta encontrar un nombre libre.</td>
 </tr>
 <tr>
-<td><code>.bcr_or()</code></td>
+<td><code>.bcr_scrub_omb_credentials()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>46</td>
-<td>Función interna de la capa General.</td>
+<td>14</td>
+<td>Quita de los ajustes las contraseñas y claves de OpenMetaBar.</td>
 </tr>
 <tr>
 <td><code>.bcr_name_fingerprint()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>52</td>
-<td>Función interna de la capa General.</td>
+<td>47</td>
+<td>Calcula un código corto para los nombres sin letras latinas, por ejemplo en chino o en hindi.</td>
 </tr>
 <tr>
 <td><code>bcr_slugify()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>66</td>
-<td>Función interna de la capa General.</td>
+<td>59</td>
+<td>Convierte el nombre de un proyecto en nombre de carpeta: minúsculas, sin acentos, 80 caracteres como máximo.</td>
 </tr>
 <tr>
 <td><code>bcr_set_pending_open()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>105</td>
-<td>Función interna de la capa General.</td>
+<td>106</td>
+<td>Recuerda el proyecto recién abierto mientras se recarga la página.</td>
 </tr>
 <tr>
-<td><code>bcr_take_pending_open()</code></td>
+<td><code>bcr_set_pending_left_intact()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>109</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>bcr_register_session()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>126</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>bcr_unregister_session()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>132</td>
-<td>Función interna de la capa General.</td>
+<td>117</td>
+<td>Recuerda el proyecto que se dejó sin guardar porque no había nada cargado.</td>
 </tr>
 <tr>
 <td><code>bcr_other_sessions()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>137</td>
-<td>Función interna de la capa General.</td>
+<td>144</td>
+<td>Cuenta las demás ventanas abiertas en el mismo proceso de R.</td>
 </tr>
 <tr>
-<td><code>norm()</code></td>
+<td><code>bcr_figure_time()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>183</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>norm()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>200</td>
-<td>Función interna de la capa General.</td>
+<td>218</td>
+<td>Fecha de una figura, leída en el nombre del archivo o, si no, la fecha de modificación.</td>
 </tr>
 <tr>
 <td><code>bcr_migrate_legacy_histories()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>222</td>
-<td>Función interna de la capa General.</td>
+<td>246</td>
+<td>Traslada una sola vez los historiales de las primeras versiones al proyecto <code>sans-titre</code>. Lo que no se puede mover se queda donde está.</td>
 </tr>
 <tr>
 <td><code>bcr_read_current_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>273</td>
-<td>Función interna de la capa General.</td>
+<td>322</td>
+<td>Lee en <code>save/projects/.current</code> el proyecto que se abre o toma el predeterminado.</td>
 </tr>
 <tr>
 <td><code>bcr_write_current_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>294</td>
-<td>Función interna de la capa General.</td>
+<td>341</td>
+<td>Escribe ese archivo, lo vuelve a leer y devuelve <code>FALSE</code> si falla.</td>
 </tr>
 <tr>
-<td><code>bcr_read_manifest()</code></td>
+<td><code>bcr_update_figure_marks()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>375</td>
-<td>Función interna de la capa General.</td>
+<td>402</td>
+<td>Guarda un favorito o una etiqueta de figura sin tocar los demás.</td>
 </tr>
 <tr>
 <td><code>bcr_write_manifest()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>384</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>bcr_unique_slug()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>462</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>has_marker()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>548</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>bcr_is_nav_input()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>34</td>
-<td>Función interna de la capa General.</td>
-</tr>
-<tr>
-<td><code>bcr_capture_nav()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>40</td>
-<td>Función interna de la capa General.</td>
+<td>538</td>
+<td>Escribe el nombre visible, las fechas y el número de conjuntos.</td>
 </tr>
 <tr>
 <td><code>bcr_is_param_input()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>89</td>
-<td>Función interna de la capa General.</td>
+<td>63</td>
+<td>Indica si un campo es un ajuste que se guarda. Los botones, la navegación y los campos excluidos no lo son.</td>
 </tr>
 <tr>
-<td><code>.bcr_session_token()</code></td>
+<td><code>.bcr_hold_left()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>132</td>
-<td>Función interna de la capa General.</td>
+<td>182</td>
+<td>Tiempo restante antes de renunciar a restaurar un campo: 180 s hasta que se ofrece su valor, 30 s después, sin límite para un campo que su pestaña aún no ha pedido.</td>
+</tr>
+<tr>
+<td><code>bcr_pending_restore_ids()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>194</td>
+<td>Campos que aún esperan su valor guardado.</td>
+</tr>
+<tr>
+<td><code>bcr_restore_next_expiry()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>211</td>
+<td>Segundos hasta el fin de la próxima espera, <code>Inf</code> si no hay ninguna. <code>app.R</code> recoge los ajustes en ese momento.</td>
 </tr>
 <tr>
 <td><code>bcr_restore_param()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>165</td>
-<td>Función interna de la capa General.</td>
+<td>258</td>
+<td>Da a un selector el valor guardado, si está entre las opciones ofrecidas.</td>
 </tr>
 <tr>
 <td><code>bcr_restore_module_inputs()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>233</td>
-<td>Función interna de la capa General.</td>
+<td>377</td>
+<td>Restaura de una vez los campos simples de una pestaña.</td>
 </tr>
 <tr>
 <td><code>bcr_apply_nav()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>310</td>
-<td>Función interna de la capa General.</td>
+<td>486</td>
+<td>Vuelve a abrir las subpestañas guardadas. La pestaña principal la abre <code>app.R</code>.</td>
+</tr>
+<tr>
+<td><code>bcr_redraw_memory()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>507</td>
+<td>Conserva los ajustes de un bloque que se redibuja tras un cambio de idioma.</td>
 </tr>
 </tbody>
 </table></div>
@@ -775,52 +808,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>45</td>
-<td>Función interna de la capa Interfaz / renderizado.</td>
-</tr>
-<tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>74</td>
-<td>Función interna de la capa Interfaz / renderizado.</td>
-</tr>
-<tr>
-<td><code>open_edit_modal()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>284</td>
-<td>Función interna de la capa Interfaz / renderizado.</td>
-</tr>
-<tr>
-<td><code>open_dup_modal()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>358</td>
-<td>Función interna de la capa Interfaz / renderizado.</td>
-</tr>
-<tr>
-<td><code>open_delete_modal()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>390</td>
-<td>Función interna de la capa Interfaz / renderizado.</td>
-</tr>
-<tr>
-<td><code>bcr_read_ui_state()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>51</td>
-<td>Función interna de la capa Interfaz / renderizado.</td>
-</tr>
-<tr>
 <td><code>bcr_ui_state_prime()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>140</td>
-<td>Función interna de la capa Interfaz / renderizado.</td>
+<td>222</td>
+<td>Lee una vez los ajustes guardados, antes de que un guardado pueda reescribir el archivo.</td>
 </tr>
 <tr>
 <td><code>bcr_write_ui_state()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>286</td>
-<td>Función interna de la capa Interfaz / renderizado.</td>
+<td>465</td>
+<td>Añade los ajustes a los del archivo. Una pestaña aún sin abrir conserva así los suyos.</td>
 </tr>
 </tbody>
 </table></div>
@@ -836,22 +833,10 @@
 </thead>
 <tbody>
 <tr>
-<td><code>fmt_size()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>583</td>
-<td>Función interna de la capa Validación / formato.</td>
-</tr>
-<tr>
 <td><code>bcr_clean_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>25</td>
-<td>Función interna de la capa Validación / formato.</td>
-</tr>
-<tr>
-<td><code>bcr_invalidate_size_cache()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>426</td>
-<td>Función interna de la capa Validación / formato.</td>
+<td>11</td>
+<td>Sustituye por <code>_</code> todo carácter que no sea letra, cifra, <code>_</code> o <code>-</code>. Da <code>dataset</code> si no queda nada.</td>
 </tr>
 </tbody>
 </table></div>
@@ -867,148 +852,506 @@
 </thead>
 <tbody>
 <tr>
-<td><code>mod_datasets_server()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>21</td>
-<td>Inicializa el registro de datasets, el selector activo y el gestor de proyectos.</td>
-</tr>
-<tr>
 <td><code>reorder_dataset()</code></td>
 <td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>274</td>
-<td>Reordena las entradas de datasets() sin modificar los objetos.</td>
+<td>301</td>
+<td>Desplaza un conjunto un lugar en la lista.</td>
 </tr>
 <tr>
 <td><code>relabel_dataset_parents()</code></td>
 <td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>316</td>
-<td>Actualiza las referencias parent_dataset tras renombrar o eliminar.</td>
+<td>342</td>
+<td>Actualiza el padre de los conjuntos filtrados cuando se renombra y lo borra cuando se elimina.</td>
 </tr>
 <tr>
-<td><code>bcr_project_slug()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>86</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td><code>bcr_trim_dataset_names()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>46</td>
+<td>Quita los espacios alrededor de los nombres guardados por versiones antiguas y actualiza los padres.</td>
 </tr>
 <tr>
-<td><code>bcr_set_project_slug()</code></td>
+<td><code>bcr_resolve_project_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
 <td>89</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>Carpeta de un proyecto: el nombre exacto si existe; si no, el nombre convertido.</td>
 </tr>
 <tr>
 <td><code>bcr_project_root()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>142</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>149</td>
+<td>Ruta del proyecto abierto. La carpeta se crea si falta.</td>
 </tr>
 <tr>
 <td><code>bcr_project_dir()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>150</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
-</tr>
-<tr>
-<td><code>bcr_project_dir_rel()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>160</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>157</td>
+<td>Ruta de una subcarpeta del proyecto abierto, por ejemplo un historial de figuras.</td>
 </tr>
 <tr>
 <td><code>bcr_register_project_resource()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>180</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>175</td>
+<td>Vincula la dirección web de las figuras con la carpeta del proyecto abierto y la corrige tras un cambio.</td>
 </tr>
 <tr>
 <td><code>bcr_release_project_resources()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>199</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>192</td>
+<td>Retira las direcciones web de un proyecto antes de eliminarlo.</td>
 </tr>
 <tr>
-<td><code>bcr_registry_path()</code></td>
+<td><code>bcr_set_aside_registry()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>308</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>418</td>
+<td>Cambia el nombre de un <code>registry.rds</code> ilegible a <code>registry.unreadable-&lt;fecha&gt;.rds</code> antes de escribir el nuevo.</td>
 </tr>
 <tr>
 <td><code>bcr_save_registry()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>326</td>
-<td>Escribe registry.rds con los datasets, su orden y el dataset activo.</td>
+<td>433</td>
+<td>Escribe <code>registry.rds</code> y <code>manifest.rds</code>. Los cuatro valores que devuelve se describen más arriba.</td>
+</tr>
+<tr>
+<td><code>.bcr_saved_dataset_count()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>483</td>
+<td>Número de conjuntos en el disco: el de <code>manifest.rds</code>, o un nuevo recuento si ese archivo es más antiguo que el registro.</td>
 </tr>
 <tr>
 <td><code>bcr_load_registry()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>348</td>
-<td>Lee el registro persistente de un proyecto.</td>
+<td>497</td>
+<td>Lee los conjuntos y el activo. Devuelve <code>NULL</code> si el archivo falta o es ilegible.</td>
 </tr>
 <tr>
 <td><code>bcr_registry_status()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>366</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>520</td>
+<td>Estado de <code>registry.rds</code>: <code>none</code> (ausente), <code>ok</code> o <code>broken</code> (ilegible).</td>
 </tr>
 <tr>
 <td><code>bcr_project_size_bytes()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>410</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>561</td>
+<td>Tamaño de la carpeta del proyecto, guardado en memoria quince segundos.</td>
 </tr>
 <tr>
 <td><code>bcr_list_projects()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>435</td>
-<td>Inventaría y ordena los proyectos persistidos.</td>
+<td>586</td>
+<td>Lista de proyectos, del más reciente al más antiguo.</td>
 </tr>
 <tr>
 <td><code>bcr_project_name_taken()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>474</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>632</td>
+<td>Compara los nombres sin tener en cuenta mayúsculas ni espacios exteriores.</td>
 </tr>
 <tr>
 <td><code>bcr_create_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>489</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>646</td>
+<td>Crea un proyecto vacío y devuelve su carpeta, o <code>NULL</code> si el nombre está en uso.</td>
 </tr>
 <tr>
 <td><code>bcr_rename_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>501</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>660</td>
+<td>Cambia el nombre visible. La carpeta mantiene el suyo.</td>
 </tr>
 <tr>
 <td><code>bcr_delete_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>508</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>666</td>
+<td>Borra la carpeta y devuelve <code>FALSE</code> si sigue existiendo.</td>
 </tr>
 <tr>
 <td><code>bcr_export_project_zip()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>524</td>
-<td>Archiva el directorio completo del proyecto en ZIP.</td>
+<td>682</td>
+<td>Archiva la carpeta del proyecto, sin la copia de seguridad ni las credenciales de OpenMetaBar.</td>
 </tr>
 <tr>
 <td><code>bcr_find_project_root()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>544</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>717</td>
+<td>Encuentra la carpeta del proyecto en un archivo extraído.</td>
 </tr>
 <tr>
 <td><code>bcr_import_project_zip()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>565</td>
-<td>Valida y extrae un archivo como proyecto nuevo.</td>
+<td>760</td>
+<td>Importa un archivo como proyecto nuevo. Devuelve <code>NULL</code> si no contiene un proyecto y un error si el problema es el disco.</td>
 </tr>
 <tr>
 <td><code>bcr_duplicate_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>607</td>
-<td>Función interna de la capa Phyloseq / datasets.</td>
+<td>807</td>
+<td>Copia toda la carpeta de un proyecto con otro nombre.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-7">6.7. Otras funciones<a aria-label="Permalink" class="heading-anchor" href="#section-6-7">#</a></h3>
+<p>El resto de las funciones, con su ubicación en el código.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identificador</th>
+<th>Fuente</th>
+<th>Línea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mod_datasets_server()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>fa_html()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>19</td>
+</tr>
+<tr>
+<td><code>autosave_delay_min()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>35</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>64</td>
+</tr>
+<tr>
+<td><code>ds_parent()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>82</td>
+</tr>
+<tr>
+<td><code>kind_badge()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>103</td>
+</tr>
+<tr>
+<td><code>action_buttons()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>150</td>
+</tr>
+<tr>
+<td><code>btn()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>152</td>
+</tr>
+<tr>
+<td><code>open_edit_modal()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>311</td>
+</tr>
+<tr>
+<td><code>open_dup_modal()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>384</td>
+</tr>
+<tr>
+<td><code>open_delete_modal()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>424</td>
+</tr>
+<tr>
+<td><code>ascii_filename()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>490</td>
+</tr>
+<tr>
+<td><code>session_path()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>526</td>
+</tr>
+<tr>
+<td><code>fmt_size()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>641</td>
+</tr>
+<tr>
+<td><code>row_slug()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>643</td>
+</tr>
+<tr>
+<td><code>set_iv()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>671</td>
+</tr>
+<tr>
+<td><code>bcr_target_label()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>.bcr_sanitise_project_ui_file()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>.bcr_or()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>42</td>
+</tr>
+<tr>
+<td><code>.bcr_existing_project_dir()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>80</td>
+</tr>
+<tr>
+<td><code>bcr_project_slug()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>94</td>
+</tr>
+<tr>
+<td><code>bcr_set_project_slug()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>97</td>
+</tr>
+<tr>
+<td><code>bcr_take_pending_open()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>110</td>
+</tr>
+<tr>
+<td><code>bcr_take_pending_left_intact()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>121</td>
+</tr>
+<tr>
+<td><code>bcr_register_session()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>133</td>
+</tr>
+<tr>
+<td><code>bcr_unregister_session()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>139</td>
+</tr>
+<tr>
+<td><code>bcr_project_dir_rel()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>166</td>
+</tr>
+<tr>
+<td><code>norm()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>178</td>
+</tr>
+<tr>
+<td><code>norm()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>193</td>
+</tr>
+<tr>
+<td><code>bcr_path_below()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>209</td>
+</tr>
+<tr>
+<td><code>bcr_figure_stamp()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>231</td>
+</tr>
+<tr>
+<td><code>.bcr_rds_readable()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>281</td>
+</tr>
+<tr>
+<td><code>.bcr_fold_legacy_registry()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>290</td>
+</tr>
+<tr>
+<td><code>bcr_current_pointer_path()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>320</td>
+</tr>
+<tr>
+<td><code>bcr_registry_path()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>356</td>
+</tr>
+<tr>
+<td><code>bcr_manifest_path()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>359</td>
+</tr>
+<tr>
+<td><code>bcr_registry_backup_path()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>365</td>
+</tr>
+<tr>
+<td><code>bcr_read_figure_marks()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>393</td>
+</tr>
+<tr>
+<td><code>.bcr_registry_stamp()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>413</td>
+</tr>
+<tr>
+<td><code>bcr_read_manifest()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>529</td>
+</tr>
+<tr>
+<td><code>bcr_invalidate_size_cache()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>579</td>
+</tr>
+<tr>
+<td><code>bcr_project_exists()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>613</td>
+</tr>
+<tr>
+<td><code>bcr_unique_slug()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>621</td>
+</tr>
+<tr>
+<td><code>has_marker()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>721</td>
+</tr>
+<tr>
+<td><code>bcr_zip_refusal()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>735</td>
+</tr>
+<tr>
+<td><code>bcr_ui_state_path()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>bcr_is_nav_input()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>bcr_capture_nav()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>21</td>
+</tr>
+<tr>
+<td><code>bcr_read_ui_state()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td><code>bcr_read_ui_params()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>.bcr_session_token()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>118</td>
+</tr>
+<tr>
+<td><code>.bcr_restore_ended()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>148</td>
+</tr>
+<tr>
+<td><code>bcr_restore_signal()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>155</td>
+</tr>
+<tr>
+<td><code>.bcr_mark_restoring()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>160</td>
+</tr>
+<tr>
+<td><code>.bcr_restore_landed()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>313</td>
+</tr>
+<tr>
+<td><code>bcr_offer_param()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>330</td>
+</tr>
+<tr>
+<td><code>bcr_saved_param()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>349</td>
+</tr>
+<tr>
+<td><code>bcr_saved_param_names()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>358</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">7. Paquetes y funciones externas utilizadas<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>Funciones de paquetes que utiliza esta pestaña. Las funciones de R base (<code>sum</code>, <code>merge</code>, <code>data.frame</code>, etc.) no se enumeran.</p>
+<p>La pestaña no modifica las abundancias.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>Paquete</th>
+<th>Función(es)</th>
+<th>Uso en BarCodeR</th>
+<th>Fuente principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objetos y datos</td>
+<td><code>phyloseq</code></td>
+<td><code>phyloseq::nsamples()</code>, <code>phyloseq::ntaxa()</code></td>
+<td>Cuenta las muestras y los taxones que muestra el registro.</td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+</tr>
+<tr>
+<td>Archivos / sistema</td>
+<td><code>zip</code></td>
+<td><code>zip::zipr()</code>, <code>zip::zip_append()</code>, <code>zip::unzip()</code></td>
+<td>Escribe y lee los archivos ZIP de proyecto.</td>
+<td><code>modules/_shared/_project_store.R</code></td>
+</tr>
+<tr>
+<td>Visualización / interfaz</td>
+<td><code>DT</code></td>
+<td><code>DT::DTOutput()</code>, <code>DT::renderDT()</code>, <code>DT::datatable()</code></td>
+<td>Muestra el registro de conjuntos.</td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+</tr>
+<tr>
+<td>Visualización / interfaz</td>
+<td><code>htmltools</code></td>
+<td><code>htmltools::htmlEscape()</code></td>
+<td>Muestra nombres, notas y etiquetas como texto, aunque contengan marcas HTML.</td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+</tr>
+<tr>
+<td>Visualización / interfaz</td>
+<td><code>shinyWidgets</code></td>
+<td><code>shinyWidgets::pickerInput()</code>, <code>shinyWidgets::updatePickerInput()</code></td>
+<td>Muestra el selector del conjunto activo.</td>
+<td><code>modules/datasets/mod_datasets_ui.R / mod_datasets_server.R</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1016,9 +1359,9 @@
   </main>
   <aside class="toc" aria-label="En esta página">
     <div class="toc-title">En esta página</div>
-    <nav><a class="toc-l2" href="#section-1">1. Archivos fuente</a><a class="toc-l2" href="#section-2">2. Arquitectura y flujos principales</a><a class="toc-l3" href="#section-2-1">2.1. Estado reactivo y memoria</a><a class="toc-l3" href="#section-2-2">2.2. Cadenas de trazabilidad</a><a class="toc-l2" href="#section-3">3. Entradas Shiny</a><a class="toc-l2" href="#section-4">4. Salidas Shiny</a><a class="toc-l2" href="#section-5">5. Validación y control de integridad</a><a class="toc-l2" href="#section-6">6. Funciones internas</a><a class="toc-l3" href="#section-6-1">6.1. Configuración</a><a class="toc-l3" href="#section-6-2">6.2. Archivos y serialización</a><a class="toc-l3" href="#section-6-3">6.3. General</a><a class="toc-l3" href="#section-6-4">6.4. Interfaz / renderizado</a><a class="toc-l3" href="#section-6-5">6.5. Validación / formato</a><a class="toc-l3" href="#section-6-6">6.6. Phyloseq / datasets</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. Archivos fuente</a><a class="toc-l2" href="#section-2">2. Arquitectura y flujos principales</a><a class="toc-l3" href="#section-2-1">2.1. Estado reactivo y memoria</a><a class="toc-l3" href="#section-2-2">2.2. Selectores y conjunto activo</a><a class="toc-l3" href="#section-2-3">2.3. Guardado del proyecto</a><a class="toc-l3" href="#section-2-4">2.4. Cambio de proyecto</a><a class="toc-l3" href="#section-2-5">2.5. Exportación ZIP y copia de proyecto</a><a class="toc-l3" href="#section-2-6">2.6. De dónde salen las columnas del registro</a><a class="toc-l2" href="#section-3">3. Entradas Shiny</a><a class="toc-l2" href="#section-4">4. Salidas Shiny</a><a class="toc-l2" href="#section-5">5. Validación y control de integridad</a><a class="toc-l2" href="#section-6">6. Funciones internas</a><a class="toc-l3" href="#section-6-1">6.1. Configuración</a><a class="toc-l3" href="#section-6-2">6.2. Archivos y serialización</a><a class="toc-l3" href="#section-6-3">6.3. General</a><a class="toc-l3" href="#section-6-4">6.4. Interfaz / renderizado</a><a class="toc-l3" href="#section-6-5">6.5. Validación / formato</a><a class="toc-l3" href="#section-6-6">6.6. Phyloseq / datasets</a><a class="toc-l3" href="#section-6-7">6.7. Otras funciones</a><a class="toc-l2" href="#section-7">7. Paquetes y funciones externas utilizadas</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · Conjuntos de datos</span><span>Versión de la documentación 1.9.0</span></footer>
+<footer><span>BarCodeR · Conjuntos de datos</span><span>Versión de la documentación 1.11.0</span></footer>
 </body>
 </html>

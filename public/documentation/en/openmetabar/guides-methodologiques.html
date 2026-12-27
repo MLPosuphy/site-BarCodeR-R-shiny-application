@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>OpenMetaBar — Methodological guides — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="en" data-kind="guide" data-module="openmetabar" data-no-result="No result found on this page.">
-<a class="skip-link" href="#doc-content">Methodological guides</a>
+<a class="skip-link" href="#doc-content">Skip to content</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR documentation</strong><small>Embedded documentation — works offline</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR documentation</strong><small>Online documentation</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>Back to BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">First steps</a>
+      
     
       <a class="module-link active" href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>Documentation version</span><strong>1.9.0</strong><span>Generated on 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Parameters</a>
+      
+    
+    <div class="version-block"><span>Documentation version</span><strong>1.11.0</strong><span>Generated on 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -65,849 +74,1402 @@
       <div class="search-wrap"><input id="doc-search" type="search" placeholder="Search this page…" autocomplete="off"><kbd>/</kbd></div>
     </div>
     <div id="search-empty" class="search-empty" hidden>No result found on this page.</div>
-    <article class="doc-article"><h1 id="top">OpenMetaBar — Methodological Guides</h1>
-<h2 id="section-1">1. General overview<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p>The <strong>OpenMetaBar</strong> tab lets users launch and monitor a complete metabarcoding data-processing pipeline from FASTQ files.</p>
-<p>The analysis is not executed directly inside the application. BarCodeR acts as a preparation, submission and monitoring interface:</p>
-<ol>
-<li>the user chooses the biological and technical context of the analysis;</li>
-<li>FASTQ files, the experimental design and the reference database are selected;</li>
-<li>BarCodeR checks the files and prepares their transfer;</li>
-<li>the user configures cluster resources and pipeline parameters;</li>
-<li>BarCodeR creates an isolated directory for the run;</li>
-<li>the OpenMetaBar pipeline embedded in the application is copied to the cluster;</li>
-<li>the required Singularity images are checked or installed;</li>
-<li>a Slurm job is submitted;</li>
-<li>the application monitors execution and detects generated files;</li>
-<li>a phyloseq object can then be imported into BarCodeR.</li>
-</ol>
-<p>OpenMetaBar supports several technologies and analysis routes:</p>
-<ul>
-<li>Oxford Nanopore Technologies, or ONT;</li>
-<li>PacBio;</li>
-<li>Illumina;</li>
-<li>LotuS3;</li>
-<li>NextITS;</li>
-<li>the IDMABIO reporting route.</li>
-</ul>
-<h2 id="section-2">2. What OpenMetaBar does and does not do<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<h3 id="section-2-1">2.1. What OpenMetaBar automates<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
-<p>OpenMetaBar automates, among other things:</p>
-<ul>
-<li>preparation of the working directory;</li>
-<li>initial file validation;</li>
-<li>transfer of local files;</li>
-<li>rewriting FASTQ paths in the design file;</li>
-<li>generation of the Nextflow configuration;</li>
-<li>preparation of Slurm resources;</li>
-<li>pipeline deployment;</li>
-<li>management of Singularity images;</li>
-<li>job submission;</li>
-<li>monitoring of Slurm status;</li>
-<li>detection of results;</li>
-<li>import of a phyloseq object.</li>
-</ul>
-<h3 id="section-2-2">2.2. What remains the user's responsibility<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
-<p>The application cannot automatically determine:</p>
-<ul>
-<li>whether the selected marker truly matches the primers used;</li>
-<li>whether the entered expected length is biologically relevant;</li>
-<li>whether a reference database is appropriate for the marker and organisms studied;</li>
-<li>whether quality thresholds suit the sequencing technology;</li>
-<li>whether the coding-sequence filter is relevant;</li>
-<li>whether the chosen clustering or denoising method fits the study objective;</li>
-<li>whether taxonomic parameters provide sufficiently reliable identification;</li>
-<li>whether the requested Slurm resources are appropriate for the data volume.</li>
-</ul>
-<blockquote>
-<p><strong>Important principle —</strong> A default value proposed by the application is not necessarily a universal recommendation.</p>
-</blockquote>
-<h2 id="section-3">3. Workflow overview<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>The recommended workflow is:</p>
-<ol>
-<li><strong>Check or establish the cluster connection.</strong></li>
-<li><strong>Define the analysis context.</strong></li>
-<li><strong>Validate the context.</strong></li>
-<li><strong>Choose FASTQ files, the design file and the reference database.</strong></li>
-<li><strong>Correct or create the design file if necessary.</strong></li>
-<li><strong>Validate the files and prepare their transfer.</strong></li>
-<li><strong>Configure the run and Slurm resources.</strong></li>
-<li><strong>Validate the general configuration.</strong></li>
-<li><strong>Configure parameters specific to the selected route.</strong></li>
-<li><strong>Review the optional previews.</strong></li>
-<li><strong>Launch the analysis.</strong></li>
-<li><strong>Monitor the steps and execution logs.</strong></li>
-<li><strong>Review the results.</strong></li>
-<li><strong>Import the phyloseq object into BarCodeR.</strong></li>
-<li><strong>Manage the run from the history.</strong></li>
-</ol>
-<p>The context can be validated without connecting to the cluster. A connection is nevertheless required to browse remote files, validate and transfer files, check the remote directory, detect Slurm partitions, prepare containers, submit the run, monitor execution and inspect previous runs.</p>
-<h2 id="section-4">4. Choosing the analysis route<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>The combination <strong>technology + marker + engine</strong> determines which sub-pipeline is executed.</p>
-<h3 id="section-4-1">4.1. Available routes<a aria-label="Permalink" class="heading-anchor" href="#section-4-1">#</a></h3>
+    <article class="doc-article"><h1 id="top">OpenMetaBar — Methodological guide</h1>
+<h2 id="section-1">1. What OpenMetaBar is for<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>OpenMetaBar</strong> starts from FASTQ files and produces an abundance table, a taxonomy and a phyloseq object. The computation runs on a cluster managed by Slurm. BarCodeR prepares the files, submits the job, follows its progress and imports the result.</p>
+<p>Once submitted, the job no longer depends on the application. Closing BarCodeR or losing the connection does not stop the computation. The run can be found later in the history.</p>
+<p>The technology, the marker and the analysis engine set the route, that is the series of steps carried out:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Technology</th>
-<th>Marker</th>
-<th>Available engine</th>
-<th>Main route</th>
+<th>Markers</th>
+<th>Engine</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>ONT</td>
-<td>COI</td>
+<td>COI, 16S, 18S</td>
 <td>LotuS3</td>
-<td>Standard ONT</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>16S</td>
-<td>LotuS3</td>
-<td>Standard ONT</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>18S</td>
-<td>LotuS3</td>
-<td>Standard ONT</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>COI-idmabio</td>
-<td>LotuS3 + IDMABIO</td>
-<td>ONT IDMABIO</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>16S-idmabio</td>
-<td>LotuS3 + IDMABIO</td>
-<td>ONT IDMABIO</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>18S-idmabio</td>
-<td>LotuS3 + IDMABIO</td>
-<td>ONT IDMABIO</td>
 </tr>
 <tr>
 <td>PacBio</td>
 <td>16S</td>
 <td>LotuS3</td>
-<td>PacBio 16S</td>
 </tr>
 <tr>
 <td>PacBio</td>
-<td>ITS</td>
+<td>ITS, LSU</td>
 <td>LotuS3 or NextITS</td>
-<td>PacBio ITS</td>
-</tr>
-<tr>
-<td>PacBio</td>
-<td>LSU</td>
-<td>LotuS3 or NextITS</td>
-<td>PacBio LSU</td>
 </tr>
 <tr>
 <td>Illumina</td>
-<td>16S</td>
+<td>16S, ITS, LSU</td>
 <td>LotuS3</td>
-<td>Illumina</td>
-</tr>
-<tr>
-<td>Illumina</td>
-<td>ITS</td>
-<td>LotuS3</td>
-<td>Illumina</td>
-</tr>
-<tr>
-<td>Illumina</td>
-<td>LSU</td>
-<td>LotuS3</td>
-<td>Illumina</td>
 </tr>
 </tbody>
 </table></div>
-<p>The <code>-idmabio</code> variants are proposed only when the application recognises a compatible connection to the biglogin cluster.</p>
-<h3 id="section-4-2">4.2. Consequences of the selected route<a aria-label="Permalink" class="heading-anchor" href="#section-4-2">#</a></h3>
-<p>The context determines:</p>
-<ul>
-<li>whether MiniBar is available;</li>
-<li>whether the NextITS engine can be used;</li>
-<li>which parameters are displayed;</li>
-<li>which Singularity images are mandatory;</li>
-<li>which pipeline steps are executed;</li>
-<li>which outputs can be produced.</li>
-</ul>
-<p>Changing the technology, marker or engine after validation invalidates the context. Dependent steps must then be checked again.</p>
-<h2 id="section-5">5. Connecting to the cluster<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<h3 id="section-5-1">5.1. Opening the connection window<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
-<p>The button at the top of the tab shows the connection status:</p>
-<ul>
-<li><strong>Cluster not connected</strong>: no active SSH connection;</li>
-<li><strong>Active connection to check</strong>: SSH is open, but some cluster prerequisites have not been confirmed;</li>
-<li><strong>Cluster connected</strong>: the connection and the main required commands have been detected.</li>
-</ul>
-<p>Click the button to open the connection window.</p>
-<h3 id="section-5-2">5.2. Information to provide<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
-<p>The connection uses the server address, SSH port, username and, when required, a password. The password may be left empty when key-based SSH authentication is already configured and working.</p>
-<h3 id="section-5-3">5.3. Checks performed<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
-<p>After connection, BarCodeR checks the availability of Bash, <code>find</code>, <code>tar</code>, <code>sbatch</code>, <code>squeue</code>, <code>sacct</code>, <code>scancel</code>, <code>sinfo</code>, Rscript, accessible Slurm partitions and some limits on time, memory and processors.</p>
-<p>An SSH connection may therefore be open while the cluster is not yet considered ready to run OpenMetaBar.</p>
-<h3 id="section-5-4">5.4. The biglogin cluster case<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
-<p>On the supported infrastructure, the connection can be made directly or through a bigm9 relay when a direct connection is unavailable. This mechanism is managed automatically.</p>
-<h3 id="section-5-5">5.5. Disconnection during a run<a aria-label="Permalink" class="heading-anchor" href="#section-5-5">#</a></h3>
-<p>Disconnecting the application does not cancel the Slurm job. Once submitted, the computation continues on the cluster. The run can be recovered from the history after reconnecting to the same cluster, using a compatible root directory and having the required permissions.</p>
-<h2 id="section-6">6. Defining the analysis context<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>The first configuration card contains the parameters that determine the pipeline route.</p>
-<h3 id="section-6-1">6.1. Sequencing technology<a aria-label="Permalink" class="heading-anchor" href="#section-6-1">#</a></h3>
-<h4>Oxford Nanopore Technologies</h4>
-<p>Selecting <strong>ONT</strong> displays COI, 16S and 18S markers, may expose IDMABIO variants, displays MiniBar demultiplexing and uses the ONT route with LotuS3.</p>
-<h4>PacBio</h4>
-<p>Selecting <strong>PacBio</strong> displays 16S, ITS and LSU markers, enables the LotuS3/NextITS choice for ITS and LSU, hides MiniBar and uses a dedicated PacBio route.</p>
-<h4>Illumina</h4>
-<p>Selecting <strong>Illumina</strong> displays 16S, ITS and LSU markers, uses LotuS3, hides MiniBar and supports single-end or paired-end files according to the design file.</p>
-<h3 id="section-6-2">6.2. Marker or target<a aria-label="Permalink" class="heading-anchor" href="#section-6-2">#</a></h3>
-<p>The marker is used to choose the route, suggest a database type, suggest a NextITS region, identify IDMABIO variants and adapt visible parameters. It does not verify that the primers in the design actually target that marker.</p>
+<p>The application checks that the files exist, can be read and match each other. It cannot know whether the primers in the design target the chosen marker, whether the reference database suits the organisms studied, or whether a threshold suits the protocol. The proposed values are starting points. Write down the reason for each choice with the results.</p>
+<h2 id="section-2">2. The five steps before launch<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>Preparation takes place in five numbered cards. Each one unlocks the next.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Marker</th>
-<th>Suggested database type</th>
+<th>Card</th>
+<th>Content</th>
+<th>Confirmation button</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>COI</td>
-<td>BOLD</td>
+<td>1. <strong>Technical context</strong></td>
+<td>Cluster folder, resources, modules</td>
+<td><strong>Confirm the technical context</strong></td>
 </tr>
 <tr>
-<td>16S</td>
-<td>SILVA</td>
+<td>2. <strong>Scientific context</strong></td>
+<td>Technology, marker, database type, engine</td>
+<td><strong>Confirm the context</strong></td>
 </tr>
 <tr>
-<td>18S</td>
-<td>PR2</td>
+<td>3. <strong>Run files</strong></td>
+<td>FASTQ files, design file, reference database</td>
+<td><strong>Validate the run files</strong></td>
 </tr>
 <tr>
-<td>ITS</td>
-<td>UNITE</td>
+<td>4. <strong>Parameters</strong></td>
+<td>Primers, filters, engine settings</td>
+<td><strong>Validate the parameters</strong></td>
 </tr>
 <tr>
-<td>LSU</td>
-<td>SILVA</td>
+<td>5. <strong>Pre-launch check</strong></td>
+<td>Final review, then submission</td>
+<td><strong>Run the analysis</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>This suggestion changes the <strong>declared database type</strong>, but does not automatically select a different FASTA file.</p>
-<h3 id="section-6-3">6.3. Reference database type<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
-<p>Available values are BOLD, SILVA, PR2, UNITE, NCBI nt and custom. The declared type mainly tells the pipeline how to interpret FASTA headers and build the taxonomy mapping.</p>
-<p>The declared database type and the selected FASTA file are separate. They must be consistent. Declaring a personal FASTA as BOLD does not turn it into a BOLD database.</p>
-<h3 id="section-6-4">6.4. Analysis engine<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
-<p>The engine selector appears only for PacBio + ITS and PacBio + LSU. Choices are <strong>LotuS3</strong> and <strong>NextITS</strong>. In all other contexts, the selector is hidden and does not affect the route.</p>
-<h3 id="section-6-5">6.5. Validating the context<a aria-label="Permalink" class="heading-anchor" href="#section-6-5">#</a></h3>
-<p>Click <strong>Validate context</strong> to unlock file selection. Changing the technology, marker or engine afterwards locks this step again.</p>
-<h2 id="section-7">7. Choosing run files<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>After the context has been validated, the <strong>Choose run files</strong> button becomes available. Three file categories must be defined: FASTQ files, the design file and the reference database. An additional chimera database is required for NextITS.</p>
-<h3 id="section-7-1">7.1. Choosing FASTQ files<a aria-label="Permalink" class="heading-anchor" href="#section-7-1">#</a></h3>
-<h4>Local source</h4>
-<p>Local FASTQ files are selected using the application's file browser. They are not uploaded through a standard web upload: BarCodeR uses their real path and then transfers them to the cluster.</p>
-<p>Consequently, the usual Shiny upload size limit does not apply, but the files must remain accessible until the transfer is complete.</p>
-<h4>Cluster source</h4>
-<p>FASTQ files may already be present on the cluster. They can be selected by entering a path or through the remote browser. An active SSH connection is required.</p>
-<h4>One or more FASTQ files</h4>
-<p>The application accepts multiple files and keeps them separate. They are not concatenated automatically. The basename is preserved, so two files from different directories with the same name cause a collision.</p>
-<p>Problematic example:</p>
-<pre tabindex="0"><code class="language-text">/run1/sample.fastq.gz
-/run2/sample.fastq.gz
+<p>The line on the left of a card is green when the step is confirmed and red when it is not. It turns orange after a submission, when the step has to be reviewed for the next run.</p>
+<p>A change can lock a step again:</p>
+<ul>
+<li>changing the root folder locks step 1;</li>
+<li>changing the technology, the marker or the engine locks steps 2 and 4;</li>
+<li>changing a file locks step 3.</li>
+</ul>
+<p>The settings blocks are closed when the tab opens. Their values apply to the run whether the block is open or closed.</p>
+<h2 id="section-3">3. Connecting to the cluster<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>The button at the top of the tab shows the state of the connection and opens the <strong>OpenMetaBar server connection</strong> window.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cluster not connected</strong></td>
+<td>No open connection.</td>
+</tr>
+<tr>
+<td><strong>Active connection to check</strong></td>
+<td>The connection is open, but a required command is missing.</td>
+</tr>
+<tr>
+<td><strong>Cluster connected</strong></td>
+<td>The cluster is ready.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fill in <strong>SSH host</strong>, <strong>Port</strong> (usually 22) and <strong>Login</strong>. Leave the password empty if an SSH key is already set up. The password is never saved.</p>
+<p>At the first connection, BarCodeR shows the fingerprint of the server and asks for confirmation. Compare it with the one published by the computing centre. If the key of a known server has changed, the connection is refused before the password is sent: ask the server administrator whether this change is expected.</p>
+<p>At login, BarCodeR checks that <code>bash</code>, <code>find</code>, <code>tar</code> and <code>sbatch</code> are available. Without them the run cannot be prepared. <code>squeue</code>, <code>sacct</code> and <code>scancel</code> are used for monitoring and cancelling: these functions are limited when they are missing. The application also reads the partitions and their limits, and warns when less than 8 GB is left in the account’s space.</p>
+<h3 id="tools-and-modules-found">Tools and modules found<a aria-label="Permalink" class="heading-anchor" href="#tools-and-modules-found">#</a></h3>
+<p><strong>Tools found at login</strong> lists the commands and modules visible on the server. The search runs in the background. It may be incomplete if it exceeds its time limit: <strong>Refresh the tool list</strong> starts it again. The list helps to fill in the module fields. It does not prove that a tool works or has the right version.</p>
+<h3 id="saving-a-server">Saving a server<a aria-label="Permalink" class="heading-anchor" href="#saving-a-server">#</a></h3>
+<p>After a successful login, the address, the port, the user name, the root folder, the Slurm resources and the modules are proposed the next time the application opens. <strong>Save this server as</strong> keeps them under a name. <strong>Saved server</strong> loads them again and <strong>Forget this server</strong> deletes them. Loading a server changes neither the chosen files nor the analysis settings.</p>
+<h3 id="if-the-connection-drops">If the connection drops<a aria-label="Permalink" class="heading-anchor" href="#if-the-connection-drops">#</a></h3>
+<p>Monitoring stops, the job continues. Log in again to resume monitoring.</p>
+<h2 id="section-4">4. Step 1: technical context<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>This step comes first because the files and the software images are placed under the root folder as early as step 3.</p>
+<h3 id="location-and-resources">Location and resources<a aria-label="Permalink" class="heading-anchor" href="#location-and-resources">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Role</th>
+<th>If the field is empty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Root folder for runs on the cluster</strong></td>
+<td>Each run creates its own folder there. A path containing a space is refused.</td>
+<td><code>~/openmetabar_runs</code></td>
+</tr>
+<tr>
+<td><strong>Slurm partition</strong></td>
+<td>Queue of the cluster.</td>
+<td>Default partition of the cluster</td>
+</tr>
+<tr>
+<td><strong>Memory for LotuS3</strong></td>
+<td>Memory of the LotuS3 step, with its unit: <code>70G</code>. A bare number would be read as megabytes.</td>
+<td>Proposed: <code>70G</code></td>
+</tr>
+<tr>
+<td><strong>Cores for LotuS3</strong></td>
+<td>Processors of the LotuS3 step, at least 1.</td>
+<td>Proposed: 70</td>
+</tr>
+<tr>
+<td><strong>Maximum job duration</strong></td>
+<td>Duration of the job that drives the run: <code>2-00:00:00</code> or <code>12:00:00</code>.</td>
+<td>Maximum duration of the partition</td>
+</tr>
+</tbody>
+</table></div>
+<p>Allow about 5 GB under the root folder for the software images, on top of the FASTQ files and the results.</p>
+<p>The requested memory is never reduced. If no node of the partition can provide it, the launch is refused and the message gives the maximum possible. The number of cores, on the other hand, is brought down to the largest number a node offers together with that memory. The reduction is written in the run preview and in the log. Asking for more cores does not always speed up the computation: several LotuS3 steps use only one.</p>
+<p>With NextITS, these two fields disappear. The pipeline itself requests 96 cores and 160 GB, then 200 GB if it has to try again.</p>
+<p>If the account is limited to a shorter duration than the partition, Slurm refuses the submission when the duration field is empty. Enter an allowed duration in that case.</p>
+<h3 id="modules">Modules<a aria-label="Permalink" class="heading-anchor" href="#modules">#</a></h3>
+<p>On many clusters, software is activated with <code>module load</code>. Choose a name found at login or type another one. Several names are separated by spaces.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>When to fill it in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Container module</strong></td>
+<td>To get the <code>singularity</code> command. <strong>No module (PATH)</strong> is right if it is already accessible.</td>
+</tr>
+<tr>
+<td><strong>Nextflow module</strong></td>
+<td>To get the <code>nextflow</code> command.</td>
+</tr>
+<tr>
+<td><strong>Java module</strong></td>
+<td>When the Nextflow module does not provide Java 17 or later. Without Java, the run stops with <code>Cannot find Java</code>.</td>
+</tr>
+<tr>
+<td><strong>Go module</strong></td>
+<td>When setting up the images stops with <code>go: command not found</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Modules are loaded in this order: Java, Go, container, Nextflow.</p>
+<h3 id="name-and-intermediate-files">Name and intermediate files<a aria-label="Permalink" class="heading-anchor" href="#name-and-intermediate-files">#</a></h3>
+<p><strong>Run name</strong> helps to find the run in the history. The application adds the date and an identifier.</p>
+<p><strong>Keep intermediate files (debug)</strong> keeps the <code>work/</code> folder and the Nextflow resume cache after a successful run. They usually take up the most space. After a failure they are kept in any case. The run logs are always kept.</p>
+<h3 id="being-told-when-the-run-ends">Being told when the run ends<a aria-label="Permalink" class="heading-anchor" href="#being-told-when-the-run-ends">#</a></h3>
+<p>Both fields are optional. A malformed address is ignored with a warning, and the run starts anyway.</p>
+<ul>
+<li><strong>E-mail address (end of run)</strong>: Slurm sends the notice, whether the job succeeded or failed. If no mail service is set up on the cluster, nothing arrives. On biglogin, only <code>@inrae.fr</code> addresses receive the message.</li>
+<li><strong>Notification address (webhook)</strong>: the pipeline sends a JSON message to an <code>http://</code> or <code>https://</code> address. Slack and Microsoft Teams are recognised.</li>
+</ul>
+<p>The notice says that the run is finished. It does not say whether the results are usable.</p>
+<h2 id="section-5">5. Step 2: scientific context<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p><strong>Sequencing technology</strong> and <strong>Marker / target</strong> choose the route (section 1). <strong>Analysis engine</strong> appears only for PacBio with ITS or LSU. Changing the route changes the steps carried out and the settings shown. Two runs made on different routes cannot be compared unit by unit.</p>
+<p><strong>Reference database type</strong> states how to read the taxonomy in the FASTA file. The marker proposes a type: BOLD for COI, SILVA for 16S and LSU, PR2 for 18S, UNITE for ITS. This choice does not select any file. It must match the file chosen in step 3.</p>
+<h3 id="checking-the-fasta-headers">Checking the FASTA headers<a aria-label="Permalink" class="heading-anchor" href="#checking-the-fasta-headers">#</a></h3>
+<p>Compare the first line of the FASTA file with the expected format:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Expected format</th>
+<th>Ranks left empty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BOLD</td>
+<td>In the last field, 7, 8 or 9 names separated by commas. The subfamily and the tribe are ignored.</td>
+<td>All, if the number of names is different. Genus and species, if the species does not confirm the genus (7 or 9 names).</td>
+</tr>
+<tr>
+<td>SILVA</td>
+<td>After a space, names separated by semicolons. The last one is the species.</td>
+<td>From phylum to family in eukaryotes. Everything except domain and species beyond seven levels in other organisms.</td>
+</tr>
+<tr>
+<td>PR2</td>
+<td>Four fields, then 8 ranks (version 4) or 9 (version 5), separated by vertical bars.</td>
+<td>All, if the number of ranks is different.</td>
+</tr>
+<tr>
+<td>UNITE</td>
+<td>In the last field, prefixed ranks from <code>k__</code> to <code>s__</code>.</td>
+<td>The missing ranks.</td>
+</tr>
+<tr>
+<td>NCBI nt</td>
+<td>After a space, prefixed ranks. The first is <code>d__</code> or <code>k__</code>.</td>
+<td>All, if the title does not contain these prefixes.</td>
+</tr>
+<tr>
+<td><strong>Custom</strong></td>
+<td>After a vertical bar, exactly seven ranks, from domain to species, separated by commas or semicolons.</td>
+<td>The empty places. A wrong number of ranks stops the conversion.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Examples:</p>
+<pre tabindex="0"><code class="language-text">BOLD    &gt;B1|COI|FR|Animalia,Arthropoda,Insecta,Hymenoptera,Apidae,Apinae,Apis,Apis mellifera
+SILVA   &gt;S1.1.1800 Eukaryota;SAR;Alveolata;Ciliophora;Peniculida;Paramecium;Paramecium caudatum
+PR2     &gt;P1|18S|nucleus||Eukaryota|TSAR|Alveolata|Dinoflagellata|Dinophyceae|Gonyaulacales|Pyrocystaceae|Alexandrium|Alexandrium_minutum
+UNITE   &gt;Amanita_muscaria|AB1|SH1.10FU|refs|k__Fungi;p__Basidiomycota;c__Agaricomycetes;o__Agaricales;f__Amanitaceae;g__Amanita;s__Amanita_muscaria
+NCBI nt &gt;N1 d__Bacteria;p__Firmicutes;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+Custom  &gt;H1|Fungi,Basidiomycota,,Agaricales,Amanitaceae,Amanita,Amanita muscaria
 </code></pre>
-<p>Expected extensions are <code>.fastq</code>, <code>.fastq.gz</code>, <code>.fq</code> or <code>.fq.gz</code>.</p>
-<h4>Already demultiplexed FASTQ files</h4>
-<p>When each file already represents one sample, disable MiniBar for ONT, use one sample per design row and map each row to the correct FASTQ file.</p>
-<h4>Non-demultiplexed FASTQ files</h4>
-<p>When one file contains several samples identified by barcodes, enable MiniBar and enter the barcodes and primers for every sample. Several design rows may point to the same FASTQ file.</p>
-<h3 id="section-7-2">7.2. Choosing the design file<a aria-label="Permalink" class="heading-anchor" href="#section-7-2">#</a></h3>
-<p>The design file may be local, remote, or created/edited in the integrated editor. TSV and CSV formats are accepted.</p>
-<h4>Columns required by the pipeline</h4>
+<p>With PR2, the phylum corresponds to the division in version 4 and to the subdivision in version 5. Do not compare results obtained with the two versions directly.</p>
+<p>An empty rank does not mean that the organism is absent. In bar plots, its reads may be grouped under “Unknown”.</p>
+<p>When an identifier appears several times with different contents, the later entries receive <code>_dup2</code>, <code>_dup3</code>, and so on. Identical copies are removed. The original FASTA file is not changed. In <code>Steps/tax_db</code>, the <code>.native.tsv.gz</code> file gives the original header of each entry and <code>.reference_check.tsv</code> counts the problems found.</p>
+<h2 id="section-6">6. Step 3: run files<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p><strong>Choose the run files</strong> opens a window with three selections. Each file is on the computer or on the cluster, and is chosen by its path or with a file browser.</p>
+<h3 id="fastq-files">FASTQ files<a aria-label="Permalink" class="heading-anchor" href="#fastq-files">#</a></h3>
+<p>A FASTQ file corresponds to a single sample, and so does an R1/R2 pair. The accepted extensions are <code>.fastq</code>, <code>.fq</code>, <code>.fastq.gz</code> and <code>.fq.gz</code>. The file name is free: the design file says which sample it belongs to. Two files from different folders cannot have the same name.</p>
+<ul>
+<li><strong>Browse local FASTQ files</strong> picks files one by one. Ctrl+click adds one, Shift+click takes a range.</li>
+<li><strong>Take a whole folder</strong> replaces the local selection with all the FASTQ files of the folder. <strong>Include sub-folders</strong> widens the search.</li>
+<li><strong>Browse the cluster</strong> opens the remote browser. The selection is kept from one folder to the next. <strong>Select everything in this folder</strong> takes the FASTQ files of the folder shown, or all its files if none is recognised as FASTQ.</li>
+</ul>
+<p>Local files must stay accessible until the transfer is over.</p>
+<h3 id="design-file">Design file<a aria-label="Permalink" class="heading-anchor" href="#design-file">#</a></h3>
+<p>The design file links each sample to its FASTQ file and its primers, one row per sample.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Column</th>
-<th>Purpose</th>
+<th>Content</th>
+<th>Required</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>Sample_ID</code></td>
-<td>Unique sample identifier</td>
+<td>Unique identifier, in the first column</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td><code>fastq_path</code></td>
-<td>Path to one or more FASTQ files</td>
+<td>Name or path of the FASTQ file, in the second column</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>barcodeF</code></td>
-<td>Forward barcode</td>
+<td><code>primerF</code>, <code>primerR</code></td>
+<td>Primers, from 5’ to 3’, IUPAC codes accepted</td>
+<td>Yes, unless the primers are declared as already removed</td>
 </tr>
 <tr>
-<td><code>barcodeR</code></td>
-<td>Reverse barcode</td>
-</tr>
-<tr>
-<td><code>primerF</code></td>
-<td>Forward primer</td>
-</tr>
-<tr>
-<td><code>primerR</code></td>
-<td>Reverse primer</td>
+<td><code>barcodeF</code>, <code>barcodeR</code></td>
+<td>Barcodes</td>
+<td>Only with MiniBar</td>
 </tr>
 </tbody>
 </table></div>
-<p>The columns must exist even when barcodes are not used. An explicit value such as <code>NA</code> may be preferable to an empty cell depending on the expected pipeline behaviour.</p>
-<blockquote>
-<p><strong>Warning —</strong> The integrated editor may consider a two-column table editable, while the full pipeline validation requires the six exact columns. A design described as “consistent” by the editor can still be rejected at launch.</p>
-</blockquote>
-<h4>Sample identifiers</h4>
-<p>Identifiers must be present, unique and preferably restricted to <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>.</code>, <code>-</code> and <code>_</code>.</p>
-<p>Automatic correction transliterates accents, replaces invalid characters, cleans leading or trailing separators and adds suffixes to duplicates. Letter case is preserved.</p>
-<h4>Path column</h4>
-<p>The second column must be recognised as a path column. Accepted names include <code>path</code>, <code>fastq_path</code>, <code>filepath</code>, <code>file_path</code>, <code>input_dir</code>, <code>directory</code>, <code>dir</code> and <code>folder</code>. Use <code>fastq_path</code> directly to avoid ambiguity.</p>
-<p>Before launch, this column is renamed <code>fastq_path</code> and paths are rewritten for the remote run directory.</p>
-<h4>Paired-end files</h4>
-<p>For an Illumina pair, <code>fastq_path</code> may contain two comma-separated files:</p>
-<pre tabindex="0"><code class="language-text">sample_R1.fastq.gz,sample_R2.fastq.gz
-</code></pre>
-<p>Both files must have been selected and their names must match exactly.</p>
-<h4>Matching the design and FASTQ files</h4>
-<p>Every referenced file must match a selected filename. Differences in extension, case, suffix or a typing error may trigger an error.</p>
-<h4>Single FASTQ case</h4>
-<p>When every row refers to the same raw file, the application can rewrite paths so every sample uses that remote FASTQ, notably before MiniBar demultiplexing.</p>
-<h3 id="section-7-3">7.3. Primers in the design file<a aria-label="Permalink" class="heading-anchor" href="#section-7-3">#</a></h3>
-<p><code>primerF</code> and <code>primerR</code> are used for orientation. Enter them 5′ to 3′, with valid IUPAC nucleotide characters and no spaces. Degenerate bases are supported.</p>
-<p>When orientation is enabled, the pipeline expects one unique primer pair per FASTQ file. It raises an error when no pair is found, several different pairs map to the same FASTQ, or a primer contains invalid characters.</p>
-<h3 id="section-7-4">7.4. Barcodes in the design file<a aria-label="Permalink" class="heading-anchor" href="#section-7-4">#</a></h3>
-<p><code>barcodeF</code> and <code>barcodeR</code> are used by MiniBar. Barcodes that are too similar, combined with high error tolerance, increase the risk of incorrect sample assignment.</p>
-<h3 id="section-7-5">7.5. Choosing the reference database<a aria-label="Permalink" class="heading-anchor" href="#section-7-5">#</a></h3>
-<p>The database may be local or remote and must be a compatible FASTA (<code>.fa</code>, <code>.fna</code>, <code>.fasta</code>, <code>.fas</code>, optionally gzip-compressed).</p>
-<p>It is used to create a cleaned FASTA, extract a taxonomic table from headers and perform taxonomic assignment.</p>
-<p>Check that the file matches the marker, uses the correct alphabet, contains unique identifiers, has usable taxonomy in its headers, matches the declared type and is readable on the cluster.</p>
-<h2 id="section-8">8. Using the design editor<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<h3 id="section-8-1">8.1. Editing cells<a aria-label="Permalink" class="heading-anchor" href="#section-8-1">#</a></h3>
-<p>Cells can be edited directly. After each change, the application reassesses the minimum structure, the path column, sample identifiers and matching with selected FASTQ files.</p>
-<h3 id="section-8-2">8.2. Adding or deleting rows<a aria-label="Permalink" class="heading-anchor" href="#section-8-2">#</a></h3>
-<p>A row can be added and several rows can be deleted. Completely empty rows are ignored when saving but produce a warning.</p>
-<h3 id="section-8-3">8.3. Adding, renaming or deleting a column<a aria-label="Permalink" class="heading-anchor" href="#section-8-3">#</a></h3>
-<p>The editor supports all three operations. At least two columns must remain. A complete design must contain exactly <code>Sample_ID</code>, <code>fastq_path</code>, <code>barcodeF</code>, <code>barcodeR</code>, <code>primerF</code>, <code>primerR</code>.</p>
-<h3 id="section-8-4">8.4. Correcting sample names<a aria-label="Permalink" class="heading-anchor" href="#section-8-4">#</a></h3>
-<p>The correction button cleans characters, prevents empty identifiers and makes names unique. Review changes because these identifiers will appear in results and the phyloseq object.</p>
-<h3 id="section-8-5">8.5. Generating a design from FASTQ files<a aria-label="Permalink" class="heading-anchor" href="#section-8-5">#</a></h3>
-<p>This option is available only when MiniBar is disabled. The application initially creates <code>SampleID</code> and <code>path</code>.</p>
-<p>This is not yet a complete design. Rename the columns to <code>Sample_ID</code> and <code>fastq_path</code>, add <code>barcodeF</code>, <code>barcodeR</code>, <code>primerF</code>, <code>primerR</code>, then fill the required values.</p>
-<h3 id="section-8-6">8.6. Saving the design<a aria-label="Permalink" class="heading-anchor" href="#section-8-6">#</a></h3>
-<p>Saving is blocked while the editor detects a structural error. It replaces the current selection with a temporary local file named <code>design_edite.tsv</code>. Full pipeline validation occurs later at launch.</p>
-<h2 id="section-9">9. Validating and preparing files<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p>The <strong>Validate and transfer</strong> button requires an active connection. This step checks selections, file existence, the beginning of FASTQ files, some design issues, sample names and remote disk space. It transfers local files to a staging area and keeps paths for files already on the cluster.</p>
-<p>The disk-space check is preventive and may be approximate depending on the remote system. When complete, the main button displays <strong>Files ready</strong>.</p>
-<h2 id="section-10">10. Configuring the run and cluster<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<h3 id="section-10-1">10.1. Run root directory<a aria-label="Permalink" class="heading-anchor" href="#section-10-1">#</a></h3>
-<p>A unique subdirectory is created under this root for each run. The user needs permission to create, write, execute, read and clean files. The embedded pipeline is copied into the run directory and later removed according to the cleanup logic.</p>
-<h3 id="section-10-2">10.2. Slurm partition<a aria-label="Permalink" class="heading-anchor" href="#section-10-2">#</a></h3>
-<p>When <code>sinfo</code> is available, detected partitions are proposed. The partition affects resources, maximum duration, priority and account restrictions. A visible partition is not necessarily authorised for the current user.</p>
-<h3 id="section-10-3">10.3. Memory for LotuS3<a aria-label="Permalink" class="heading-anchor" href="#section-10-3">#</a></h3>
-<p>Memory must include a unit, such as <code>16G</code>, <code>70G</code> or <code>120G</code>. Do not enter only <code>70</code>, which Slurm may interpret as approximately 70 MB.</p>
-<p>Too little memory may cause <code>OUT_OF_MEMORY</code>; excessive memory may increase queue time.</p>
-<h3 id="section-10-4">10.4. Cores for LotuS3<a aria-label="Permalink" class="heading-anchor" href="#section-10-4">#</a></h3>
-<p>The core count defines Slurm CPUs, LotuS3 threads and some resources for child processes. Requesting more cores does not guarantee proportional speed-up and may make the job harder to schedule.</p>
-<h3 id="section-10-5">10.5. Container module<a aria-label="Permalink" class="heading-anchor" href="#section-10-5">#</a></h3>
-<p>This field must exactly match the module providing Singularity or Singularity-CE, for example <code>singularity-ce/4.1.0</code>.</p>
-<h3 id="section-10-6">10.6. Nextflow module<a aria-label="Permalink" class="heading-anchor" href="#section-10-6">#</a></h3>
-<p>This field specifies the Nextflow version, for example <code>nextflow/25.10.4</code>. A missing or incompatible module prevents launch.</p>
-<h3 id="section-10-7">10.7. Run name<a aria-label="Permalink" class="heading-anchor" href="#section-10-7">#</a></h3>
-<p>The name helps identify the directory, Slurm job and history entry. The application automatically adds a date, session identifier and random suffix. Avoid very long names, special characters and sensitive information.</p>
-<h3 id="section-10-8">10.8. Keeping intermediate files<a aria-label="Permalink" class="heading-anchor" href="#section-10-8">#</a></h3>
-<p>The debug option keeps <code>work/</code> after success. This directory helps inspect commands and diagnose issues but can be very large. Intermediate files are already retained after failure. <code>work/</code> can later be removed from the history.</p>
-<h2 id="section-11">11. Understanding initial values<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>The application starts with settings initially suited to <strong>ONT + COI</strong>: orientation enabled, length filter enabled, expected length 658, minimum quality 20, coding filter enabled and translation table 5.</p>
-<p>These values do not automatically suit 16S, 18S, ITS or LSU. For those markers, review at least the coding filter, expected length, genetic code, amplicon type and taxonomic group.</p>
-<p>The first change to some parameters displays a warning that the initial value is optimised. This only means a controlled initial value exists, not that it is optimal for every protocol.</p>
-<h2 id="section-12">12. MiniBar demultiplexing — ONT routes<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<h3 id="section-12-1">12.1. Enabling or disabling MiniBar<a aria-label="Permalink" class="heading-anchor" href="#section-12-1">#</a></h3>
-<p>Enable MiniBar when one FASTQ contains several barcode-labelled samples and the design contains the required information. MiniBar produces per-sample FASTQ files and metrics for demultiplexed and retained reads. Unknown or ambiguous reads are not published as assigned samples.</p>
-<p>Disable MiniBar when FASTQ files are already separated by sample or demultiplexing was performed upstream.</p>
-<h3 id="section-12-2">12.2. Identification method — <code>M</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-2">#</a></h3>
-<p>Methods 1, 2 and 3 are passed directly to MiniBar with <code>-M</code>. They alter the internal assignment strategy based on barcodes and primers.</p>
-<p>The application does not explain the algorithmic differences. Keep the method validated for the protocol, avoid changing it between comparable batches without justification, and review demultiplexing metrics after any change.</p>
-<h3 id="section-12-3">12.3. Maximum barcode errors — <code>e</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-3">#</a></h3>
-<p>A low value increases specificity but may lose noisy reads. A high value recovers more altered barcodes but increases the risk of confusing similar barcodes. <code>0</code> requires an exact match.</p>
-<h3 id="section-12-4">12.4. Maximum primer errors — <code>E</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-4">#</a></h3>
-<p>A higher tolerance recovers more noisy reads but may increase non-specific matches. A lower tolerance strengthens specificity but can remove valid reads.</p>
-<h3 id="section-12-5">12.5. MiniBar parameter — <code>l</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-5">#</a></h3>
-<p>The interface describes it as a <strong>search window</strong>, whereas the pipeline schema describes it as a <strong>minimum read length</strong>. The value is passed directly to <code>-l</code>.</p>
-<p>Because of this discrepancy, leave the field blank unless a value has been validated, do not assign it an arbitrary interpretation, and compare metrics before and after any change.</p>
-<h2 id="section-13">13. Amplicon orientation<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<h3 id="section-13-1">13.1. Single-end reads<a aria-label="Permalink" class="heading-anchor" href="#section-13-1">#</a></h3>
-<p>For a single FASTQ, the pipeline finds primers, detects both orientations, places sequences in the <code>primerF → primerR</code> direction, removes primers and retains the internal region. Reads without a complete primer pair are discarded.</p>
-<h3 id="section-13-2">13.2. Non-degenerate and degenerate primers<a aria-label="Permalink" class="heading-anchor" href="#section-13-2">#</a></h3>
-<p>With primers containing only A/C/G/T, the step currently allows up to one mismatch. With degenerate IUPAC codes, degenerate-pattern matching is used without enabling that additional mismatch mode.</p>
-<h3 id="section-13-3">13.3. Paired-end reads<a aria-label="Permalink" class="heading-anchor" href="#section-13-3">#</a></h3>
-<p>For a FASTQ pair, the orientation step is skipped and reports <code>SKIPPED_PAIRED_END</code>. Reads are therefore not reoriented and primers are not removed by this process.</p>
-<h3 id="section-13-4">13.4. NextITS route<a aria-label="Permalink" class="heading-anchor" href="#section-13-4">#</a></h3>
-<p>NextITS has its own processing for ITS regions and primers; this general orientation step does not apply in the same way.</p>
-<h3 id="section-13-5">13.5. When to disable orientation<a aria-label="Permalink" class="heading-anchor" href="#section-13-5">#</a></h3>
-<p>Disable it when primers have already been removed, all sequences are already consistently oriented or upstream processing guarantees this preparation.</p>
-<h2 id="section-14">14. Filter order<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
-<p>Filters are cumulative and applied in this order: quality, length, coding. Each filter receives only reads retained by the previous one. Several moderately strict settings may therefore become highly restrictive. The pipeline stops if no reads remain.</p>
-<h2 id="section-15">15. Length filter<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<h3 id="section-15-1">15.1. Activation and input<a aria-label="Permalink" class="heading-anchor" href="#section-15-1">#</a></h3>
-<p>When disabled, the entered length is ignored. When enabled, provide one or more comma-separated integers, for example <code>480</code> or <code>450,550</code>.</p>
-<h3 id="section-15-2">15.2. Actual interval used<a aria-label="Permalink" class="heading-anchor" href="#section-15-2">#</a></h3>
-<p>The pipeline applies a <strong>±100 nucleotide</strong> margin around each expected length.</p>
-<p>For <code>658</code>, the interval is <code>558–758</code>. For <code>500,800</code>, the intervals are <code>400–600</code> and <code>700–900</code>.</p>
-<h3 id="section-15-3">15.3. Choosing a length<a aria-label="Permalink" class="heading-anchor" href="#section-15-3">#</a></h3>
-<p>The value depends on the region between primers, whether primers are still present at filtering time, biological variability, technology and target groups. <code>658</code> belongs to the initial COI context and must not be retained automatically.</p>
-<h3 id="section-15-4">15.4. Empty or invalid field<a aria-label="Permalink" class="heading-anchor" href="#section-15-4">#</a></h3>
-<p>In the current implementation, an empty or unparsable value may silently be replaced with <code>658</code>. If the filter is enabled, do not leave the field blank unless that value is genuinely intended.</p>
-<h3 id="section-15-5">15.5. Paired-end reads<a aria-label="Permalink" class="heading-anchor" href="#section-15-5">#</a></h3>
-<p>The filter is applied separately to R1 and R2 before resynchronisation. It evaluates each read, not the merged amplicon. For 250-nt reads, an expected length of 658 would remove both mates.</p>
-<h3 id="section-15-6">15.6. Resynchronisation<a aria-label="Permalink" class="heading-anchor" href="#section-15-6">#</a></h3>
-<p>After filtering, pairs are matched again by identifier. Reads without a retained mate become orphans. Only complete pairs continue.</p>
-<h2 id="section-16">16. Quality filter<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
-<p>The minimum threshold is passed to SeqKit. A higher value increases stringency and reduces read count; a lower value preserves depth but also more noise. The choice depends on the technology, sequencing generation and upstream preprocessing.</p>
-<p>For paired-end data, filtering is applied separately to R1 and R2, followed by resynchronisation. If only one mate is removed, the other becomes an orphan.</p>
-<h2 id="section-17">17. Coding-sequence filter<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
-<p>The filter retains reads with at least one reading frame that can be translated without an internal stop codon according to the selected genetic code. It tests the three frames in the supplied orientation.</p>
-<p>It is mainly relevant for a coding region such as COI and is generally unsuitable for 16S, 18S, ITS and LSU. If orientation is disabled, coding sequences in reverse orientation may be rejected.</p>
+<p>For paired reads, write R1 then R2 in the same cell, separated by a comma: <code>S1_R1.fastq.gz,S1_R2.fastq.gz</code>. All rows are paired, or all rows have a single file. Samples spread over several lanes are not supported. The other columns are kept as metadata.</p>
+<p>Accepted formats: <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, <code>.et</code>, <code>.ods</code>, <code>.tsv</code>, <code>.csv</code> and <code>.txt</code>. The content of the file matters more than its extension. In a workbook, the application reads the first usable sheet, giving priority to one whose name contains <code>design</code>. Old WPS <code>.et</code> files are refused: save them again as <code>.xlsx</code>.</p>
+<p>An identifier contains letters, digits, dots, hyphens and underscores. Otherwise the application proposes a correction and shows each change before applying it. The launch stays blocked as long as a name does not comply.</p>
+<h3 id="creating-or-correcting-the-design">Creating or correcting the design<a aria-label="Permalink" class="heading-anchor" href="#creating-or-correcting-the-design">#</a></h3>
+<p><strong>Edit / create the design</strong> opens a spreadsheet in the application. Cells are edited directly, and buttons add, rename or delete rows and columns. Errors are listed below the table and prevent saving.</p>
+<ul>
+<li><strong>Generate from FASTQ</strong> creates one row per selected file, with the six columns. The primers remain to be filled in. The button disappears with MiniBar.</li>
+<li><strong>Fix sample names</strong> replaces with an underscore any character other than a letter or a digit, dots and hyphens included, and makes the names unique.</li>
+</ul>
+<p>The corrected design is a copy. The original file does not change.</p>
+<h3 id="reference-database">Reference database<a aria-label="Permalink" class="heading-anchor" href="#reference-database">#</a></h3>
+<p>Choose a FASTA file (<code>.fa</code>, <code>.fna</code>, <code>.fasta</code> or <code>.fas</code>, compressed as <code>.gz</code> or not) whose path contains no space. It must suit the marker and the type declared in step 2.</p>
+<h3 id="confirming-and-transferring">Confirming and transferring<a aria-label="Permalink" class="heading-anchor" href="#confirming-and-transferring">#</a></h3>
+<p><strong>Confirm and transfer</strong> checks the three selections, checks the free space and copies the local files to the cluster. Files already on the cluster are not sent again. This step also installs the software images, which are then shared by all the runs under the same root folder.</p>
+<p>A panel at the bottom right shows the progress, the speed and the remaining time when they can be measured. <strong>Stop</strong> stops the transfer. Confirming again resumes where it stopped.</p>
+<p>When the button shows <strong>Files ready</strong>, click <strong>Validate the run files</strong>.</p>
+<h2 id="section-7">7. Step 4: what the settings have in common<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>Only the settings useful for the chosen route appear. <strong>Standard view</strong> shows the main ones and <strong>Advanced view</strong> adds the others. Changing the view changes no value.</p>
+<h3 id="empty-fields-and-proposed-values">Empty fields and proposed values<a aria-label="Permalink" class="heading-anchor" href="#empty-fields-and-proposed-values">#</a></h3>
+<p>An empty field shows in grey the value that will be applied. It comes from the settings file supplied with the pipeline for the technology, or from the engine itself. Under the field, <strong>Restore default</strong> puts the proposed value back.</p>
+<p><strong>Amplicon type (required)</strong> has no proposed value: the launch is refused while it is empty, except with NextITS, which does not use it. The expected length of 658 and genetic code 5 correspond to invertebrate COI. Change them for any other marker.</p>
+<h3 id="reviewing-the-planned-settings">Reviewing the planned settings<a aria-label="Permalink" class="heading-anchor" href="#reviewing-the-planned-settings">#</a></h3>
+<p><strong>Planned settings summary</strong> gives the value and the origin of each setting. A setting saved in the project but unused on the chosen route is marked <strong>Has no effect in this context.</strong> The <strong>Engine plan thresholds and options</strong> block lists the thresholds that LotuS3 or NextITS will receive.</p>
+<p><strong>Validate this setting</strong> marks a block as reviewed. It helps to keep track and has no effect on the launch.</p>
+<h3 id="demultiplexing">Demultiplexing<a aria-label="Permalink" class="heading-anchor" href="#demultiplexing">#</a></h3>
+<p>FASTQ files must already be separated by sample. Only a route internal to the platform accepts one file shared by several samples, which MiniBar separates using the barcodes and the primers when <strong>Enable MiniBar demultiplexing</strong> is ticked.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Value</th>
-<th>Genetic code</th>
+<th>Setting</th>
+<th>Role</th>
+<th>Initially</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><strong>MiniBar identification method (M)</strong></td>
+<td>MiniBar option <code>-M</code>, from 1 to 3.</td>
 <td>1</td>
-<td>Standard code</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Vertebrate mitochondrial</td>
+<td><strong>Max barcode errors (e)</strong></td>
+<td>0 requires two exact barcodes. 1 accepts one error in each: more reads kept, slightly more reads placed in the wrong sample.</td>
+<td>0</td>
 </tr>
 <tr>
-<td>5</td>
-<td>Invertebrate mitochondrial</td>
+<td><strong>Max primer errors (E)</strong></td>
+<td>Errors accepted in a primer.</td>
+<td>4</td>
 </tr>
 <tr>
-<td>11</td>
-<td>Bacterial, archaeal and plastid</td>
+<td><strong>Search window (l)</strong></td>
+<td>MiniBar option <code>-l</code>. Leave empty: the screen describes it as a search window, the pipeline as a minimum length.</td>
+<td>Empty</td>
 </tr>
 </tbody>
 </table></div>
-<p>Table 5 is proposed for invertebrate mitochondrial COI, but is not suitable for every COI sequence or for other markers.</p>
-<p>For paired-end data, the filter is applied separately to both reads before resynchronisation. Interpret this cautiously when each read covers only part of the coding region.</p>
-<h2 id="section-18">18. LotuS3 — clustering and assignment<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>LotuS3 parameters are shown for all routes except PacBio ITS/LSU when NextITS is the main engine.</p>
-<h3 id="section-18-1">18.1. Platform<a aria-label="Permalink" class="heading-anchor" href="#section-18-1">#</a></h3>
-<p>Choices: auto, PacBio, 454, miSeq, hiSeq. In auto mode, BarCodeR does not force a value. An explicit value changes internal strategies and must remain consistent with the technology and preprocessing.</p>
-<h3 id="section-18-2">18.2. Amplicon type<a aria-label="Permalink" class="heading-anchor" href="#section-18-2">#</a></h3>
-<p>Choices: SSU, LSU, ITS, ITS1, ITS2, custom. It must match the region actually amplified, not merely the project's broad marker name.</p>
-<h3 id="section-18-3">18.3. Taxonomic group<a aria-label="Permalink" class="heading-anchor" href="#section-18-3">#</a></h3>
-<p>Choices: auto, bacteria, fungi, eukarya. An explicit value guides some taxonomic decisions. Auto is preferable for heterogeneous contexts or when no value has been validated.</p>
-<h3 id="section-18-4">18.4. Clustering or denoising<a aria-label="Permalink" class="heading-anchor" href="#section-18-4">#</a></h3>
-<p>Choices: UPARSE, Swarm, CD-HIT, UNOISE, DADA2, VSEARCH. These methods do not necessarily produce the same biological units. They may change the number of units, abundances, sensitivity to rare sequences and error treatment. Results from different methods should not be treated as directly equivalent.</p>
-<h3 id="section-18-5">18.5. Taxonomic assignment tool<a aria-label="Permalink" class="heading-anchor" href="#section-18-5">#</a></h3>
-<p>Choices: RDP classifier, BLAST, Lambda, UTAX, SINTAX, VSEARCH, USEARCH. The choice affects the algorithm, speed, sensitivity, handling of distant sequences and available scores.</p>
-<h3 id="section-18-6">18.6. RDP confidence threshold<a aria-label="Permalink" class="heading-anchor" href="#section-18-6">#</a></h3>
-<p>Visible only with <code>RDP_classifier</code>. A high value is more stringent and produces more unassigned sequences; a lower value increases assignments but may reduce robustness.</p>
-<h3 id="section-18-7">18.7. Keeping unclassified units<a aria-label="Permalink" class="heading-anchor" href="#section-18-7">#</a></h3>
-<p><code>0</code> removes unclassified units; <code>1</code> keeps them. Keeping them supports investigation of unknown diversity and later reassignment, but requires explicit handling in analyses.</p>
-<h3 id="section-18-8">18.8. Taxonomic exclusion<a aria-label="Permalink" class="heading-anchor" href="#section-18-8">#</a></h3>
-<p>The entered pattern excludes taxa. A broad expression may remove many assignments. Check database vocabulary, test the pattern and document the exclusion.</p>
-<h2 id="section-19">19. Saving demultiplexed reads<a aria-label="Permalink" class="heading-anchor" href="#section-19">#</a></h2>
+<p>With one error accepted, two barcodes of the design must differ by at least three bases, otherwise the launch is refused. In a trial on simulated data, this setting kept 18% more reads, with 0.3% of reads placed in the wrong sample instead of 0.1%.</p>
+<h2 id="section-8">8. Primers and read direction<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>LotuS3 compares reads in one direction only. If an organism is read in both directions, it gives two units and its counts are split. Reads must therefore arrive in the same direction, without their primers.</p>
+<h3 id="answering-the-primer-question">Answering the primer question<a aria-label="Permalink" class="heading-anchor" href="#answering-the-primer-question">#</a></h3>
+<p>With LotuS3, the launch waits for an answer to <strong>Are the PCR primers still present in the FASTQ files?</strong></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Mode</th>
+<th>Answer</th>
+<th>What the run does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Yes</strong></td>
+<td>Cutadapt removes the primers and puts the reads in the same direction, before the filters.</td>
+</tr>
+<tr>
+<td><strong>No, they have already been removed</strong></td>
+<td>Nothing is cut or reversed. The run checks the direction of the reads.</td>
+</tr>
+<tr>
+<td><strong>I don't know</strong></td>
+<td>The launch is blocked. Run the diagnosis first.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Primer diagnostic before and during the run (Cutadapt, read-only)</strong> looks for the primers of the design in the FASTQ files and reports their direction, without changing anything. It is unticked initially. When the parameters are confirmed, a small job reads the first 1,000 reads of each file, in ten minutes at most. The beginning of a file may differ from the rest. During the run, the diagnosis reads all the reads. <strong>Run again</strong> repeats it after a correction.</p>
+<h3 id="when-the-primers-are-present">When the primers are present<a aria-label="Permalink" class="heading-anchor" href="#when-the-primers-are-present">#</a></h3>
+<p><strong>Require primer F (primerF)</strong> and <strong>Require primer R (primerR)</strong> discard the reads, or the pairs, where the primer is missing. <strong>Depending on the files</strong> requires both, except for single-file Illumina, where the read often stops before the R primer.</p>
+<p><strong>Errors tolerated on the primer</strong> goes from 0 to 2, with 2 initially. Insertions and deletions are accepted only with Nanopore.</p>
+<p>The run stops before LotuS3 if fewer than 10% of the reads carry the primers, if a sample is empty after trimming, or if the minimum length exceeds the longest trimmed read. A sample where fewer than half of the reads carry the primers is reported. The summary is in <code>results/Steps/primer_cut/</code>.</p>
+<p>There are two limits. When a read stops in the middle of the second primer, a few true bases may be cut at the end. When no primer is required, the direction of the reads without a primer is not checked.</p>
+<h3 id="when-the-primers-have-already-been-removed">When the primers have already been removed<a aria-label="Permalink" class="heading-anchor" href="#when-the-primers-have-already-been-removed">#</a></h3>
+<p><code>primerF</code> and <code>primerR</code> become optional in the design. When filled in, they are used to look for primer remains. On a given row, fill in both or neither.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>The run stops if</th>
+<th>It warns if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read direction, on 1,000 reads per file compared with the taxonomic database</td>
+<td>At least 1% of the recognised reads, and at least 10, are in the opposite direction</td>
+<td>All the reads run opposite to the database</td>
+</tr>
+<tr>
+<td>Direction impossible to check: fewer than 300 recognised reads, or database written in both directions</td>
+<td>The direction has not been confirmed</td>
+<td>The direction has been confirmed</td>
+</tr>
+<tr>
+<td>Agreement of the R1 and R2 pairs</td>
+<td>Fewer than half of the reads have their mate</td>
+<td>Fewer than 90% have their mate</td>
+</tr>
+<tr>
+<td>Primer remains</td>
+<td>At least 1% of the reads of a file, and at least 10, carry some</td>
+<td>Fewer remain</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>If the direction cannot be checked, go on anyway: all my reads are in the same direction</strong> suits organisms absent from the database and very small datasets. This box does not lift the stop when both directions are mixed. In that case, put the reads in the same direction, or start again from the FASTQ files with primers and answer <strong>Yes</strong>.</p>
+<p>A mixture below 1% is not reported. The details per file are in <code>Steps/primer_free_check/</code>, even if the run stopped.</p>
+<h3 id="with-nextits-and-on-the-internal-route">With NextITS and on the internal route<a aria-label="Permalink" class="heading-anchor" href="#with-nextits-and-on-the-internal-route">#</a></h3>
+<p>NextITS looks for the primers itself and puts the reads in the same direction. It discards any read where it does not find them. The primer question is asked too, and only the answer <strong>Yes</strong> allows the launch. If the primers have been removed, choose LotuS3. The whole run must use a single primer pair. When the diagnosis is ticked and finds too few primers, the answer must be confirmed after reading it, otherwise the run stops before the first step of NextITS.</p>
+<p>On the route internal to the platform, this question is not asked. <strong>Reorient the reads and remove the primers</strong> asks Cutadapt to keep the region between the two primers, in the same direction. A read without both primers is discarded. The box is unticked initially. The summary is in <code>Steps/filters/orient/</code>: one read can give several sequences, counted separately.</p>
+<h2 id="section-9">9. Filtering the reads<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<p>The filters apply in this order: quality, length, then coding. Each receives only the reads kept by the previous one. If no read is left, the run stops. All three filters are unticked initially.</p>
+<p>LotuS3 and NextITS then filter a second time, with their own thresholds. The application matches these thresholds to the chosen filters. Unticking a filter does not remove the engine’s threshold.</p>
+<p>For paired reads, R1 and R2 are filtered separately. If one is discarded, so is the other.</p>
+<h3 id="quality">Quality<a aria-label="Permalink" class="heading-anchor" href="#quality">#</a></h3>
+<p><strong>Filter on average quality</strong> discards the reads whose mean quality is below <strong>Minimum average quality (Phred)</strong>, 20 initially. This mean is computed on the error probabilities, not on the Phred scores: a low-quality stretch weighs more.</p>
+<p>The other quality checks are done by the engine:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
 <th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0</td>
-<td>Do not publish specific demultiplexed FASTQ files</td>
+<td><strong>Quality window width (nt)</strong> and <strong>Minimum quality inside the window</strong></td>
+<td>Discards the read if a stretch of this width is below the threshold.</td>
 </tr>
 <tr>
-<td>1</td>
-<td>Keep all unfiltered demultiplexed reads</td>
+<td><strong>Trimming window width (nt)</strong> and <strong>Minimum quality before trimming</strong></td>
+<td>Trims the end of the read instead of discarding it.</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Keep demultiplexed reads and stop the pipeline</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Keep quality-filtered demultiplexed reads</td>
+<td><strong>Maximum expected errors</strong></td>
+<td>Limits the number of errors predicted by the quality scores. With LotuS3, the read is shortened to respect this number.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Mode 2 must not be used when a phyloseq object or a complete analysis is expected. Modes 1 and 3 increase disk usage but make read-level checking and reuse easier.</p>
-<h2 id="section-20">20. LCA and advanced assignment<a aria-label="Permalink" class="heading-anchor" href="#section-20">#</a></h2>
-<h3 id="section-20-1">20.1. Assignment mode<a aria-label="Permalink" class="heading-anchor" href="#section-20-1">#</a></h3>
-<p>Counter-intuitive convention: <code>0</code> enables LCA; <code>1</code> uses the best BLAST hit.</p>
-<p>LCA seeks a common ancestor shared by compatible hits and often gives a more conservative assignment. Best hit may appear more precise but is more sensitive to erroneous references, imbalanced databases or nearly equivalent hits.</p>
-<h3 id="section-20-2">20.2. Minimum coverage<a aria-label="Permalink" class="heading-anchor" href="#section-20-2">#</a></h3>
-<p>A value between 0 and 1. High coverage requires most of the sequence to align; low coverage accepts partial matches. High identity over a short fragment is not equivalent to high identity over the whole amplicon.</p>
-<h3 id="section-20-3">20.3. Rank-specific identity thresholds<a aria-label="Permalink" class="heading-anchor" href="#section-20-3">#</a></h3>
-<p>Initial example: <code>97,95,93,91,88,78</code>. These thresholds are not universal mappings between identity and taxonomic rank. Divergence depends on marker, group, database and region length. Changing them directly changes the accepted taxonomic depth.</p>
-<h3 id="section-20-4">20.4. Agreement fraction<a aria-label="Permalink" class="heading-anchor" href="#section-20-4">#</a></h3>
-<p>A high value requires stronger consensus and may return a higher taxonomic rank. A low value accepts decisions with less agreement and may increase conflicts.</p>
-<h3 id="section-20-5">20.5. Phylogenetic tree<a aria-label="Permalink" class="heading-anchor" href="#section-20-5">#</a></h3>
-<p><code>0</code>: no tree; <code>1</code>: FastTree; <code>2</code>: IQ-TREE 2. Tree building adds computation and requires a usable alignment. IQ-TREE 2 is generally more expensive.</p>
-<h3 id="section-20-6">20.6. Maximum read overlap<a aria-label="Permalink" class="heading-anchor" href="#section-20-6">#</a></h3>
-<p>This parameter mainly concerns paired short reads. It must be consistent with read length, amplicon length and the expected overlap between R1 and R2.</p>
-<h2 id="section-21">21. Standard ONT route<a aria-label="Permalink" class="heading-anchor" href="#section-21">#</a></h2>
-<p>Contexts: ONT + COI, 16S or 18S.</p>
-<p>Depending on settings, the route performs design validation, optional MiniBar, per-sample FASTQ recovery, orientation, filters, mapping preparation, LotuS3, assignment and reports.</p>
-<p>For COI, check actual length, primer presence, target organism, genetic code, coding filter and database. For 16S/18S, normally disable the coding filter, replace or disable 658, choose the amplicon type, group and a compatible database.</p>
-<h2 id="section-22">22. ONT IDMABIO route<a aria-label="Permalink" class="heading-anchor" href="#section-22">#</a></h2>
-<p>Contexts: <code>COI-idmabio</code>, <code>16S-idmabio</code>, <code>18S-idmabio</code>. These options appear only on a recognised compatible cluster. The route is triggered by the marker suffix, not the engine selector.</p>
-<p>It repeats the ONT steps and adds ZOTU-hit validation, IDMABIO outputs, MAFFT alignments and a Word report.</p>
-<h3 id="section-22-1">22.1. Gene type<a aria-label="Permalink" class="heading-anchor" href="#section-22-1">#</a></h3>
-<p>Choices: auto, coding, non-coding. In auto mode, COI is treated as coding and the other markers as non-coding. An explicit value overrides this inference.</p>
-<h3 id="section-22-2">22.2. Retained BLAST hits<a aria-label="Permalink" class="heading-anchor" href="#section-22-2">#</a></h3>
-<p>Defines the maximum number of retained hits. A high value increases information, file size and potentially processing time; a low value may hide informative secondary hits.</p>
-<h3 id="section-22-3">22.3. Alignments per sample<a aria-label="Permalink" class="heading-anchor" href="#section-22-3">#</a></h3>
-<p>Controls how many alignments are displayed in the outputs. It is not the same as the total number of retained hits.</p>
-<h3 id="section-22-4">22.4. Report language<a aria-label="Permalink" class="heading-anchor" href="#section-22-4">#</a></h3>
-<p>Choices: French or English. This controls the generated Word report.</p>
-<h2 id="section-23">23. PacBio route with LotuS3<a aria-label="Permalink" class="heading-anchor" href="#section-23">#</a></h2>
-<p>Contexts: PacBio + 16S, or PacBio + ITS/LSU with LotuS3. MiniBar is not used.</p>
-<p>Check that reads still contain primers if orientation is enabled, that expected length matches the provided reads, that the coding filter is disabled for 16S/ITS/LSU and that the quality threshold suits corrected PacBio reads.</p>
-<p>Then configure the platform, amplicon type, group, clustering method, taxonomic tool and LCA options.</p>
-<h2 id="section-24">24. PacBio route with NextITS<a aria-label="Permalink" class="heading-anchor" href="#section-24">#</a></h2>
-<p>Available only for PacBio + ITS or LSU with the NextITS engine.</p>
-<p>The route performs validation, enabled prefilters, NextITS, ITSx, correction and clustering, chimera detection, dedicated LotuS3 assignment, phyloseq generation and summaries.</p>
-<h3 id="section-24-1">24.1. ITS region<a aria-label="Permalink" class="heading-anchor" href="#section-24-1">#</a></h3>
-<p>Choices: ITS1, ITS2, LSU, SSU, ALL. LSU suggests LSU and ITS initially suggests ITS1, but this does not validate the region actually amplified.</p>
-<h3 id="section-24-2">24.2. ITSx group<a aria-label="Permalink" class="heading-anchor" href="#section-24-2">#</a></h3>
-<p>Choices: all, fungi, tracheophyta, metazoa. A group that is too restrictive may be unsuitable for heterogeneous environmental samples.</p>
-<h3 id="section-24-3">24.3. NextITS clustering<a aria-label="Permalink" class="heading-anchor" href="#section-24-3">#</a></h3>
-<p>Choices: UNOISE, VSEARCH, Swarm. The choice changes clustering or denoising. Outputs from different methods are not directly identical.</p>
-<h3 id="section-24-4">24.4. UNOISE option<a aria-label="Permalink" class="heading-anchor" href="#section-24-4">#</a></h3>
-<p>This checkbox enables a UNOISE denoising step. It is distinct from the general method selector.</p>
-<h3 id="section-24-5">24.5. Homopolymer correction<a aria-label="Permalink" class="heading-anchor" href="#section-24-5">#</a></h3>
-<p>Enables homopolymer polishing. This modifies sequences and should remain consistent across runs intended for comparison.</p>
-<h3 id="section-24-6">24.6. Chimera database<a aria-label="Permalink" class="heading-anchor" href="#section-24-6">#</a></h3>
-<p>It may be local or remote and must exist, be readable, have the expected format and match the group and region. The initially suggested path may belong to the development environment; select the database explicitly.</p>
-<h3 id="section-24-7">24.7. Primer consistency<a aria-label="Permalink" class="heading-anchor" href="#section-24-7">#</a></h3>
-<p>The route expects a consistent primer pair. Different pairs in one run may trigger an error or unwanted behaviour.</p>
-<h2 id="section-25">25. Illumina route with LotuS3<a aria-label="Permalink" class="heading-anchor" href="#section-25">#</a></h2>
-<p>Contexts: Illumina + 16S, ITS or LSU.</p>
-<p>The design specifies one file for single-end data or two comma-separated files for a pair. Orientation is skipped for pairs, so primers are not removed by that step.</p>
-<p>Quality, length and coding filters are applied separately to R1 and R2, followed by resynchronisation. The length filter does not operate on a merged amplicon. A read whose mate is removed becomes an orphan.</p>
-<p>For 16S/ITS/LSU, normally disable the coding filter, replace or disable 658, and check the amplicon type, group and database.</p>
-<h2 id="section-26">26. Design and destination preview<a aria-label="Permalink" class="heading-anchor" href="#section-26">#</a></h2>
-<p>Previews are optional and initially disabled. The design/destination preview shows the run name, an example Run ID, the design, future directory, FASTQ destinations, rewritten design path, configuration, technology, marker, database type and path, partition, resources and Singularity cache.</p>
-<p>The design preview shows the initial content; paths are only rewritten at launch.</p>
-<h2 id="section-27">27. Generated configuration preview<a aria-label="Permalink" class="heading-anchor" href="#section-27">#</a></h2>
-<p>This preview displays the Nextflow overlay built from the form: paths, enabled parameters, numerical values, LotuS3, IDMABIO and NextITS parameters, and the Singularity directory.</p>
-<p>The file may contain parameters for other routes; their presence does not mean they will all be used. <code>nf-schema</code> nevertheless validates emitted values, so an invalid value may block the run before any process starts.</p>
-<h2 id="section-28">28. Pre-launch checks<a aria-label="Permalink" class="heading-anchor" href="#section-28">#</a></h2>
-<h3 id="context">Context<a aria-label="Permalink" class="heading-anchor" href="#context">#</a></h3>
-<ul>
-<li>correct technology;</li>
-<li>marker consistent with primers;</li>
-<li>correct engine;</li>
-<li>database type consistent with FASTA.</li>
-</ul>
-<h3 id="fastq-files">FASTQ files<a aria-label="Permalink" class="heading-anchor" href="#fastq-files">#</a></h3>
-<ul>
-<li>all files selected;</li>
-<li>no duplicate basenames;</li>
-<li>correct extensions;</li>
-<li>correct R1/R2 order.</li>
-</ul>
-<h3 id="design">Design<a aria-label="Permalink" class="heading-anchor" href="#design">#</a></h3>
-<ul>
-<li>six required columns;</li>
-<li>unique identifiers;</li>
-<li>exact paths;</li>
-<li>primers entered 5′ to 3′;</li>
-<li>barcodes present when MiniBar is enabled;</li>
-<li>consistent primer pairs.</li>
-</ul>
-<h3 id="filters">Filters<a aria-label="Permalink" class="heading-anchor" href="#filters">#</a></h3>
-<ul>
-<li>appropriate expected length;</li>
-<li>relevant coding filter;</li>
-<li>correct genetic code;</li>
-<li>suitable quality threshold;</li>
-<li>compatible orientation setting.</li>
-</ul>
-<h3 id="cluster">Cluster<a aria-label="Permalink" class="heading-anchor" href="#cluster">#</a></h3>
-<ul>
-<li>green connection status;</li>
-<li>accessible directory;</li>
-<li>authorised partition;</li>
-<li>memory with a unit;</li>
-<li>existing modules;</li>
-<li>sufficient space.</li>
-</ul>
-<h3 id="nextits">NextITS<a aria-label="Permalink" class="heading-anchor" href="#nextits">#</a></h3>
-<ul>
-<li>existing chimera database;</li>
-<li>correct region;</li>
-<li>suitable ITSx group;</li>
-<li>consistent primers.</li>
-</ul>
-<h2 id="section-29">29. What happens at launch<a aria-label="Permalink" class="heading-anchor" href="#section-29">#</a></h2>
-<p>BarCodeR rereads the context, checks FASTQ files, blocks duplicate names, rereads and checks the design, validates identifiers and databases, creates a Run ID, creates <code>results/</code>, <code>work/</code> and <code>meta/</code>, rewrites the design, gathers FASTQ files, transfers files, prepares images, extracts the pipeline, generates the configuration and Slurm script, writes metadata, submits with <code>sbatch</code>, retrieves the Job ID and starts monitoring.</p>
-<p>If another run is already being monitored in the session, confirmation is requested. The new submission does not automatically cancel the previous run.</p>
-<h2 id="section-30">30. Singularity images<a aria-label="Permalink" class="heading-anchor" href="#section-30">#</a></h2>
-<p>Depending on the route, OpenMetaBar uses images for SeqKit, LotuS3, reports, MiniBar, MAFFT, phyloseq and NextITS. They are managed under <code>&lt;remote_root&gt;/_barcoder_singularity</code>.</p>
-<p>The application attempts to use or copy a shared image, prepare or download a missing image, and then verify its presence and size. Not every image is required for every route: MiniBar for ONT, MAFFT for IDMABIO, and NextITS plus the phyloseq environment for NextITS. A missing mandatory image blocks launch.</p>
-<h2 id="section-31">31. Reading the run timeline<a aria-label="Permalink" class="heading-anchor" href="#section-31">#</a></h2>
-<p>Displayed steps are: FASTQ selected, connection, design ready, remote directory, transfers, Singularity images, pipeline deployment, <code>sbatch</code> submission and Slurm monitoring.</p>
-<p>The timeline combines local actions, SSH operations, submission status, Slurm status and file detection. Pending, running, success, warning and error states must be interpreted for the specific step.</p>
-<h2 id="section-32">32. Understanding Slurm states<a aria-label="Permalink" class="heading-anchor" href="#section-32">#</a></h2>
-<h3 id="pending">PENDING<a aria-label="Permalink" class="heading-anchor" href="#pending">#</a></h3>
-<p>The job is waiting for resources. Possible causes include unavailable resources, priority, a busy partition, high memory/core requests, account limits or dependencies. Read the Slurm reason before changing the configuration.</p>
-<h3 id="running">RUNNING<a aria-label="Permalink" class="heading-anchor" href="#running">#</a></h3>
-<p>The job is executing. A temporary lack of new files does not necessarily indicate a stall.</p>
-<h3 id="completed">COMPLETED<a aria-label="Permalink" class="heading-anchor" href="#completed">#</a></h3>
-<p>The Slurm script finished successfully. Still check the Nextflow exit code, results, phyloseq object and reports.</p>
-<h3 id="failed">FAILED<a aria-label="Permalink" class="heading-anchor" href="#failed">#</a></h3>
-<p>Inspect the error log, Slurm outputs, <code>.nextflow.log</code>, the report and the run history.</p>
-<h3 id="out-of-memory">OUT_OF_MEMORY<a aria-label="Permalink" class="heading-anchor" href="#out-of-memory">#</a></h3>
-<p>Memory was exceeded. Identify whether the issue concerns global memory, a specific process, LotuS3, report generation or NextITS before increasing a value.</p>
-<h3 id="timeout">TIMEOUT<a aria-label="Permalink" class="heading-anchor" href="#timeout">#</a></h3>
-<p>The maximum duration was reached. Choose a more suitable partition, reduce complexity or request a higher limit.</p>
-<h3 id="cancelled">CANCELLED<a aria-label="Permalink" class="heading-anchor" href="#cancelled">#</a></h3>
-<p>The job was cancelled manually, by an administrator, by a rule or by a dependency.</p>
-<h3 id="unknown-state-or-missing-job">Unknown state or missing job<a aria-label="Permalink" class="heading-anchor" href="#unknown-state-or-missing-job">#</a></h3>
-<p>A job no longer shown by <code>squeue</code> may still have a final state in <code>sacct</code>. BarCodeR queries both when possible.</p>
-<h2 id="section-33">33. Execution log<a aria-label="Permalink" class="heading-anchor" href="#section-33">#</a></h2>
-<h3 id="section-33-1">33.1. Local operations<a aria-label="Permalink" class="heading-anchor" href="#section-33-1">#</a></h3>
-<p>Contains BarCodeR actions: selection, validation, connection, directory creation, transfer, preparation, launch and file detection.</p>
-<h3 id="section-33-2">33.2. Monitoring<a aria-label="Permalink" class="heading-anchor" href="#section-33-2">#</a></h3>
-<p>Contains the Job ID, Slurm status, detected progress, new outputs, run completion and phyloseq presence.</p>
-<h3 id="section-33-3">33.3. Standard output and standard error<a aria-label="Permalink" class="heading-anchor" href="#section-33-3">#</a></h3>
-<p>They are not the two main tabs of the current log, but remain accessible in historical details, run files, error previews and downloads.</p>
-<h3 id="section-33-4">33.4. <code>.nextflow.log</code><a aria-label="Permalink" class="heading-anchor" href="#section-33-4">#</a></h3>
-<p>This file details processes, commands, errors, resumes, work files and validation. It is a primary diagnostic source.</p>
-<h2 id="section-34">34. Produced results<a aria-label="Permalink" class="heading-anchor" href="#section-34">#</a></h2>
-<p>Depending on the route, results may be organised in:</p>
-<ul>
-<li><code>Steps/files</code>: preparatory files and published inputs;</li>
-<li><code>Steps/demultiplexing_files</code>: demultiplexing and metrics;</li>
-<li><code>Steps/filters</code>: orientation, quality, length, coding and orphan files;</li>
-<li><code>Steps/lotus3</code>: LotuS3 outputs;</li>
-<li><code>Steps/nextITS</code>: NextITS outputs;</li>
-<li><code>Steps/lotus3_taxo</code>: taxonomy associated with NextITS;</li>
-<li><code>Steps/phyloseq</code>: generation or storage of the NextITS phyloseq object;</li>
-<li><code>Steps/tax_db</code>: cleaned database and extracted taxonomy;</li>
-<li><code>OMB_logs</code>: summaries, reports, timeline, trace, graph, versions and parameters;</li>
-<li><code>final_table/idmabio_outputs</code>: IDMABIO tables, alignments and report.</li>
-</ul>
-<p>The exact structure depends on the route and options.</p>
-<h2 id="section-35">35. Importing a phyloseq object<a aria-label="Permalink" class="heading-anchor" href="#section-35">#</a></h2>
-<p>BarCodeR searches for <code>.rds</code>, <code>.rda</code> or <code>.RData</code> files that may contain a phyloseq object. A suggestive filename does not guarantee a valid object.</p>
-<p>During import, the application temporarily downloads the file, opens it, searches for phyloseq objects, checks compatibility, offers a choice when needed and adds the selected object.</p>
-<p>A unique name is built from the run, file and possibly object name. Run parameters may be attached to preserve provenance.</p>
-<p>A phyloseq object may be detected after a failed run. It may be partial or have been created before the failing step. Review logs and content before use.</p>
-<h2 id="section-36">36. Actions after submission<a aria-label="Permalink" class="heading-anchor" href="#section-36">#</a></h2>
-<h3 id="section-36-1">36.1. Relaunch with adjustments<a aria-label="Permalink" class="heading-anchor" href="#section-36-1">#</a></h3>
-<p>Keeps files and parameters, allows edits and prepares a new submission. The previous run is not cancelled.</p>
-<h3 id="section-36-2">36.2. New analysis — start from scratch<a aria-label="Permalink" class="heading-anchor" href="#section-36-2">#</a></h3>
-<p>Resets files, context, analysis parameters and the timeline. Keeps the connection and several cluster settings. The submitted job continues and remains in history.</p>
-<h3 id="section-36-3">36.3. Do not relaunch<a aria-label="Permalink" class="heading-anchor" href="#section-36-3">#</a></h3>
-<p>Closes the panel without cancelling or changing monitoring. It can be reopened later.</p>
-<h2 id="section-37">37. Analysis history<a aria-label="Permalink" class="heading-anchor" href="#section-37">#</a></h2>
-<p>Scanning searches for runs under the configured root directory. Results depend on the path, permissions, metadata, files and Slurm availability.</p>
-<p>History may show Run ID, directory, Job ID, state, dates, duration, FASTQ and sample counts, size, memory, CPU, phyloseq presence and cleanup status.</p>
-<h3 id="section-37-1">37.1. Details and resume monitoring<a aria-label="Permalink" class="heading-anchor" href="#section-37-1">#</a></h3>
-<p>Details show parameters, paths, exit codes, Slurm information, files and errors. Resuming monitoring reconnects the interface to the run without relaunching computation.</p>
-<h3 id="section-37-2">37.2. Browsing files<a aria-label="Permalink" class="heading-anchor" href="#section-37-2">#</a></h3>
-<p>Supports search, opening groups, previewing the last 200 lines of text files, downloading and importing a phyloseq object.</p>
-<h3 id="section-37-3">37.3. Cancelling a job<a aria-label="Permalink" class="heading-anchor" href="#section-37-3">#</a></h3>
-<p>Uses Slurm to cancel the main job and identifiable child jobs. The directory and files already produced remain present.</p>
-<h3 id="section-37-4">37.4. Cleaning a run<a aria-label="Permalink" class="heading-anchor" href="#section-37-4">#</a></h3>
-<p>Deletes intermediate files while normally preserving <code>results/</code> and <code>meta/</code>. This irreversible action frees space but removes resume cache and diagnostic material.</p>
-<h3 id="section-37-5">37.5. Deleting a run<a aria-label="Permalink" class="heading-anchor" href="#section-37-5">#</a></h3>
-<p>Deletes the entire remote directory, including results, metadata, logs, intermediate files and phyloseq objects. Save required files first.</p>
-<h2 id="section-38">38. Troubleshooting<a aria-label="Permalink" class="heading-anchor" href="#section-38">#</a></h2>
+<p>Enter <code>-1</code> to switch off the window quality, the trimming or the expected errors.</p>
+<h3 id="length">Length<a aria-label="Permalink" class="heading-anchor" href="#length">#</a></h3>
+<p><strong>Filter on length</strong> keeps the reads within a window, bounds included.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Symptom</th>
-<th>Likely cause</th>
-<th>Check / correction</th>
+<th>Mode</th>
+<th>Window kept</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>File button remains locked</td>
-<td>Context not validated or changed</td>
-<td>Validate technology, marker and engine again</td>
+<td><strong>Expected length(s) ± tolerance</strong></td>
+<td>Around each length. <code>313,658</code> with a tolerance of 30 keeps 283–343 and 628–688. Initially: 658 ± 100.</td>
 </tr>
 <tr>
-<td>Connection is yellow</td>
-<td>SSH open but prerequisites incomplete</td>
-<td>Check Slurm, <code>tar</code>, modules, permissions and root directory</td>
+<td><strong>Between two lengths</strong></td>
+<td>From the minimum length to the maximum length.</td>
 </tr>
 <tr>
-<td>SSH connection refused</td>
-<td>Incorrect host, port, user, key or relay</td>
-<td>Test the same settings outside BarCodeR</td>
+<td><strong>At least X bp</strong></td>
+<td>Everything that reaches the minimum length.</td>
 </tr>
 <tr>
-<td>Local files cannot be found</td>
-<td>Files moved or mount disconnected</td>
-<td>Select them again and repeat transfer</td>
-</tr>
-<tr>
-<td>Two FASTQ files have the same name</td>
-<td>Basename collision</td>
-<td>Rename files before selection</td>
-</tr>
-<tr>
-<td>Design accepted then rejected</td>
-<td>Only two editor columns were valid</td>
-<td>Provide all six exact columns</td>
-</tr>
-<tr>
-<td>Design FASTQ reported missing</td>
-<td>Different name, extension, case or path</td>
-<td>Compare basenames exactly</td>
-</tr>
-<tr>
-<td>Sample names rejected</td>
-<td>Spaces, accents, characters or duplicates</td>
-<td>Apply automatic correction and review</td>
-</tr>
-<tr>
-<td>Orientation finds no primer</td>
-<td>Primers missing, reversed, already removed or incorrect</td>
-<td>Check FASTQ content and 5′→3′ sequences</td>
-</tr>
-<tr>
-<td>No reads retained</td>
-<td>Filters too strict or inconsistent</td>
-<td>Find the first metric that falls to zero</td>
-</tr>
-<tr>
-<td>Length removes Illumina data</td>
-<td>Amplicon length applied to R1/R2 reads</td>
-<td>Use individual-read length or disable filter</td>
-</tr>
-<tr>
-<td><code>nf-schema</code> error</td>
-<td>Invalid value or file</td>
-<td>Read the log and <code>.nextflow.log</code> message</td>
-</tr>
-<tr>
-<td>Singularity image missing</td>
-<td>Cache, download, module, space or permissions</td>
-<td>Check <code>_barcoder_singularity</code> and resources</td>
-</tr>
-<tr>
-<td>Job remains PENDING</td>
-<td>Resources, priority, partition or account</td>
-<td>Read the Slurm reason before changing requests</td>
-</tr>
-<tr>
-<td>OUT_OF_MEMORY</td>
-<td>Insufficient global or process memory</td>
-<td>Identify the failing process in traces and logs</td>
-</tr>
-<tr>
-<td>COMPLETED without phyloseq</td>
-<td>Step not run, file elsewhere or incomplete</td>
-<td>Inspect <code>results/</code>, <code>Steps/</code> and Nextflow exit code</td>
-</tr>
-<tr>
-<td>Phyloseq after failure</td>
-<td>Object produced before the error</td>
-<td>Check dimensions, reads, taxonomy and completed steps</td>
-</tr>
-<tr>
-<td>Empty history</td>
-<td>Wrong root, cluster or permissions</td>
-<td>Correct the root and scan again</td>
-</tr>
-<tr>
-<td>Resume impossible after cleanup</td>
-<td><code>work/</code> cache deleted</td>
-<td>Use final results or submit a new run</td>
+<td><strong>At most X bp</strong></td>
+<td>Everything that does not exceed the maximum length.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-39">39. Final checklist<a aria-label="Permalink" class="heading-anchor" href="#section-39">#</a></h2>
-<h3 id="context-2">Context<a aria-label="Permalink" class="heading-anchor" href="#context-2">#</a></h3>
+<p>The length is measured after primer removal when the run removes them. With NextITS, the filter measures the whole read. For paired reads, the length is that of each read: with 2 × 250, an expected length of 658 would discard everything.</p>
+<p><strong>Range(s) to exclude (optional)</strong> removes a range from the window, for example <code>100-200</code> for primer dimers. <strong>Truncate beyond (bp)</strong> shortens reads that are too long instead of discarding them.</p>
+<h3 id="sequence-content">Sequence content<a aria-label="Permalink" class="heading-anchor" href="#sequence-content">#</a></h3>
+<p><strong>Maximum undetermined bases</strong> limits the number of N. <strong>Maximum homopolymer (nt)</strong> limits the length of a repeat of the same base. <strong>Bases removed at the start of the read</strong> cuts a fixed number of bases before any check.</p>
+<p><strong>Keep only translatable reads</strong> keeps the reads that have at least one reading frame without a stop codon. This filter suits COI. Leave it unticked for 16S, 18S, ITS and LSU. <strong>Genetic code</strong> offers four tables: 1 (standard), 2 (vertebrate mitochondria), 5 (invertebrate mitochondria) and 11 (bacteria, archaea and plastids). Only the three frames of the supplied direction are tested. Interpret the result with caution for a pair that covers only part of the coding region.</p>
+<h3 id="lotus3-thresholds">LotuS3 thresholds<a aria-label="Permalink" class="heading-anchor" href="#lotus3-thresholds">#</a></h3>
+<p>LotuS3 filters the reads with its SDM program. An empty field leaves the value supplied with the pipeline:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Threshold</th>
+<th>Nanopore</th>
+<th>PacBio</th>
+<th>Illumina</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length</td>
+<td>100 to 2,000 bp</td>
+<td>900 to 2,300 bp</td>
+<td>110 to 1,000 bp</td>
+</tr>
+<tr>
+<td>Mean quality</td>
+<td>20</td>
+<td>27</td>
+<td>27</td>
+</tr>
+<tr>
+<td>N bases</td>
+<td>10</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Homopolymer</td>
+<td>22</td>
+<td>16</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Quality in a window</td>
+<td>10 over 150 nt</td>
+<td>None</td>
+<td>25 over 50 nt</td>
+</tr>
+<tr>
+<td>Trimming of the end</td>
+<td>None</td>
+<td>None</td>
+<td>Below 25 over 20 nt</td>
+</tr>
+<tr>
+<td>Expected errors</td>
+<td>No limit</td>
+<td>No limit</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>Barcode errors</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the length filter is ticked, the application widens the SDM window so that it contains the requested window. When the quality filter is ticked, SDM receives the same minimum quality. When a filter is unticked, the value in the table applies. For example, without a length filter, a 600 bp PacBio ITS is discarded entirely by the 900 bp minimum, and the resulting table is empty. In that case, the SDM log gives the number of reads outside the limits.</p>
+<p>Three blocks of the advanced view reach other SDM settings:</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Correct technology, marker and route.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Consistent database type and file.</li>
+<li><strong>6. Barcodes, primers and adapters</strong>: errors tolerated on the barcode, adapter to remove, barcode kept or not in the sequences. Keeping the barcode or the primer distorts the clustering. An adapter containing anything other than IUPAC letters is ignored, and a message says so under the field.</li>
+<li><strong>7. Finding the amplicon inside the read</strong>, internal route only: thorough primer search, amplicon shorter than the read, reversed reads, swapped pairs. All are active initially. Switching these checks off loses atypical reads.</li>
+<li><strong>8. Error model</strong>, Illumina only: 2.5 expected errors at most and an alpha threshold of 0.005. This check comes on top of the one in the quality block.</li>
 </ul>
-<h3 id="design-2">Design<a aria-label="Permalink" class="heading-anchor" href="#design-2">#</a></h3>
+<h3 id="nextits-thresholds">NextITS thresholds<a aria-label="Permalink" class="heading-anchor" href="#nextits-thresholds">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Supplied value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum length after primer removal</td>
+<td>10 bp</td>
+</tr>
+<tr>
+<td>Expected error rate per base</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>N bases</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Homopolymer</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Primer errors</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Total number of expected errors</td>
+<td>No limit, unless the field is filled in</td>
+</tr>
+</tbody>
+</table></div>
+<p>NextITS has no maximum length. Without a length filter, nothing therefore limits the size of the reads. It does not test the mean quality either: the application converts the requested quality into an error rate, and 20 becomes 0.01. The two measures are close, but not identical.</p>
+<h2 id="section-10">10. Choosing thresholds from the reads<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
+<h3 id="quality-and-length-preview">Quality and length preview<a aria-label="Permalink" class="heading-anchor" href="#quality-and-length-preview">#</a></h3>
+<p><strong>Interactive selection of read quality and length</strong> reads the beginning of up to five files: 20,000 reads per file on the computer, 5,000 on the cluster. The figure places each read by its length and mean quality. The green area shows what the current settings keep. The red lines show the engine’s thresholds.</p>
+<p>The lengths shown take primer removal into account. A note gives the number of bases subtracted.</p>
+<p>Draw a rectangle with the mouse, then choose:</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Six required columns.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Unique, safe identifiers.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>FASTQ files correctly referenced.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Correct barcodes and primers.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Consistent primer pairs.</li>
+<li><strong>Keep this selection</strong> fills in the length window, and the minimum quality if the rectangle does not go all the way down;</li>
+<li><strong>Exclude this range</strong> adds the range to the excluded lengths.</li>
 </ul>
-<h3 id="parameters">Parameters<a aria-label="Permalink" class="heading-anchor" href="#parameters">#</a></h3>
+<p>The share kept is estimated on the beginning of the files. It may differ from that of the run. The axis stops at the 99.5th percentile when a few reads are very long, and their number is given.</p>
+<h3 id="measuring-illumina-reads-on-the-cluster">Measuring Illumina reads on the cluster<a aria-label="Permalink" class="heading-anchor" href="#measuring-illumina-reads-on-the-cluster">#</a></h3>
+<p>In step 3, once the files are confirmed, <strong>Measure my reads</strong> submits a job with one core and one hour at most. It counts all the reads and measures up to 10,000 per file, spread from beginning to end. This measurement is optional and does not prevent the run from being launched.</p>
+<p>The table gives, for each sample, the number of pairs, their synchronisation, the shares of Q20 and Q30 bases and the share of pairs with no overlap found. The overlap searched for is at least 20 bases. The figure shows the quality along the reads. If the files or the design change, the result is marked as outdated.</p>
+<p><strong>Simulate thresholds</strong> computes the share of reads kept for a quality, a length, a number of N and a number of expected errors. A pair is kept if both its reads pass. <strong>Use these thresholds</strong> copies these values into the run settings, except the expected errors, shown separately because SDM uses them to shorten the reads.</p>
+<h2 id="section-11">11. LotuS3 settings<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
+<p>LotuS3 groups the reads into units (OTUs, ASVs or ZOTUs), removes chimeras, then names each unit. Comparing two runs makes sense only if the method, the threshold and the database are the same.</p>
+<h3 id="clustering-the-sequences">Clustering the sequences<a aria-label="Permalink" class="heading-anchor" href="#clustering-the-sequences">#</a></h3>
+<p><strong>Amplicon type (required)</strong>: SSU, LSU, ITS, ITS1, ITS2 or custom, depending on the region actually amplified. <strong>Platform (LotuS3)</strong> and <strong>Taxonomic group</strong> stay on the automatic value in most cases: they are deduced from the technology and the marker.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Clustering / denoising</strong></th>
+<th>Units obtained</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unoise</code> (initially), <code>dada2</code></td>
+<td>Exact variants, after error correction.</td>
+</tr>
+<tr>
+<td><code>uparse</code></td>
+<td>OTUs at 97%, fixed threshold.</td>
+</tr>
+<tr>
+<td><code>cdhit</code>, <code>vsearch</code></td>
+<td>OTUs at the threshold chosen in <strong>OTU similarity (%)</strong>, from 50 to 100%, 97 initially.</td>
+</tr>
+<tr>
+<td><code>swarm</code></td>
+<td>Sequences linked step by step, according to <strong>Swarm distance</strong> (1 if empty).</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Advanced setting</th>
+<th>Role</th>
+<th>If the field is empty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minimum abundance before clustering</strong></td>
+<td>Number of copies required, in the form <code>copies:samples</code>. <code>8:1,4:2,3:3</code> keeps a sequence seen 8 times in one sample, 4 times in two or 3 times in three. Raising it removes noise and rare taxa.</td>
+<td><code>8:1,4:2,3:3</code>, and <code>0</code> for PacBio</td>
+</tr>
+<tr>
+<td><strong>VSEARCH identity definition</strong></td>
+<td>Formula of the identity percentage, for clustering and chimeras.</td>
+<td>VSEARCH formula</td>
+</tr>
+<tr>
+<td><strong>Back-mapping identity (%)</strong></td>
+<td>Identity required to count a read in a unit, from 50 to 100%. Lowering it counts more reads.</td>
+<td>Clustering threshold, or 99% with UNOISE and DADA2</td>
+</tr>
+<tr>
+<td><strong>Merge pairs before clustering</strong></td>
+<td>Illumina only. <code>0</code> clusters then merges. <code>1</code> merges first: LotuS3 presents this mode as experimental.</td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="naming-the-units">Naming the units<a aria-label="Permalink" class="heading-anchor" href="#naming-the-units">#</a></h3>
+<p><strong>Taxonomic assignment</strong> offers RDP classifier, BLAST, Lambda, UTAX, SINTAX, VSEARCH and USEARCH. BLAST is chosen initially. <strong>RDP confidence threshold</strong> (0.8 initially) and <strong>SINTAX/UTAX confidence threshold</strong> (0.8 if empty) appear with the tools concerned. A higher threshold gives safer names and more unnamed units.</p>
+<p><strong>Assignment mode</strong>: <code>0</code> looks for the common ancestor of the close references (LCA), <code>1</code> takes the best one. The LCA stops at the genus when three species of the same genus fit equally well. The best reference gives more species names, but a single error in the database is enough to mislead it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>LCA setting</th>
+<th>Role</th>
+<th>Initially</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Min. LCA coverage</strong></td>
+<td>Share of the sequence that must be aligned.</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><strong>Identity thresholds per rank</strong></td>
+<td>Identity required from species to phylum. These values depend on the marker and the group studied.</td>
+<td><code>97,95,93,91,88,78</code></td>
+</tr>
+<tr>
+<td><strong>LCA agreement fraction</strong></td>
+<td>Share of the references that must agree.</td>
+<td>0.9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Taxonomic exclusion</strong> removes from the table the units whose name contains a pattern: <code>Chloroplast|Mitochondria</code> removes both. Spaces, apostrophes, slashes, semicolons, ampersands and angle brackets are refused. Check first how the database spells the name.</p>
+<h3 id="removing-chimeras-and-correcting-the-units">Removing chimeras and correcting the units<a aria-label="Permalink" class="heading-anchor" href="#removing-chimeras-and-correcting-the-units">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Role</th>
+<th>If the field is empty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chimera detection</strong></td>
+<td><strong>Reference + de novo</strong> (initially) requires a FASTA chimera database. <strong>De novo only</strong> compares the sequences with each other. <strong>No check</strong> leaves the checks specific to the clustering method.</td>
+<td>Always filled in</td>
+</tr>
+<tr>
+<td><strong>Chimera abundance skew</strong></td>
+<td>How many times more abundant the parents must be. Lowering it removes more sequences, including true rare sequences. Minimum 1.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>LULU merging of redundant units</strong></td>
+<td>Merges a rare unit with a close, more abundant unit present in the same samples.</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><strong>ITSx extraction</strong></td>
+<td>ITS only. Keeps the sequences recognised as ITS and removes the rest.</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><strong>Partial ITS tolerated (%)</strong></td>
+<td>Share of the ITS that may be missing, from 0 to 100.</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Trim after a sequence</strong></td>
+<td>Cuts the representative sequence after a pattern, for example the reverse primer. IUPAC letters, otherwise the launch is refused.</td>
+<td>No cut</td>
+</tr>
+</tbody>
+</table></div>
+<p>The chimera database is chosen with <strong>Choose the LotuS3 chimera database</strong>. It is different from the NextITS one. Comparison with a database works with Swarm, CD-HIT, UNOISE and VSEARCH. Without a database, the launch is blocked: choose one, or switch to <strong>De novo only</strong>.</p>
+<h3 id="discarding-or-protecting-known-sequences">Discarding or protecting known sequences<a aria-label="Permalink" class="heading-anchor" href="#discarding-or-protecting-known-sequences">#</a></h3>
+<p>These two databases are optional. They are uncompressed FASTA files, with no space in the path.</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>MiniBar enabled only when needed.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Error tolerances justified.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Orientation compatible.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Appropriate length and non-empty field when enabled.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Suitable quality threshold.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Relevant coding filter and genetic code.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Correct amplicon type and group.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Clustering and taxonomic modes documented.</li>
+<li><strong>Off-target sequence database</strong>: what should not be there, such as the host genome or a contaminant. A unit is discarded if it shares more than half the length of the reference, or more than 90% identity over the aligned area. LotuS3 already removes PhiX in all cases.</li>
+<li><strong>Protected sequence database</strong>: what must stay, such as a positive control. A recognised unit is kept whatever the other filters.</li>
 </ul>
-<h3 id="nextits-2">NextITS<a aria-label="Permalink" class="heading-anchor" href="#nextits-2">#</a></h3>
+<p><strong>Fate of the discarded units</strong>: <code>0</code> removes them (default), <code>1</code> keeps them under another name so that they can be counted. This choice also applies to PhiX, ITSx and LULU.</p>
+<p><strong>Unassigned units</strong>: <code>1</code> keeps them (default), <code>0</code> removes them. Keeping them preserves the total number of reads.</p>
+<h3 id="tree-overlap-and-diagnosis">Tree, overlap and diagnosis<a aria-label="Permalink" class="heading-anchor" href="#tree-overlap-and-diagnosis">#</a></h3>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Correct region, ITSx group and chimera database.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Homogeneous primers.</li>
+<li><strong>Phylogenetic tree</strong>: none initially, FastTree or IQ-TREE 2, which is slower. UniFrac distances need the tree.</li>
+<li><strong>Max read overlap</strong>: 300 initially, for short paired reads.</li>
+<li><strong>Tolerance of truncated FASTQ files</strong>: <code>0</code> stops the run on a damaged file (default). <code>1</code> ignores unreadable reads without counting them: check the file sizes first.</li>
+<li><strong>Demultiplexed reads kept</strong>: <code>0</code> keeps none (initially), <code>2</code> writes one filtered file per sample, <code>3</code> a single shared file. The files are published under <code>Steps/lotus3</code> and take up as much space as the input data.</li>
 </ul>
-<h3 id="cluster-2">Cluster<a aria-label="Permalink" class="heading-anchor" href="#cluster-2">#</a></h3>
+<h2 id="section-12">12. NextITS settings<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
+<p>NextITS 1.1.0 processes PacBio ITS and LSU in two steps. The first works sample by sample: primers, extraction of the region, homopolymers, chimeras, index hopping. The second brings the samples together, builds the units and corrects them. LotuS3 then names the units.</p>
+<p>An empty field leaves the NextITS value, given in the tables. The fields that depend on a method appear only when it is chosen.</p>
+<h3 id="region-and-homopolymers-step-1">Region and homopolymers (step 1)<a aria-label="Permalink" class="heading-anchor" href="#region-and-homopolymers-step-1">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Role</th>
+<th>NextITS value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Region extracted by ITSx</strong></td>
+<td>Region kept. ITS1 is proposed for ITS, LSU for LSU: check against the primers. <code>ITS1_5.8S_ITS2</code> rebuilds the ITS when the primers are too close to the edges. <code>none</code> only removes the primers.</td>
+<td><code>full</code>, the complete ITS</td>
+</tr>
+<tr>
+<td><strong>ITSx HMM profiles</strong></td>
+<td>Groups of organisms searched for, out of 19. A group missing from the list loses its sequences. With no choice, all are used. BarCodeR proposes <code>fungi</code>.</td>
+<td>All</td>
+</tr>
+<tr>
+<td><strong>Minimum forward primer overlap (bases)</strong> and <strong>Minimum reverse primer overlap (bases)</strong></td>
+<td>Number of primer bases to find, from 1 to 100.</td>
+<td>Primer length minus 2</td>
+</tr>
+<tr>
+<td><strong>ITSx E-value threshold</strong></td>
+<td>Lowering it discards doubtful boundaries.</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td><strong>Partial regions kept (bases)</strong></td>
+<td>Minimum length of a region with only one recognised boundary, from 0 to 500. <code>0</code> discards them.</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Strands searched by ITSx</strong></td>
+<td><code>T</code> searches both strands and doubles the duration. NextITS has already put the reads in the same direction.</td>
+<td><code>F</code></td>
+</tr>
+<tr>
+<td><strong>Homopolymer correction</strong></td>
+<td>Merges the reads that differ only by the length of a repeat.</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><strong>Homopolymer correction similarity</strong></td>
+<td>From 0.8 to 1. Lower down, reads that really differ are merged.</td>
+<td>0.999</td>
+</tr>
+<tr>
+<td><strong>Identity definition (homopolymers)</strong></td>
+<td>Formula of the identity percentage.</td>
+<td>Excluding unaligned ends</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chimeras-and-index-hopping-step-1">Chimeras and index hopping (step 1)<a aria-label="Permalink" class="heading-anchor" href="#chimeras-and-index-hopping-step-1">#</a></h3>
+<p><strong>Chimera detection</strong> uses two methods. <code>ref</code> compares with a database and removes the chimeras it recognises. <code>denovo</code> looks for the parents among the reads and gives a score: the removal takes place in step 2. Both are active if the field is empty. The database is chosen with <strong>Choose the chimera database</strong> and is required only with <code>ref</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Role</th>
+<th>NextITS value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chimera rescue occurrence (samples)</strong></td>
+<td>A sequence discarded by <code>ref</code> is kept if it is present in more samples than this number.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Parent/chimera abundance skew</strong></td>
+<td>How many times more abundant a parent must be, from 1 to 100.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Minimum divergence from the parent (%)</strong></td>
+<td>Distance to the closest parent.</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td><strong>Minimum differences per segment</strong></td>
+<td>Positions that distinguish the sequence from each parent, from 1 to 100.</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Minimum UCHIME score</strong></td>
+<td>Raising it reports fewer chimeras.</td>
+<td>0.28</td>
+</tr>
+<tr>
+<td><strong>Weight of no votes</strong> and <strong>Pseudo-count of no votes</strong></td>
+<td>Raising them makes the detection more cautious.</td>
+<td>8 and 1.4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tag-jump removal</strong> removes very low occurrences of a sequence that is abundant elsewhere in the run, which often come from a read assigned to the wrong sample. It is active initially.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Role</th>
+<th>NextITS value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Expected cross-contamination rate</strong></td>
+<td>Share of wrongly assigned reads. Raising it removes more rare occurrences, including true ones.</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><strong>UNCROSS score power</strong></td>
+<td>From 0.1 to 10. Below 1, the cut-off is sharper.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Pre-clustering similarity</strong></td>
+<td><code>1</code> counts only identical sequences together.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Identity definition (tag jumps)</strong></td>
+<td>Used when the similarity is below 1.</td>
+<td>Excluding unaligned ends</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="building-the-units-step-2">Building the units (step 2)<a aria-label="Permalink" class="heading-anchor" href="#building-the-units-step-2">#</a></h3>
+<p><strong>NextITS denoising</strong> corrects the errors, then <strong>NextITS clustering</strong> brings close sequences together. With no choice, NextITS does not denoise and clusters with <code>vsearch</code> at 98%.</p>
+<p>The <code>none</code> clustering is suitable only after <code>unoise</code> or <code>dada2</code>, whose exact variants it keeps. The other combinations with <code>none</code> are reported as blocking before the launch, because NextITS cannot run them.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Applies to</th>
+<th>Role</th>
+<th>NextITS value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>vsearch clustering similarity (%)</strong></td>
+<td><code>vsearch</code></td>
+<td>The setting that weighs most on the number of units. From 50 to 100%.</td>
+<td>98</td>
+</tr>
+<tr>
+<td><strong>Identity definition (clustering)</strong></td>
+<td><code>vsearch</code>, <code>unoise</code></td>
+<td>Formula of the identity percentage.</td>
+<td>Excluding unaligned ends</td>
+</tr>
+<tr>
+<td><strong>Low-complexity region masking</strong></td>
+<td><code>vsearch</code>, <code>unoise</code></td>
+<td>Ignores repetitive regions when preselecting sequences.</td>
+<td><code>dust</code></td>
+</tr>
+<tr>
+<td><strong>UNOISE alpha parameter</strong></td>
+<td><code>unoise</code></td>
+<td>The larger it is, the more variants are kept.</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>Minimum abundance before UNOISE denoising</strong></td>
+<td><code>unoise</code></td>
+<td>Discards rarer sequences.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Differences tolerated by swarm (d)</strong></td>
+<td><code>swarm</code></td>
+<td>From 0 to 255 bases between two neighbouring sequences.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Second swarm “fastidious” pass</strong></td>
+<td><code>swarm</code> with d = 1</td>
+<td>Attaches small units to a large one.</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><strong>Abundance of a large unit (swarm)</strong></td>
+<td><code>swarm</code> with this pass, <code>swarm_d1</code></td>
+<td>Number of reads from which a unit is large.</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Gap opening and extension</td>
+<td>vsearch alignments</td>
+<td>Internal and terminal penalties, from 0 to 6,553.</td>
+<td>Opening 20 and 2, extension 2 and 1</td>
+</tr>
+<tr>
+<td><strong>Number of chunks for large datasets</strong></td>
+<td>All</td>
+<td>From 2 to 10,000. Two sequences from different blocks can no longer be brought together.</td>
+<td>No splitting</td>
+</tr>
+<tr>
+<td><strong>Chunking similarity</strong></td>
+<td>All, with splitting</td>
+<td>Identity that places two sequences in the same block.</td>
+<td>0.6</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="denoising-with-dada2">Denoising with DADA2<a aria-label="Permalink" class="heading-anchor" href="#denoising-with-dada2">#</a></h3>
+<p>NextITS runs DADA2 without quality scores, on all the samples together. DADA2 spots errors because they are repeated. If fewer than one sequence in ten is seen several times, which is common with long reads, the method is a poor fit and the NextITS log says so.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>NextITS value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bases used to learn errors</strong></td>
+<td>1,000,000</td>
+</tr>
+<tr>
+<td><strong>Error-learning iterations</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>New-variant threshold (OMEGA_A)</strong></td>
+<td>1e-20</td>
+</tr>
+<tr>
+<td><strong>Correction threshold (OMEGA_C)</strong>: <code>0</code> attaches every sequence to a variant</td>
+<td>1e-40</td>
+</tr>
+<tr>
+<td><strong>Alignment band width</strong>: <code>-1</code> removes the limit</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>Allow a variant supported by a single read</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Score of a matching base</strong></td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Penalty of a mismatching base</strong></td>
+<td>-5</td>
+</tr>
+<tr>
+<td><strong>Gap penalty</strong></td>
+<td>-8</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sorting-and-correcting-the-units-step-2">Sorting and correcting the units (step 2)<a aria-label="Permalink" class="heading-anchor" href="#sorting-and-correcting-the-units-step-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Role</th>
+<th>NextITS value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Score above which a de novo chimera is discarded</strong></td>
+<td>From 0 to 1. Lowering it discards more sequences.</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td><strong>Give back the chimeras contradicted by another sample</strong></td>
+<td>Ticked, a sequence judged correct in one sample is kept everywhere, and the other suspect sequences are removed everywhere. Unticked, the removal is done sample by sample, according to the score.</td>
+<td>Ticked</td>
+</tr>
+<tr>
+<td><strong>Minimum amplicon length (bases)</strong> and <strong>Maximum amplicon length (bases)</strong></td>
+<td>Bounds of the extracted region, not of the raw read.</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Sort the units seen only once instead of removing them</strong></td>
+<td>Keeps the best ones according to their quality. Unticked, all are removed.</td>
+<td>Ticked</td>
+</tr>
+<tr>
+<td><strong>Maximum MEEP score of a singleton unit that is kept</strong></td>
+<td>Expected errors per 100 bases. 0.5 corresponds to a mean quality of about Q22.</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Post-clustering curation (LULU)</strong> merges a rare unit with a close, more abundant unit present in the same samples. It is active initially.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>LULU setting</th>
+<th>Role</th>
+<th>NextITS value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minimum similarity between the unit and its parent (%)</strong></td>
+<td>Whole number. Raising it merges fewer units.</td>
+<td>95</td>
+</tr>
+<tr>
+<td><strong>Minimum parent/unit abundance ratio</strong></td>
+<td>Whole number, from 1 to 1,000.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Summary of the abundance ratio</strong></td>
+<td><code>min</code> takes the least favourable sample, <code>avg</code> the mean.</td>
+<td><code>min</code></td>
+</tr>
+<tr>
+<td><strong>Minimum relative co-occurrence</strong></td>
+<td>Share of the samples of the rare unit where the parent must be present.</td>
+<td>0.95</td>
+</tr>
+<tr>
+<td><strong>Candidate parents kept per unit</strong></td>
+<td>From 0 to 1,000. <code>0</code> sets no limit.</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-13">13. Step 5: check and launch<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
+<p><strong>From FASTQ files to the phyloseq object</strong> lists the ten operations of the run in order, with the setting of each. An operation that was not requested stays in the list, in grey. The list ends with the content of the phyloseq object. The tree appears there only if it was requested, and never with NextITS.</p>
+<p><strong>Run preview</strong> shows the folders, the files and the resources that will really be requested.</p>
+<p>Before launching, review above all what the application cannot check: the marker, the primers, the database and the amplicon type must describe the same region.</p>
+<h3 id="automatic-checks">Automatic checks<a aria-label="Permalink" class="heading-anchor" href="#automatic-checks">#</a></h3>
+<p><strong>Run the analysis</strong> first queries the cluster, without transferring anything. A window opens if there is something to report.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blocking</strong></td>
+<td>Resources beyond the partition, unknown partition, not enough space, unreadable database, module that does not load, Nextflow, <code>singularity</code> or Java 17 not found, submission refused by Slurm</td>
+</tr>
+<tr>
+<td><strong>Warning</strong></td>
+<td>Space below three times the volume to send, 50 folders or more under the root, no free node, three jobs of the account already waiting, less than two hours requested for more than 10 GB of reads</td>
+</tr>
+<tr>
+<td><strong>Unknown</strong></td>
+<td>A check could not be done, for example if the cluster does not answer within 45 seconds</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Launch anyway</strong> submits the run despite these points, unless the chimera database is unreadable. The modules are tried on the login node: a compute node may offer others. The space and duration thresholds are guides, not measurements of the pipeline.</p>
+<p>The FASTQ files and the design are then checked: file headers, duplicate names, columns, match between the two, sample names. An error stops the launch.</p>
+<h3 id="from-the-click-to-the-job">From the click to the job<a aria-label="Permalink" class="heading-anchor" href="#from-the-click-to-the-job">#</a></h3>
+<p>The application checks the software images, creates the run folder, copies the pipeline and the design into it, attaches the FASTQ files already transferred, then submits the job with <code>sbatch</code>. A panel shows each operation.</p>
+<p><strong>Stop</strong> is possible until the submission. No job is then created, but the run folder stays on the cluster. After the submission, the job is cancelled from the monitoring area.</p>
+<p>The launch job keeps 2 cores and 8 GB for the whole run, on the same partition as the computations.</p>
+<h3 id="software-images">Software images<a aria-label="Permalink" class="heading-anchor" href="#software-images">#</a></h3>
+<p>Eight images contain the software of the pipeline: SeqKit, LotuS3, MiniBar, MAFFT, NextITS, Cutadapt, the phyloseq tools and the report tools. They weigh nearly 5 GB and are installed only once in <code>_barcoder_singularity</code>, under the root folder. An image needed by the route blocks the launch if it is missing. Stopping their installation stops the monitoring, not the download, which continues on the cluster.</p>
+<h2 id="section-14">14. Following the run<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
+<p><strong>Run steps</strong> first shows the preparation, from the FASTQ selection to the job monitoring. Below, <strong>Pipeline steps on the cluster</strong> shows the progress of Nextflow. The state is read again every 15 seconds, or every 30 seconds when the connection to biglogin goes through bigm9.</p>
+<p><strong>Run summary</strong> gives the route, the resources, the folders and the job number. The <code>slurm</code> execution profile creates one job per step. The <code>singularity</code> profile is used when the cluster forbids a job to submit others: the whole pipeline then runs on the two cores of the launch job and the run is much slower.</p>
+<h3 id="job-states">Job states<a aria-label="Permalink" class="heading-anchor" href="#job-states">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PENDING</code></td>
+<td>The job is waiting for resources. Read the reason given by Slurm before changing the settings.</td>
+</tr>
+<tr>
+<td><code>RUNNING</code></td>
+<td>The computation is in progress. A step can last a long time without producing a file.</td>
+</tr>
+<tr>
+<td><code>COMPLETED</code></td>
+<td>The job is finished. The results and the LotuS3 reservations still have to be checked.</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>A step failed. Read the error log.</td>
+</tr>
+<tr>
+<td><code>OUT_OF_MEMORY</code></td>
+<td>A step exceeded its memory.</td>
+</tr>
+<tr>
+<td><code>TIMEOUT</code></td>
+<td>A step exceeded its duration.</td>
+</tr>
+<tr>
+<td><code>CANCELLED</code></td>
+<td>The job was cancelled.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="new-attempts">New attempts<a aria-label="Permalink" class="heading-anchor" href="#new-attempts">#</a></h3>
+<p>A step stopped for lack of memory or time is started again twice at most, with more resources. Seeing <code>OUT_OF_MEMORY</code> in a log therefore does not mean that the run failed. An error in the data or the settings stops the run without a new attempt.</p>
+<p>The memory of LotuS3 does not increase: it is the value of <strong>Memory for LotuS3</strong>. If it is exceeded, raise this field and launch again.</p>
+<h3 id="lotus3-reservations">LotuS3 reservations<a aria-label="Permalink" class="heading-anchor" href="#lotus3-reservations">#</a></h3>
+<p>LotuS3 can replace a setting with its own value and finish normally. Its warnings are shown above the summary, in English, as LotuS3 writes them. Compare them with the requested settings before interpreting the abundances. For example, <code>UPARSE 10 does only support 97% id OTU clusters</code> means that the clustering was done at 97%. Not all of them concern the data: LotuS3 processes Nanopore reads with its PacBio mode and may give advice specific to PacBio.</p>
+<h2 id="section-15">15. Reading the logs<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
+<p><strong>Local operations</strong> contains what the application does: checks, transfers, submission. <strong>Monitoring</strong> follows the job. These logs are in English in every interface language, so that they can be passed on as they are.</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Green connection.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Accessible root.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Correct partition.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Memory with unit and realistic core count.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Valid modules and sufficient space.</li>
+<li><strong>Copy</strong> and <strong>Download the log</strong> take both logs.</li>
+<li><strong>Diagnostic report</strong> adds the state of the cluster, the run folder, the job state, the LotuS3 warnings and the versions of R and of the packages. Attach it to a request for help after reading it through: it also contains the host, the account name and the paths of the run.</li>
 </ul>
-<h3 id="traceability">Traceability<a aria-label="Permalink" class="heading-anchor" href="#traceability">#</a></h3>
+<p>The logs are emptied when the application is closed. Download the report before closing.</p>
+<p>The cause of a pipeline failure is almost always in the run folder, on the cluster:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.o</code> and <code>.e</code> files at the root</td>
+<td>Output and errors of the launch script</td>
+</tr>
+<tr>
+<td><code>nextflow.log</code></td>
+<td>Failed step, exit code and working folder</td>
+</tr>
+<tr>
+<td><code>work/…/.command.sh</code>, <code>.command.err</code>, <code>.command.out</code></td>
+<td>Command executed and response of the software</td>
+</tr>
+<tr>
+<td><code>results/OMB_logs/</code></td>
+<td>Nextflow reports and run summary</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-16">16. Results<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
+<p>Depending on the route, <code>results/</code> contains:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Steps/files</code></td>
+<td>Prepared files</td>
+</tr>
+<tr>
+<td><code>Steps/demultiplexing_files</code></td>
+<td>Demultiplexing</td>
+</tr>
+<tr>
+<td><code>Steps/primer_cut</code>, <code>Steps/primer_free_check</code>, <code>Steps/primer_diagnostic</code></td>
+<td>Primer summaries</td>
+</tr>
+<tr>
+<td><code>Steps/filters</code></td>
+<td>Orientation and filters</td>
+</tr>
+<tr>
+<td><code>Steps/lotus3</code></td>
+<td>LotuS3 tables, sequences, taxonomy and logs</td>
+</tr>
+<tr>
+<td><code>Steps/nextITS</code>, <code>Steps/lotus3_taxo</code>, <code>Steps/phyloseq</code></td>
+<td>NextITS results, taxonomy and phyloseq</td>
+</tr>
+<tr>
+<td><code>Steps/tax_db</code></td>
+<td>Cleaned database and taxonomy</td>
+</tr>
+<tr>
+<td><code>OMB_logs</code></td>
+<td>Summaries, versions and Nextflow reports</td>
+</tr>
+</tbody>
+</table></div>
+<p>Files can be published before a later step fails. The presence of a result does not prove that the run went all the way.</p>
+<h3 id="where-did-my-reads-go">Where did my reads go?<a aria-label="Permalink" class="heading-anchor" href="#where-did-my-reads-go">#</a></h3>
+<p><strong>Where did my reads go?</strong> shows, step by step, how many reads are left, why the others are gone and which setting is involved. With paired reads, the table counts pairs. The table appears at the end of the run. For an older run, open its details in the history and click <strong>Read the counts</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mention</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>not measured</strong></td>
+<td>The step took place, without a reliable count. The loss is counted with the next step.</td>
+</tr>
+<tr>
+<td><strong>not done</strong></td>
+<td>The run stopped before the end of the step.</td>
+</tr>
+<tr>
+<td><strong>partly done</strong></td>
+<td>Some samples did not go through this step.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>And for each sample?</strong> shows where a sample loses its reads. <strong>What happened to the units?</strong> follows chimeras, ITSx and LULU. <strong>What share has a name?</strong> gives the share assigned at each rank. <strong>Download the counts (TSV)</strong> saves these numbers.</p>
+<p>LotuS3 does not write the number of merged pairs, and the internal steps of NextITS are not read yet.</p>
+<h2 id="section-17">17. Importing the phyloseq object<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
+<p><strong>Integrate into the application</strong> downloads the <code>.rds</code>, <code>.rda</code> or <code>.RData</code> file, checks that it contains a phyloseq object, adds it to the datasets and opens the <strong>Description</strong> tab. If it contains several, a window asks which one to import, with the number of samples, of taxa and the assigned share. The run settings are kept with the object, when they can be read again.</p>
+<p>An object can exist even though the run failed. The import shows a warning: check the samples, the reads and the taxonomy before using it.</p>
+<p>An object without taxonomy is imported with an error message, and the composition figures stay empty. If fewer than half of the ranks are filled in, a warning lists the usable ranks. The abundances remain usable. To obtain names, launch again with another database or other thresholds.</p>
+<h2 id="section-18">18. Launching again and managing runs<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
+<h3 id="preparing-another-run">Preparing another run<a aria-label="Permalink" class="heading-anchor" href="#preparing-another-run">#</a></h3>
+<p>After a submission, a banner offers three choices. None of them changes the job in progress.</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Informative run name.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Design preview checked.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Generated configuration checked.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Parameters stored with the project.</li>
+<li><strong>Relaunch with adjustments</strong> keeps the files and the settings.</li>
+<li><strong>New analysis (start from scratch)</strong> clears the files and the analysis settings, and keeps the connection and the cluster settings.</li>
+<li><strong>Don't relaunch</strong> closes the banner. <strong>Relaunch or change analysis…</strong> opens it again.</li>
 </ul>
-<h2 id="section-40">40. Interpretation and reproducibility principles<a aria-label="Permalink" class="heading-anchor" href="#section-40">#</a></h2>
-<p>Results depend simultaneously on raw files, demultiplexing, primers, filters, clustering method, database, taxonomic algorithm and thresholds. Runs using different parameters should not be compared without accounting for these differences.</p>
-<p>To ensure reproducibility:</p>
+<p>The four preparation steps turn orange and must be confirmed again. For the files, open <strong>Review the run files</strong> and click <strong>Confirm and transfer</strong>. A file of the same size already present on the cluster is not sent again.</p>
+<h3 id="history">History<a aria-label="Permalink" class="heading-anchor" href="#history">#</a></h3>
+<p><strong>Scan the cluster</strong> reads the runs present under the root folder. A run launched from another computer or a closed session appears there too. Changing the root folder or the account can hide it without deleting it. The line above the table gives the folder read and the time of the last successful scan.</p>
+<p>For each run, the buttons make it possible to:</p>
 <ul>
-<li>keep the design file;</li>
-<li>keep the database or its version;</li>
-<li>keep run parameters;</li>
-<li>keep Nextflow reports;</li>
-<li>document every change from initial values;</li>
-<li>retain software versions;</li>
-<li>retain metrics from every step;</li>
-<li>do not interpret only the final phyloseq object.</li>
+<li>see the details and the error log;</li>
+<li>browse the files and read the last 200 lines of a text file;</li>
+<li>download a ZIP with <code>results/</code>, <code>meta/</code> and the logs, without the FASTQ files or <code>work/</code> (it may be incomplete if the run is in progress);</li>
+<li>import the phyloseq object;</li>
+<li>resume the monitoring, without starting the computation again;</li>
+<li>cancel the job, without deleting its files;</li>
+<li>clean up: everything is deleted except <code>results/</code>, <code>meta/</code> and the logs, and the run can no longer resume where it stopped;</li>
+<li>delete the whole folder.</li>
 </ul>
+<p>Cleaning up and deleting are final. <strong>launch interrupted</strong> marks a folder whose job was never submitted: it can be deleted.</p>
+<h3 id="freeing-space">Freeing space<a aria-label="Permalink" class="heading-anchor" href="#freeing-space">#</a></h3>
+<p><strong>Transfer areas on the cluster</strong> lists the copies of FASTQ files left by each session. They are normally deleted at the end of the run or of the session, but may remain after a disconnection. Deleting them removes nothing from existing runs. The area of the current session is protected.</p>
+<h3 id="being-able-to-repeat-the-computation">Being able to repeat the computation<a aria-label="Permalink" class="heading-anchor" href="#being-able-to-repeat-the-computation">#</a></h3>
+<p>Keep the FASTQ files, the design, the reference and chimera databases with their versions, the <code>meta/barcoder_params.json</code> file and the <code>OMB_logs</code> folder. With another version of the pipeline or of the database, the same settings can give another result.</p>
+<h2 id="section-19">19. Troubleshooting<a aria-label="Permalink" class="heading-anchor" href="#section-19">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The connection is refused</td>
+<td>Check the host, the port, the user name and the key, then try the same values in a terminal.</td>
+</tr>
+<tr>
+<td>The connection has to be checked</td>
+<td>See which command is missing: <code>bash</code>, <code>find</code>, <code>tar</code> or <code>sbatch</code>.</td>
+</tr>
+<tr>
+<td>The file selection is locked</td>
+<td>Confirm steps 1 and 2.</td>
+</tr>
+<tr>
+<td>Two FASTQ files have the same name</td>
+<td>Rename one of them.</td>
+</tr>
+<tr>
+<td>The design names a missing FASTQ file</td>
+<td>Compare the exact names, including the extension and capital letters.</td>
+</tr>
+<tr>
+<td>The launch remains impossible</td>
+<td>Read the box above the button: a step has to be confirmed again, the amplicon type or the answer about the primers is missing, or a database has not been chosen.</td>
+</tr>
+<tr>
+<td>An image is missing</td>
+<td>Check the free space and the container and Go modules.</td>
+</tr>
+<tr>
+<td>The job stays <code>PENDING</code></td>
+<td>Read the reason given by Slurm. Ask for less memory or another partition if it mentions resources.</td>
+</tr>
+<tr>
+<td>The run stops with <code>Cannot find Java</code></td>
+<td>Choose a Java 17 module or later.</td>
+</tr>
+<tr>
+<td>The run stops before LotuS3</td>
+<td>Read the primer summary in the monitoring area (section 8).</td>
+</tr>
+<tr>
+<td>No read is left</td>
+<td>Look in <strong>Where did my reads go?</strong> for the first step that loses them.</td>
+</tr>
+<tr>
+<td>All Illumina reads are discarded by length</td>
+<td>Set the length of each read, not that of the amplicon.</td>
+</tr>
+<tr>
+<td>The table is empty although the run is <code>COMPLETED</code></td>
+<td>Compare the length of the reads with the SDM thresholds (section 9).</td>
+</tr>
+<tr>
+<td>LotuS3 exceeds its memory</td>
+<td>Raise <strong>Memory for LotuS3</strong> and launch again.</td>
+</tr>
+<tr>
+<td>No phyloseq is detected</td>
+<td>Read <code>nextflow.log</code>, then look for the file in <code>results/</code>.</td>
+</tr>
+<tr>
+<td>The history is empty</td>
+<td>Check the root folder and the connection, then scan again.</td>
+</tr>
+</tbody>
+</table></div>
 </article>
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <nav><a class="toc-l2" href="#section-1">1. General overview</a><a class="toc-l2" href="#section-2">2. What OpenMetaBar does and does not do</a><a class="toc-l3" href="#section-2-1">2.1. What OpenMetaBar automates</a><a class="toc-l3" href="#section-2-2">2.2. What remains the user's responsibility</a><a class="toc-l2" href="#section-3">3. Workflow overview</a><a class="toc-l2" href="#section-4">4. Choosing the analysis route</a><a class="toc-l3" href="#section-4-1">4.1. Available routes</a><a class="toc-l3" href="#section-4-2">4.2. Consequences of the selected route</a><a class="toc-l2" href="#section-5">5. Connecting to the cluster</a><a class="toc-l3" href="#section-5-1">5.1. Opening the connection window</a><a class="toc-l3" href="#section-5-2">5.2. Information to provide</a><a class="toc-l3" href="#section-5-3">5.3. Checks performed</a><a class="toc-l3" href="#section-5-4">5.4. The biglogin cluster case</a><a class="toc-l3" href="#section-5-5">5.5. Disconnection during a run</a><a class="toc-l2" href="#section-6">6. Defining the analysis context</a><a class="toc-l3" href="#section-6-1">6.1. Sequencing technology</a><a class="toc-l3" href="#section-6-2">6.2. Marker or target</a><a class="toc-l3" href="#section-6-3">6.3. Reference database type</a><a class="toc-l3" href="#section-6-4">6.4. Analysis engine</a><a class="toc-l3" href="#section-6-5">6.5. Validating the context</a><a class="toc-l2" href="#section-7">7. Choosing run files</a><a class="toc-l3" href="#section-7-1">7.1. Choosing FASTQ files</a><a class="toc-l3" href="#section-7-2">7.2. Choosing the design file</a><a class="toc-l3" href="#section-7-3">7.3. Primers in the design file</a><a class="toc-l3" href="#section-7-4">7.4. Barcodes in the design file</a><a class="toc-l3" href="#section-7-5">7.5. Choosing the reference database</a><a class="toc-l2" href="#section-8">8. Using the design editor</a><a class="toc-l3" href="#section-8-1">8.1. Editing cells</a><a class="toc-l3" href="#section-8-2">8.2. Adding or deleting rows</a><a class="toc-l3" href="#section-8-3">8.3. Adding, renaming or deleting a column</a><a class="toc-l3" href="#section-8-4">8.4. Correcting sample names</a><a class="toc-l3" href="#section-8-5">8.5. Generating a design from FASTQ files</a><a class="toc-l3" href="#section-8-6">8.6. Saving the design</a><a class="toc-l2" href="#section-9">9. Validating and preparing files</a><a class="toc-l2" href="#section-10">10. Configuring the run and cluster</a><a class="toc-l3" href="#section-10-1">10.1. Run root directory</a><a class="toc-l3" href="#section-10-2">10.2. Slurm partition</a><a class="toc-l3" href="#section-10-3">10.3. Memory for LotuS3</a><a class="toc-l3" href="#section-10-4">10.4. Cores for LotuS3</a><a class="toc-l3" href="#section-10-5">10.5. Container module</a><a class="toc-l3" href="#section-10-6">10.6. Nextflow module</a><a class="toc-l3" href="#section-10-7">10.7. Run name</a><a class="toc-l3" href="#section-10-8">10.8. Keeping intermediate files</a><a class="toc-l2" href="#section-11">11. Understanding initial values</a><a class="toc-l2" href="#section-12">12. MiniBar demultiplexing — ONT routes</a><a class="toc-l3" href="#section-12-1">12.1. Enabling or disabling MiniBar</a><a class="toc-l3" href="#section-12-2">12.2. Identification method — M</a><a class="toc-l3" href="#section-12-3">12.3. Maximum barcode errors — e</a><a class="toc-l3" href="#section-12-4">12.4. Maximum primer errors — E</a><a class="toc-l3" href="#section-12-5">12.5. MiniBar parameter — l</a><a class="toc-l2" href="#section-13">13. Amplicon orientation</a><a class="toc-l3" href="#section-13-1">13.1. Single-end reads</a><a class="toc-l3" href="#section-13-2">13.2. Non-degenerate and degenerate primers</a><a class="toc-l3" href="#section-13-3">13.3. Paired-end reads</a><a class="toc-l3" href="#section-13-4">13.4. NextITS route</a><a class="toc-l3" href="#section-13-5">13.5. When to disable orientation</a><a class="toc-l2" href="#section-14">14. Filter order</a><a class="toc-l2" href="#section-15">15. Length filter</a><a class="toc-l3" href="#section-15-1">15.1. Activation and input</a><a class="toc-l3" href="#section-15-2">15.2. Actual interval used</a><a class="toc-l3" href="#section-15-3">15.3. Choosing a length</a><a class="toc-l3" href="#section-15-4">15.4. Empty or invalid field</a><a class="toc-l3" href="#section-15-5">15.5. Paired-end reads</a><a class="toc-l3" href="#section-15-6">15.6. Resynchronisation</a><a class="toc-l2" href="#section-16">16. Quality filter</a><a class="toc-l2" href="#section-17">17. Coding-sequence filter</a><a class="toc-l2" href="#section-18">18. LotuS3 — clustering and assignment</a><a class="toc-l3" href="#section-18-1">18.1. Platform</a><a class="toc-l3" href="#section-18-2">18.2. Amplicon type</a><a class="toc-l3" href="#section-18-3">18.3. Taxonomic group</a><a class="toc-l3" href="#section-18-4">18.4. Clustering or denoising</a><a class="toc-l3" href="#section-18-5">18.5. Taxonomic assignment tool</a><a class="toc-l3" href="#section-18-6">18.6. RDP confidence threshold</a><a class="toc-l3" href="#section-18-7">18.7. Keeping unclassified units</a><a class="toc-l3" href="#section-18-8">18.8. Taxonomic exclusion</a><a class="toc-l2" href="#section-19">19. Saving demultiplexed reads</a><a class="toc-l2" href="#section-20">20. LCA and advanced assignment</a><a class="toc-l3" href="#section-20-1">20.1. Assignment mode</a><a class="toc-l3" href="#section-20-2">20.2. Minimum coverage</a><a class="toc-l3" href="#section-20-3">20.3. Rank-specific identity thresholds</a><a class="toc-l3" href="#section-20-4">20.4. Agreement fraction</a><a class="toc-l3" href="#section-20-5">20.5. Phylogenetic tree</a><a class="toc-l3" href="#section-20-6">20.6. Maximum read overlap</a><a class="toc-l2" href="#section-21">21. Standard ONT route</a><a class="toc-l2" href="#section-22">22. ONT IDMABIO route</a><a class="toc-l3" href="#section-22-1">22.1. Gene type</a><a class="toc-l3" href="#section-22-2">22.2. Retained BLAST hits</a><a class="toc-l3" href="#section-22-3">22.3. Alignments per sample</a><a class="toc-l3" href="#section-22-4">22.4. Report language</a><a class="toc-l2" href="#section-23">23. PacBio route with LotuS3</a><a class="toc-l2" href="#section-24">24. PacBio route with NextITS</a><a class="toc-l3" href="#section-24-1">24.1. ITS region</a><a class="toc-l3" href="#section-24-2">24.2. ITSx group</a><a class="toc-l3" href="#section-24-3">24.3. NextITS clustering</a><a class="toc-l3" href="#section-24-4">24.4. UNOISE option</a><a class="toc-l3" href="#section-24-5">24.5. Homopolymer correction</a><a class="toc-l3" href="#section-24-6">24.6. Chimera database</a><a class="toc-l3" href="#section-24-7">24.7. Primer consistency</a><a class="toc-l2" href="#section-25">25. Illumina route with LotuS3</a><a class="toc-l2" href="#section-26">26. Design and destination preview</a><a class="toc-l2" href="#section-27">27. Generated configuration preview</a><a class="toc-l2" href="#section-28">28. Pre-launch checks</a><a class="toc-l3" href="#context">Context</a><a class="toc-l3" href="#fastq-files">FASTQ files</a><a class="toc-l3" href="#design">Design</a><a class="toc-l3" href="#filters">Filters</a><a class="toc-l3" href="#cluster">Cluster</a><a class="toc-l3" href="#nextits">NextITS</a><a class="toc-l2" href="#section-29">29. What happens at launch</a><a class="toc-l2" href="#section-30">30. Singularity images</a><a class="toc-l2" href="#section-31">31. Reading the run timeline</a><a class="toc-l2" href="#section-32">32. Understanding Slurm states</a><a class="toc-l3" href="#pending">PENDING</a><a class="toc-l3" href="#running">RUNNING</a><a class="toc-l3" href="#completed">COMPLETED</a><a class="toc-l3" href="#failed">FAILED</a><a class="toc-l3" href="#out-of-memory">OUT_OF_MEMORY</a><a class="toc-l3" href="#timeout">TIMEOUT</a><a class="toc-l3" href="#cancelled">CANCELLED</a><a class="toc-l3" href="#unknown-state-or-missing-job">Unknown state or missing job</a><a class="toc-l2" href="#section-33">33. Execution log</a><a class="toc-l3" href="#section-33-1">33.1. Local operations</a><a class="toc-l3" href="#section-33-2">33.2. Monitoring</a><a class="toc-l3" href="#section-33-3">33.3. Standard output and standard error</a><a class="toc-l3" href="#section-33-4">33.4. .nextflow.log</a><a class="toc-l2" href="#section-34">34. Produced results</a><a class="toc-l2" href="#section-35">35. Importing a phyloseq object</a><a class="toc-l2" href="#section-36">36. Actions after submission</a><a class="toc-l3" href="#section-36-1">36.1. Relaunch with adjustments</a><a class="toc-l3" href="#section-36-2">36.2. New analysis — start from scratch</a><a class="toc-l3" href="#section-36-3">36.3. Do not relaunch</a><a class="toc-l2" href="#section-37">37. Analysis history</a><a class="toc-l3" href="#section-37-1">37.1. Details and resume monitoring</a><a class="toc-l3" href="#section-37-2">37.2. Browsing files</a><a class="toc-l3" href="#section-37-3">37.3. Cancelling a job</a><a class="toc-l3" href="#section-37-4">37.4. Cleaning a run</a><a class="toc-l3" href="#section-37-5">37.5. Deleting a run</a><a class="toc-l2" href="#section-38">38. Troubleshooting</a><a class="toc-l2" href="#section-39">39. Final checklist</a><a class="toc-l3" href="#context-2">Context</a><a class="toc-l3" href="#design-2">Design</a><a class="toc-l3" href="#parameters">Parameters</a><a class="toc-l3" href="#nextits-2">NextITS</a><a class="toc-l3" href="#cluster-2">Cluster</a><a class="toc-l3" href="#traceability">Traceability</a><a class="toc-l2" href="#section-40">40. Interpretation and reproducibility principles</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. What OpenMetaBar is for</a><a class="toc-l2" href="#section-2">2. The five steps before launch</a><a class="toc-l2" href="#section-3">3. Connecting to the cluster</a><a class="toc-l3" href="#tools-and-modules-found">Tools and modules found</a><a class="toc-l3" href="#saving-a-server">Saving a server</a><a class="toc-l3" href="#if-the-connection-drops">If the connection drops</a><a class="toc-l2" href="#section-4">4. Step 1: technical context</a><a class="toc-l3" href="#location-and-resources">Location and resources</a><a class="toc-l3" href="#modules">Modules</a><a class="toc-l3" href="#name-and-intermediate-files">Name and intermediate files</a><a class="toc-l3" href="#being-told-when-the-run-ends">Being told when the run ends</a><a class="toc-l2" href="#section-5">5. Step 2: scientific context</a><a class="toc-l3" href="#checking-the-fasta-headers">Checking the FASTA headers</a><a class="toc-l2" href="#section-6">6. Step 3: run files</a><a class="toc-l3" href="#fastq-files">FASTQ files</a><a class="toc-l3" href="#design-file">Design file</a><a class="toc-l3" href="#creating-or-correcting-the-design">Creating or correcting the design</a><a class="toc-l3" href="#reference-database">Reference database</a><a class="toc-l3" href="#confirming-and-transferring">Confirming and transferring</a><a class="toc-l2" href="#section-7">7. Step 4: what the settings have in common</a><a class="toc-l3" href="#empty-fields-and-proposed-values">Empty fields and proposed values</a><a class="toc-l3" href="#reviewing-the-planned-settings">Reviewing the planned settings</a><a class="toc-l3" href="#demultiplexing">Demultiplexing</a><a class="toc-l2" href="#section-8">8. Primers and read direction</a><a class="toc-l3" href="#answering-the-primer-question">Answering the primer question</a><a class="toc-l3" href="#when-the-primers-are-present">When the primers are present</a><a class="toc-l3" href="#when-the-primers-have-already-been-removed">When the primers have already been removed</a><a class="toc-l3" href="#with-nextits-and-on-the-internal-route">With NextITS and on the internal route</a><a class="toc-l2" href="#section-9">9. Filtering the reads</a><a class="toc-l3" href="#quality">Quality</a><a class="toc-l3" href="#length">Length</a><a class="toc-l3" href="#sequence-content">Sequence content</a><a class="toc-l3" href="#lotus3-thresholds">LotuS3 thresholds</a><a class="toc-l3" href="#nextits-thresholds">NextITS thresholds</a><a class="toc-l2" href="#section-10">10. Choosing thresholds from the reads</a><a class="toc-l3" href="#quality-and-length-preview">Quality and length preview</a><a class="toc-l3" href="#measuring-illumina-reads-on-the-cluster">Measuring Illumina reads on the cluster</a><a class="toc-l2" href="#section-11">11. LotuS3 settings</a><a class="toc-l3" href="#clustering-the-sequences">Clustering the sequences</a><a class="toc-l3" href="#naming-the-units">Naming the units</a><a class="toc-l3" href="#removing-chimeras-and-correcting-the-units">Removing chimeras and correcting the units</a><a class="toc-l3" href="#discarding-or-protecting-known-sequences">Discarding or protecting known sequences</a><a class="toc-l3" href="#tree-overlap-and-diagnosis">Tree, overlap and diagnosis</a><a class="toc-l2" href="#section-12">12. NextITS settings</a><a class="toc-l3" href="#region-and-homopolymers-step-1">Region and homopolymers (step 1)</a><a class="toc-l3" href="#chimeras-and-index-hopping-step-1">Chimeras and index hopping (step 1)</a><a class="toc-l3" href="#building-the-units-step-2">Building the units (step 2)</a><a class="toc-l3" href="#denoising-with-dada2">Denoising with DADA2</a><a class="toc-l3" href="#sorting-and-correcting-the-units-step-2">Sorting and correcting the units (step 2)</a><a class="toc-l2" href="#section-13">13. Step 5: check and launch</a><a class="toc-l3" href="#automatic-checks">Automatic checks</a><a class="toc-l3" href="#from-the-click-to-the-job">From the click to the job</a><a class="toc-l3" href="#software-images">Software images</a><a class="toc-l2" href="#section-14">14. Following the run</a><a class="toc-l3" href="#job-states">Job states</a><a class="toc-l3" href="#new-attempts">New attempts</a><a class="toc-l3" href="#lotus3-reservations">LotuS3 reservations</a><a class="toc-l2" href="#section-15">15. Reading the logs</a><a class="toc-l2" href="#section-16">16. Results</a><a class="toc-l3" href="#where-did-my-reads-go">Where did my reads go?</a><a class="toc-l2" href="#section-17">17. Importing the phyloseq object</a><a class="toc-l2" href="#section-18">18. Launching again and managing runs</a><a class="toc-l3" href="#preparing-another-run">Preparing another run</a><a class="toc-l3" href="#history">History</a><a class="toc-l3" href="#freeing-space">Freeing space</a><a class="toc-l3" href="#being-able-to-repeat-the-computation">Being able to repeat the computation</a><a class="toc-l2" href="#section-19">19. Troubleshooting</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · OpenMetaBar</span><span>Documentation version 1.9.0</span></footer>
+<footer><span>BarCodeR · OpenMetaBar</span><span>Documentation version 1.11.0</span></footer>
 </body>
 </html>

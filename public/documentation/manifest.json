@@ -1,7 +1,7 @@
 {
   "app": "BarCodeR",
-  "documentation_version": "1.9.0",
-  "generated_for_app_version": "BarCodeR_v2.12.8",
+  "documentation_version": "1.11.0",
+  "generated_for_app_version": "BarCodeR_v2.13.0",
   "languages": [
     "fr",
     "en",
@@ -18,11 +18,16 @@
     "filtration",
     "exploration",
     "analyse",
-    "multiview"
+    "multiview",
+    "app-theme",
+    "settings"
+  ],
+  "guides": [
+    "first-steps"
   ],
   "sections": [
     "guides-methodologiques",
     "references-techniques"
   ],
-  "generated": "2026-08-06"
+  "generated": "2026-12-26"
 }

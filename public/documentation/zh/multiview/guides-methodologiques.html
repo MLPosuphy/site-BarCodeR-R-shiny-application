@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>MultiView — 方法指南 — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <title>多视图 — 方法指南 — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="zh" data-kind="guide" data-module="multiview" data-no-result="本页未找到结果。">
-<a class="skip-link" href="#doc-content">方法指南</a>
+<a class="skip-link" href="#doc-content">跳到主要内容</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>内置文档 — 可离线使用</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>在线文档</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>返回 BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -25,10 +25,13 @@
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">模块</div>
     
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">入门</a>
+      
+    
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
     
-      <a class="module-link " href="../input-data/guides-methodologiques.html">输入数据</a>
+      <a class="module-link " href="../input-data/guides-methodologiques.html">数据导入</a>
       
     
       <a class="module-link " href="../datasets/guides-methodologiques.html">数据集</a>
@@ -40,7 +43,7 @@
       <a class="module-link " href="../data-edition/guides-methodologiques.html">数据编辑</a>
       
     
-      <a class="module-link " href="../filtration/guides-methodologiques.html">过滤</a>
+      <a class="module-link " href="../filtration/guides-methodologiques.html">筛选</a>
       
     
       <a class="module-link " href="../exploration/guides-methodologiques.html">探索</a>
@@ -49,7 +52,7 @@
       <a class="module-link " href="../analyse/guides-methodologiques.html">分析</a>
       
     
-      <a class="module-link active" href="../multiview/guides-methodologiques.html">MultiView</a>
+      <a class="module-link active" href="../multiview/guides-methodologiques.html">多视图</a>
       
       <nav class="level-nav">
         <a class="active" href="guides-methodologiques.html">方法指南</a>
@@ -57,118 +60,98 @@
       </nav>
       
     
-    <div class="version-block"><span>文档版本</span><strong>1.9.0</strong><span>生成日期 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">应用主题</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">参数</a>
+      
+    
+    <div class="version-block"><span>文档版本</span><strong>1.11.0</strong><span>生成日期 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
-      <div class="breadcrumbs"><a href="guides-methodologiques.html">MultiView</a><span>›</span><span>方法指南</span></div>
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">多视图</a><span>›</span><span>方法指南</span></div>
       <div class="search-wrap"><input id="doc-search" type="search" placeholder="在本页搜索…" autocomplete="off"><kbd>/</kbd></div>
     </div>
     <div id="search-empty" class="search-empty" hidden>本页未找到结果。</div>
-    <article class="doc-article"><h1 id="top">MultiView — 方法指南</h1>
-<h2 id="section-1">1. 总体作用<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p>MultiView 汇集 BarCodeR 科学模块已经保存的图，可搜索、筛选、收藏、加标签，并在 GridStack 网格中移动、缩放和组合，最后导出复合 PNG 或保存布局。它<strong>不会重新计算科学分析</strong>，不会修改模型参数、同步坐标轴、编辑颜色或恢复 Plotly 交互；需要修改分析时必须返回来源模块。</p>
-<h2 id="section-2">2. 图的来源<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<p>系统递归扫描当前项目 <code>save/projects/&lt;项目&gt;/</code> 下含 PNG 的文件夹，并排除 MultiView 自身文件夹。类型由路径推断，手动放入的 PNG 也可能出现。每个文件夹只载入最近修改的 <strong>100 个 PNG</strong>，没有分页；日期筛选不能找回已被上限排除的旧图。</p>
-<h2 id="section-3">3. PNG 与 RDS 配对<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>只有基础文件名完全相同的 PNG/RDS 才会配对。两者齐全时可显示数据集、描述、参数和徽章；只有 PNG 时仍可见但元数据有限；只有 RDS 时不可见。读取器会寻找数据集、转换、距离、分类层级、分组、置换数和随机种子，非标准快照可能信息不完整。</p>
-<h2 id="section-4">4. 加载与刷新<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>仅在打开 MultiView 时扫描。<strong>刷新</strong>手动重扫；自动刷新在选项卡活动时每 10 秒执行一次，大型 RDS、网络磁盘或大量文件会增加开销。显示日期来自 PNG 的修改时间，而不一定是分析时间。</p>
-<h2 id="section-5">5. 搜索、筛选与排序<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<p>可按类型、精确数据集标签、日期、收藏和标签筛选；多个标签使用“或”。文本搜索不区分大小写，覆盖键、数据集、描述和参数。多数据集分析可能作为一个组合标签出现。KPI 可能包含已失效的收藏引用。</p>
-<h2 id="section-6">6. 图库与表格<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>图库卡片显示缩略图、类型、文件名、日期、数据集、徽章、标签和收藏。“可比较”只表示类型和数据集标签相同，并不验证转换、距离、过滤、层级、分组、坐标轴或方法。当前表格选择没有连接到打开/替换操作，多选应在图库中完成。</p>
-<h2 id="section-7">7. 选择图<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>复选框/空格用于选择，单击/回车打开详情，双击或拖放加入网格，星标管理收藏，Esc 关闭详情。全选只选当前可见卡片，但筛选后隐藏卡片仍可能保持选中；开始新比较前应清除选择。一次打开过多 PNG 会拖慢浏览器和导出。</p>
-<h2 id="section-8">8. 详情面板<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<p>显示大图、类型、日期、数据集、键、主要与技术参数、标签、收藏、PNG 下载和加入网格。不能下载科学 RDS、重新运行分析、生成 R 代码、直接返回来源模块或自动比较两组参数。</p>
-<h2 id="section-9">9. 收藏与标签<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p>保存在 <code>save/projects/&lt;项目&gt;/multiview/tags.rds</code>，立即写盘，不依赖 Datasets 保存。旧提示 <code>save/multiview/tags.rds</code> 已过时。标签可用逗号或分号分隔。删除 PNG 不会清理引用；同一项目所有会话共享状态，非用户隔离，并发写入可能互相覆盖。</p>
-<h2 id="section-10">10. 打开的分析网格<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<p>可通过选择、双击、拖放或详情加入；同一图只打开一次。网格 12 列，默认每行两张（宽 6、高 6）。<code>object-fit: contain</code> 保留整图但可能留白；放大不会提升原始 PNG 分辨率。编辑模式控制移动/缩放，关闭卡片不会删除文件。</p>
-<h2 id="section-11">11. 固定、替换与关闭<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>固定卡片不会被“替换网格”或“全部关闭”删除，但仍可移动、缩放或单独关闭。替换会保留固定卡片、移除其他卡片并加入当前选择。</p>
-<h2 id="section-12">12. 布局预设<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<p>包括 1×2、2×2、1×3、3×1 和 Hero+2。图数超过预设位置时，多余图会复用最后位置并重叠；需手动移动、换预设或减少图数。重置恢复默认布局但不关闭卡片。</p>
-<h2 id="section-13">13. 复合 PNG 导出<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<p><code>html-to-image</code> 捕获整个网格 DOM，白色背景、像素比 2，因此标题、元数据和按钮也可能进入图中；它不是只合并科学 PNG 的干净导出。结果是浏览器端栅格 PNG，不进入历史、无结构化数据，也没有 PDF/SVG/TIFF/PowerPoint/交互 HTML。大网格、大图片、CDN 缺失或空网格可能失败。</p>
-<h2 id="section-14">14. 保存组合<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
-<p>组合 RDS 位于 <code>multiview/compositions/</code>，保存名称、描述、日期、图键、位置尺寸、固定状态和筛选值。它<strong>不会复制</strong> PNG、科学 RDS、phyloseq、表格、标签或收藏，只是布局配方。加载时仅恢复仍存在的图、布局和固定状态；保存的筛选不会重新应用。缺失或改名的图会被省略。</p>
-<h2 id="section-15">15. 组合的导入与导出<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<p>导出下载配方 RDS。导入主要验证其为含 <code>tabs</code> 的列表，复制到当前项目但不自动载入。配方本身不可移植，目标项目必须具有相同的内部“类型+文件名”键。分享时应同时提供复合 PNG 或原始 PNG/RDS。界面没有直接导入外部 PNG 的功能。</p>
-<h2 id="section-16">16. 正确比较图<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
-<p>检查数据集、样本、过滤、转换、标准化、分类层级、方法、距离、分组、坐标轴、范围、单位、颜色、类别、显示阈值和数据版本。Top N/Other 会改变 barplot；独立排序图可旋转或翻转，应使用 Procrustes 定量比较；volcano 图可能参考组和效应单位不同。MultiView 用于组织和展示，不进行统计比较。</p>
-<h2 id="section-17">17. 项目、会话与多用户<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
-<p>图库、标签、收藏和组合随当前项目变化。实时网格仅存在于会话，未保存组合则重启后丢失。部分界面设置可恢复，但数据集/标签/日期筛选、选择和未保存布局不会。Shiny 静态资源前缀是进程级的，多项目并发可能短暂指向错误资源；状态也非用户隔离，因此尚不完全适合并发多用户部署。</p>
-<h2 id="section-18">18. 外部依赖与离线使用<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>GridStack、SortableJS 和 html-to-image 从 jsDelivr 加载。离线时浏览可能部分可用，但移动、缩放、拖放、预设或复合导出可能失效。GridStack 约等待 6 秒后放弃。完全离线需要把库打包到 <code>www/</code>。</p>
-<h2 id="section-19">19. 常见问题<a aria-label="Permalink" class="heading-anchor" href="#section-19">#</a></h2>
+    <article class="doc-article"><h1 id="top">多视图 — 方法指南</h1>
+<h2 id="section-1">1. 多视图的用途<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>多视图</strong>汇集其他选项卡保存到项目中的图形。可以在这里查找图形，把多张图并排放在网格中，然后将网格导出为 PNG，或者保存下来以便再次打开。</p>
+<p>这些图形都是图像，不会重新计算。并排放置的两张图各自保留原来的坐标轴、比例和颜色。</p>
+<h2 id="section-2">2. 图库中的图形<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>图库显示当前项目各历史记录中的 PNG，每个文件夹最多显示<strong>最新的 100 张</strong>。更早的图形不会出现，使用日期筛选也不行；但包含该图形的组合仍能找到它。</p>
+<p>打开选项卡时会读取这些文件夹。点击<strong>刷新</strong>可重新读取，例如在保存新图形之后。<strong>自动刷新（10 秒）</strong> 每十秒读取一次，在网络磁盘或很大的项目中可能会变慢。</p>
+<p>数据集、描述和参数来自与图像同名的 RDS 文件。如果该文件缺失或已改名，图形仍会显示，但没有这些信息，也不归入任何数据集。手动添加到历史记录中的 PNG 也是如此。</p>
+<p>日期为保存日期，从文件名中读取，其次从 RDS 中读取。两者都没有时，使用磁盘上的文件日期，该日期会在复制项目时改变；图形的详细信息中会注明这一点。</p>
+<h2 id="section-3">3. 查找图形<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>可按分析类型、数据集、时间段、收藏和标签筛选。选择多个标签时，图形只需带有其中一个。基于多个数据集计算的图形会出现在每个数据集下。</p>
+<p>搜索范围包括名称、数据集、描述和参数，不区分大小写，也不会纠正拼写。可按日期、类型或数据集排序；相同时，较新的图形排在前面。</p>
+<p><strong>已显示</strong>为筛选后的图形数量，<strong>总计</strong>为图库中的数量。<strong>收藏</strong>也包括图像已被删除的收藏。</p>
+<p>“可比分析”标签表示图形的类型和数据集相同，但不检查方法、筛选条件或比例。</p>
+<h2 id="section-4">4. 选择和查看<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>可以在<strong>图库</strong>中勾选卡片，或在<strong>表格</strong>中勾选对应的行，两个视图共用同一选择。<strong>全选</strong>会选中所有符合筛选条件的图形。已勾选的图形即使被筛选隐藏，仍处于选中状态；点击<strong>取消选择</strong>可重新开始。使用键盘时，空格键勾选卡片，回车键打开详细信息。</p>
+<p>图形的详细信息包括放大的图像、日期、数据集、参数和标签。<strong>下载 PNG</strong>按钮可下载原始文件。</p>
+<h2 id="section-5">5. 收藏与标签<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>星标用于标记需要再次查找的图形。标签可自由填写，用逗号或分号分隔。写法不同即为不同的标签。</p>
+<p>收藏和标签保存在项目的 <code>multiview/tags.rds</code> 中，也用于<strong>分析</strong> → <strong>排序</strong> → <strong>比较</strong>。在两个窗口中打开同一项目时，各自添加的内容都会保留，点击<strong>刷新</strong>可显示另一个窗口的更改。如果两个窗口修改了同一收藏或标签，以最后保存的为准。</p>
+<p>保存失败时会显示提示，星标或标签不会出现。手动删除 PNG 后，其收藏和标签仍会保留。</p>
+<h2 id="section-6">6. 组成网格<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>可以通过<strong>打开所选</strong>、双击卡片、将卡片拖入虚线框，或在详细信息中点击<strong>在网格中打开</strong>，把图形加入网格。每张图只能打开一次。</p>
+<p>在<strong>编辑模式</strong>下，可以移动卡片并调整大小。图像不会被裁剪，放大也不会增加像素。</p>
+<p><strong>1×2</strong>、<strong>2×2</strong>、<strong>1×3</strong>、<strong>3×1</strong> 和 <strong>Hero + 2</strong> 布局会重新排列已打开的卡片。如果图形多于位置，最后几张会重叠。<strong>重置</strong>恢复为每行两张卡片，不关闭任何图形。</p>
+<p>使用<strong>替换到网格</strong>和<strong>全部关闭</strong>时，已固定的卡片保持不变，但仍可单独移动或关闭。关闭卡片不会删除图形。</p>
+<p>如果没有保存为组合，重新加载页面后网格会丢失。</p>
+<h2 id="section-7">7. 将网格导出为 PNG<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p><strong>导出合成 PNG</strong>按屏幕上的样子保存网格，包括卡片的标题和信息。该图像适合用于交流或演示。如需发表，最好从详细信息中下载每张原始 PNG。</p>
+<p>图像由浏览器生成，无需联网。网格过大时可能失败，并会显示提示。不支持导出为 PDF、SVG 或 PowerPoint。</p>
+<h2 id="section-8">8. 保存组合<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p><strong>保存此组合</strong>在项目中保存名称、描述和网格：图形、位置、大小和固定状态。图像不会被复制。当时的筛选条件也会记录，但加载时不会恢复。</p>
+<p><strong>加载</strong>会重新打开网格。如果有图形已被删除、改名或来自其他项目，会弹出窗口列出这些图形。<strong>加载找到的图</strong>打开其余图形，<strong>取消</strong>则保持网格不变。如果一张图都找不到，网格也不会改变。</p>
+<p><strong>导出</strong>用于下载组合，<strong>导入 (.rds)</strong> 用于将其添加到项目中，但不会打开。组合不包含图像：在其他项目中，只有存在相同图形时才能使用。不是组合的文件会被拒绝。</p>
+<p>删除组合不会删除其中的图形。如果两个窗口修改同一组合，以最后写入的为准。</p>
+<h2 id="section-9">9. 比较两张图之前<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<p>类型相同的两张图可能使用了不同的筛选条件、距离或阈值。参数可在各自的详细信息中查看。</p>
+<p>比较两张柱状图时，所显示的分类单元数量、分类等级以及 <strong>其他</strong> 类别就足以改变图的外观，而数据并未变化。</p>
+<p>比较两个排序图时，坐标轴可能翻转或旋转，因此不能直接比较左右位置。<strong>分析</strong> → <strong>排序</strong> → <strong>比较</strong>中的<strong>排序之间的 Procrustes</strong>工具可将两个排序叠加并衡量其一致程度。</p>
+<p>比较两项差异分析时，参照组、效应尺度、检验校正和阈值必须相同。</p>
+<h2 id="section-10">10. 常见问题<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>现象</th>
-<th>原因</th>
-<th>处理</th>
+<th>问题</th>
+<th>解决方法</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>没有图</td>
-<td>项目中没有已保存 PNG</td>
-<td>在科学模块保存</td>
+<td>没有图形</td>
+<td>在其他选项卡中保存图形，然后点击<strong>刷新</strong>。</td>
 </tr>
 <tr>
-<td>新图不出现</td>
-<td>未重扫</td>
-<td>刷新</td>
+<td>缺少较早的图形</td>
+<td>其文件夹中有 100 张以上更新的 PNG。请在相应选项卡的历史记录中查找。</td>
 </tr>
 <tr>
-<td>旧图找不到</td>
-<td>每文件夹 100 上限</td>
-<td>查看/归档文件夹</td>
+<td>网格中出现了意外的图形</td>
+<td>之前的选择仍然有效。点击<strong>取消选择</strong>后重新选择。</td>
 </tr>
 <tr>
-<td>参数缺失</td>
-<td>RDS 缺失或名称不一致</td>
-<td>修复 PNG/RDS 配对</td>
-</tr>
-<tr>
-<td>表格选择无效</td>
-<td>未连接选择状态</td>
-<td>使用图库</td>
+<td>拖动的卡片放不下</td>
+<td>在虚线框内松开鼠标，或双击卡片。</td>
 </tr>
 <tr>
 <td>卡片重叠</td>
-<td>图数超过预设</td>
-<td>手动重排</td>
-</tr>
-<tr>
-<td>组合不完整</td>
-<td>来源文件缺失</td>
-<td>恢复历史文件</td>
-</tr>
-<tr>
-<td>筛选未恢复</td>
-<td>当前加载逻辑</td>
-<td>手动重设</td>
+<td>布局的位置少于图形数量。请换用其他布局或移动卡片。</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-20">20. 使用检查表<a aria-label="Permalink" class="heading-anchor" href="#section-20">#</a></h2>
-<p>组合前确认项目、刷新、PNG/RDS 配对、参数并清除旧选择；比较前统一数据、过滤、方法、层级、坐标轴、单位、颜色和阈值；导出前检查重叠、尺寸和分辨率；保存前命名说明、理解图不会被复制，并测试重新加载与导出便携 PNG。</p>
-<h2 id="section-21">21. 主要限制<a aria-label="Permalink" class="heading-anchor" href="#section-21">#</a></h2>
-<p>仅 PNG、交互丢失、无重新计算/坐标统一、100 文件上限、日期基于 mtime、元数据依赖 RDS、表格选择缺陷、弱“可比较”标记、共享/孤立标签、预设重叠、带控件的栅格导出、非自包含组合、筛选不恢复、CDN 依赖、多用户脆弱、未保存网格丢失。</p>
-<h2 id="section-22">22. 推荐流程<a aria-label="Permalink" class="heading-anchor" href="#section-22">#</a></h2>
-<p>先保存来源图；打开并刷新；筛选并检查参数；标签/收藏；在图库选择；加入网格；核对可比性；使用预设并手动调整；固定关键图；导出并检查 PNG；保存并测试组合；保留原始历史并以统计表作为结论依据。</p>
-<h2 id="section-23">23. 已验证内部来源<a aria-label="Permalink" class="heading-anchor" href="#section-23">#</a></h2>
-<p><code>app.R</code>、<code>modules/multiview/mod_multiview_ui.R</code>、<code>modules/multiview/mod_multiview_server.R</code>、<code>modules/multiview/_shared/mod_multiview_helpers.R</code>、<code>modules/_shared/_project_store.R</code>、<code>.claude/architecture/16-multiview.md</code>。</p>
 </article>
   </main>
   <aside class="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <nav><a class="toc-l2" href="#section-1">1. 总体作用</a><a class="toc-l2" href="#section-2">2. 图的来源</a><a class="toc-l2" href="#section-3">3. PNG 与 RDS 配对</a><a class="toc-l2" href="#section-4">4. 加载与刷新</a><a class="toc-l2" href="#section-5">5. 搜索、筛选与排序</a><a class="toc-l2" href="#section-6">6. 图库与表格</a><a class="toc-l2" href="#section-7">7. 选择图</a><a class="toc-l2" href="#section-8">8. 详情面板</a><a class="toc-l2" href="#section-9">9. 收藏与标签</a><a class="toc-l2" href="#section-10">10. 打开的分析网格</a><a class="toc-l2" href="#section-11">11. 固定、替换与关闭</a><a class="toc-l2" href="#section-12">12. 布局预设</a><a class="toc-l2" href="#section-13">13. 复合 PNG 导出</a><a class="toc-l2" href="#section-14">14. 保存组合</a><a class="toc-l2" href="#section-15">15. 组合的导入与导出</a><a class="toc-l2" href="#section-16">16. 正确比较图</a><a class="toc-l2" href="#section-17">17. 项目、会话与多用户</a><a class="toc-l2" href="#section-18">18. 外部依赖与离线使用</a><a class="toc-l2" href="#section-19">19. 常见问题</a><a class="toc-l2" href="#section-20">20. 使用检查表</a><a class="toc-l2" href="#section-21">21. 主要限制</a><a class="toc-l2" href="#section-22">22. 推荐流程</a><a class="toc-l2" href="#section-23">23. 已验证内部来源</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. 多视图的用途</a><a class="toc-l2" href="#section-2">2. 图库中的图形</a><a class="toc-l2" href="#section-3">3. 查找图形</a><a class="toc-l2" href="#section-4">4. 选择和查看</a><a class="toc-l2" href="#section-5">5. 收藏与标签</a><a class="toc-l2" href="#section-6">6. 组成网格</a><a class="toc-l2" href="#section-7">7. 将网格导出为 PNG</a><a class="toc-l2" href="#section-8">8. 保存组合</a><a class="toc-l2" href="#section-9">9. 比较两张图之前</a><a class="toc-l2" href="#section-10">10. 常见问题</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · MultiView</span><span>文档版本 1.9.0</span></footer>
+<footer><span>BarCodeR · 多视图</span><span>文档版本 1.11.0</span></footer>
 </body>
 </html>

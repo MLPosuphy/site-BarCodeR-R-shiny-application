@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Premiers pas — Guides méthodologiques — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="fr" data-kind="guide" data-module="first-steps" data-no-result="Aucun résultat trouvé dans cette page.">
+<a class="skip-link" href="#doc-content">Aller au contenu</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentation BarCodeR</strong><small>Documentation en ligne</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>Retour à BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="fr" aria-label="Language">
+    <option value="fr" selected>Français</option><option value="en" >English</option><option value="es" >Español</option><option value="zh" >中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">Modules</div>
+    
+      <a class="module-link active" href="../first-steps/guides-methodologiques.html">Premiers pas</a>
+      
+      <nav class="level-nav">
+        <a class="active" href="guides-methodologiques.html">Guides méthodologiques</a>
+        
+      </nav>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">Input data</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">Datasets</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">Description</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">Data Edition</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtration</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">Exploration</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">Analyse</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      
+    
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Paramètres</a>
+      
+    
+    <div class="version-block"><span>Version de la documentation</span><strong>1.11.0</strong><span>Générée le 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">Premiers pas</a><span>›</span><span>Guides méthodologiques</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="Rechercher dans cette page…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>Aucun résultat trouvé dans cette page.</div>
+    <article class="doc-article"><h1 id="top">Premiers pas</h1>
+<p>Cette page suit un travail complet, des données à la figure exportée. Les autres guides détaillent chaque onglet.</p>
+<p>Pour apprendre en pratiquant, ouvrir <strong>Tutoriel</strong>. Un guide s’affiche dans les vrais onglets, montre où cliquer et vérifie que l’action est faite. Il utilise un jeu d’exemple dans un projet à part : les autres projets ne changent pas.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parcours</th>
+<th>Durée</th>
+<th>Pour qui</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Découverte</strong></td>
+<td>10 minutes</td>
+<td>Une première visite</td>
+</tr>
+<tr>
+<td><strong>Parcours complet</strong></td>
+<td>60 minutes</td>
+<td>Voir tous les onglets, un chapitre à la fois</td>
+</tr>
+<tr>
+<td><strong>Relecture scientifique</strong></td>
+<td>20 minutes</td>
+<td>Évaluer BarCodeR : résultats connus d’avance, code R, garde-fous et limites</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-1">1. Ce qu’il faut avoir<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p>Un tableau de comptages suffit pour commencer. Les deux autres ouvrent davantage d’analyses.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tableau</th>
+<th>Contenu</th>
+<th>Sans lui</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comptages</td>
+<td>Le nombre de lectures de chaque taxon dans chaque échantillon</td>
+<td>Rien n’est possible</td>
+</tr>
+<tr>
+<td>Taxonomie</td>
+<td>Le nom de chaque taxon, un rang par colonne</td>
+<td>Pas de regroupement par rang : ni Heat Tree, ni qualité taxonomique</td>
+</tr>
+<tr>
+<td>Métadonnées</td>
+<td>La description de chaque échantillon : site, traitement, date</td>
+<td>Pas de comparaison entre groupes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pour essayer sans données, cliquer sur <strong>Charger le jeu d'exemple</strong> dans <strong>Accueil</strong> ou dans <strong>Input data</strong>. Ces données sont inventées : leurs résultats n’ont aucune valeur scientifique.</p>
+<h2 id="section-2">2. Charger les données<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>Ouvrir <strong>Input data</strong>.</p>
+<ul>
+<li>Un objet <code>phyloseq</code> enregistré depuis R se charge dans la première boîte.</li>
+<li>Des tableaux CSV ou TSV se chargent dans <strong>Créer un dataset à partir de tableaux (.csv / .tsv / .txt)</strong>. <strong>Télécharger un modèle des trois fichiers (.zip)</strong> donne trois fichiers bien formés à imiter.</li>
+</ul>
+<p>Une fenêtre indique ensuite ce que contient le dataset et ce qui a été nettoyé. Lire ses avertissements avant de continuer : un échantillon sans métadonnées vient souvent d’un nom écrit de deux façons.</p>
+<h2 id="section-3">3. Regarder avant de calculer<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p><strong>Description</strong> montre le nombre de lectures par échantillon, les taxons et les métadonnées. Repérer les échantillons qui ont beaucoup moins de lectures que les autres, et les groupes qui n’ont qu’un ou deux échantillons.</p>
+<p>Pour écarter des échantillons ou des taxons, utiliser <strong>Filtration</strong>. Le dataset de départ reste intact : le résultat s’enregistre sous un nouveau nom.</p>
+<h2 id="section-4">4. Faire une première figure<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>Ouvrir <strong>Exploration</strong>, puis <strong>Barplot</strong>. Le dataset actif est déjà choisi. Cliquer sur <strong>Générer / recalculer le barplot</strong>.</p>
+<p>Presque tous les outils d’<strong>Exploration</strong> et d’<strong>Analyse</strong> se lisent dans le même ordre.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Boîte</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Contexte de l'analyse</strong></td>
+<td>Choisir le dataset</td>
+</tr>
+<tr>
+<td><strong>Paramètres de calcul</strong></td>
+<td>Régler, puis lancer le calcul</td>
+</tr>
+<tr>
+<td><strong>Rendu visuel</strong></td>
+<td>Changer l’aspect de la figure, sans nouveau calcul</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quand le bouton de lancement est éteint, la raison est écrite à côté. Une fenêtre peut aussi s’ouvrir avant le calcul : elle signale ce qui gênerait la lecture des résultats.</p>
+<h2 id="section-5">5. Garder et exporter la figure<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<ul>
+<li><strong>Télécharger le barplot (.png)</strong> enregistre l’image.</li>
+<li><strong>Sauvegarder la figure</strong> l’ajoute à <strong>Historique</strong>, dans le même outil. On y retrouve l’image, ses données et son <strong>Code R</strong>, un script qui refait la figure hors de BarCodeR.</li>
+<li><strong>MultiView</strong> réunit plusieurs figures sauvegardées sur une même planche.</li>
+</ul>
+<h2 id="section-6">6. Choisir une analyse<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Outil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quels taxons composent les échantillons ?</td>
+<td><strong>Exploration</strong>, <strong>Barplot</strong></td>
+</tr>
+<tr>
+<td>Certains groupes sont-ils plus divers ?</td>
+<td><strong>Exploration</strong>, <strong>Alpha-diversité</strong></td>
+</tr>
+<tr>
+<td>Quels taxons sont communs à plusieurs groupes ?</td>
+<td><strong>Exploration</strong>, <strong>Diagramme de Venn</strong></td>
+</tr>
+<tr>
+<td>Les échantillons se ressemblent-ils par groupe ?</td>
+<td><strong>Analyse</strong>, <strong>Ordinations</strong></td>
+</tr>
+<tr>
+<td>La composition diffère-t-elle entre les groupes ?</td>
+<td><strong>Analyse</strong>, <strong>PERMANOVA / Dispersion</strong></td>
+</tr>
+<tr>
+<td>Quels taxons changent d’un groupe à l’autre ?</td>
+<td><strong>Analyse</strong>, <strong>Analyses différentielles</strong></td>
+</tr>
+<tr>
+<td>Quels taxons varient ensemble ?</td>
+<td><strong>Analyse</strong>, <strong>Réseaux d'associations</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Les guides de ces deux onglets expliquent quand utiliser chaque outil et comment lire son résultat.</p>
+<h2 id="section-7">7. Garder son travail<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>Les datasets restent en mémoire jusqu’à la sauvegarde du projet. La sauvegarde automatique est activée par défaut et passe toutes les 10 minutes. Le voyant en haut de l’application indique s’il reste quelque chose à sauvegarder.</p>
+<p>Avant de fermer, cliquer sur <strong>Sauvegarder le projet</strong> dans <strong>Datasets</strong>. À l’ouverture suivante, BarCodeR rouvre le dernier projet utilisé.</p>
+</article>
+  </main>
+  <aside class="toc" aria-label="Sur cette page">
+    <div class="toc-title">Sur cette page</div>
+    <nav><a class="toc-l2" href="#section-1">1. Ce qu’il faut avoir</a><a class="toc-l2" href="#section-2">2. Charger les données</a><a class="toc-l2" href="#section-3">3. Regarder avant de calculer</a><a class="toc-l2" href="#section-4">4. Faire une première figure</a><a class="toc-l2" href="#section-5">5. Garder et exporter la figure</a><a class="toc-l2" href="#section-6">6. Choisir une analyse</a><a class="toc-l2" href="#section-7">7. Garder son travail</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · Premiers pas</span><span>Version de la documentation 1.11.0</span></footer>
+</body>
+</html>

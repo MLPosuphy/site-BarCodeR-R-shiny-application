@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>App Theme — Technical reference — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="en" data-kind="reference" data-module="app-theme" data-no-result="No result found on this page.">
+<a class="skip-link" href="#doc-content">Skip to content</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR documentation</strong><small>Online documentation</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>Back to BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="en" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" selected>English</option><option value="es" >Español</option><option value="zh" >中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">First steps</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">Input data</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">Datasets</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">Description</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">Data Edition</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtration</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">Exploration</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">Analysis</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      
+    
+      <a class="module-link active" href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+      <nav class="level-nav">
+        <a class="" href="guides-methodologiques.html">Methodological guides</a>
+        <a class="active" href="references-techniques.html">Technical reference</a>
+      </nav>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Parameters</a>
+      
+    
+    <div class="version-block"><span>Documentation version</span><strong>1.11.0</strong><span>Generated on 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">App Theme</a><span>›</span><span>Technical reference</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="Search this page…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>No result found on this page.</div>
+    <article class="doc-article"><h1 id="top">App Theme — Technical references</h1>
+<p>This page describes the code of App Theme: files, inputs, outputs, functions and saved data. How to use the tab is described in the guide.</p>
+<h2 id="section-1">1. Source files<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App Theme interface and preset gallery</td>
+<td><code>modules/theme/mod_theme_ui.R</code></td>
+</tr>
+<tr>
+<td>Server: normalization, application, persistence and contrast</td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+</tr>
+<tr>
+<td>Single source of the 30 built-in presets</td>
+<td><code>modules/theme/theme_presets.R</code></td>
+</tr>
+<tr>
+<td>Theme application and browser cache</td>
+<td><code>www/theme_preview.js</code></td>
+</tr>
+<tr>
+<td>Gallery and preview styles</td>
+<td><code>www/theme_preview.css</code></td>
+</tr>
+<tr>
+<td>Global startup preferences</td>
+<td><code>modules/_shared/_app_settings.R</code></td>
+</tr>
+<tr>
+<td>Startup settings interface</td>
+<td><code>modules/settings/mod_settings_ui.R</code></td>
+</tr>
+<tr>
+<td>Startup settings server</td>
+<td><code>modules/settings/mod_settings_server.R</code></td>
+</tr>
+<tr>
+<td>Module initialization in the application</td>
+<td><code>app.R</code></td>
+</tr>
+<tr>
+<td>Documentation source</td>
+<td><code>documentation-src/en/app-theme/</code></td>
+</tr>
+<tr>
+<td>Generated documentation</td>
+<td><code>www/documentation/en/app-theme/</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">2. Architecture and main flows<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>The themes are defined in a single R file. The server chooses the theme and normalizes it, then the browser turns it into CSS variables and rules.</p>
+<pre tabindex="0"><code class="language-text">BARCODER_THEME_PRESETS
+        ↓
+preset_&lt;id&gt;
+        ↓
+register_preset()
+        ↓
+apply_theme()
+        ↓
+normalize_theme()
+        ↓
+current_theme()
+   ┌────┴───────────────┐
+   ↓                    ↓
+applyTheme           saveTheme
+   ↓                    ↓
+applyTheme() JS      localStorage appThemeV1
+   ↓
+&lt;style id="custom-theme"&gt; + variables --mt-*
+
+In parallel:
+apply_theme() → persist_theme_to_file() → ~/.BarCodeR_theme/last_theme.rds
+</code></pre>
+<p>Normalization is done in R. <code>normalizeTheme()</code>, in <code>www/theme_preview.js</code>, is its browser copy: both must give the same result, otherwise the colours change between the cache and the server response.</p>
+<h3 id="section-2-1">2.1. State, constants and storage<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BARCODER_THEME_FAMILIES</code></td>
+<td>Defines the order and labels of the 6 preset families.</td>
+</tr>
+<tr>
+<td><code>BARCODER_THEME_PRESETS</code></td>
+<td>Single source of the 30 presets; each entry contains a name, a family and 18 raw colors.</td>
+</tr>
+<tr>
+<td><code>theme_fields</code></td>
+<td>Closed list of the 32 fields allowed after normalization.</td>
+</tr>
+<tr>
+<td><code>default_sky_theme</code></td>
+<td>Normalized version of the <code>sky</code> preset, used as fallback on first startup or when the last theme is unavailable.</td>
+</tr>
+<tr>
+<td><code>theme_store_dir</code></td>
+<td>Server persistence directory: <code>~/.BarCodeR_theme</code>.</td>
+</tr>
+<tr>
+<td><code>theme_store_file</code></td>
+<td>Last-theme file: <code>~/.BarCodeR_theme/last_theme.rds</code>.</td>
+</tr>
+<tr>
+<td><code>persist_failure_notified</code></td>
+<td>Boolean lock limiting the write-failure warning to one notification per session.</td>
+</tr>
+<tr>
+<td><code>current_theme()</code></td>
+<td><code>reactiveVal()</code> containing the currently applied theme and feeding the contrast panel.</td>
+</tr>
+<tr>
+<td><code>BCR_APP_SETTINGS_PATH</code></td>
+<td>Global preferences file: <code>save/app_settings.rds</code>.</td>
+</tr>
+<tr>
+<td><code>theme_startup_mode</code></td>
+<td>Global <code>last</code> or <code>preset</code> preference determining startup policy.</td>
+</tr>
+<tr>
+<td><code>theme_startup_preset</code></td>
+<td>Identifier of the preset imposed at startup when <code>theme_startup_mode == "preset"</code>.</td>
+</tr>
+<tr>
+<td><code>DEFAULT_SKY_THEME</code></td>
+<td>JavaScript copy of the <code>sky</code> theme used before the Shiny response.</td>
+</tr>
+<tr>
+<td><code>currentThemeState</code></td>
+<td>Normalized JavaScript copy of the theme painted in the browser.</td>
+</tr>
+<tr>
+<td><code>appThemeV1</code></td>
+<td><code>localStorage</code> key used as the browser display cache.</td>
+</tr>
+<tr>
+<td><code>custom-theme</code></td>
+<td>Identifier of the <code>&lt;style&gt;</code> tag injected or replaced by <code>applyTheme()</code> in the browser.</td>
+</tr>
+<tr>
+<td><code>.mt-dark</code></td>
+<td>Class added to the HTML element when the main background is detected as dark.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-2">2.2. Main flows<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flow</th>
+<th>Pipeline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gallery construction</td>
+<td><code>BARCODER_THEME_PRESETS</code> → families → <code>.theme_preset_card()</code> → <code>preset_&lt;id&gt;</code></td>
+</tr>
+<tr>
+<td>Preset application</td>
+<td><code>input$preset_&lt;id&gt;</code> → <code>register_preset()</code> → <code>apply_theme()</code> → <code>normalize_theme()</code> → <code>current_theme()</code></td>
+</tr>
+<tr>
+<td>Browser rendering</td>
+<td><code>apply_theme()</code> → <code>applyTheme</code> message → <code>applyTheme()</code> JS → <code>--mt-*</code> variables + CSS rules → <code>&lt;style id="custom-theme"&gt;</code></td>
+</tr>
+<tr>
+<td>Browser cache</td>
+<td><code>apply_theme()</code> → <code>saveTheme</code> message → <code>normalizeTheme()</code> JS → <code>localStorage["appThemeV1"]</code></td>
+</tr>
+<tr>
+<td>Server persistence</td>
+<td><code>apply_theme()</code> → <code>persist_theme_to_file()</code> → <code>~/.BarCodeR_theme/last_theme.rds</code></td>
+</tr>
+<tr>
+<td>Startup in last-theme mode</td>
+<td><code>session$onFlushed()</code> → <code>startup_theme()</code> → <code>read_theme_from_file()</code> → <code>default_sky_theme</code> fallback → <code>apply_theme()</code></td>
+</tr>
+<tr>
+<td>Startup in preset mode</td>
+<td><code>bcr_read_app_settings()</code> → <code>theme_startup_preset</code> → <code>BARCODER_THEME_PRESETS</code> → <code>normalize_theme()</code> → <code>apply_theme()</code></td>
+</tr>
+<tr>
+<td>Pre-render before Shiny</td>
+<td><code>DOMContentLoaded</code> → read <code>localStorage["appThemeV1"]</code> → <code>applyTheme()</code> JS; the server then reapplies the authoritative theme</td>
+</tr>
+<tr>
+<td>Readability</td>
+<td><code>current_theme()</code> → 13 text/background pairs → <code>.contrast_ratio()</code> → <code>.contrast_level()</code> → <code>output$contrast_panel</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-3">2.3. Normalized color model<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<p>A preset declares 18 raw colors. <code>normalize_theme()</code> completes 14 derived fields and returns only the 32 known fields.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Statuses</td>
+<td><code>primary</code>, <code>secondary</code>, <code>info</code>, <code>success</code>, <code>warning</code>, <code>danger</code></td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td><code>navbar_bg</code>, <code>navbar_text</code></td>
+</tr>
+<tr>
+<td>Sidebar</td>
+<td><code>sidebar_bg</code>, <code>sidebar_text</code>, <code>sidebar_hover_bg</code>, <code>sidebar_hover_text</code></td>
+</tr>
+<tr>
+<td>Main surface</td>
+<td><code>body_bg</code>, <code>body_text</code>, <code>box_bg</code>, <code>box_text</code></td>
+</tr>
+<tr>
+<td>Links</td>
+<td><code>link</code>, <code>link_hover</code></td>
+</tr>
+<tr>
+<td>Structural derivatives</td>
+<td><code>border</code>, <code>hr</code>, <code>heading_text</code>, <code>muted_text</code></td>
+</tr>
+<tr>
+<td>Input fields</td>
+<td><code>input_bg</code>, <code>input_text</code>, <code>input_border</code>, <code>focus</code></td>
+</tr>
+<tr>
+<td>Tabs</td>
+<td><code>tab_border</code>, <code>tab_inactive_bg</code>, <code>tab_inactive_text</code>, <code>tab_active_bg</code>, <code>tab_active_text</code></td>
+</tr>
+<tr>
+<td>Loading</td>
+<td><code>spinner</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A colour must be written <code>#RGB</code> or <code>#RRGGBB</code>. It is put in upper case, or replaced with a fallback colour if invalid. Unknown fields are removed before the theme is sent to the browser.</p>
+<h2 id="section-3">3. Shiny inputs<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>The 30 theme buttons are created by <code>.theme_preset_card()</code> from <code>BARCODER_THEME_PRESETS</code>. Their observers are created in a loop by <code>register_preset()</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Widget</th>
+<th>UI Source</th>
+<th>Server references</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preset_&lt;id&gt;</code></td>
+<td><code>actionButton</code>, one per theme</td>
+<td><code>mod_theme_ui.R:8</code></td>
+<td><code>mod_theme_server.R:255</code></td>
+</tr>
+<tr>
+<td><code>preview_btn_primary</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_theme_ui.R:149</code></td>
+<td>—: visual preview control, no server logic</td>
+</tr>
+<tr>
+<td><code>preview_btn_danger</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_theme_ui.R:150</code></td>
+<td>—: visual preview control, no server logic</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>theme_startup_mode</code> and <code>theme_startup_preset</code> are inputs of the Parameters tab. <code>startup_theme()</code> reads their value with <code>bcr_read_app_settings()</code>.</p>
+<h2 id="section-4">4. Shiny outputs<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Widget</th>
+<th>UI Source</th>
+<th>Server references</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contrast_panel</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_theme_ui.R:164</code></td>
+<td><code>mod_theme_server.R:290</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>contrast_panel</code> is computed again when the theme or the language changes. It shows the 13 text/background pairs, with a warning if one of them is below the AA threshold.</p>
+<h2 id="section-5">5. Internal functions<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<h3 id="section-5-1">5.1. Configuration and presets<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Source</th>
+<th style="text-align:right">Line</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>barcoder_theme_preset_ids()</code></td>
+<td><code>modules/theme/theme_presets.R</code></td>
+<td style="text-align:right">739</td>
+<td>Returns the identifiers of the 30 presets in the order defined by the single source.</td>
+</tr>
+<tr>
+<td><code>bcr_default_app_settings()</code></td>
+<td><code>modules/_shared/_app_settings.R</code></td>
+<td style="text-align:right">23</td>
+<td>Defines, among other values, <code>theme_startup_mode = "last"</code> and <code>theme_startup_preset = "sky"</code>.</td>
+</tr>
+<tr>
+<td><code>bcr_read_app_settings()</code></td>
+<td><code>modules/_shared/_app_settings.R</code></td>
+<td style="text-align:right">60</td>
+<td>Reads <code>save/app_settings.rds</code> and fills missing fields with default values.</td>
+</tr>
+<tr>
+<td><code>.theme_preset_card()</code></td>
+<td><code>modules/theme/mod_theme_ui.R</code></td>
+<td style="text-align:right">8</td>
+<td>Builds a preset thumbnail directly from its actual palette.</td>
+</tr>
+<tr>
+<td><code>mod_theme_ui()</code></td>
+<td><code>modules/theme/mod_theme_ui.R</code></td>
+<td style="text-align:right">40</td>
+<td>Builds the gallery, preview and readability panel and loads the local CSS/JS resources.</td>
+</tr>
+<tr>
+<td><code>mod_theme_server()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">6</td>
+<td>Initializes theme server logic and registers all required observers.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-2">5.2. R-side validation, derivation and contrast<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Source</th>
+<th style="text-align:right">Line</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.hex_to_rgb()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">14</td>
+<td>Converts a hexadecimal color to an RGB triplet and falls back to zero on failure.</td>
+</tr>
+<tr>
+<td><code>.is_dark()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">30</td>
+<td>Quickly classifies a background color as dark or light using a YIQ score.</td>
+</tr>
+<tr>
+<td><code>.shade_hex()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">36</td>
+<td>Lightens or darkens a color while preserving rounding identical to the JavaScript port.</td>
+</tr>
+<tr>
+<td><code>.yiq_text()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">48</td>
+<td>Chooses light or dark ink from the YIQ classification for some derived fields.</td>
+</tr>
+<tr>
+<td><code>.rel_luminance()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">55</td>
+<td>Computes the relative luminance used by the contrast ratio.</td>
+</tr>
+<tr>
+<td><code>.contrast_ratio()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">61</td>
+<td>Computes the contrast ratio between two colors.</td>
+</tr>
+<tr>
+<td><code>.contrast_level()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">68</td>
+<td>Classifies a ratio as <code>AAA</code>, <code>AA</code> or <code>fail</code> using thresholds 7 and 4.5.</td>
+</tr>
+<tr>
+<td><code>.best_text()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">78</td>
+<td>Chooses between <code>#FFFFFF</code> and <code>#111827</code> according to the best actual contrast on the supplied background.</td>
+</tr>
+<tr>
+<td><code>.is_hex()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">87</td>
+<td>Strictly validates the <code>#RGB</code> and <code>#RRGGBB</code> forms.</td>
+</tr>
+<tr>
+<td><code>.safe_hex()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">93</td>
+<td>Normalizes a valid color to uppercase or returns the fallback value.</td>
+</tr>
+<tr>
+<td><code>normalize_theme()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">115</td>
+<td>Validates the 18 raw colors, derives the 14 complementary fields and removes every unknown key.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-3">5.3. R-side application, persistence and startup<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Source</th>
+<th style="text-align:right">Line</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>persist_theme_to_file()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">180</td>
+<td>Normalizes then writes the theme to <code>~/.BarCodeR_theme/last_theme.rds</code> without interrupting the session if writing fails.</td>
+</tr>
+<tr>
+<td><code>read_theme_from_file()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">210</td>
+<td>Reads the last persistent theme, renormalizes it and returns <code>NULL</code> if missing or erroneous.</td>
+</tr>
+<tr>
+<td><code>apply_theme()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">231</td>
+<td>Normalizes the theme, updates <code>current_theme()</code>, sends <code>applyTheme</code> and <code>saveTheme</code>, then attempts server persistence.</td>
+</tr>
+<tr>
+<td><code>register_preset()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">255</td>
+<td>Registers the observer for a preset button while forcing the arguments captured in the loop.</td>
+</tr>
+<tr>
+<td><code>startup_theme()</code></td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+<td style="text-align:right">274</td>
+<td>Resolves the initial theme from global preferences, the last persistent file or the <code>sky</code> preset.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The module server is started with the application, without waiting for the tab to be opened. <code>startup_theme()</code> is applied once, at the first <code>session$onFlushed()</code>.</p>
+<h3 id="section-5-4">5.4. Browser-side normalization and persistence<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Source</th>
+<th style="text-align:right">Line</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isHexColor()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">3</td>
+<td>Validates a hexadecimal string in the browser.</td>
+</tr>
+<tr>
+<td><code>safeHex()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">11</td>
+<td>Normalizes a color or returns a fallback.</td>
+</tr>
+<tr>
+<td><code>expandHex()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">16</td>
+<td>Expands <code>#RGB</code> to <code>#RRGGBB</code>.</td>
+</tr>
+<tr>
+<td><code>hexToRgbTriplet()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">23</td>
+<td>Converts a hexadecimal color to RGB components.</td>
+</tr>
+<tr>
+<td><code>shadeColor()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">32</td>
+<td>Port of the lightening/darkening derivation used on the R side.</td>
+</tr>
+<tr>
+<td><code>relLuminance()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">48</td>
+<td>Computes relative luminance in the browser.</td>
+</tr>
+<tr>
+<td><code>contrastRatio()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">56</td>
+<td>Computes a contrast ratio in the browser.</td>
+</tr>
+<tr>
+<td><code>bestTextColor()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">65</td>
+<td>Client-side port of <code>.best_text()</code> for status inks.</td>
+</tr>
+<tr>
+<td><code>mixOver()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">73</td>
+<td>Opaque equivalent of a translucent layer over a background, needed before a contrast can be measured.</td>
+</tr>
+<tr>
+<td><code>inkOn()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">88</td>
+<td>Darkens or lightens a colour until the text is readable on all the given backgrounds. A colour that is already readable does not change.</td>
+</tr>
+<tr>
+<td><code>isDark()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">111</td>
+<td>Client-side port of dark/light classification by YIQ.</td>
+</tr>
+<tr>
+<td><code>yiqTextColor()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">116</td>
+<td>Quickly chooses light or dark ink for some derived fields.</td>
+</tr>
+<tr>
+<td><code>hexToRgba()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">121</td>
+<td>Converts a hexadecimal color to an RGBA string with alpha.</td>
+</tr>
+<tr>
+<td><code>normalizeTheme()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">131</td>
+<td>Port of <code>normalize_theme()</code>; R remains the source of truth and both implementations must remain synchronized.</td>
+</tr>
+<tr>
+<td><code>saveThemeToStorage()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">216</td>
+<td>Serializes the normalized theme to <code>localStorage</code> under the <code>appThemeV1</code> key.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-5">5.5. Browser rendering<a aria-label="Permalink" class="heading-anchor" href="#section-5-5">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Source</th>
+<th style="text-align:right">Line</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>styleColourInputText()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">224</td>
+<td>Adjusts only the visual styling of <code>colourInput</code> widgets still used elsewhere in BarCodeR.</td>
+</tr>
+<tr>
+<td><code>refreshColourInputs()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">245</td>
+<td>Reapplies this styling to color widgets present in the document.</td>
+</tr>
+<tr>
+<td><code>applyTheme()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">304</td>
+<td>Normalizes the theme, computes CSS variables and rules, updates <code>&lt;style id="custom-theme"&gt;</code> and the <code>.mt-dark</code> class.</td>
+</tr>
+<tr>
+<td><code>applyCardStatus()</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">479</td>
+<td>Produces box header and outline rules for a status color.</td>
+</tr>
+<tr>
+<td><code>DOMContentLoaded</code></td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">672</td>
+<td>Immediately applies the <code>appThemeV1</code> cache or <code>DEFAULT_SKY_THEME</code> before the Shiny session responds.</td>
+</tr>
+<tr>
+<td><code>applyTheme</code> handler</td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">304</td>
+<td>Receives the authoritative theme from the server and calls browser-side <code>applyTheme()</code>.</td>
+</tr>
+<tr>
+<td><code>saveTheme</code> handler</td>
+<td><code>www/theme_preview.js</code></td>
+<td style="text-align:right">731</td>
+<td>Renormalizes the received theme and updates <code>currentThemeState</code> then <code>localStorage</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-6">5.6. Rules when changing the code<a aria-label="Permalink" class="heading-anchor" href="#section-5-6">#</a></h3>
+<ul>
+<li>The 30 palettes, their names and their families are only in <code>theme_presets.R</code>.</li>
+<li>Any change to <code>normalize_theme()</code> (R) must also be made in <code>normalizeTheme()</code> (JavaScript).</li>
+<li>The style sheet only receives checked colours and the 32 known fields.</li>
+<li>The last chosen theme is read from <code>~/.BarCodeR_theme/last_theme.rds</code>. The browser key <code>appThemeV1</code> is only used for display while loading.</li>
+<li>The choice of startup theme is in <code>save/app_settings.rds</code> and does not erase the last theme.</li>
+</ul>
+<h2 id="section-6">6. External packages and functions used<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>Package functions called by this tab. Base R functions (<code>sum</code>, <code>merge</code>, <code>data.frame</code>, etc.) are not listed.</p>
+<p>App Theme uses no scientific package to compute biological results. Color normalization and contrast ratios are implemented in the module itself; the external dependency listed here concerns interface rendering.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Package</th>
+<th>Function(s)</th>
+<th>Use in BarCodeR</th>
+<th>Main source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visualization / interface</td>
+<td><code>bs4Dash</code></td>
+<td><code>bs4Dash::box()</code></td>
+<td>Structures the theme gallery and contrast-control panels.</td>
+<td><code>modules/theme/mod_theme_ui.R</code></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <nav><a class="toc-l2" href="#section-1">1. Source files</a><a class="toc-l2" href="#section-2">2. Architecture and main flows</a><a class="toc-l3" href="#section-2-1">2.1. State, constants and storage</a><a class="toc-l3" href="#section-2-2">2.2. Main flows</a><a class="toc-l3" href="#section-2-3">2.3. Normalized color model</a><a class="toc-l2" href="#section-3">3. Shiny inputs</a><a class="toc-l2" href="#section-4">4. Shiny outputs</a><a class="toc-l2" href="#section-5">5. Internal functions</a><a class="toc-l3" href="#section-5-1">5.1. Configuration and presets</a><a class="toc-l3" href="#section-5-2">5.2. R-side validation, derivation and contrast</a><a class="toc-l3" href="#section-5-3">5.3. R-side application, persistence and startup</a><a class="toc-l3" href="#section-5-4">5.4. Browser-side normalization and persistence</a><a class="toc-l3" href="#section-5-5">5.5. Browser rendering</a><a class="toc-l3" href="#section-5-6">5.6. Rules when changing the code</a><a class="toc-l2" href="#section-6">6. External packages and functions used</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · App Theme</span><span>Documentation version 1.11.0</span></footer>
+</body>
+</html>

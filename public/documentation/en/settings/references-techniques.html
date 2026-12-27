@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Parameters — Technical reference — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="en" data-kind="reference" data-module="settings" data-no-result="No result found on this page.">
+<a class="skip-link" href="#doc-content">Skip to content</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR documentation</strong><small>Online documentation</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>Back to BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="en" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" selected>English</option><option value="es" >Español</option><option value="zh" >中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">First steps</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">Input data</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">Datasets</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">Description</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">Data Edition</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtration</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">Exploration</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">Analysis</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      
+    
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+    
+      <a class="module-link active" href="../settings/guides-methodologiques.html">Parameters</a>
+      
+      <nav class="level-nav">
+        <a class="" href="guides-methodologiques.html">Methodological guides</a>
+        <a class="active" href="references-techniques.html">Technical reference</a>
+      </nav>
+      
+    
+    <div class="version-block"><span>Documentation version</span><strong>1.11.0</strong><span>Generated on 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">Parameters</a><span>›</span><span>Technical reference</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="Search this page…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>No result found on this page.</div>
+    <article class="doc-article"><h1 id="top">Parameters — Technical reference</h1>
+<p>This page describes the code of the Parameters tab: files, inputs, outputs, functions and saved data. How to use the tab is described in the guide.</p>
+<h2 id="section-1">1. Source files<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parameters tab interface</td>
+<td><code>modules/settings/mod_settings_ui.R</code></td>
+</tr>
+<tr>
+<td>Server, preference persistence, and maintenance actions</td>
+<td><code>modules/settings/mod_settings_server.R</code></td>
+</tr>
+<tr>
+<td>Global preference model and runtime accessors</td>
+<td><code>modules/_shared/_app_settings.R</code></td>
+</tr>
+<tr>
+<td>Storage accounting, retention, and former statistics files</td>
+<td><code>modules/_shared/_storage_maintenance.R</code></td>
+</tr>
+<tr>
+<td>Capture and restoration of per-project interface state</td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+</tr>
+<tr>
+<td>Autosave timer, startup restoration, and global integration</td>
+<td><code>app.R</code></td>
+</tr>
+<tr>
+<td>Theme policy consumed at startup</td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+</tr>
+<tr>
+<td>Local usage counter and Home statistics</td>
+<td><code>modules/_shared/_usage_stats.R</code>, <code>www/bcr_usage_ping.js</code></td>
+</tr>
+<tr>
+<td>Documentation source</td>
+<td><code>documentation-src/en/settings/</code></td>
+</tr>
+<tr>
+<td>Generated documentation</td>
+<td><code>www/documentation/en/settings/</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">2. Architecture and main flows<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>The tab saves the global settings and starts the clean-up operations. Each setting is read where it is needed: <code>app.R</code> for autosave and restoration, the export functions for dpi, the analysis interfaces for the seed, App Theme for the startup theme, and the usage counter for its switch.</p>
+<pre tabindex="0"><code class="language-text">Parameters inputs
+      ↓
+persist_setting(key)
+      ↓
+bcr_write_app_settings()
+      ↓
+save/app_settings.rds
+      ↓
+bcr_refresh_runtime_settings()
+      ↓
+specialized consumers
+</code></pre>
+<h3 id="section-2-1">2.1. Persistent model<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
+<p>The settings are in <code>save/app_settings.rds</code> (<code>BCR_APP_SETTINGS_PATH</code>). <code>bcr_read_app_settings()</code> fills in missing fields from <code>bcr_default_app_settings()</code>, so an older file can still be read.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Expected type</th>
+<th style="text-align:right">Default</th>
+<th>Main consumer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autosave_enabled</code></td>
+<td>boolean</td>
+<td style="text-align:right"><code>TRUE</code></td>
+<td>autosave timer in <code>app.R</code></td>
+</tr>
+<tr>
+<td><code>autosave_interval_min</code></td>
+<td>numeric</td>
+<td style="text-align:right"><code>10</code></td>
+<td>autosave timer in <code>app.R</code></td>
+</tr>
+<tr>
+<td><code>restore_nav_enabled</code></td>
+<td>boolean</td>
+<td style="text-align:right"><code>TRUE</code></td>
+<td>state restoration/capture in <code>app.R</code> and <code>_ui_state.R</code></td>
+</tr>
+<tr>
+<td><code>default_lang</code></td>
+<td>language code</td>
+<td style="text-align:right"><code>fr</code></td>
+<td>i18n initialization in <code>app.R</code></td>
+</tr>
+<tr>
+<td><code>theme_startup_mode</code></td>
+<td><code>last</code> or <code>preset</code></td>
+<td style="text-align:right"><code>last</code></td>
+<td><code>startup_theme()</code></td>
+</tr>
+<tr>
+<td><code>theme_startup_preset</code></td>
+<td>preset identifier</td>
+<td style="text-align:right"><code>sky</code></td>
+<td><code>startup_theme()</code></td>
+</tr>
+<tr>
+<td><code>usage_counter_enabled</code></td>
+<td>boolean</td>
+<td style="text-align:right"><code>TRUE</code></td>
+<td>local usage counter (<code>bcr_usage_ping()</code>)</td>
+</tr>
+<tr>
+<td><code>export_dpi</code></td>
+<td>integer</td>
+<td style="text-align:right"><code>150</code></td>
+<td><code>bcr_export_dpi()</code>, <code>bcr_png_args()</code>, <code>bcr_webshot_zoom()</code></td>
+</tr>
+<tr>
+<td><code>default_seed</code></td>
+<td>integer ≥ 1</td>
+<td style="text-align:right"><code>2026</code></td>
+<td><code>bcr_default_seed()</code></td>
+</tr>
+<tr>
+<td><code>history_max_snapshots</code></td>
+<td>integer ≥ 0</td>
+<td style="text-align:right"><code>0</code></td>
+<td><code>bcr_history_max_snapshots()</code>, manual purge</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>bcr_write_app_settings()</code> rewrites the whole list, then calls <code>bcr_refresh_runtime_settings()</code>. The <code>.bcr_settings_cache</code> cache, shared by the whole R process, avoids reading the file again at each export.</p>
+<h3 id="section-2-2">2.2. Loading and writing preferences<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<p>Widgets declare factory values, then <code>session$onFlushed()</code> restores them from <code>save/app_settings.rds</code>. <code>persisted_settings()</code> exposes only saved values. <code>settings_loaded</code> prevents writes before restoration.</p>
+<p>Each <code>observeEvent(..., ignoreInit = TRUE)</code> calls <code>persist_setting(key)</code> for its own key (<code>local()</code> + <code>force()</code> retain that identifier). The module rereads the file, replaces only that key, and writes atomically. A failed write shows a warning and restores the control; the sentence under the counter continues to reflect the effective value. An older seed of 0 is normalized to 2026.</p>
+<h3 id="section-2-3">2.3. Timing of effects<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Preference</th>
+<th>Technical read / effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autosave</td>
+<td><code>autosave_settings()</code> is reactive in <code>app.R</code>; the timer is rearmed according to the current interval</td>
+</tr>
+<tr>
+<td>Restoration</td>
+<td><code>bcr_read_app_settings()$restore_nav_enabled</code> is read at session start before <code>bcr_ui_state_prime()</code></td>
+</tr>
+<tr>
+<td>Initial language</td>
+<td><code>barcoder_app_settings_boot$default_lang</code> is consumed before construction of the static UI</td>
+</tr>
+<tr>
+<td>Initial theme</td>
+<td><code>startup_theme()</code> reads the persisted policy on the Theme module's first flush</td>
+</tr>
+<tr>
+<td>Seed</td>
+<td><code>bcr_default_seed()</code> is evaluated when each relevant <code>numericInput</code> is constructed</td>
+</tr>
+<tr>
+<td>DPI</td>
+<td>runtime accessors are read at the time of subsequent exports</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td><code>history_max_snapshots</code> does not automatically call any deletion; the <code>apply_retention</code> action starts a dry-run</td>
+</tr>
+<tr>
+<td>Usage counter</td>
+<td><code>bcr_usage_ping()</code> rereads the preference at every gesture; <code>save/usage_stats.rds</code> stays outside the projects</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-4">2.4. Autosave flow<a aria-label="Permalink" class="heading-anchor" href="#section-2-4">#</a></h3>
+<p><code>app.R</code> passes the saved values from <code>mod_settings_server()</code> to <code>bcr_start_autosave_timer()</code> in <code>_app_settings.R</code>. Only <code>autosave_enabled</code> and <code>autosave_interval_min</code> change <code>timer_config</code>; another preference does not rearm the countdown. Enabling autosave or changing the interval sets <code>due_at</code> without an immediate save. At that deadline, if <code>session_dirty()</code> is true, the helper calls <code>persist_current_project()</code>; on success it updates <code>session_dirty(FALSE)</code> and <code>autosave_last()</code>.</p>
+<p><code>autosave_next_at()</code> publishes that same deadline for the top bar. An old timer wake-up cannot save before <code>due_at</code>. Autosave failures remain quiet; an explicit save reports them.</p>
+<h3 id="section-2-5">2.5. Interface restoration flow<a aria-label="Permalink" class="heading-anchor" href="#section-2-5">#</a></h3>
+<pre tabindex="0"><code class="language-text">bcr_read_app_settings()
+      ↓ restore_nav_enabled
+bcr_read_ui_state()
+      ↓
+bcr_ui_state_prime(session)
+      ↓
+bcr_apply_nav() + bcr_restore_param()
+      ↓
+widgets mounted immediately or on their first lazy construction
+</code></pre>
+<p><code>bcr_write_ui_state()</code> stores the state in the current project, separately from the global preference RDS. The <code>input$tabs</code> observer captures navigation on tab changes when restoration is enabled; <code>persist_current_project()</code> also captures navigation and parameters during project persistence.</p>
+<h3 id="section-2-6">2.6. Export resolution flow<a aria-label="Permalink" class="heading-anchor" href="#section-2-6">#</a></h3>
+<p><code>BCR_EXPORT_REFERENCE_DPI = 150L</code> is the reference resolution.</p>
+<pre tabindex="0"><code class="language-text">export_dpi
+   ↓
+bcr_export_scale() = export_dpi / 150
+   ↓
+bcr_png_args(width, height, base_res)
+   ↓
+width × scale ; height × scale ; res × scale
+</code></pre>
+<p>Browser exports use <code>BCR_WEBSHOT_BASE_DPI = 96L</code> and <code>bcr_webshot_zoom() = export_dpi / 96</code>. Thumbnails must remain outside these helpers.</p>
+<h3 id="section-2-7">2.7. Storage maintenance flow<a aria-label="Permalink" class="heading-anchor" href="#section-2-7">#</a></h3>
+<p><code>bcr_storage_overview()</code> measures <code>save/projects</code> and <code>save/session</code>, plus <code>save/telemetry</code> when files remain there from an earlier version. For either purge, the first click performs a dry run and retains the exact paths, sizes, and modification times (<code>bcr_storage_file_signature()</code>). After confirmation, <code>bcr_delete_approved_files()</code> receives only those paths: new files remain. A changed approved file cancels deletion; a partial failure is reported.</p>
+<p><code>bcr_prune_history_dir()</code> groups the files of each figure and keeps the most recent figures, based on the date in their name. Favourites are not counted. Only the folders of <code>BCR_FIGURE_GALLERIES</code> are concerned; a new history has to be added there. The purge of former statistics files covers the whole of <code>save/telemetry</code>.</p>
+<h3 id="section-2-8">2.8. Global scope and session concurrency<a aria-label="Permalink" class="heading-anchor" href="#section-2-8">#</a></h3>
+<p>The <code>save/app_settings.rds</code> file and <code>.bcr_settings_cache</code> are global to the application process. Preferences are not namespaced by project or user. In contrast, the inputs of the Parameters tab, <code>autosave_last()</code>, <code>autosave_next_at()</code>, and the autosave timer belong to each Shiny session.</p>
+<p>When several sessions share a process, a setting changed in one applies at once to the functions of all the others, but the fields they already display do not change. Separate settings for each user require one installation per user.</p>
+<h2 id="section-3">3. Shiny inputs<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Widget</th>
+<th>UI source</th>
+<th>Server use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autosave_enabled</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_settings_ui.R:125</code></td>
+<td>persistence; reactive returned to <code>app.R</code></td>
+</tr>
+<tr>
+<td><code>autosave_interval_min</code></td>
+<td><code>pickerInput</code> via <code>settings_picker()</code></td>
+<td><code>mod_settings_ui.R:49</code></td>
+<td>persistence; timer interval</td>
+</tr>
+<tr>
+<td><code>restore_nav_enabled</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_settings_ui.R:150</code></td>
+<td>persistence; restoration policy</td>
+</tr>
+<tr>
+<td><code>default_lang</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:165</code></td>
+<td>persistence; next startup</td>
+</tr>
+<tr>
+<td><code>theme_startup_mode</code></td>
+<td><code>radioButtons</code></td>
+<td><code>mod_settings_ui.R:50</code></td>
+<td>persistence; theme policy</td>
+</tr>
+<tr>
+<td><code>theme_startup_preset</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:54</code></td>
+<td>persistence; preset enforced in <code>preset</code> mode</td>
+</tr>
+<tr>
+<td><code>default_seed</code></td>
+<td><code>numericInput</code></td>
+<td><code>mod_settings_ui.R:205</code></td>
+<td>persistence; default for new compatible controls</td>
+</tr>
+<tr>
+<td><code>export_dpi</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:55</code></td>
+<td>persistence; export helpers</td>
+</tr>
+<tr>
+<td><code>history_max_snapshots</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:56</code></td>
+<td>persistence; retention dry-run value</td>
+</tr>
+<tr>
+<td><code>apply_retention</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_settings_ui.R:261</code></td>
+<td>dry-run then confirmation modal</td>
+</tr>
+<tr>
+<td><code>purge_former_statistics</code></td>
+<td>dynamic <code>actionButton</code></td>
+<td><code>mod_settings_server.R:316</code></td>
+<td>shown when files remain; dry-run then confirmation modal</td>
+</tr>
+<tr>
+<td><code>refresh_storage</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_settings_ui.R:263</code></td>
+<td>increments <code>storage_refresh()</code></td>
+</tr>
+<tr>
+<td><code>usage_counter_enabled</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_settings_ui.R:276</code></td>
+<td>persistence; counter read at every gesture</td>
+</tr>
+<tr>
+<td><code>reset_usage</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_settings_ui.R:283</code></td>
+<td>confirmation modal</td>
+</tr>
+<tr>
+<td><code>confirm_retention</code></td>
+<td>dynamic <code>actionButton</code></td>
+<td><code>mod_settings_server.R:265</code></td>
+<td>executes history purge</td>
+</tr>
+<tr>
+<td><code>confirm_purge_former_statistics</code></td>
+<td>dynamic <code>actionButton</code></td>
+<td><code>mod_settings_server.R:333</code></td>
+<td>deletes the former files announced</td>
+</tr>
+<tr>
+<td><code>confirm_reset_usage</code></td>
+<td>dynamic <code>actionButton</code></td>
+<td><code>mod_settings_server.R:159</code></td>
+<td>erases <code>save/usage_stats.rds</code> and the values in memory</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ten of these inputs are saved in <code>save/app_settings.rds</code>: the fields of table 2.1. The buttons are not.</p>
+<h2 id="section-4">4. Shiny outputs and returned value<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Type</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>output$autosave_status</code></td>
+<td><code>renderUI</code></td>
+<td>displays the absence of a successful autosave or the timestamp from <code>vals$autosave_last()</code></td>
+</tr>
+<tr>
+<td><code>output$storage_usage</code></td>
+<td><code>renderUI</code></td>
+<td>builds the projects/session table and total</td>
+</tr>
+<tr>
+<td><code>output$usage_counter_status</code></td>
+<td><code>renderUI</code></td>
+<td>indicates whether the counter is on or off</td>
+</tr>
+<tr>
+<td><code>output$former_statistics</code></td>
+<td><code>renderUI</code></td>
+<td>shows the deletion button when former files remain</td>
+</tr>
+<tr>
+<td>module return value</td>
+<td><code>reactive(persisted_settings())</code></td>
+<td>provides current preferences to <code>app.R</code>, mainly for the autosave timer</td>
+</tr>
+</tbody>
+</table></div>
+<p>The module produces no file to download and changes no dataset.</p>
+<h2 id="section-5">5. Functions, constants, and states<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<h3 id="section-5-1">5.1. Settings interface and server<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function / state</th>
+<th>File : line</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mod_settings_ui()</code></td>
+<td><code>modules/settings/mod_settings_ui.R:60</code></td>
+<td>Builds the seven global-preference blocks.</td>
+</tr>
+<tr>
+<td><code>settings_picker()</code></td>
+<td><code>modules/settings/mod_settings_ui.R:70</code></td>
+<td>Builds <code>pickerInput</code> widgets with <code>container = "body"</code> to avoid menu clipping inside boxes.</td>
+</tr>
+<tr>
+<td><code>settings_box()</code></td>
+<td><code>modules/settings/mod_settings_ui.R:85</code></td>
+<td>Normalizes the visual structure of the seven panels.</td>
+</tr>
+<tr>
+<td><code>mod_settings_server()</code></td>
+<td><code>modules/settings/mod_settings_server.R:8</code></td>
+<td>Restores, persists, and exposes preferences; manages statuses and maintenance operations.</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/settings/mod_settings_server.R:13</code></td>
+<td>Produces a server string in the current reactive language.</td>
+</tr>
+<tr>
+<td><code>settings_loaded()</code></td>
+<td><code>mod_settings_server.R:32</code></td>
+<td>Reactive lock preventing writes before persistent values have been restored.</td>
+</tr>
+<tr>
+<td><code>persisted_settings()</code></td>
+<td><code>modules/settings/mod_settings_server.R:31</code></td>
+<td>Holds the saved settings, read at startup and after each write.</td>
+</tr>
+<tr>
+<td><code>persist_setting(key)</code></td>
+<td><code>modules/settings/mod_settings_server.R:57</code></td>
+<td>Writes preferences when <code>settings_loaded()</code> is true.</td>
+</tr>
+<tr>
+<td><code>storage_refresh()</code></td>
+<td><code>mod_settings_server.R:176</code></td>
+<td>Reactive tick forcing recomputation of the storage panel.</td>
+</tr>
+<tr>
+<td><code>area_label()</code></td>
+<td><code>modules/settings/mod_settings_server.R:179</code></td>
+<td>Translates the three categories in the storage table.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-2">5.2. Global preferences and runtime accessors<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function / constant</th>
+<th>File : line</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BCR_APP_SETTINGS_PATH</code></td>
+<td><code>_app_settings.R:9</code></td>
+<td>Relative path <code>save/app_settings.rds</code>.</td>
+</tr>
+<tr>
+<td><code>BCR_EXPORT_REFERENCE_DPI</code></td>
+<td><code>_app_settings.R:21</code></td>
+<td>Neutral resolution reference, <code>150L</code>.</td>
+</tr>
+<tr>
+<td><code>bcr_default_app_settings()</code></td>
+<td><code>_app_settings.R:23</code></td>
+<td>Returns the ten default preference values.</td>
+</tr>
+<tr>
+<td><code>bcr_read_app_settings()</code></td>
+<td><code>_app_settings.R:60</code></td>
+<td>Reads the RDS and fills missing fields with defaults.</td>
+</tr>
+<tr>
+<td><code>bcr_write_app_settings()</code></td>
+<td><code>_app_settings.R:110</code></td>
+<td>Persists the list and refreshes the global cache.</td>
+</tr>
+<tr>
+<td><code>.bcr_settings_cache</code></td>
+<td><code>_app_settings.R:124</code></td>
+<td>Process-wide environment containing the latest runtime list.</td>
+</tr>
+<tr>
+<td><code>bcr_runtime_settings()</code></td>
+<td><code>_app_settings.R:126</code></td>
+<td>Reads the cache or initializes it from disk.</td>
+</tr>
+<tr>
+<td><code>bcr_refresh_runtime_settings()</code></td>
+<td><code>_app_settings.R:133</code></td>
+<td>Replaces the cache with a list merged with defaults.</td>
+</tr>
+<tr>
+<td><code>bcr_export_dpi()</code></td>
+<td><code>_app_settings.R:145</code></td>
+<td>Validates dpi in the 72–600 range, otherwise returns to 150.</td>
+</tr>
+<tr>
+<td><code>bcr_export_scale()</code></td>
+<td><code>_app_settings.R:150</code></td>
+<td>Computes <code>dpi / 150</code>.</td>
+</tr>
+<tr>
+<td><code>bcr_png_args()</code></td>
+<td><code>_app_settings.R:164</code></td>
+<td>Scales width, height, and resolution for <code>grDevices::png()</code>.</td>
+</tr>
+<tr>
+<td><code>BCR_WEBSHOT_BASE_DPI</code></td>
+<td><code>_app_settings.R:178</code></td>
+<td>Browser reference, <code>96L</code>.</td>
+</tr>
+<tr>
+<td><code>bcr_webshot_zoom()</code></td>
+<td><code>_app_settings.R:180</code></td>
+<td>Computes webshot zoom as <code>dpi / 96</code>.</td>
+</tr>
+<tr>
+<td><code>bcr_default_seed()</code></td>
+<td><code>_app_settings.R:185</code></td>
+<td>Returns the validated global seed or the fallback supplied by the module.</td>
+</tr>
+<tr>
+<td><code>bcr_history_max_snapshots()</code></td>
+<td><code>_app_settings.R:191</code></td>
+<td>Returns the retention cap; invalid or negative value → 0.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-3">5.3. Storage maintenance<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function / constant</th>
+<th>File : line</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BCR_FIGURE_GALLERIES</code></td>
+<td><code>_storage_maintenance.R:11</code></td>
+<td>Lists the figure folders the cap may clean, with the start of their file names.</td>
+</tr>
+<tr>
+<td><code>bcr_format_bytes()</code></td>
+<td><code>_storage_maintenance.R:63</code></td>
+<td>Formats a byte count from B to TB.</td>
+</tr>
+<tr>
+<td><code>bcr_dir_usage()</code></td>
+<td><code>_storage_maintenance.R:76</code></td>
+<td>Recursively computes directory size and file count.</td>
+</tr>
+<tr>
+<td><code>bcr_storage_overview()</code></td>
+<td><code>_storage_maintenance.R:90</code></td>
+<td>Measures <code>projects</code> and <code>session</code>, plus <code>telemetry</code> when files remain there.</td>
+</tr>
+<tr>
+<td><code>bcr_prune_history_dir()</code></td>
+<td><code>_storage_maintenance.R:128</code></td>
+<td>Looks for, or deletes, the figures above the cap in a folder.</td>
+</tr>
+<tr>
+<td><code>bcr_delete_approved_files()</code></td>
+<td><code>_storage_maintenance.R:233</code></td>
+<td>Deletes the listed files, unless one of them has changed since.</td>
+</tr>
+<tr>
+<td><code>bcr_prune_all_histories()</code></td>
+<td><code>_storage_maintenance.R:163</code></td>
+<td>Applies the cap to all projects; <code>dry_run = TRUE</code> by default.</td>
+</tr>
+<tr>
+<td><code>bcr_former_statistics_dir()</code></td>
+<td><code>_storage_maintenance.R:249</code></td>
+<td>Folder of the former statistics files.</td>
+</tr>
+<tr>
+<td><code>bcr_former_statistics_files()</code></td>
+<td><code>_storage_maintenance.R:251</code></td>
+<td>Lists the files that remain there.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-4">5.4. Per-project state restoration<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>File : line</th>
+<th>Role in Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bcr_capture_nav()</code></td>
+<td><code>_ui_state.R:21</code></td>
+<td>Captures inputs identified as navigation.</td>
+</tr>
+<tr>
+<td><code>bcr_read_ui_state()</code></td>
+<td><code>_ui_state.R:32</code></td>
+<td>Reads navigation and parameters stored for the project.</td>
+</tr>
+<tr>
+<td><code>bcr_capture_params()</code></td>
+<td><code>_ui_state.R:70</code></td>
+<td>Captures allowed interface parameters.</td>
+</tr>
+<tr>
+<td><code>bcr_ui_state_prime()</code></td>
+<td><code>_ui_state.R:222</code></td>
+<td>Loads the session restoration cache once, or disables it.</td>
+</tr>
+<tr>
+<td><code>bcr_restore_param()</code></td>
+<td><code>_ui_state.R:258</code></td>
+<td>Provides a module with its restored value compatible with current choices.</td>
+</tr>
+<tr>
+<td><code>bcr_write_ui_state()</code></td>
+<td><code>_ui_state.R:465</code></td>
+<td>Merges and persists navigation/parameters in project state.</td>
+</tr>
+<tr>
+<td><code>bcr_apply_nav()</code></td>
+<td><code>_ui_state.R:486</code></td>
+<td>Reapplies tabs mounted in the session.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-5">5.5. Integration in <code>app.R</code><a aria-label="Permalink" class="heading-anchor" href="#section-5-5">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Reference</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>barcoder_app_settings_boot</code></td>
+<td><code>app.R:156</code></td>
+<td>Reads preferences before i18n initialization.</td>
+</tr>
+<tr>
+<td><code>restore_ui_enabled</code></td>
+<td><code>app.R:1718</code></td>
+<td>Freezes the restoration policy at session start.</td>
+</tr>
+<tr>
+<td><code>persist_current_project()</code></td>
+<td><code>app.R:1775</code></td>
+<td>Saves the project registry and UI state.</td>
+</tr>
+<tr>
+<td><code>autosave_last()</code></td>
+<td><code>app.R:2176</code></td>
+<td>Timestamp of the session's most recent successful autosave.</td>
+</tr>
+<tr>
+<td><code>autosave_next_at()</code></td>
+<td><code>app.R:2179</code></td>
+<td>Next deadline published for the countdown.</td>
+</tr>
+<tr>
+<td><code>autosave_settings</code></td>
+<td><code>app.R:2181</code></td>
+<td>Reactive returned by <code>mod_settings_server()</code>.</td>
+</tr>
+<tr>
+<td>autosave observer</td>
+<td><code>app.R:2185</code></td>
+<td>Rearms the timer and persists only when <code>session_dirty()</code> is true.</td>
+</tr>
+<tr>
+<td><code>input$tabs</code> observer</td>
+<td><code>app.R:2192</code></td>
+<td>Persists navigation on tab changes when restoration is enabled.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-6">6. External packages and functions used<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>Package functions called by this tab. Base R functions (<code>sum</code>, <code>merge</code>, <code>data.frame</code>, etc.) are not listed.</p>
+<p>Settings performs no scientific analysis. External packages support control rendering, preference merging, and storage maintenance.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Package</th>
+<th>Function(s)</th>
+<th>Use in BarCodeR</th>
+<th>Main source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visualization / interface</td>
+<td><code>shinyWidgets</code></td>
+<td><code>shinyWidgets::pickerInput()</code>, <code>shinyWidgets::pickerOptions()</code>, <code>shinyWidgets::prettySwitch()</code>, <code>shinyWidgets::updatePickerInput()</code>, <code>shinyWidgets::updatePrettySwitch()</code></td>
+<td>Builds preference selectors/switches and restores their persisted values.</td>
+<td><code>modules/settings/mod_settings_ui.R / mod_settings_server.R</code></td>
+</tr>
+<tr>
+<td>Files / system</td>
+<td><code>tools</code></td>
+<td><code>tools::file_path_sans_ext()</code></td>
+<td>Removes extensions when grouping history snapshots by family before retention is applied.</td>
+<td><code>modules/_shared/_storage_maintenance.R</code></td>
+</tr>
+<tr>
+<td>Objects and data</td>
+<td><code>utils</code></td>
+<td><code>utils::modifyList()</code></td>
+<td>Merges preferences with defaults and merges interface state during persistence.</td>
+<td><code>modules/_shared/_ui_state.R / modules/_shared/_app_settings.R</code></td>
+</tr>
+<tr>
+<td>Visualization / interface</td>
+<td><code>bs4Dash</code></td>
+<td><code>bs4Dash::box()</code>, <code>bs4Dash::updateTabItems()</code></td>
+<td>Structures Settings panels and participates in restoring main navigation.</td>
+<td><code>modules/settings/mod_settings_ui.R / modules/_shared/_ui_state.R</code></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <nav><a class="toc-l2" href="#section-1">1. Source files</a><a class="toc-l2" href="#section-2">2. Architecture and main flows</a><a class="toc-l3" href="#section-2-1">2.1. Persistent model</a><a class="toc-l3" href="#section-2-2">2.2. Loading and writing preferences</a><a class="toc-l3" href="#section-2-3">2.3. Timing of effects</a><a class="toc-l3" href="#section-2-4">2.4. Autosave flow</a><a class="toc-l3" href="#section-2-5">2.5. Interface restoration flow</a><a class="toc-l3" href="#section-2-6">2.6. Export resolution flow</a><a class="toc-l3" href="#section-2-7">2.7. Storage maintenance flow</a><a class="toc-l3" href="#section-2-8">2.8. Global scope and session concurrency</a><a class="toc-l2" href="#section-3">3. Shiny inputs</a><a class="toc-l2" href="#section-4">4. Shiny outputs and returned value</a><a class="toc-l2" href="#section-5">5. Functions, constants, and states</a><a class="toc-l3" href="#section-5-1">5.1. Settings interface and server</a><a class="toc-l3" href="#section-5-2">5.2. Global preferences and runtime accessors</a><a class="toc-l3" href="#section-5-3">5.3. Storage maintenance</a><a class="toc-l3" href="#section-5-4">5.4. Per-project state restoration</a><a class="toc-l3" href="#section-5-5">5.5. Integration in app.R</a><a class="toc-l2" href="#section-6">6. External packages and functions used</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · Parameters</span><span>Documentation version 1.11.0</span></footer>
+</body>
+</html>

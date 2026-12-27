@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Exploration — Methodological guides — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="en" data-kind="guide" data-module="exploration" data-no-result="No result found on this page.">
-<a class="skip-link" href="#doc-content">Methodological guides</a>
+<a class="skip-link" href="#doc-content">Skip to content</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR documentation</strong><small>Embedded documentation — works offline</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR documentation</strong><small>Online documentation</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>Back to BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">First steps</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>Documentation version</span><strong>1.9.0</strong><span>Generated on 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Parameters</a>
+      
+    
+    <div class="version-block"><span>Documentation version</span><strong>1.11.0</strong><span>Generated on 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,199 +75,603 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>No result found on this page.</div>
     <article class="doc-article"><h1 id="top">Exploration — Methodological guide</h1>
-<h2 id="section-1">1. Purpose and module structure<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p><strong>Exploration</strong> visualizes, summarizes and compares the <code>phyloseq</code> objects loaded in the current project. It contains six tools:</p>
+<h2 id="section-1">1. What the tab is for<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>Exploration</strong> brings together six tools to examine one or more datasets. None of them changes the saved data.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Tool</th>
-<th>Main question</th>
+<th>Sub-tab</th>
+<th>Question</th>
+<th>Statistical test</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Barplot</td>
-<td>What is the taxonomic composition of samples or groups?</td>
+<td><strong>Barplot</strong></td>
+<td>Which taxa make up each sample or each group?</td>
+<td>On one chosen taxon</td>
 </tr>
 <tr>
-<td>Alpha diversity</td>
-<td>How diverse is each sample internally?</td>
+<td><strong>Alpha-diversity</strong></td>
+<td>How diverse is each sample?</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td>Venn diagram / UpSet</td>
-<td>Which taxa or sequences are shared among sets?</td>
+<td><strong>Venn diagram</strong></td>
+<td>Which taxa are present in several sets?</td>
+<td>No</td>
 </tr>
 <tr>
-<td>Heat Tree</td>
-<td>How are abundances distributed across the taxonomic hierarchy?</td>
+<td><strong>Heat Tree</strong></td>
+<td>Where do the reads, or the differences, sit in the taxonomy?</td>
+<td>Optional, with ANCOM-BC2</td>
 </tr>
 <tr>
-<td>Phylogenetic tree</td>
-<td>How are taxa arranged in the tree and what phylogenetic diversity do they represent?</td>
+<td><strong>Phylogenetic tree</strong></td>
+<td>How are the taxa placed in the tree?</td>
+<td>On Faith’s diversity</td>
 </tr>
 <tr>
-<td>Taxonomic assignment quality</td>
-<td>How deeply are taxa and reads assigned?</td>
+<td><strong>Taxonomic assignment quality</strong></td>
+<td>Down to which rank are the taxa and the reads assigned?</td>
+<td>No</td>
 </tr>
 </tbody>
 </table></div>
-<p>Some outputs are descriptive, while targeted taxon tests, alpha-diversity statistics, ANCOM-BC and Faith-PD comparisons are inferential. A large visual difference is not automatically a statistical result.</p>
-<h2 id="section-2">2. Common workflow<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<p>Most tools separate <strong>scientific computation</strong> from <strong>visual rendering</strong>. Dataset selection, ranks, groups, indices, local filters and statistical methods require a new computation. Colors, dimensions, labels, orientation and layout generally reuse the last calculation.</p>
-<p>After changing scientific settings, the old plot may remain visible. Check indicators such as <strong>Recalculation required</strong>, <strong>Analysis up to date</strong>, <strong>Regenerate figure</strong> and <strong>Save required</strong>.</p>
-<p>Barplot, Heat Tree, Phylogenetic Tree and Taxonomic Quality usually follow the global active dataset, but a local choice does not redefine <code>active_ds()</code>. Alpha and Venn can use several datasets independently.</p>
-<h2 id="section-3">3. Local filtering<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>Barplot, Alpha, Venn/UpSet, Heat Tree and Taxonomic Quality can use a temporary local filter. It is private to the current submodule:</p>
-<pre tabindex="0"><code class="language-text">registry dataset → local staged filtering → exploration result
-</code></pre>
-<p>It does not overwrite the registry, create a global dataset or propagate to another Exploration tool. Recompute after changing it. To preserve the filtered object, reproduce the criteria in <strong>Filtration</strong>, save it under a new name and save the project.</p>
+<p>The rank changes the question. A difference visible on ASVs can disappear at genus level, if the ASVs of this genus vary in opposite directions. Conversely, several ASVs that vary in the same direction stand out better once grouped.</p>
+<p>To compare two datasets, check that they share the same marker, the same region, the same sequence processing and the same taxonomic database. Otherwise, a difference may come from the method.</p>
+<h2 id="section-2">2. What the six tools have in common<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<h3 id="choose-the-dataset">Choose the dataset<a aria-label="Permalink" class="heading-anchor" href="#choose-the-dataset">#</a></h3>
+<p>The lists start from the active dataset. <strong>Barplot</strong>, <strong>Heat Tree</strong>, <strong>Phylogenetic tree</strong> and <strong>Taxonomic assignment quality</strong> follow it when it changes elsewhere, if it is one of the <strong>Datasets used</strong>. Choosing a dataset here does not change the active dataset.</p>
+<p><strong>Analysis context</strong> describes the dataset before the calculation: number of OTUs, reads and samples, with the values before filtration, and main settings. When several datasets are analysed, <strong>Detailed dataset</strong> chooses the one described, with no effect on the calculation.</p>
+<h3 id="calculate-then-adjust-the-figure">Calculate, then adjust the figure<a aria-label="Permalink" class="heading-anchor" href="#calculate-then-adjust-the-figure">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Box</th>
+<th>Effect of a change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Computation parameters</strong> (orange)</td>
+<td>The result on screen is still that of the last calculation. The launch button blinks: click it to recalculate.</td>
+</tr>
+<tr>
+<td><strong>Visual rendering</strong> (green)</td>
+<td>The figure changes without a new calculation.</td>
+</tr>
+</tbody>
+</table></div>
+<p>At first, the first box is open and the second collapsed. At the end of a calculation, the box of the result opens and the page scrolls to it.</p>
+<h3 id="check-before-the-calculation">Check before the calculation<a aria-label="Permalink" class="heading-anchor" href="#check-before-the-calculation">#</a></h3>
+<p>Each launch first reads the data and the settings again. If there is nothing to report, the calculation starts. Otherwise, the window <strong>Pre-launch check</strong> lists what was found:</p>
+<ul>
+<li><strong>Blocking</strong>: the calculation would fail or be empty. Correct, then launch again.</li>
+<li><strong>Warning</strong>: the calculation is possible, with a reservation. <strong>Launch anyway</strong> accepts it for this launch only.</li>
+</ul>
+<p>The <strong>Log</strong> tab keeps these points and the detail of the steps. It is lost when the application closes. To report a problem, attach the file given by <strong>Diagnostic report</strong>, which adds the versions of R and of the packages to the log.</p>
+<h2 id="section-3">3. Filter for a single tool<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p><strong>Filter the datasets</strong> (<strong>Filter this dataset</strong> in <strong>Barplot</strong>) opens the four blocks of the <strong>Filtration</strong> tab. After <strong>Apply filtering</strong>, the filter applies to the next calculation of this sub-tab, and only to this dataset. <strong>Reset this dataset</strong> removes it.</p>
+<p>Two tools can therefore show different data from the same dataset. <strong>Analysis context</strong> separates the two origins:</p>
+<ul>
+<li><strong>Upstream filtering</strong>: the dataset comes from the <strong>Filtration</strong> tab;</li>
+<li><strong>Filtering in this tab</strong>: a filter was set here.</li>
+</ul>
+<p>If the dataset is changed in another tab, the local filter is removed and a message says so. Apply it again if needed.</p>
+<p>A local filter is not saved with the project. To keep it, do the same filtration in <strong>Filtration</strong> and save the result under a new name.</p>
 <h2 id="section-4">4. Barplot<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>Barplot displays taxonomic composition by sample or metadata group, with raw or relative abundance.</p>
-<p>The OTU table is required; taxonomy is needed for ranks and metadata for grouping. Taxonomic aggregation uses <code>tax_glom(..., NArm = FALSE)</code>, which retains unassigned taxa. Users define which values are grouped as <strong>Unknown</strong>.</p>
-<p>Without grouping, one bar represents one sample. With grouping, reads are pooled first and then converted to a composition. This is depth-weighted pooling, not the mean of individual sample proportions.</p>
-<p>Top N is computed from displayed data; remaining taxa become <strong>Other</strong>. The abundance threshold is applied after Top N, and removed rows are not automatically added to Other. A 100%-stacked plot visually renormalizes remaining segments.</p>
-<p>Available layouts include stacked, grouped, dodged, horizontal, total-taxon bars and lollipop views. Samples and taxa can be sorted and colors customized.</p>
-<p>A selected taxon can be compared among groups. Depending on groups, sample size, normality and variances, the module can choose Student, Welch, Wilcoxon, ANOVA/Tukey, Welch ANOVA or Kruskal-Wallis with corrected pairwise tests. Covariates can be added. This is a targeted analysis, not a global compositional differential-abundance method.</p>
-<h2 id="section-5">5. Alpha diversity<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<p>Available indices include Observed, Shannon, Simpson, InvSimpson, Chao1, ACE, Fisher and Pielou. Pielou is missing when Observed is at most one.</p>
-<p>Non-integer data are not rounded. Observed, Shannon, Simpson, InvSimpson and Pielou can still be computed, but Chao1, ACE and Fisher are returned as missing because they require count-like data.</p>
-<p>A grouping variable is offered only when present in every analyzed dataset. Cross-dataset comparisons require compatible markers, processing, abundance types and filtering.</p>
-<p>Optional rarefaction uses <code>rarefy_even_depth()</code> with seed <code>2026</code>. A target of zero uses each dataset's own positive minimum, not a shared global target. Rarefaction removes reads and may remove samples.</p>
-<p>Depth diagnostics can include rarefaction curves and Good's coverage:</p>
-<pre tabindex="0"><code class="language-text">1 - singletons / total reads
-</code></pre>
-<p>They require integer counts.</p>
-<p>The Statistics tab runs separately. One explanatory variable uses automatic Student/Welch/Wilcoxon/ANOVA/Kruskal logic. Several variables create adjusted models such as <code>Y ~ V1 + V2</code> or <code>Y ~ V1 * V2</code>. Diagnostics may include residual tests, R², Breusch-Pagan and <code>emmeans</code>. Sparse interaction cells can be unstable.</p>
-<h2 id="section-6">6. Venn and UpSet<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>The module compares presence/absence. An element is present after its first occurrence in the locally filtered data.</p>
-<p>Inter-dataset mode uses datasets as sets; intra-dataset mode uses metadata levels. Elements can be taxonomic labels or exact RefSeq strings. Sequence mode does not align or cluster sequences by similarity.</p>
-<p>Regex rules can remove ambiguous labels. Optional normalization harmonizes rank prefixes, spaces, underscores and case, which can also merge originally distinct labels. ASVs sharing a label are aggregated and prevalence is recalculated by sample.</p>
-<p>Venn supports up to seven sets; larger comparisons switch automatically to UpSet. UpSet can filter and order intersections and annotate reads or prevalence.</p>
-<p>An intersection indicates shared presence, not comparable abundance. Core and unique elements depend on filtering, detection, group size, depth, rank and label normalization.</p>
-<h2 id="section-7">7. Heat Tree<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>Heat Tree maps values onto the taxonomic hierarchy. Modes are simple, descriptive differential and multi-comparison matrix.</p>
-<p>Simple metrics include sum, mean, occurrence, contributing ASVs, median, variance, mean relative abundance, log abundance, dominance and relative frequency. Several metrics can use present samples only or all samples with zeros.</p>
-<p>The fast differential mode displays a log2 ratio of medians between two groups. It is descriptive: no p-value, multiplicity correction or compositional adjustment.</p>
-<p>ANCOM-BC provides inferential compositional analysis with covariates, prevalence and library thresholds, p-adjustment, alpha, structural zeros, convergence settings, pseudo-count, sensitivity and optional random effects. Test alpha requires recomputation; display q and logFC thresholds only filter the completed result.</p>
-<p>ANCOM-BC is run independently for each selected rank and contrast. With <code>k</code> groups, pairwise matrices have <code>k(k-1)/2</code> contrasts. Rank × contrast count can become very expensive, especially at ASV level. Cancellation may take effect only between runs.</p>
-<h2 id="section-8">8. Phylogenetic tree<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<p>A <code>phy_tree</code> must already exist. The tool does not infer a tree from sequences. It uses rank aggregation, prevalence, total abundance, Top N and label-cleaning filters rather than the full local filtering modal.</p>
-<p>Ambiguous labels may be rewritten as <code>unclassified &lt;last known ancestor&gt;</code> before aggregation. At least three taxa must remain.</p>
-<p>Leaf metrics include sum, mean, relative abundance, median, variance, prevalence, log abundance and dominance. Diagnostics report tips, internal nodes, branch lengths, rooting, ultrametricity, binary status, total length and height.</p>
-<p>Faith PD is computed with <code>picante</code> when available. It uses the aggregated community before display prevalence/abundance/Top-N filters, so those display settings do not change the Faith table. Rooted and unrooted values are not directly equivalent.</p>
-<p>When some OTU taxa are missing from the tree, Faith PD can be based on partial coverage. BarCodeR reports missing taxa and read coverage. Comparisons use Wilcoxon for two groups and Kruskal-Wallis for three or more. Faith PD is sensitive to richness and depth.</p>
-<p>Rendering engines include <code>ggtree</code>, <code>phyloseq</code> and <code>ape</code>; full interactivity is mainly available with <code>ggtree</code>.</p>
-<h2 id="section-9">9. Taxonomic assignment quality<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p>This tool computes assigned taxa and assigned reads at each rank, and a strict continuous assignment depth.</p>
-<p>Taxon assignment percentage and read-weighted percentage can differ strongly: many unknown ASVs can represent few reads, or the opposite.</p>
-<p>Unassigned patterns include NA, empty values, unknown/unclassified/uncultured labels, environmental or metagenome labels, empty rank prefixes and <code>sp.</code>. Invalid regex patterns are handled literally.</p>
-<p>Strict depth stops at the first unassigned rank. A value at Order does not restore continuity if Class is missing.</p>
-<p>Optional contaminant patterns are searched across all ranks. Excluding them affects only this calculation and changes the denominator; it does not edit the dataset. Default contaminant definitions must be adapted to the marker.</p>
-<p>Results can be displayed by rank, cumulative depth or both, as percentages or absolute counts.</p>
-<h2 id="section-10">10. Descriptive versus inferential outputs<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<p>Barplots, Venn/UpSet, simple Heat Trees, phylogenetic plots and assignment quality are mainly descriptive. Targeted barplot tests, Alpha statistics, ANCOM-BC and Faith comparisons are inferential. Descriptive effect size is not significance; significance is not causality or biological importance.</p>
-<h2 id="section-11">11. Histories and reproducibility<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>Each tool has its own project history directory: <code>barplot/</code>, <code>alpha_div/</code>, <code>venn_diag/</code>, <code>heat_tree/</code>, <code>phylo_tree/figures/</code> and <code>tax_quality/</code>.</p>
-<p>Displayed results are not automatically saved. A snapshot can include PNG, RDS, metadata, parameters, calculated data, logs and XLSX tables. Deleting an entry removes its files without an internal trash.</p>
-<p>Recent snapshots may provide reproducible R code. It can depend on the snapshot RDS, installed package versions and specialized dependencies, and should be reviewed before publication. Older snapshots may not provide code. Logs record data, filters, settings, tests, warnings and errors; some log text remains French.</p>
-<h2 id="section-12">12. Scientific comparability<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<p>Before comparison, verify marker, region, technology, denoising/clustering, ASV/OTU definition, reference taxonomy, ranks, samples, abundance type, filtering, normalization and depth.</p>
-<p>Rarefaction, Chao1, ACE, Fisher, Good's coverage, ANCOM-BC and read/prevalence summaries assume count-like data. CLR or log-transformed data change the meaning of presence and totals.</p>
-<p>Taxonomic aggregation changes the analyzed unit. Group size affects pooled compositions and probability of observing rare taxa. Global tests need suitable multiplicity correction and compositional methods.</p>
-<h2 id="section-13">13. Performance and dependencies<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<p>Cost increases with samples, taxa, datasets, indices, sets, intersections, ranks, contrasts and tree tips. ANCOM-BC rank sweeps and large interactive trees are especially expensive.</p>
-<p>Dependencies can include <code>phyloseq</code>, <code>vegan</code>, <code>metacoder</code>, <code>ANCOMBC</code>, <code>ggVennDiagram</code>, <code>ComplexUpset</code>, <code>ape</code>, <code>ggtree</code>, <code>picante</code>, <code>ggiraph</code>, <code>plotly</code>, <code>emmeans</code>, <code>lmtest</code> and <code>openxlsx</code>. Missing packages may disable outputs or trigger fallbacks; inspect logs.</p>
-<p>Reduce cost by filtering, aggregating to a rank, limiting groups/ranks/contrasts, using UpSet for many sets and disabling heavy interactivity.</p>
-<h2 id="section-14">14. Troubleshooting<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
+<p>The barplot shows the share of each taxon in the reads of a sample or of a group.</p>
+<h3 id="from-the-dataset-to-the-figure">From the dataset to the figure<a aria-label="Permalink" class="heading-anchor" href="#from-the-dataset-to-the-figure">#</a></h3>
+<ol>
+<li>The ASVs are grouped at the chosen rank with <code>phyloseq::tax_glom(NArm = FALSE)</code>. Taxa without a name at this rank are kept. With <strong>None (ASV/OTU)</strong>, each ASV stays separate.</li>
+<li>The names that say little are put together under <strong>Unknown</strong>.</li>
+<li>The reads are summed by sample or by group, then divided by the total of the bar.</li>
+<li>The Top N keeps the taxa with the highest sum of shares over the chosen bars: 10 at first, from 3 to 300. The others make up <strong>Other</strong>.</li>
+<li>The abundance threshold (0% at first, 10% at most) applies bar by bar. A taxon under the threshold joins <strong>Other</strong> in this bar, so it can be missing from some bars.</li>
+</ol>
+<p>Each bar always adds up to 100%. The Top N changes with the rank, the filters and the chosen bars.</p>
+<p><strong>Values grouped under Unknown:</strong> first holds the missing values (<code>__NA__</code>) and the empty ones (<code>__EMPTY__</code>), <code>?</code>, <code>Unassigned</code>, <code>Unknown</code> and <code>unidentified</code>, in upper or lower case. A rank prefix (<code>g__</code>, <code>D_5__</code>) does not prevent recognising them. Names that contain <code>uncultured</code> or <code>metagenome</code> stay separate, unless <code>__PATTERN_UNCULTURED__</code> or <code>__PATTERN_METAGENOME__</code> is added. Other words can be typed. With an empty list, nothing is put together.</p>
+<p>Two taxa with the same name but different lineages stay separate. Their parent is added to the name: <code>uncultured (FamU1)</code>.</p>
+<h3 id="bars-and-groups">Bars and groups<a aria-label="Permalink" class="heading-anchor" href="#bars-and-groups">#</a></h3>
+<p>Without a group, a bar is a sample. With <strong>Group by:</strong>, it is a level of the variable, and the reads of its samples are summed before the shares are calculated. A sample with 10,000 reads then weighs ten times more than a sample with 1,000 reads.</p>
+<p>To give every sample the same weight, choose <strong>Mean of sample proportions</strong>. A sample without a value for the variable is in no bar.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Symptom</th>
-<th>Main explanation</th>
+<th>Type of figure</th>
+<th>What is drawn</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Plot does not match current settings</td>
-<td>Recompute scientific parameters</td>
+<td><strong>Stacked 100 %</strong>, <strong>Stacked 100 % horizontal</strong></td>
+<td>Shares of the taxa in each bar</td>
 </tr>
 <tr>
-<td>Local filter is absent in another tool</td>
-<td>Local states are independent</td>
+<td><strong>Stacked raw (reads)</strong></td>
+<td>Summed reads. The height gives the total depth, not a mean per sample.</td>
 </tr>
 <tr>
-<td>Grouped bar is not an average</td>
-<td>Reads were pooled</td>
+<td><strong>Grouped by sample</strong></td>
+<td>The same shares, taxa side by side</td>
 </tr>
 <tr>
-<td>Chao1/ACE/Fisher are missing</td>
-<td>Data are non-integer</td>
+<td><strong>Grouped by taxon</strong></td>
+<td>The same shares, samples or groups side by side for each taxon</td>
 </tr>
 <tr>
-<td>Samples disappear after rarefaction</td>
-<td>Depth below target</td>
+<td><strong>Mean of sample proportions</strong></td>
+<td>Mean of the shares of the samples in the group, without those with 0 reads. The Top N and the threshold apply to the means. Without a group, the figure is that of <strong>Stacked 100 %</strong>.</td>
 </tr>
 <tr>
-<td>Venn becomes UpSet</td>
-<td>More than seven sets</td>
-</tr>
-<tr>
-<td>ANCOM-BC is very slow</td>
-<td>Too many ranks, contrasts or ASVs</td>
-</tr>
-<tr>
-<td>q threshold changes nodes without recomputation</td>
-<td>It is a display filter</td>
-</tr>
-<tr>
-<td>Faith does not change with Top N</td>
-<td>Faith is computed before display filters</td>
-</tr>
-<tr>
-<td>Assignment rate rises after contaminant exclusion</td>
-<td>Denominator changed</td>
-</tr>
-<tr>
-<td>History is empty</td>
-<td>Wrong project or result not saved</td>
-</tr>
-<tr>
-<td>Reproducible code fails</td>
-<td>Missing RDS, package or version mismatch</td>
+<td><strong>One bar per taxon (mean)</strong>, <strong>Lollipops per taxon (mean)</strong></td>
+<td>Mean share of the taxon over all the bars, including those where it is absent. The shares are those before the threshold.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-15">15. Checklists<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<p>Before exploring: verify project, datasets, count/transformation status, tables, ranks, metadata types, groups and active local filters.</p>
-<p>Before statistics: verify replication, missing data, depth, assumptions, covariates, interactions, multiple-testing correction and effect size.</p>
-<p>Before ANCOM-BC: use suitable counts, define group/reference, start at higher ranks, limit contrasts and distinguish computational alpha from display q.</p>
-<p>Before saving: ensure computation and rendering are current, verify title/colors/dimensions, read logs, save the history and export required tables.</p>
-<h2 id="section-16">16. Main limitations<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
-<p>Independent local states, potentially stale plots, pooled group barplots, non-integer richness limitations, per-dataset zero-target rarefaction, exact-presence Venn logic, label normalization merges, descriptive median Heat Tree, expensive ANCOM-BC sweeps, Faith based on pre-display filtering and possibly partial trees, regex-dependent taxonomic quality, and project-dependent snapshots.</p>
-<h2 id="section-17">17. Recommended workflow<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
+<p>A share does not give a quantity: 50% can be 500 reads out of 1,000 or 50,000 out of 100,000. A share can also fall because another taxon increases.</p>
+<p>Among other points, the check reports a Top N that covers less than a third of the taxa of the rank, more than 60 bars, a group with a single sample, and a numeric variable, which gives one bar per value.</p>
+<h3 id="detailed-analysis-of-the-selected-taxon">Detailed analysis of the selected taxon<a aria-label="Permalink" class="heading-anchor" href="#detailed-analysis-of-the-selected-taxon">#</a></h3>
+<p>This box compares one taxon of the figure between the groups. It uses the share of the taxon in each sample, before the threshold, and not the height of the bars. Samples without reads are excluded and counted. Without <strong>Group by:</strong>, only the descriptive statistics are given. <strong>Other</strong> and the taxa outside the Top N cannot be tested.</p>
+<p><strong>Independent samples</strong>: the test is chosen as in section 5. A group with fewer than two samples is left out.</p>
+<p><strong>Paired/repeated measures</strong> requires a variable that identifies the subject. Subjects seen in a single condition are left out. Two samples of the same subject in the same condition block the analysis. BarCodeR never replaces a paired test with an independent one.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Paired design</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 conditions, no covariate</td>
+<td>Paired t-test if the differences are compatible with a normal distribution (Shapiro-Wilk, 5%) or above 30 pairs, otherwise Wilcoxon signed-rank</td>
+</tr>
+<tr>
+<td>3 conditions or more, complete subjects, no covariate, residuals not normal</td>
+<td>Friedman, then paired Wilcoxon tests with the Holm correction</td>
+</tr>
+<tr>
+<td>Other cases</td>
+<td>Mixed model <code>nlme::lme()</code> with a random effect of the subject, then <code>emmeans</code> comparisons with the Holm correction</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Adjustment covariates:</strong> adds variables to a linear model, or to the mixed model. If the residuals are not normal, the model is fitted again on the ranks. A column of numbers stored as text enters as a factor: convert it in <strong>Data Edition</strong>. A covariate that is constant, or different for every sample, is ignored and reported.</p>
+<p>With a paired design and covariates, the overall p-value of the group and the pairwise comparisons are all adjusted for these covariates.</p>
+<p>A difference <code>A - B</code> is the share of the first group minus that of the second. For the Wilcoxon tests, paired or not, it is the Hodges-Lehmann shift with its interval, not a difference between means. In a model fitted on the ranks, the difference is in ranks.</p>
+<p><strong>ASV richness</strong> and <strong>Shannon of the taxon's ASVs (abundances)</strong> describe the ASVs of the taxon, with the reads summed over the chosen bars. They are not diversity measures of a sample.</p>
+<p>Choosing a taxon because it seems to differ on the figure makes its p-value too optimistic, and repeating the test on several taxa is not corrected. To find which taxa differ, use <strong>Differential analyses</strong> in <strong>Analysis</strong>.</p>
+<h3 id="export">Export<a aria-label="Permalink" class="heading-anchor" href="#export">#</a></h3>
+<p><strong>Export data (.xlsx)</strong> gives the shares, the reads, the taxonomy, the settings and the drawn values. The sheet <strong>Long format</strong> tells whether a value is in <strong>Other</strong> because of the Top N or of the threshold.</p>
+<h2 id="section-5">5. Alpha-diversity<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>Alpha diversity gives one value per sample. It does not tell whether two samples hold the same taxa: for this question, use <strong>Ordinations</strong> in <strong>Analysis</strong>.</p>
+<h3 id="choose-an-index">Choose an index<a aria-label="Permalink" class="heading-anchor" href="#choose-an-index">#</a></h3>
+<p>The indices are calculated by <code>phyloseq::estimate_richness()</code>, except Pielou, which is derived from them. Shannon is chosen at first.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Index</th>
+<th>What it measures</th>
+<th>Good to know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Observed richness</strong></td>
+<td>Number of taxa seen</td>
+<td>Increases with the number of reads</td>
+</tr>
+<tr>
+<td>Chao1, ACE</td>
+<td>Estimated richness, including the taxa not seen</td>
+<td>Based on the rare taxa. Require integer counts.</td>
+</tr>
+<tr>
+<td>Shannon</td>
+<td>Richness and evenness together</td>
+<td>Depends less on the number of reads than richness</td>
+</tr>
+<tr>
+<td>Simpson</td>
+<td>Probability that two reads come from different taxa, <code>1 - sum(p²)</code></td>
+<td>Depends mostly on the abundant taxa</td>
+</tr>
+<tr>
+<td>InvSimpson</td>
+<td><code>1 / sum(p²)</code></td>
+<td>The same information, as a number of equivalent taxa</td>
+</tr>
+<tr>
+<td>Fisher</td>
+<td>Parameter of the logarithmic series</td>
+<td>Assumes this distribution. Requires integer counts.</td>
+</tr>
+<tr>
+<td>Pielou</td>
+<td>Evenness: Shannon / log(observed richness)</td>
+<td>Not defined with a single taxon</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the table contains decimals, Chao1, ACE and Fisher stay empty. BarCodeR does not round the counts. If no taxon is seen only once, Chao1 and ACE are calculated with a warning: their estimate is then unreliable.</p>
+<p>A sample without reads has no index. It is not drawn and does not enter the tests.</p>
+<h3 id="take-depth-into-account">Take depth into account<a aria-label="Permalink" class="heading-anchor" href="#take-depth-into-account">#</a></h3>
+<p>A sample with more sequences shows more rare taxa. BarCodeR warns when the highest number of reads is more than three times the lowest.</p>
+<p><strong>Rarefy to a common depth</strong> draws the same number of reads in each sample, without replacement, with <code>phyloseq::rarefy_even_depth()</code> and the seed 2026. Samples under the target depth are removed, as well as the taxa lost in the draw. The table must contain integers. The depth becomes equal, but reads are discarded and the draw adds randomness.</p>
+<p>A target of 0 takes the lowest total of each dataset. To compare several datasets, enter the same target.</p>
+<p><strong>Show the depth diagnostic (rarefaction curve and Good's coverage)</strong> helps to decide:</p>
+<ul>
+<li>the curve gives the richness at 12 depths. If it flattens, more sequencing would bring few taxa;</li>
+<li>Good’s coverage is <code>1 - F1 / N</code>, with F1 the number of taxa seen only once and N the number of reads. The summary counts the samples under 0.95. A value close to 1 does not prove that all the diversity was seen.</li>
+</ul>
+<h3 id="calculate-the-figure">Calculate the figure<a aria-label="Permalink" class="heading-anchor" href="#calculate-the-figure">#</a></h3>
+<p>The datasets are calculated one after the other. If one cannot be rarefied, it is skipped and the others continue. <strong>Cancel the analysis</strong> stops the calculation between two datasets and keeps the previous result. A setting changed during the calculation only counts for the next one.</p>
+<p><strong>Group by:</strong> offers the variables present in all the displayed datasets. Samples without a value form the level <code>(NA)</code>, unticked at first. Ticking it shows them on the figure, but the tests never use them.</p>
+<p><strong>Summary barplot</strong> draws means without an error bar. To judge the spread, choose a type with boxes or points.</p>
+<h3 id="statistics">Statistics<a aria-label="Permalink" class="heading-anchor" href="#statistics">#</a></h3>
+<p>The tests use the values of the last figure, rarefaction and local filter included. Only its indices are offered. Recalculating the figure clears the results of the tests.</p>
+<p>With the variable <strong>Dataset</strong>, the datasets are pooled and compared with each other. Otherwise, each dataset is tested separately. All variables act as groups: a numeric variable gives one group per value.</p>
+<p>A group with fewer than 3 samples is removed. <strong>Minimum samples per level:</strong> changes this number, down to 2. <strong>Automatic exclusions</strong> lists what was removed, and why.</p>
+<p>With a single variable, the test depends on the normality of each group (Shapiro-Wilk, or Anderson-Darling above 5,000 values) and on the equality of variances (Fisher for two groups, Bartlett for more). The threshold is 5%.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Groups</th>
+<th>Normality</th>
+<th>Variances</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Compatible</td>
+<td>Equal</td>
+<td>Student’s t</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Compatible</td>
+<td>Different</td>
+<td>Welch’s t</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Not compatible, more than 30 samples per group</td>
+<td></td>
+<td>Welch’s t</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Other cases</td>
+<td></td>
+<td>Wilcoxon-Mann-Whitney</td>
+</tr>
+<tr>
+<td>3 or more</td>
+<td>Compatible</td>
+<td>Equal</td>
+<td>ANOVA, then Tukey</td>
+</tr>
+<tr>
+<td>3 or more</td>
+<td>Compatible</td>
+<td>Different</td>
+<td>Welch’s ANOVA, then pairwise Welch’s t (Holm)</td>
+</tr>
+<tr>
+<td>3 or more</td>
+<td>Not compatible</td>
+<td></td>
+<td>Kruskal-Wallis, then pairwise Wilcoxon (Holm)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The reason for the choice is written with the result. With few samples, Shapiro-Wilk is poor at detecting a departure from normality. With many, it reacts to departures that do not matter.</p>
+<p>A difference <code>A - B</code> is the value of the first group minus that of the second. For Wilcoxon, it is the Hodges-Lehmann shift, not the difference between medians.</p>
+<p><strong>All these tests assume independent samples.</strong> For repeated measures on the same subjects, export the values and use a paired test or a mixed model outside the application.</p>
+<h3 id="test-several-variables">Test several variables<a aria-label="Permalink" class="heading-anchor" href="#test-several-variables">#</a></h3>
+<p>Several variables give a linear model <code>Alpha ~ V1 + V2</code>. If its residuals are not compatible with a normal distribution, the model is fitted again on the ranks of the values. The differences are then in ranks.</p>
+<p><strong>Include interactions between variables (multivariable mode)</strong> fits <code>Alpha ~ V1 * V2</code>. The effects are tested with type II, as in <code>car::Anova()</code>: each variable in the model without interaction, the interaction in the full model, with <code>drop1(test = "F")</code>. The interaction is dropped if a combination has no sample, or if each combination has only one.</p>
+<p>If the interaction is significant, read it first. The effect of a variable and the <code>emmeans</code> comparisons (Holm correction) are means over the levels of the other one, and can hide opposite effects.</p>
+<p><strong>Model diagnostics</strong> gives the R², the degrees of freedom, the normality of the residuals and the Breusch-Pagan test (<code>lmtest::bptest()</code>) on their variance.</p>
+<h3 id="export-2">Export<a aria-label="Permalink" class="heading-anchor" href="#export-2">#</a></h3>
+<p><strong>Results (.csv)</strong> puts the displayed tables one below the other. The column <code>Table</code> tells which one. The column names are technical and do not follow the language of the screen.</p>
+<h2 id="section-6">6. Venn diagram<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>The diagram counts the taxa or the sequences present in several sets. An item is present as soon as it has one read in a sample of the set. Its abundance is not taken into account.</p>
+<h3 id="choose-the-sets">Choose the sets<a aria-label="Permalink" class="heading-anchor" href="#choose-the-sets">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Comparison type:</strong></th>
+<th>A set is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inter-datasets</strong></td>
+<td>A dataset</td>
+</tr>
+<tr>
+<td><strong>Intra-dataset (metadata)</strong></td>
+<td>A level of a variable, in a single dataset</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="choose-what-is-compared">Choose what is compared<a aria-label="Permalink" class="heading-anchor" href="#choose-what-is-compared">#</a></h3>
+<p><strong>Taxonomy</strong> compares the names at one rank. The reads of the ASVs with the same name are summed in each sample, then presence is counted.</p>
+<p><strong>Sequences (refseq)</strong> compares the exact reference sequences. One different base is enough to make two items. There is no alignment and no similarity threshold.</p>
+<p>At the <code>Species</code> rank, some tables only hold the epithet, such as <code>alba</code> after <code>dada2::addSpecies()</code>. BarCodeR reads it with the genus, so as not to confuse <code>Alpha alba</code> and <code>Beta alba</code>. An epithet without a known genus is left out and counted in the check. Whether the species exists is not verified.</p>
+<h3 id="clean-the-names">Clean the names<a aria-label="Permalink" class="heading-anchor" href="#clean-the-names">#</a></h3>
+<p><strong>Regex patterns to exclude (ambiguous taxa):</strong> first removes names such as <code>?</code>, <code>NA</code>, <code>unclassified</code>, <code>uncultured</code>, <code>unknown</code>, <code>unidentified</code>, <code>unassigned</code>, <code>undetermined</code>, <code>sp.</code>, <code>metagenome</code>, <code>environmental sample</code>, and empty ranks such as <code>g__</code>. Each pattern is searched in the whole name, then without its rank prefix. If a pattern is taken off the list, the names it left out are compared as real taxa. Being common to all the sets, they then appear in the centre of the diagram.</p>
+<p><strong>Normalize strings before comparison (g__/s__ prefixes, _/spaces, case)</strong> writes the names in the same way: <code>D_5__Gamma</code>, <code>g__Gamma</code> and <code>Gamma</code> become <code>gamma</code>. For sequences, case, spaces, dots and dashes are ignored. Check that two distinct categories are not merged this way.</p>
+<h3 id="read-the-diagram">Read the diagram<a aria-label="Permalink" class="heading-anchor" href="#read-the-diagram">#</a></h3>
+<p>An area, or a bar, counts the items present in exactly this combination: “A and B” excludes those that are also in C.</p>
+<p>A Venn accepts 7 sets. Beyond that, an UpSet is drawn. From 5 sets, the UpSet is easier to read. At first it shows the intersections of at least 1 item, 40 at most: an intersection can therefore be missing from the figure.</p>
+<p>The UpSet can add the reads of each item, summed over the sets, and its prevalence, that is, the highest share of samples where it is present.</p>
+<p>A “unique” item is not always specific to its group. It can be missing elsewhere because the other groups have fewer samples or fewer reads, or because a filter removed it. The more samples a group has, the more likely it is to contain a rare taxon. Removing the very rare taxa with <strong>Filter the datasets</strong> limits this effect.</p>
+<p>The check warns when more than 30% of the items of a set rest on a single read, when a set has at least 3 times more items than another, and when the patterns remove more than half of a set. It blocks if a set is empty: an empty circle would wrongly read as “shares nothing”.</p>
+<p><strong>Export intersections (.xlsx)</strong> gives the list of the items of each combination, with their reads and their number of samples in each set. The export and the saved figure follow the type of figure displayed.</p>
+<h2 id="section-7">7. Heat Tree<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>The Heat Tree draws the taxonomic hierarchy: each node is a taxon, linked to the rank above. The size and the colour of the nodes show a value calculated by <code>metacoder</code>.</p>
+<p><strong>Heat Tree type:</strong> offers three figures: one dataset (<strong>Simple Heat Tree</strong>), two groups (<strong>Differential Heat Tree (2 groups)</strong>), or all the pairs of several groups (<strong>Matrix Heat Tree (multiple comparisons)</strong>).</p>
+<h3 id="prepare-the-taxonomy">Prepare the taxonomy<a aria-label="Permalink" class="heading-anchor" href="#prepare-the-taxonomy">#</a></h3>
+<p><strong>Group taxa at level:</strong> sums the ASVs at the chosen rank, with <code>phyloseq::tax_glom(NArm = FALSE)</code>. An ASV without a name at this rank is still counted in its last named rank. An ASV without any name is removed.</p>
+<p><strong>Taxonomic patterns to remove:</strong> erases names such as <code>unclassified</code>, <code>unidentified</code>, <code>unknown</code>, <code>uncultured</code>, <code>environmental</code> or <code>metagenome</code>. This clean-up and the grouping do not apply to ANCOM-BC2, which tests each rank with the original names.</p>
+<p>Two taxa with the same name in different families stay two nodes.</p>
+<h3 id="simple-heat-tree">Simple Heat Tree<a aria-label="Permalink" class="heading-anchor" href="#simple-heat-tree">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Metric to display on the Heat Tree:</strong></th>
+<th>Value of each node</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sum of abundances</strong></td>
+<td>Total of the reads</td>
+</tr>
+<tr>
+<td><strong>Mean abundance</strong>, <strong>Median abundance</strong>, <strong>Abundance variance</strong></td>
+<td>On the reads of each sample</td>
+</tr>
+<tr>
+<td><strong>Occurrence (number of samples)</strong>, <strong>Relative frequency (%)</strong></td>
+<td>Number or percentage of samples where the taxon is present</td>
+</tr>
+<tr>
+<td><strong>Number of contributing initial ASVs</strong></td>
+<td>Number of ASVs before grouping</td>
+</tr>
+<tr>
+<td><strong>Mean relative abundance</strong></td>
+<td>Mean of the proportions per sample</td>
+</tr>
+<tr>
+<td><strong>Log-abundance (log10(total+1))</strong></td>
+<td><code>log10(total + 1)</code></td>
+</tr>
+<tr>
+<td><strong>Dominance (max/sum)</strong></td>
+<td>Share of the total held by the largest sample</td>
+</tr>
+</tbody>
+</table></div>
+<p>The mean, the median, the variance and the mean relative abundance are calculated on the samples where the taxon is present (the first choice), or on all of them. For abundances of 0, 0, 0, 20 and 30, the median is 25 in the first case and 0 in the second. With all the samples, the median of most rare taxa is therefore zero.</p>
+<p><strong>log10 scale for size and colour</strong> helps to see the nodes far from the root, which holds all the reads. The exported values do not change.</p>
+<h3 id="compare-two-groups-without-a-model">Compare two groups without a model<a aria-label="Permalink" class="heading-anchor" href="#compare-two-groups-without-a-model">#</a></h3>
+<p><strong>Quick descriptive: log2 ratio of medians</strong> compares the median proportions with <code>metacoder::compare_groups()</code>. +1 means twice as much in the first group, -1 half as much. The second group is the reference.</p>
+<p>A median of zero in a single group gives an infinite ratio. The node then takes the extreme colour, with a black ring. The taxon can still be present in a few samples of this group.</p>
+<p><strong>Minimum amplitude threshold |log2 ratio|:</strong> hides the small differences, for two groups only. It is not a statistical threshold. The export contains Wilcoxon p-values, raw and BH-corrected, for information: they do not take the compositional bias into account, and a node contains the reads of those that depend on it. To draw a conclusion, use ANCOM-BC2.</p>
+<h3 id="compare-with-ancom-bc2">Compare with ANCOM-BC2<a aria-label="Permalink" class="heading-anchor" href="#compare-with-ancom-bc2">#</a></h3>
+<p><strong>ANCOM-BC2: statistical differential analysis</strong> runs <code>ANCOMBC::ancombc2()</code> once per ticked rank and per pair of groups. With 5 groups and 7 ranks, there are 70 calculations. The ASV rank is not ticked at first, because it takes the longest. Each pair is calculated on its own samples only, in the matrix as well.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th style="text-align:right">Starting value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minimum prevalence</strong></td>
+<td style="text-align:right">0.10</td>
+</tr>
+<tr>
+<td><strong>Minimum lib. size</strong></td>
+<td style="text-align:right">1,000 reads</td>
+</tr>
+<tr>
+<td><strong>p-value correction</strong>, at each rank</td>
+<td style="text-align:right">BH</td>
+</tr>
+<tr>
+<td>Alpha</td>
+<td style="text-align:right">0.05</td>
+</tr>
+<tr>
+<td><strong>Structural zeros</strong> and <strong>Negative lower bound</strong></td>
+<td style="text-align:right">On</td>
+</tr>
+<tr>
+<td><strong>Pseudo-count sensitivity analysis</strong></td>
+<td style="text-align:right">On</td>
+</tr>
+<tr>
+<td><strong>Pseudo-count</strong></td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Covariates and a random effect, for example <code>(1|site)</code>, can be added to the model.</p>
+<p>The colour is the <code>lfc</code>, in natural logarithm: +1 is a factor of 2.7, not 2. It is positive when the taxon is more abundant in the first group. A node is coloured if its q-value is under the <strong>Display q threshold, without a new computation. Beyond the test's alpha, the reading is only exploratory</strong> (0.05) and if <code>|lfc|</code> reaches the <strong>Visual |lfc| threshold (natural logarithm): no recompute</strong> (1). A significant taxon can therefore stay grey if its effect is small. The result of the sensitivity analysis is in the tables, not on the figure.</p>
+<p>A structural zero is a taxon judged absent from one of the two groups. It has neither <code>lfc</code> nor q-value: it is drawn in the extreme colour, with a ring.</p>
+<p>The check warns about ranks with fewer than 50 taxa, where <code>ANCOMBC</code> considers the bias poorly estimated, about groups with fewer than 3 samples, and from 12 calculations. It blocks when the read threshold leaves out half of the samples.</p>
+<p>A panel shows the progress of each calculation. If one fails, the next ones continue. <strong>Cancel the analysis</strong> stops the current calculation or, when it does not run in a separate process, waits for it to end.</p>
+<h3 id="read-the-figure">Read the figure<a aria-label="Permalink" class="heading-anchor" href="#read-the-figure">#</a></h3>
+<p>The key under the figure gives the group of each colour. In a matrix, each cell compares the group of its row with that of its column, and only the key tree has names.</p>
+<p>At first, only 10% of the nodes have a name: those with the highest metric in a simple tree, the most abundant ones in the key tree. For two groups, the names follow the highlighted nodes. A series of coloured nodes in the same branch can come from a single taxon, since each rank contains the reads of the ranks below.</p>
+<h2 id="section-8">8. Phylogenetic tree<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>This tool draws the tree of the dataset and calculates Faith’s phylogenetic diversity. The dataset must already contain a tree (<code>phy_tree</code>): BarCodeR does not build one from the sequences. A tree is imported in Data Edition.</p>
+<h3 id="the-drawn-tree">The drawn tree<a aria-label="Permalink" class="heading-anchor" href="#the-drawn-tree">#</a></h3>
+<p>The drawing follows these steps:</p>
 <ol>
-<li>Inspect datasets in Description.</li>
-<li>Determine whether values are raw counts.</li>
-<li>Check groups and replicates.</li>
-<li>Use local filtering only for exploratory trials.</li>
-<li>Start with a simple descriptive plot.</li>
-<li>Choose an appropriate rank and limit displayed elements.</li>
-<li>Recompute after scientific changes.</li>
-<li>Run statistics only after validating the design.</li>
-<li>Read diagnostics and logs.</li>
-<li>Save figures, parameters and tables.</li>
-<li>Review reproducible R code.</li>
-<li>Reproduce persistent filters in Filtration and save the project.</li>
+<li>The taxa absent from the tree are removed.</li>
+<li>A name that is empty, or recognised by <strong>Annotations treated as unassigned:</strong>, becomes <code>unclassified</code> followed by the last known rank.</li>
+<li><strong>Agglomerate taxa at level:</strong> groups the ASVs at the chosen rank. At first, nothing is grouped.</li>
+<li>The filters on prevalence, total abundance and number of taxa apply. All are at 0 at first, so inactive.</li>
 </ol>
-<h2 id="section-18">18. Verified internal sources<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>The guide is grounded in <code>modules/exploration/mod_exploration_main_*</code>, <code>_shared/_dirty_tracking.R</code>, <code>_active_dataset_sync.R</code>, and all files under <code>barplot/</code>, <code>alpha/</code>, <code>venn/</code>, <code>heattree/</code>, <code>phylotree/</code> and <code>tax_quality/</code>, checked against architecture notes 30–35.</p>
+<p>The N most abundant taxa are chosen among those kept by the two other filters. At least 3 taxa are needed to draw a tree.</p>
+<p>The size and the colour of the points can follow a value of the taxon: sum, mean, median or variance of the reads, mean relative abundance, prevalence, log-abundance or dominance. As in the Heat Tree, the mean, the median, the variance and the relative abundance are first calculated on the samples where the taxon is present.</p>
+<p><strong>Dominant group (metadata)</strong> gives each taxon the colour of the group where its mean relative abundance is the highest. It is not a test.</p>
+<h3 id="faith-s-diversity">Faith’s diversity<a aria-label="Permalink" class="heading-anchor" href="#faith-s-diversity">#</a></h3>
+<p>Faith’s PD is the sum of the lengths of the branches that link the taxa present in a sample. It is calculated by <code>picante::pd()</code> on the ASVs present in the tree, after <strong>Filter the datasets</strong>. The rank and the filters of the drawing do not change it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Faith’s PD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rooted tree</td>
+<td>Calculated down to the root</td>
+</tr>
+<tr>
+<td>Unrooted tree</td>
+<td>Calculated without the root; <code>NA</code> for a sample with a single taxon</td>
+</tr>
+<tr>
+<td>Sample without reads</td>
+<td><code>NA</code></td>
+</tr>
+<tr>
+<td>Tree without branch lengths</td>
+<td>Not calculated</td>
+</tr>
+</tbody>
+</table></div>
+<p>The samples at <code>NA</code> are excluded from the plot and from the test, and their number is displayed. Do not compare the values of a rooted tree with those of an unrooted tree.</p>
+<p>With a group variable, BarCodeR calculates a Wilcoxon test for 2 groups, or a Kruskal-Wallis test for more. There is no pairwise comparison, no covariate and no paired design. The groups must be independent.</p>
+<p>A sample with more reads usually contains more taxa, so a higher PD. The check warns when the depth varies more than 5-fold. Rarefying first, in Filtration, limits this effect.</p>
+<h3 id="a-tree-that-does-not-contain-all-the-taxa">A tree that does not contain all the taxa<a aria-label="Permalink" class="heading-anchor" href="#a-tree-that-does-not-contain-all-the-taxa">#</a></h3>
+<p>When the tree is partial, the whole analysis covers the taxa it contains. <strong>Tree coverage</strong> gives the number of taxa removed and the share of the reads kept. If this share changes from one group to another, the difference in PD may come from it.</p>
+<h3 id="draw-the-tree">Draw the tree<a aria-label="Permalink" class="heading-anchor" href="#draw-the-tree">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Rendering engine</strong></th>
+<th>Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ggtree (recommended, rich)</strong></td>
+<td>The most complete, and the only interactive one</td>
+</tr>
+<tr>
+<td><strong>phyloseq::plot_tree (abundances)</strong></td>
+<td>One point per sample where the taxon is present, sized by its abundance; no colour by metric</td>
+</tr>
+<tr>
+<td><strong>ape (fast, classic)</strong></td>
+<td>Fast; no legend and no sorting of the clades</td>
+</tr>
+</tbody>
+</table></div>
+<p>Above 200 taxa, the names are hidden. Above 400, the figure is no longer interactive. Grouping at a rank or keeping the most abundant taxa makes the tree easier to read.</p>
+<p>With <code>ggtree</code>, names that are too long are reduced down to 6 points, then cut on the figure. The tables keep the full names.</p>
+<p><strong>Diagnostics</strong> tells whether the tree is rooted, ultrametric and binary, and shows the distribution of the branch lengths. These indications describe its shape. They do not tell whether the alignment or the tree is right.</p>
+<h2 id="section-9">9. Taxonomic assignment quality<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<p>This tool measures, at each rank, the share of the taxa and of the reads that have a name. It does not tell whether this name is right.</p>
+<h3 id="read-the-two-percentages">Read the two percentages<a aria-label="Permalink" class="heading-anchor" href="#read-the-two-percentages">#</a></h3>
+<p>At each rank:</p>
+<ul>
+<li><strong>Taxa assigned (%)</strong>: named taxa, out of the number of taxa;</li>
+<li><strong>Reads assigned (%)</strong>: reads of the named taxa, out of the total of the reads.</li>
+</ul>
+<p>The two can be very different. Many rare ASVs without a name lower the first one without changing the second.</p>
+<p><strong>Cumulative depth</strong> gives, for each taxon, the last named rank without a gap from the top. A taxon named down to the phylum, without a class but with a family, stops at the phylum. Only the ticked ranks count: skipping one can give a depth that is too favourable, and the check warns about it.</p>
+<h3 id="what-counts-as-unassigned">What counts as unassigned<a aria-label="Permalink" class="heading-anchor" href="#what-counts-as-unassigned">#</a></h3>
+<p>An empty cell and a name that means nothing (<code>?</code>, <code>unidentified</code>, <code>g__</code>, <code>s__uncultured</code>, <code>metagenome</code>…) are always unassigned. The list <strong>Regex patterns treated as unassigned:</strong> adds cases: a name that starts with <code>uncultured</code> or <code>unidentified</code>, <code>environmental sample</code>, <code>root</code>, <code>cellular organisms</code>, the <code>_X</code> suffix of PR2, or a species written <code>sp.</code>. To add a pattern, type it then press Enter.</p>
+<p>The <strong>Patterns</strong> view shows why taxa are unassigned. Each cell is counted only once, for the first pattern of the list that recognises it. The table under the figure counts all the matches, even when several patterns recognise the same cell.</p>
+<h3 id="leave-out-the-contaminants">Leave out the contaminants<a aria-label="Permalink" class="heading-anchor" href="#leave-out-the-contaminants">#</a></h3>
+<p><strong>Exclude these taxa from the calculation</strong> is on at first. It removes mitochondria and chloroplasts, common in 16S, from the calculation, without changing the dataset. <code>Eukaryota</code>, <code>Archaea</code> and <code>Bacteria_unclassified</code> are offered but not ticked. With a eukaryotic marker (ITS, 18S, 28S), do not tick <code>Eukaryota</code>: everything would be removed, and the calculation blocked.</p>
+<p>The percentages cover what remains. With 70 named taxa out of 100, removing 20 taxa without a name raises the rate from 70% to 87.5%, although the assignment has not changed. A box above the figure gives the taxa and the reads removed.</p>
+<h3 id="compare-several-datasets">Compare several datasets<a aria-label="Permalink" class="heading-anchor" href="#compare-several-datasets">#</a></h3>
+<p><strong>Compare all selected datasets</strong> puts them on the same figure. The ticked ranks must exist in each dataset, otherwise the calculation is blocked. The comparison makes sense if the taxonomic database, the ranks and the patterns are the same.</p>
+<h2 id="section-10">10. Saved figures and exports<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
+<p>A figure enters the <strong>History</strong> only if it is saved with the button provided. It is then stored in the project with its data, its settings, the origin of the dataset, the filters and the versions of the packages. It no longer changes, even if the dataset is modified. To apply new settings, recalculate then save another figure.</p>
+<p>Each figure of the history can be downloaded, reproduced or deleted. <strong>Delete</strong> erases its files after confirmation, and they cannot be recovered. Nothing is erased automatically. A message appears above 100 figures in the same tool.</p>
+<p><strong>R code</strong> gives a script, in English, that redraws the figure from the saved values. For the Heat Tree and the tree, it reads the <code>.rds</code> file of the figure, to be kept with the script. With other versions of the packages, the result can vary.</p>
+<p>The <code>.xlsx</code> exports contain the result tables and the settings. They keep the full names and the unrounded values.</p>
+<h2 id="section-11">11. Troubleshooting<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Cause and solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The figure does not match the settings</td>
+<td>An orange setting has changed: run the calculation again</td>
+</tr>
+<tr>
+<td>A sample is missing</td>
+<td>It is under the rarefaction depth, has no reads after filtration, or has no value for the group variable</td>
+</tr>
+<tr>
+<td>A variable is not offered</td>
+<td>It must exist in all the compared datasets</td>
+</tr>
+<tr>
+<td>Chao1, ACE or Fisher is empty</td>
+<td>These indices require integer counts</td>
+</tr>
+<tr>
+<td>The Venn becomes an UpSet</td>
+<td>There are more than 7 sets</td>
+</tr>
+<tr>
+<td><strong>Sequences (refseq)</strong> is not offered</td>
+<td>One of the datasets has no reference sequences</td>
+</tr>
+<tr>
+<td>ANCOM-BC2 takes a long time</td>
+<td>Tick fewer ranks or compare fewer groups</td>
+</tr>
+<tr>
+<td>A significant taxon stays grey in the Heat Tree</td>
+<td>Its effect is under the visual threshold</td>
+</tr>
+<tr>
+<td>Faith’s PD is empty</td>
+<td>The tree has no branch lengths, or the sample has no reads</td>
+</tr>
+<tr>
+<td>The names of the tree have disappeared</td>
+<td>There are more than 200 taxa</td>
+</tr>
+<tr>
+<td>Few taxa are assigned, but many reads are</td>
+<td>The taxa without a name are rare</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the problem persists, attach the <strong>Diagnostic report</strong> to the report.</p>
 </article>
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <nav><a class="toc-l2" href="#section-1">1. Purpose and module structure</a><a class="toc-l2" href="#section-2">2. Common workflow</a><a class="toc-l2" href="#section-3">3. Local filtering</a><a class="toc-l2" href="#section-4">4. Barplot</a><a class="toc-l2" href="#section-5">5. Alpha diversity</a><a class="toc-l2" href="#section-6">6. Venn and UpSet</a><a class="toc-l2" href="#section-7">7. Heat Tree</a><a class="toc-l2" href="#section-8">8. Phylogenetic tree</a><a class="toc-l2" href="#section-9">9. Taxonomic assignment quality</a><a class="toc-l2" href="#section-10">10. Descriptive versus inferential outputs</a><a class="toc-l2" href="#section-11">11. Histories and reproducibility</a><a class="toc-l2" href="#section-12">12. Scientific comparability</a><a class="toc-l2" href="#section-13">13. Performance and dependencies</a><a class="toc-l2" href="#section-14">14. Troubleshooting</a><a class="toc-l2" href="#section-15">15. Checklists</a><a class="toc-l2" href="#section-16">16. Main limitations</a><a class="toc-l2" href="#section-17">17. Recommended workflow</a><a class="toc-l2" href="#section-18">18. Verified internal sources</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. What the tab is for</a><a class="toc-l2" href="#section-2">2. What the six tools have in common</a><a class="toc-l3" href="#choose-the-dataset">Choose the dataset</a><a class="toc-l3" href="#calculate-then-adjust-the-figure">Calculate, then adjust the figure</a><a class="toc-l3" href="#check-before-the-calculation">Check before the calculation</a><a class="toc-l2" href="#section-3">3. Filter for a single tool</a><a class="toc-l2" href="#section-4">4. Barplot</a><a class="toc-l3" href="#from-the-dataset-to-the-figure">From the dataset to the figure</a><a class="toc-l3" href="#bars-and-groups">Bars and groups</a><a class="toc-l3" href="#detailed-analysis-of-the-selected-taxon">Detailed analysis of the selected taxon</a><a class="toc-l3" href="#export">Export</a><a class="toc-l2" href="#section-5">5. Alpha-diversity</a><a class="toc-l3" href="#choose-an-index">Choose an index</a><a class="toc-l3" href="#take-depth-into-account">Take depth into account</a><a class="toc-l3" href="#calculate-the-figure">Calculate the figure</a><a class="toc-l3" href="#statistics">Statistics</a><a class="toc-l3" href="#test-several-variables">Test several variables</a><a class="toc-l3" href="#export-2">Export</a><a class="toc-l2" href="#section-6">6. Venn diagram</a><a class="toc-l3" href="#choose-the-sets">Choose the sets</a><a class="toc-l3" href="#choose-what-is-compared">Choose what is compared</a><a class="toc-l3" href="#clean-the-names">Clean the names</a><a class="toc-l3" href="#read-the-diagram">Read the diagram</a><a class="toc-l2" href="#section-7">7. Heat Tree</a><a class="toc-l3" href="#prepare-the-taxonomy">Prepare the taxonomy</a><a class="toc-l3" href="#simple-heat-tree">Simple Heat Tree</a><a class="toc-l3" href="#compare-two-groups-without-a-model">Compare two groups without a model</a><a class="toc-l3" href="#compare-with-ancom-bc2">Compare with ANCOM-BC2</a><a class="toc-l3" href="#read-the-figure">Read the figure</a><a class="toc-l2" href="#section-8">8. Phylogenetic tree</a><a class="toc-l3" href="#the-drawn-tree">The drawn tree</a><a class="toc-l3" href="#faith-s-diversity">Faith’s diversity</a><a class="toc-l3" href="#a-tree-that-does-not-contain-all-the-taxa">A tree that does not contain all the taxa</a><a class="toc-l3" href="#draw-the-tree">Draw the tree</a><a class="toc-l2" href="#section-9">9. Taxonomic assignment quality</a><a class="toc-l3" href="#read-the-two-percentages">Read the two percentages</a><a class="toc-l3" href="#what-counts-as-unassigned">What counts as unassigned</a><a class="toc-l3" href="#leave-out-the-contaminants">Leave out the contaminants</a><a class="toc-l3" href="#compare-several-datasets">Compare several datasets</a><a class="toc-l2" href="#section-10">10. Saved figures and exports</a><a class="toc-l2" href="#section-11">11. Troubleshooting</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · Exploration</span><span>Documentation version 1.9.0</span></footer>
+<footer><span>BarCodeR · Exploration</span><span>Documentation version 1.11.0</span></footer>
 </body>
 </html>

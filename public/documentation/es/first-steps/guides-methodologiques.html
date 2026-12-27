@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Primeros pasos — Guías metodológicas — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="es" data-kind="guide" data-module="first-steps" data-no-result="No se encontró ningún resultado en esta página.">
+<a class="skip-link" href="#doc-content">Ir al contenido</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentación de BarCodeR</strong><small>Documentación en línea</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>Volver a BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="es" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" >English</option><option value="es" selected>Español</option><option value="zh" >中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">Módulos</div>
+    
+      <a class="module-link active" href="../first-steps/guides-methodologiques.html">Primeros pasos</a>
+      
+      <nav class="level-nav">
+        <a class="active" href="guides-methodologiques.html">Guías metodológicas</a>
+        
+      </nav>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">Datos de entrada</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">Conjuntos de datos</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">Descripción</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">Edición de datos</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtrado</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">Exploración</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">Análisis</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      
+    
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">Tema de la app</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Parámetros</a>
+      
+    
+    <div class="version-block"><span>Versión de la documentación</span><strong>1.11.0</strong><span>Generada el 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">Primeros pasos</a><span>›</span><span>Guías metodológicas</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="Buscar en esta página…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>No se encontró ningún resultado en esta página.</div>
+    <article class="doc-article"><h1 id="top">Primeros pasos</h1>
+<p>Esta página sigue un trabajo completo, de los datos a la figura exportada. Las demás guías detallan cada pestaña.</p>
+<p>Para aprender practicando, abrir <strong>Tutorial</strong>. Una guía aparece en las pestañas reales, muestra dónde hacer clic y comprueba que la acción está hecha. Utiliza un conjunto de ejemplo en un proyecto aparte: los demás proyectos no cambian.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Recorrido</th>
+<th>Duración</th>
+<th>Para quién</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Descubrimiento</strong></td>
+<td>10 minutos</td>
+<td>Una primera visita</td>
+</tr>
+<tr>
+<td><strong>Recorrido completo</strong></td>
+<td>60 minutos</td>
+<td>Ver todas las pestañas, un capítulo cada vez</td>
+</tr>
+<tr>
+<td><strong>Revisión científica</strong></td>
+<td>20 minutos</td>
+<td>Evaluar BarCodeR: resultados conocidos de antemano, código R, avisos previos y límites</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-1">1. Lo que hace falta<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p>Una tabla de recuentos basta para empezar. Las otras dos permiten más análisis.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Contenido</th>
+<th>Sin ella</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recuentos</td>
+<td>El número de lecturas de cada taxón en cada muestra</td>
+<td>Nada es posible</td>
+</tr>
+<tr>
+<td>Taxonomía</td>
+<td>El nombre de cada taxón, un rango por columna</td>
+<td>No se puede agrupar por rango: ni Heat Tree ni calidad taxonómica</td>
+</tr>
+<tr>
+<td>Metadatos</td>
+<td>La descripción de cada muestra: sitio, tratamiento, fecha</td>
+<td>No se pueden comparar grupos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para probar sin datos, pulsar <strong>Cargar el conjunto de ejemplo</strong> en <strong>Inicio</strong> o en <strong>Datos de entrada</strong>. Estos datos son inventados: sus resultados no tienen ningún valor científico.</p>
+<h2 id="section-2">2. Cargar los datos<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>Abrir <strong>Datos de entrada</strong>.</p>
+<ul>
+<li>Un objeto <code>phyloseq</code> guardado desde R se carga en el primer cuadro.</li>
+<li>Las tablas CSV o TSV se cargan en <strong>Crear un conjunto de datos a partir de tablas (.csv / .tsv / .txt)</strong>. <strong>Descargar un modelo de los tres archivos (.zip)</strong> da tres archivos bien formados que se pueden imitar.</li>
+</ul>
+<p>Después, una ventana indica qué contiene el conjunto de datos y qué se ha limpiado. Leer sus avisos antes de continuar: una muestra sin metadatos suele deberse a un nombre escrito de dos maneras.</p>
+<h2 id="section-3">3. Mirar antes de calcular<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p><strong>Descripción</strong> muestra el número de lecturas por muestra, los taxones y los metadatos. Buscar las muestras con muchas menos lecturas que las demás y los grupos que solo tienen una o dos muestras.</p>
+<p>Para apartar muestras o taxones, usar <strong>Filtrado</strong>. El conjunto de partida queda intacto: el resultado se guarda con un nombre nuevo.</p>
+<h2 id="section-4">4. Hacer una primera figura<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>Abrir <strong>Exploración</strong> y después <strong>Gráfico de barras</strong>. El conjunto activo ya está elegido. Pulsar <strong>Generar / recalcular el gráfico</strong>.</p>
+<p>Casi todas las herramientas de <strong>Exploración</strong> y de <strong>Análisis</strong> se leen en el mismo orden.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cuadro</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Contexto del análisis</strong></td>
+<td>Elegir el conjunto de datos</td>
+</tr>
+<tr>
+<td><strong>Parámetros de cálculo</strong></td>
+<td>Ajustar y después iniciar el cálculo</td>
+</tr>
+<tr>
+<td><strong>Representación visual</strong></td>
+<td>Cambiar el aspecto de la figura, sin un nuevo cálculo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cuando el botón de inicio está apagado, el motivo está escrito al lado. También puede abrirse una ventana antes del cálculo: señala lo que dificultaría la lectura de los resultados.</p>
+<h2 id="section-5">5. Conservar y exportar la figura<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<ul>
+<li><strong>Descargar el gráfico (.png)</strong> guarda la imagen.</li>
+<li><strong>Guardar la figura</strong> la añade a <strong>Historial</strong>, en la misma herramienta. Allí están la imagen, sus datos y su <strong>Código R</strong>, un script que rehace la figura fuera de BarCodeR.</li>
+<li><strong>MultiView</strong> reúne varias figuras guardadas en una misma lámina.</li>
+</ul>
+<h2 id="section-6">6. Elegir un análisis<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Herramienta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Qué taxones componen las muestras?</td>
+<td><strong>Exploración</strong>, <strong>Gráfico de barras</strong></td>
+</tr>
+<tr>
+<td>¿Hay grupos más diversos?</td>
+<td><strong>Exploración</strong>, <strong>Diversidad alfa</strong></td>
+</tr>
+<tr>
+<td>¿Qué taxones comparten varios grupos?</td>
+<td><strong>Exploración</strong>, <strong>Diagrama de Venn</strong></td>
+</tr>
+<tr>
+<td>¿Se parecen las muestras de un mismo grupo?</td>
+<td><strong>Análisis</strong>, <strong>Ordenaciones</strong></td>
+</tr>
+<tr>
+<td>¿Difiere la composición entre los grupos?</td>
+<td><strong>Análisis</strong>, <strong>PERMANOVA / Dispersión</strong></td>
+</tr>
+<tr>
+<td>¿Qué taxones cambian de un grupo a otro?</td>
+<td><strong>Análisis</strong>, <strong>Análisis diferenciales</strong></td>
+</tr>
+<tr>
+<td>¿Qué taxones varían juntos?</td>
+<td><strong>Análisis</strong>, <strong>Redes de asociación</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Las guías de estas dos pestañas explican cuándo usar cada herramienta y cómo leer su resultado.</p>
+<h2 id="section-7">7. Conservar el trabajo<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>Los conjuntos de datos permanecen en memoria hasta que se guarda el proyecto. El guardado automático está activado por defecto y se hace cada 10 minutos. El indicador de la parte superior de la aplicación dice si queda algo por guardar.</p>
+<p>Antes de cerrar, pulsar <strong>Guardar proyecto</strong> en <strong>Conjuntos de datos</strong>. La próxima vez, BarCodeR abre el último proyecto usado.</p>
+</article>
+  </main>
+  <aside class="toc" aria-label="En esta página">
+    <div class="toc-title">En esta página</div>
+    <nav><a class="toc-l2" href="#section-1">1. Lo que hace falta</a><a class="toc-l2" href="#section-2">2. Cargar los datos</a><a class="toc-l2" href="#section-3">3. Mirar antes de calcular</a><a class="toc-l2" href="#section-4">4. Hacer una primera figura</a><a class="toc-l2" href="#section-5">5. Conservar y exportar la figura</a><a class="toc-l2" href="#section-6">6. Elegir un análisis</a><a class="toc-l2" href="#section-7">7. Conservar el trabajo</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · Primeros pasos</span><span>Versión de la documentación 1.11.0</span></footer>
+</body>
+</html>

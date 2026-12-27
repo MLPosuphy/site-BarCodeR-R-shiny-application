@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>MultiView — तकनीकी संदर्भ — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="hi" data-kind="reference" data-module="multiview" data-no-result="इस पृष्ठ पर कोई परिणाम नहीं मिला।">
-<a class="skip-link" href="#doc-content">तकनीकी संदर्भ</a>
+<a class="skip-link" href="#doc-content">मुख्य सामग्री पर जाएँ</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>एम्बेडेड दस्तावेज़ — ऑफ़लाइन कार्य करता है</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>ऑनलाइन दस्तावेज़</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>BarCodeR पर वापस जाएँ</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">मॉड्यूल</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">पहले कदम</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -43,7 +46,7 @@
       <a class="module-link " href="../filtration/guides-methodologiques.html">फ़िल्ट्रेशन</a>
       
     
-      <a class="module-link " href="../exploration/guides-methodologiques.html">एक्सप्लोरेशन</a>
+      <a class="module-link " href="../exploration/guides-methodologiques.html">अन्वेषण</a>
       
     
       <a class="module-link " href="../analyse/guides-methodologiques.html">विश्लेषण</a>
@@ -57,7 +60,13 @@
       </nav>
       
     
-    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.9.0</strong><span>निर्माण तिथि 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">ऐप थीम</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">पैरामीटर</a>
+      
+    
+    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.11.0</strong><span>निर्माण तिथि 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,473 +75,604 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>इस पृष्ठ पर कोई परिणाम नहीं मिला।</div>
     <article class="doc-article"><h1 id="top">MultiView — तकनीकी संदर्भ</h1>
-<p>इस BarCodeR संस्करण में मौजूद वास्तविक कोड से बनाया गया तकनीकी इन्वेंटरी।</p>
+<p>BarCodeR के इस संस्करण के कोड से बनी सूची।</p>
 <blockquote>
-<p><strong>यह पृष्ठ documentation-src/build_docs.py द्वारा दोबारा बनाया जाता है। Function names, identifiers और line numbers वर्तमान source code से आते हैं।</strong></p>
+<p><strong>यह पृष्ठ documentation-src/build_docs.py द्वारा दोबारा बनाया जाता है। फ़ंक्शन नाम, पहचानकर्ता और पंक्ति संख्याएँ वर्तमान स्रोत कोड से आती हैं।</strong></p>
 </blockquote>
 <h2 id="section-1">1. स्रोत फ़ाइलें<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>भूमिका</th>
-<th>Path</th>
+<th>पथ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>MultiView interface</td>
+<td>MultiView इंटरफ़ेस</td>
 <td><code>modules/multiview/mod_multiview_ui.R</code></td>
 </tr>
 <tr>
-<td>Library, grid and composition server</td>
+<td>लाइब्रेरी, ग्रिड और संयोजनों का सर्वर</td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
 </tr>
 <tr>
-<td>Styles, dependencies and JavaScript</td>
+<td>स्टाइल, निर्भरताएँ और JavaScript</td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
 </tr>
 <tr>
-<td>Project paths and static resources</td>
+<td>परियोजना के पथ और स्थिर फ़ाइलें</td>
 <td><code>modules/_shared/_project_store.R</code></td>
 </tr>
 <tr>
-<td>Application integration</td>
+<td>एप्लिकेशन एकीकरण</td>
 <td><code>app.R</code></td>
 </tr>
 <tr>
-<td>Documentation source</td>
+<td>दस्तावेज़ स्रोत</td>
 <td><code>documentation-src/hi/multiview/</code></td>
 </tr>
 <tr>
-<td>Generated documentation</td>
+<td>निर्मित दस्तावेज़</td>
 <td><code>www/documentation/hi/multiview/</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="section-2">2. आर्किटेक्चर और मुख्य डेटा प्रवाह<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<pre tabindex="0"><code class="language-text">project history folders
-  → recursive PNG scan (100 newest per folder)
-  → optional matching RDS metadata
-  → filters / favorites / tags
-  → selection
-  → GridStack composition
-  → browser PNG export or RDS composition recipe
+<pre tabindex="0"><code class="language-text">bcr_project_root()
+  → analysis_dirs()
+  → scan_history()
+  → raw_library()
+  → filtered_items()
+  → selection()
+  → open_tabs() + tab_meta() + layout_state() + pinned()
+  → GridStack / ब्राउज़र में प्रदर्शन
+  → संयुक्त PNG या संयोजन की RDS
 </code></pre>
-<h3 id="section-2-1">2.1. Reactive state और memory<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
+<h3 id="section-2-1">2.1. रिएक्टिव अवस्था और स्मृति<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
+<th>पहचानकर्ता</th>
 <th>भूमिका</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>library()</code></td>
-<td>Current project के PNG और RDS metadata की inventory।</td>
+<td><code>raw_library()</code></td>
+<td>खोज में मिले PNG की सूची, उनकी RDS फ़ाइलों से पढ़ी गई जानकारी के साथ।</td>
+</tr>
+<tr>
+<td><code>loaded_once()</code></td>
+<td>बताता है कि इस सत्र में लाइब्रेरी की पहली खोज हो चुकी है या नहीं।</td>
+</tr>
+<tr>
+<td><code>loading_now()</code></td>
+<td>एक साथ दो खोज चलने से रोकने वाला ताला।</td>
+</tr>
+<tr>
+<td><code>current_type()</code></td>
+<td>फ़िल्टर बटनों में चुना गया विश्लेषण का प्रकार।</td>
 </tr>
 <tr>
 <td><code>selection()</code></td>
-<td>Gallery में selected keys।</td>
+<td>गैलरी में चुने गए चित्रों के <code>rid</code>।</td>
+</tr>
+<tr>
+<td><code>view_mode()</code></td>
+<td>लाइब्रेरी का वर्तमान दृश्य: गैलरी या तालिका।</td>
+</tr>
+<tr>
+<td><code>detail_rid()</code></td>
+<td>विवरण पैनल में दिख रहे चित्र का पहचानकर्ता।</td>
+</tr>
+<tr>
+<td><code>tags_state()</code></td>
+<td>परियोजना में सहेजी गई सूची, जिसमें <code>favorites</code> और <code>tags</code> हैं।</td>
 </tr>
 <tr>
 <td><code>open_tabs()</code></td>
-<td>Grid में currently open figures।</td>
+<td>ग्रिड में रखे गए चित्रों के पहचानकर्ता।</td>
 </tr>
 <tr>
-<td><code>grid_layout()</code></td>
-<td>GridStack positions और dimensions।</td>
+<td><code>tab_meta()</code></td>
+<td>खुले चित्रों की जानकारी, <code>rid</code> के अनुसार।</td>
 </tr>
 <tr>
 <td><code>pinned()</code></td>
-<td>Replacement और global close से protected figures।</td>
+<td>वे चित्र जिन्हें <code>replace_grid()</code> और <code>close_all</code> नहीं हटाते।</td>
 </tr>
 <tr>
-<td><code>tags_store()</code></td>
-<td>Project में persisted favorites और tags।</td>
+<td><code>layout_state()</code></td>
+<td>ब्राउज़र से मिली GridStack की स्थितियाँ और आकार।</td>
 </tr>
 <tr>
-<td>Compositions</td>
-<td>Figures, layout और pins refer करने वाली RDS recipes।</td>
+<td><code>layout_refresh()</code></td>
+<td>लेआउट रीसेट करने, तैयार लेआउट चुनने या संयोजन खोलने के बाद ग्रिड को दोबारा बनवाने वाला गिनती-मान।</td>
+</tr>
+<tr>
+<td><code>compositions()</code></td>
+<td>परियोजना में सहेजे गए संयोजनों की RDS फ़ाइलों की सूची।</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-2">2.2. Main flows<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<h3 id="section-2-2">2.2. मुख्य प्रवाह<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Flow</th>
-<th>Pipeline</th>
+<th>प्रवाह</th>
+<th>पाइपलाइन</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Library scan</td>
-<td>project folders → latest 100 PNG per folder → matching RDS → searchable cards</td>
+<td>लाइब्रेरी की खोज</td>
+<td><code>bcr_project_root()</code> → <code>analysis_dirs()</code> → PNG वाले फ़ोल्डर → <code>mtime</code> के अनुसार क्रम → हर फ़ोल्डर से अधिकतम 100 PNG → <code>get_meta_from_rds()</code> → <code>raw_library()</code></td>
 </tr>
 <tr>
-<td>Grid</td>
-<td>selection / drag-and-drop → open_tabs → GridStack layout → optional pinning</td>
+<td>फ़िल्टर</td>
+<td><code>raw_library()</code> → प्रकार / डेटासेट / तारीख / पसंदीदा / टैग / खोज → क्रम → <code>filtered_items()</code></td>
 </tr>
 <tr>
-<td>Composite export</td>
-<td>browser DOM grid → html-to-image → raster PNG download</td>
+<td>चयन</td>
+<td>गैलरी का JavaScript → <code>input$selection</code> → <code>selection()</code> → <code>add_to_grid()</code> या <code>replace_grid()</code></td>
 </tr>
 <tr>
-<td>Composition</td>
-<td>figure keys + layout + pins → project RDS → later partial restoration</td>
+<td>ग्रिड की अवस्था</td>
+<td><code>open_tabs()</code> + <code>tab_meta()</code> + <code>layout_state()</code> + <code>pinned()</code> → <code>output$open_tabs_ui</code> → GridStack → <code>input$layout</code></td>
 </tr>
 <tr>
-<td>Metadata</td>
-<td>tags.rds → favorites and tags shared within the project</td>
+<td>पसंदीदा / टैग</td>
+<td>इंटरफ़ेस की क्रिया → <code>tags_state()</code> → परियोजना की <code>tags.rds</code> का एक ही बार में पूरा लेखन</td>
+</tr>
+<tr>
+<td>संयुक्त निर्यात</td>
+<td><code>input$export_composite</code> → <code>mv_export_composite</code> संदेश → <code>htmlToImage.toPng(..., pixelRatio = 2)</code> → ब्राउज़र से डाउनलोड</td>
+</tr>
+<tr>
+<td>संयोजन सहेजना</td>
+<td><code>open_tabs()</code> + <code>layout_state()</code> + <code>pinned()</code> + फ़िल्टर → <code>multiview/compositions/</code> में <code>saveRDS()</code></td>
+</tr>
+<tr>
+<td>संयोजन खोलना</td>
+<td>RDS → अब भी मौजूद चित्रों का <code>open_tabs()</code> + <code>tab_meta()</code> + <code>layout_state()</code> + <code>pinned()</code>। सहेजे गए फ़िल्टर दोबारा लागू नहीं होते</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-3">3. Shiny inputs<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<h2 id="section-3">3. Shiny इनपुट<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Widget</th>
-<th>UI Source</th>
-<th>Server references</th>
+<th>पहचानकर्ता</th>
+<th>Shiny नामस्थान</th>
+<th>विजेट</th>
+<th>UI स्रोत</th>
+<th>सर्वर संदर्भ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>auto_refresh</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:271</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_multiview_ui.R:99</code></td>
+<td><code>mod_multiview_server.R:281</code></td>
 </tr>
 <tr>
 <td><code>clear_selection</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
 <td><code>mod_multiview_ui.R:148</code></td>
-<td><code>mod_multiview_server.R:562</code></td>
+<td><code>mod_multiview_server.R:592</code></td>
 </tr>
 <tr>
 <td><code>close_all</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:185</code></td>
-<td><code>mod_multiview_server.R:891</code></td>
+<td><code>mod_multiview_ui.R:191</code></td>
+<td><code>mod_multiview_server.R:1026</code></td>
 </tr>
 <tr>
 <td><code>comp_action</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>सर्वर का इनपुट / गतिशील पहचानकर्ता</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:1198</code>, <code>mod_multiview_server.R:1199</code></td>
+<td><code>mod_multiview_server.R:1375</code>, <code>mod_multiview_server.R:1376</code></td>
 </tr>
 <tr>
 <td><code>comp_descr</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_server.R:1108</code></td>
-<td><code>mod_multiview_server.R:1124</code></td>
+<td><code>mod_multiview_server.R:1259</code></td>
+<td><code>mod_multiview_server.R:1276</code></td>
 </tr>
 <tr>
 <td><code>comp_name</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_server.R:1106</code></td>
-<td><code>mod_multiview_server.R:1119</code></td>
+<td><code>mod_multiview_server.R:1257</code></td>
+<td><code>mod_multiview_server.R:1271</code></td>
+</tr>
+<tr>
+<td><code>confirm_delete_composition</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_multiview_server.R:1436</code></td>
+<td><code>mod_multiview_server.R:1465</code></td>
+</tr>
+<tr>
+<td><code>confirm_load_partial</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_multiview_server.R:1423</code></td>
+<td><code>mod_multiview_server.R:1458</code></td>
 </tr>
 <tr>
 <td><code>confirm_rename_composition</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:1238</code></td>
-<td><code>mod_multiview_server.R:1249</code></td>
+<td><code>mod_multiview_server.R:1450</code></td>
+<td><code>mod_multiview_server.R:1480</code></td>
 </tr>
 <tr>
 <td><code>confirm_save_composition</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:1111</code></td>
-<td><code>mod_multiview_server.R:1118</code></td>
+<td><code>mod_multiview_server.R:1262</code></td>
+<td><code>mod_multiview_server.R:1270</code></td>
 </tr>
 <tr>
 <td><code>dataset_filter</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_multiview_server.R:426</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:455</code>, <code>mod_multiview_server.R:456</code>, <code>mod_multiview_server.R:1131</code></td>
 </tr>
 <tr>
 <td><code>date_preset_30d</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:70</code></td>
-<td><code>mod_multiview_server.R:435</code></td>
+<td><code>mod_multiview_ui.R:68</code></td>
+<td><code>mod_multiview_server.R:453</code></td>
 </tr>
 <tr>
 <td><code>date_preset_7d</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:68</code></td>
-<td><code>mod_multiview_server.R:431</code></td>
+<td><code>mod_multiview_ui.R:66</code></td>
+<td><code>mod_multiview_server.R:449</code></td>
 </tr>
 <tr>
 <td><code>date_preset_all</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:72</code></td>
-<td><code>mod_multiview_server.R:439</code></td>
+<td><code>mod_multiview_ui.R:70</code></td>
+<td><code>mod_multiview_server.R:459</code></td>
 </tr>
 <tr>
 <td><code>date_range</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:459</code>, <code>mod_multiview_server.R:1135</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>airDatepickerInput</code></td>
+<td><code>mod_multiview_ui.R:56</code></td>
+<td><code>mod_multiview_server.R:478</code>, <code>mod_multiview_server.R:1287</code></td>
 </tr>
 <tr>
 <td><code>detail_add_grid</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:774</code></td>
-<td><code>mod_multiview_server.R:810</code></td>
+<td><code>mod_multiview_server.R:877</code></td>
+<td><code>mod_multiview_server.R:915</code></td>
 </tr>
 <tr>
 <td><code>detail_toggle_fav</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:778</code></td>
-<td><code>mod_multiview_server.R:817</code></td>
+<td><code>mod_multiview_server.R:828</code></td>
+<td><code>mod_multiview_server.R:922</code></td>
 </tr>
 <tr>
 <td><code>drop_open</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>सर्वर का इनपुट / गतिशील पहचानकर्ता</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:886</code>, <code>mod_multiview_server.R:887</code></td>
+<td><code>mod_multiview_server.R:1014</code>, <code>mod_multiview_server.R:1015</code></td>
 </tr>
 <tr>
 <td><code>edit_mode</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:922</code>, <code>mod_multiview_server.R:924</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_multiview_ui.R:177</code></td>
+<td><code>mod_multiview_server.R:1057</code>, <code>mod_multiview_server.R:1059</code></td>
 </tr>
 <tr>
 <td><code>export_composite</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:188</code></td>
-<td><code>mod_multiview_server.R:967</code></td>
+<td><code>mod_multiview_ui.R:194</code></td>
+<td><code>mod_multiview_server.R:1104</code></td>
 </tr>
 <tr>
 <td><code>fav_only</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:466</code>, <code>mod_multiview_server.R:1133</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>prettyCheckbox</code></td>
+<td><code>mod_multiview_ui.R:88</code></td>
+<td><code>mod_multiview_server.R:486</code>, <code>mod_multiview_server.R:1285</code></td>
 </tr>
 <tr>
 <td><code>grid_action</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>सर्वर का इनपुट / गतिशील पहचानकर्ता</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:975</code>, <code>mod_multiview_server.R:976</code></td>
+<td><code>mod_multiview_server.R:1114</code>, <code>mod_multiview_server.R:1115</code></td>
 </tr>
 <tr>
 <td><code>import_composition</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>fileInput</code></td>
-<td><code>mod_multiview_ui.R:212</code></td>
-<td><code>mod_multiview_server.R:1274</code>, <code>mod_multiview_server.R:1275</code></td>
+<td><code>mod_multiview_ui.R:218</code></td>
+<td><code>mod_multiview_server.R:1524</code>, <code>mod_multiview_server.R:1525</code></td>
 </tr>
 <tr>
 <td><code>layout</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>सर्वर का इनपुट / गतिशील पहचानकर्ता</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:902</code>, <code>mod_multiview_server.R:903</code>, <code>mod_multiview_server.R:904</code></td>
+<td><code>mod_multiview_server.R:1037</code>, <code>mod_multiview_server.R:1038</code>, <code>mod_multiview_server.R:1039</code></td>
 </tr>
 <tr>
 <td><code>layout_preset</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_multiview_ui.R:173</code></td>
-<td><code>mod_multiview_server.R:53</code>, <code>mod_multiview_server.R:953</code>, <code>mod_multiview_server.R:954</code></td>
+<td><code>mod_multiview_ui.R:179</code></td>
+<td><code>mod_multiview_server.R:59</code>, <code>mod_multiview_server.R:1088</code>, <code>mod_multiview_server.R:1089</code></td>
+</tr>
+<tr>
+<td><code>library_table_rows_selected</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>सर्वर का इनपुट / गतिशील पहचानकर्ता</code></td>
+<td></td>
+<td><code>mod_multiview_server.R:774</code>, <code>mod_multiview_server.R:776</code></td>
 </tr>
 <tr>
 <td><code>open_detail</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>सर्वर का इनपुट / गतिशील पहचानकर्ता</code></td>
 <td></td>
-<td><code>mod_multiview_server.R:720</code>, <code>mod_multiview_server.R:721</code></td>
+<td><code>mod_multiview_server.R:793</code>, <code>mod_multiview_server.R:794</code></td>
 </tr>
 <tr>
 <td><code>open_selected</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
 <td><code>mod_multiview_ui.R:142</code></td>
-<td><code>mod_multiview_server.R:870</code></td>
+<td><code>mod_multiview_server.R:989</code></td>
 </tr>
 <tr>
 <td><code>refresh</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:96</code></td>
-<td><code>mod_multiview_server.R:262</code></td>
+<td><code>mod_multiview_ui.R:94</code></td>
+<td><code>mod_multiview_server.R:273</code>, <code>mod_multiview_server.R:336</code></td>
 </tr>
 <tr>
 <td><code>refresh_compositions</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:209</code></td>
-<td><code>mod_multiview_server.R:1097</code></td>
+<td><code>mod_multiview_ui.R:215</code></td>
+<td><code>mod_multiview_server.R:1248</code></td>
 </tr>
 <tr>
 <td><code>rename_comp_name</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_server.R:1233</code></td>
-<td><code>mod_multiview_server.R:1251</code></td>
+<td><code>mod_multiview_server.R:1447</code></td>
+<td><code>mod_multiview_server.R:1487</code></td>
 </tr>
 <tr>
 <td><code>replace_with_selected</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
 <td><code>mod_multiview_ui.R:145</code></td>
-<td><code>mod_multiview_server.R:879</code></td>
+<td><code>mod_multiview_server.R:1007</code></td>
 </tr>
 <tr>
 <td><code>reset_layout</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:182</code></td>
-<td><code>mod_multiview_server.R:927</code></td>
+<td><code>mod_multiview_ui.R:188</code></td>
+<td><code>mod_multiview_server.R:1062</code></td>
 </tr>
 <tr>
 <td><code>save_composition_btn</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_ui.R:191</code></td>
-<td><code>mod_multiview_server.R:1101</code></td>
+<td><code>mod_multiview_ui.R:197</code></td>
+<td><code>mod_multiview_server.R:1252</code></td>
 </tr>
 <tr>
 <td><code>save_tags_btn</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_multiview_server.R:795</code></td>
-<td><code>mod_multiview_server.R:825</code></td>
+<td><code>mod_multiview_server.R:900</code></td>
+<td><code>mod_multiview_server.R:932</code></td>
 </tr>
 <tr>
 <td><code>search</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_multiview_ui.R:51</code></td>
-<td><code>mod_multiview_server.R:479</code>, <code>mod_multiview_server.R:1132</code></td>
+<td><code>mod_multiview_ui.R:49</code></td>
+<td><code>mod_multiview_server.R:499</code>, <code>mod_multiview_server.R:1284</code></td>
 </tr>
 <tr>
 <td><code>select_all</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>actionButton</code></td>
 <td><code>mod_multiview_ui.R:139</code></td>
-<td><code>mod_multiview_server.R:569</code></td>
+<td><code>mod_multiview_server.R:600</code></td>
 </tr>
 <tr>
 <td><code>selection</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:556</code>, <code>mod_multiview_server.R:557</code></td>
-</tr>
-<tr>
-<td><code>set_type</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:388</code>, <code>mod_multiview_server.R:389</code></td>
-</tr>
-<tr>
-<td><code>sort_by</code></td>
-<td><code>selectInput</code></td>
-<td><code>mod_multiview_ui.R:79</code></td>
-<td><code>mod_multiview_server.R:44</code>, <code>mod_multiview_server.R:489</code></td>
-</tr>
-<tr>
-<td><code>tag_filter</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:471</code>, <code>mod_multiview_server.R:475</code>, <code>mod_multiview_server.R:1134</code></td>
-</tr>
-<tr>
-<td><code>tag_input</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_multiview_server.R:792</code></td>
-<td><code>mod_multiview_server.R:827</code></td>
-</tr>
-<tr>
-<td><code>toggle_fav</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_multiview_server.R:337</code>, <code>mod_multiview_server.R:338</code></td>
-</tr>
-<tr>
-<td><code>view_mode</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>सर्वर का इनपुट / गतिशील पहचानकर्ता</code></td>
 <td></td>
 <td><code>mod_multiview_server.R:579</code>, <code>mod_multiview_server.R:580</code></td>
 </tr>
+<tr>
+<td><code>set_type</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_multiview_server.R:373</code></td>
+<td><code>mod_multiview_server.R:392</code>, <code>mod_multiview_server.R:393</code></td>
+</tr>
+<tr>
+<td><code>sort_by</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>selectInput</code></td>
+<td><code>mod_multiview_ui.R:77</code></td>
+<td><code>mod_multiview_server.R:50</code>, <code>mod_multiview_server.R:510</code></td>
+</tr>
+<tr>
+<td><code>tag_filter</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_multiview_server.R:439</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tag_input</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_multiview_server.R:897</code></td>
+<td><code>mod_multiview_server.R:934</code></td>
+</tr>
+<tr>
+<td><code>toggle_fav</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>सर्वर का इनपुट / गतिशील पहचानकर्ता</code></td>
+<td></td>
+<td><code>mod_multiview_server.R:347</code>, <code>mod_multiview_server.R:348</code>, <code>mod_multiview_server.R:350</code></td>
+</tr>
+<tr>
+<td><code>view_mode</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_multiview_ui.R:32</code>, <code>mod_multiview_ui.R:36</code></td>
+<td><code>mod_multiview_server.R:586</code>, <code>mod_multiview_server.R:587</code></td>
+</tr>
 </tbody>
 </table></div>
-<h2 id="section-4">4. Shiny outputs<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<h2 id="section-4">4. Shiny आउटपुट<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Widget</th>
-<th>UI Source</th>
-<th>Server references</th>
+<th>पहचानकर्ता</th>
+<th>Shiny नामस्थान</th>
+<th>विजेट</th>
+<th>UI स्रोत</th>
+<th>सर्वर संदर्भ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>compositions_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:218</code></td>
-<td><code>mod_multiview_server.R:1148</code></td>
+<td><code>mod_multiview_ui.R:224</code></td>
+<td><code>mod_multiview_server.R:1304</code></td>
 </tr>
 <tr>
 <td><code>dataset_selector_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:53</code></td>
-<td><code>mod_multiview_server.R:395</code></td>
+<td><code>mod_multiview_ui.R:51</code></td>
+<td><code>mod_multiview_server.R:423</code></td>
+</tr>
+<tr>
+<td><code>detail_fav_ui</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_multiview_server.R:882</code></td>
+<td><code>mod_multiview_server.R:826</code></td>
 </tr>
 <tr>
 <td><code>detail_panel</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:235</code></td>
-<td><code>mod_multiview_server.R:728</code></td>
+<td><code>mod_multiview_ui.R:239</code></td>
+<td><code>mod_multiview_server.R:833</code></td>
 </tr>
 <tr>
 <td><code>kpi_strip</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:46</code></td>
-<td><code>mod_multiview_server.R:513</code></td>
+<td><code>mod_multiview_ui.R:44</code></td>
+<td><code>mod_multiview_server.R:534</code></td>
 </tr>
 <tr>
 <td><code>library_count</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:124</code></td>
-<td><code>mod_multiview_server.R:545</code></td>
+<td><code>mod_multiview_server.R:566</code></td>
+</tr>
+<tr>
+<td><code>library_table</code></td>
+<td><code>modules/multiview</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_multiview_server.R:687</code></td>
+<td><code>mod_multiview_server.R:752</code></td>
 </tr>
 <tr>
 <td><code>library_view</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:135</code></td>
-<td><code>mod_multiview_server.R:644</code></td>
+<td><code>mod_multiview_server.R:673</code></td>
 </tr>
 <tr>
 <td><code>multiview_notice</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:130</code></td>
-<td><code>mod_multiview_server.R:282</code></td>
+<td><code>mod_multiview_server.R:287</code></td>
 </tr>
 <tr>
 <td><code>open_tabs_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:196</code></td>
-<td><code>mod_multiview_server.R:993</code></td>
+<td><code>mod_multiview_ui.R:202</code></td>
+<td><code>mod_multiview_server.R:1130</code></td>
 </tr>
 <tr>
 <td><code>pills_type_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:131</code></td>
-<td><code>mod_multiview_server.R:352</code></td>
+<td><code>mod_multiview_server.R:356</code></td>
 </tr>
 <tr>
 <td><code>selection_summary</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
 <td><code>mod_multiview_ui.R:152</code></td>
-<td><code>mod_multiview_server.R:583</code></td>
+<td><code>mod_multiview_server.R:609</code></td>
 </tr>
 <tr>
 <td><code>tag_filter_ui</code></td>
+<td><code>modules/multiview</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_multiview_ui.R:92</code></td>
-<td><code>mod_multiview_server.R:417</code></td>
+<td><code>mod_multiview_ui.R:90</code></td>
+<td><code>mod_multiview_server.R:436</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-5">5. आंतरिक functions<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<h3 id="section-5-1">5.1. Configuration<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
+<h2 id="section-5">5. आंतरिक फ़ंक्शन<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<h3 id="section-5-1">5.1. कॉन्फ़िगरेशन<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Source</th>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
 <th>पंक्ति</th>
 <th>भूमिका</th>
 </tr>
@@ -541,17 +681,17 @@
 <tr>
 <td><code>render_params_table()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>752</td>
-<td>Configuration layer का internal helper।</td>
+<td>856</td>
+<td>विवरण पैनल में दिखने वाली सेटिंग्स की HTML तालिका बनाता है।</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-5-2">5.2. Files और serialization<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
+<h3 id="section-5-2">5.2. फ़ाइलें और सीरियलाइज़ेशन<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Source</th>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
 <th>पंक्ति</th>
 <th>भूमिका</th>
 </tr>
@@ -560,35 +700,35 @@
 <tr>
 <td><code>safe_read_rds()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>125</td>
-<td>Files और serialization layer का internal helper।</td>
+<td>115</td>
+<td>RDS फ़ाइल पढ़ता है। फ़ाइल न पढ़ी जा सके तो <code>NULL</code> लौटाता है।</td>
 </tr>
 <tr>
 <td><code>get_meta_from_rds()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>131</td>
-<td>Files और serialization layer का internal helper।</td>
+<td>123</td>
+<td>PNG के साथ की RDS फ़ाइल से डेटासेट, विवरण, सेटिंग्स और बैज पढ़ता है और उन्हें कैश में रखता है।</td>
 </tr>
 <tr>
 <td><code>bcr_current_pointer_path()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>271</td>
-<td>Files और serialization layer का internal helper।</td>
+<td>320</td>
+<td>सक्रिय परियोजना बताने वाली फ़ाइल का पथ लौटाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_manifest_path()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>311</td>
-<td>Files और serialization layer का internal helper।</td>
+<td>359</td>
+<td>दी गई परियोजना की मैनिफ़ेस्ट फ़ाइल का पथ लौटाता है।</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-5-3">5.3. General<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
+<h3 id="section-5-3">5.3. सामान्य<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Source</th>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
 <th>पंक्ति</th>
 <th>भूमिका</th>
 </tr>
@@ -598,274 +738,244 @@
 <td><code>mod_multiview_server()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
 <td>1</td>
-<td>General layer का internal helper।</td>
+<td>MultiView का सर्वर: खोज, फ़िल्टर, चयन, ग्रिड, पसंदीदा, टैग और संयोजन संभालता है।</td>
 </tr>
 <tr>
 <td><code>tr()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>12</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>mv_log()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>77</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>to_single()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>147</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>load_tags()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>312</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>save_tags()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>323</td>
-<td>General layer का internal helper।</td>
+<td>8</td>
+<td>सत्र की भाषा में पाठ का अनुवाद करता है।</td>
 </tr>
 <tr>
 <td><code>type_of()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>354</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>one_str()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>397</td>
-<td>General layer का internal helper।</td>
+<td>358</td>
+<td>लाइब्रेरी के किसी चित्र के विश्लेषण का प्रकार लौटाता है।</td>
 </tr>
 <tr>
 <td><code>one_chr()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>490</td>
-<td>General layer का internal helper।</td>
+<td>511</td>
+<td>क्रम लगाने के लिए मान को एक ही पाठ में बदलता है।</td>
 </tr>
 <tr>
 <td><code>one_num()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>495</td>
-<td>General layer का internal helper।</td>
+<td>516</td>
+<td>क्रम लगाने के लिए मान को एक ही संख्या में बदलता है।</td>
 </tr>
 <tr>
 <td><code>type_of()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>517</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>one_str()</code></td>
-<td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>664</td>
-<td>General layer का internal helper।</td>
+<td>538</td>
+<td>लाइब्रेरी के किसी चित्र के विश्लेषण का प्रकार लौटाता है।</td>
 </tr>
 <tr>
 <td><code>is_tech()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>745</td>
-<td>General layer का internal helper।</td>
+<td>849</td>
+<td>तकनीकी सेटिंग्स पहचानता है, ताकि विवरण पैनल में मुख्य सेटिंग्स अलग दिखें।</td>
 </tr>
 <tr>
 <td><code>item_by_rid()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>845</td>
-<td>General layer का internal helper।</td>
+<td>956</td>
+<td><code>raw_library()</code> में <code>rid</code> से चित्र खोजता है।</td>
 </tr>
 <tr>
 <td><code>add_to_grid()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>851</td>
-<td>General layer का internal helper।</td>
+<td>962</td>
+<td>चित्र को <code>open_tabs()</code> में और उसकी जानकारी को <code>tab_meta()</code> में जोड़ता है। एक चित्र दो बार नहीं जुड़ता।</td>
 </tr>
 <tr>
 <td><code>replace_grid()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>859</td>
-<td>General layer का internal helper।</td>
+<td>970</td>
+<td><code>pinned()</code> के चित्र रखता है और बाकी को नए चयन से बदलता है।</td>
 </tr>
 <tr>
 <td><code>apply_one()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>905</td>
-<td>General layer का internal helper।</td>
+<td>1040</td>
+<td>ब्राउज़र से मिली स्थिति जाँचकर <code>layout_state()</code> में रखता है।</td>
 </tr>
 <tr>
 <td><code>refresh_compositions()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>1085</td>
-<td>General layer का internal helper।</td>
+<td>1234</td>
+<td>संयोजनों का फ़ोल्डर दोबारा पढ़ता है और सही RDS फ़ाइलें <code>compositions()</code> में रखता है।</td>
 </tr>
 <tr>
 <td><code>mv_slug()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>8</td>
-<td>General layer का internal helper।</td>
+<td>5</td>
+<td>लेबल को ऐसे पाठ में बदलता है जो फ़ाइल नाम या पहचानकर्ता में चल सके।</td>
 </tr>
 <tr>
 <td><code>mv_type_icon()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>20</td>
-<td>General layer का internal helper।</td>
+<td>15</td>
+<td>विश्लेषण के प्रकार का आइकन देता है।</td>
 </tr>
 <tr>
 <td><code>mv_type_color()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>42</td>
-<td>General layer का internal helper।</td>
+<td>35</td>
+<td>विश्लेषण के प्रकार की रंग वाली CSS क्लास देता है।</td>
 </tr>
 <tr>
 <td><code>mv_type_label()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>61</td>
-<td>General layer का internal helper।</td>
+<td>52</td>
+<td>विश्लेषण के प्रकार का दिखाया जाने वाला नाम देता है।</td>
 </tr>
 <tr>
 <td><code>mv_extract_badges()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>82</td>
-<td>General layer का internal helper।</td>
+<td>145</td>
+<td>सहेजी गई सेटिंग्स से कार्ड पर दिखने वाले बैज बनाता है।</td>
 </tr>
 <tr>
 <td><code>mv_relative_date()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>131</td>
-<td>General layer का internal helper।</td>
+<td>170</td>
+<td>चित्र की तारीख को आज की तुलना में लिखता है।</td>
 </tr>
 <tr>
 <td><code>mv_dependencies()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>148</td>
-<td>General layer का internal helper।</td>
+<td>188</td>
+<td>MultiView के लिए ज़रूरी CSS और JavaScript फ़ाइलें घोषित करता है।</td>
 </tr>
 <tr>
 <td><code>mv_css()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>165</td>
-<td>General layer का internal helper।</td>
+<td>200</td>
+<td>MultiView की स्टाइल शीट लौटाता है।</td>
 </tr>
 <tr>
 <td><code>mv_js()</code></td>
 <td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
-<td>556</td>
-<td>General layer का internal helper।</td>
+<td>607</td>
+<td>चयन, ग्रिड, खींचकर रखने, तैयार लेआउट और संयुक्त निर्यात का JavaScript लौटाता है।</td>
 </tr>
 <tr>
 <td><code>.bcr_or()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>46</td>
-<td>General layer का internal helper।</td>
+<td>42</td>
+<td>दो मानों में से पहला उपयोगी मान लौटाता है।</td>
 </tr>
 <tr>
 <td><code>.bcr_name_fingerprint()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>52</td>
-<td>General layer का internal helper।</td>
+<td>47</td>
+<td>परियोजनाओं के नाम की तुलना के लिए उनका सरल रूप बनाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_slugify()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>66</td>
-<td>General layer का internal helper।</td>
+<td>59</td>
+<td>परियोजना के नाम से फ़ोल्डर का स्थिर नाम बनाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_set_pending_open()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>105</td>
-<td>General layer का internal helper।</td>
+<td>106</td>
+<td>अगली बार खोली जाने वाली परियोजना याद रखता है।</td>
 </tr>
 <tr>
 <td><code>bcr_take_pending_open()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>109</td>
-<td>General layer का internal helper।</td>
+<td>110</td>
+<td>खोली जाने वाली परियोजना पढ़ता है और अनुरोध मिटा देता है।</td>
 </tr>
 <tr>
 <td><code>bcr_register_session()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>126</td>
-<td>General layer का internal helper।</td>
+<td>133</td>
+<td>Shiny सत्र को सक्रिय सत्रों की सूची में जोड़ता है।</td>
 </tr>
 <tr>
 <td><code>bcr_unregister_session()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>132</td>
-<td>General layer का internal helper।</td>
+<td>139</td>
+<td>Shiny सत्र को सक्रिय सत्रों की सूची से हटाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_other_sessions()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>137</td>
-<td>General layer का internal helper।</td>
+<td>144</td>
+<td>वर्तमान सत्र को छोड़कर बाकी सक्रिय सत्र लौटाता है।</td>
 </tr>
 <tr>
 <td><code>norm()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>183</td>
-<td>General layer का internal helper।</td>
+<td>178</td>
+<td>तुलना से पहले पथ को एक ही रूप में लाता है।</td>
 </tr>
 <tr>
 <td><code>norm()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>200</td>
-<td>General layer का internal helper।</td>
+<td>193</td>
+<td>तुलना से पहले पथ को एक ही रूप में लाता है।</td>
+</tr>
+<tr>
+<td><code>bcr_figure_time()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>218</td>
+<td>चित्र की तारीख उसके फ़ाइल नाम से पढ़ता है। नाम में तारीख न हो तो फ़ाइल बदलने का समय लेता है।</td>
 </tr>
 <tr>
 <td><code>bcr_migrate_legacy_histories()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>222</td>
-<td>General layer का internal helper।</td>
+<td>246</td>
+<td>पुराने संस्करण के इतिहास ज़रूरत होने पर परियोजना के फ़ोल्डर में ले जाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_read_current_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>273</td>
-<td>General layer का internal helper।</td>
+<td>322</td>
+<td>डिस्क पर दर्ज सक्रिय परियोजना का फ़ोल्डर नाम पढ़ता है।</td>
 </tr>
 <tr>
 <td><code>bcr_write_current_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>294</td>
-<td>General layer का internal helper।</td>
+<td>341</td>
+<td>सक्रिय परियोजना का फ़ोल्डर नाम डिस्क पर लिखता है।</td>
 </tr>
 <tr>
 <td><code>bcr_read_manifest()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>375</td>
-<td>General layer का internal helper।</td>
+<td>529</td>
+<td>परियोजना की मैनिफ़ेस्ट फ़ाइल पढ़ता है और छूटे फ़ील्ड भरता है।</td>
 </tr>
 <tr>
 <td><code>bcr_write_manifest()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>384</td>
-<td>General layer का internal helper।</td>
+<td>538</td>
+<td>परियोजना की मैनिफ़ेस्ट फ़ाइल लिखता है।</td>
 </tr>
 <tr>
 <td><code>bcr_unique_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>462</td>
-<td>General layer का internal helper।</td>
+<td>621</td>
+<td>परियोजना के लिए ऐसा फ़ोल्डर नाम बनाता है जो पहले से न हो।</td>
 </tr>
 <tr>
 <td><code>has_marker()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>548</td>
-<td>General layer का internal helper।</td>
+<td>721</td>
+<td>जाँचता है कि फ़ोल्डर में आयात योग्य परियोजना की फ़ाइलें हैं या नहीं।</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-5-4">5.4. State / cleanup<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
+<h3 id="section-5-4">5.4. अवस्था / सफ़ाई<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Source</th>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
 <th>पंक्ति</th>
 <th>भूमिका</th>
 </tr>
@@ -874,29 +984,29 @@
 <tr>
 <td><code>scan_history()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>186</td>
-<td>State / cleanup layer का internal helper।</td>
+<td>194</td>
+<td>विश्लेषणों के फ़ोल्डर पढ़ता है, हर फ़ोल्डर के सबसे नए 100 PNG रखता है और उनमें RDS की जानकारी जोड़ता है।</td>
 </tr>
 <tr>
 <td><code>rescan_library()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>232</td>
-<td>State / cleanup layer का internal helper।</td>
+<td>237</td>
+<td>खोज दोबारा चलाता है और <code>raw_library()</code> की सामग्री बदलता है। एक समय में एक ही खोज चलती है।</td>
 </tr>
 <tr>
 <td><code>preset_defs()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>934</td>
-<td>State / cleanup layer का internal helper।</td>
+<td>1069</td>
+<td>चुने गए तैयार लेआउट और खुले चित्रों की संख्या से GridStack की स्थितियाँ बनाता है।</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-5-5">5.5. UI / rendering<a aria-label="Permalink" class="heading-anchor" href="#section-5-5">#</a></h3>
+<h3 id="section-5-5">5.5. इंटरफ़ेस / रेंडरिंग<a aria-label="Permalink" class="heading-anchor" href="#section-5-5">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Source</th>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
 <th>पंक्ति</th>
 <th>भूमिका</th>
 </tr>
@@ -905,23 +1015,23 @@
 <tr>
 <td><code>make_pill()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>363</td>
-<td>UI / rendering layer का internal helper।</td>
+<td>367</td>
+<td>विश्लेषण के प्रकार का फ़िल्टर बटन और उसकी गिनती बनाता है।</td>
 </tr>
 <tr>
 <td><code>render_card()</code></td>
 <td><code>modules/multiview/mod_multiview_server.R</code></td>
-<td>592</td>
-<td>UI / rendering layer का internal helper।</td>
+<td>616</td>
+<td>गैलरी का कार्ड बनाता है: छोटा चित्र, जानकारी, बैज, टैग, पसंदीदा और चयन।</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-5-6">5.6. Validation / formatting<a aria-label="Permalink" class="heading-anchor" href="#section-5-6">#</a></h3>
+<h3 id="section-5-6">5.6. सत्यापन / प्रारूपण<a aria-label="Permalink" class="heading-anchor" href="#section-5-6">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Source</th>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
 <th>पंक्ति</th>
 <th>भूमिका</th>
 </tr>
@@ -930,17 +1040,17 @@
 <tr>
 <td><code>bcr_invalidate_size_cache()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>426</td>
-<td>Validation / formatting layer का internal helper।</td>
+<td>579</td>
+<td>परियोजनाओं के आकार का कैश मिटाता है।</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-5-7">5.7. Phyloseq / datasets<a aria-label="Permalink" class="heading-anchor" href="#section-5-7">#</a></h3>
+<h3 id="section-5-7">5.7. Phyloseq / डेटासेट<a aria-label="Permalink" class="heading-anchor" href="#section-5-7">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Source</th>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
 <th>पंक्ति</th>
 <th>भूमिका</th>
 </tr>
@@ -949,128 +1059,363 @@
 <tr>
 <td><code>bcr_project_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>86</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>94</td>
+<td>सत्र की सक्रिय परियोजना का फ़ोल्डर नाम लौटाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_set_project_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>89</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>97</td>
+<td>सत्र की सक्रिय परियोजना का फ़ोल्डर नाम तय करता है।</td>
 </tr>
 <tr>
 <td><code>bcr_project_root()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>142</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>149</td>
+<td>सक्रिय परियोजना का मुख्य फ़ोल्डर लौटाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_project_dir()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>150</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>157</td>
+<td>परियोजना के किसी उप-फ़ोल्डर का पूरा पथ बनाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_project_dir_rel()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>160</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>166</td>
+<td>परियोजना के किसी उप-फ़ोल्डर का सापेक्ष पथ बनाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_register_project_resource()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>180</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>175</td>
+<td>स्थिर फ़ाइलों का Shiny पता वर्तमान परियोजना के फ़ोल्डर से जोड़ता है।</td>
 </tr>
 <tr>
 <td><code>bcr_release_project_resources()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>199</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>192</td>
+<td>परियोजना या सत्र के लिए जोड़े गए ये पते हटाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_registry_path()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>308</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>356</td>
+<td>परियोजना के डेटासेट रजिस्टर का पथ लौटाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_save_registry()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>326</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>433</td>
+<td>परियोजना का डेटासेट रजिस्टर लिखता है।</td>
 </tr>
 <tr>
 <td><code>bcr_load_registry()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>348</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>497</td>
+<td>परियोजना का डेटासेट रजिस्टर पढ़ता है और उसकी जाँच करता है।</td>
 </tr>
 <tr>
 <td><code>bcr_registry_status()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>366</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>520</td>
+<td>बताता है कि परियोजना का डेटासेट रजिस्टर किस अवस्था में है।</td>
 </tr>
 <tr>
 <td><code>bcr_project_size_bytes()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>410</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>561</td>
+<td>परियोजना का कुल आकार बाइट में देता है। कैश में मान हो तो वही लेता है।</td>
 </tr>
 <tr>
 <td><code>bcr_list_projects()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>435</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>586</td>
+<td>BarCodeR में मौजूद परियोजनाओं की सूची बनाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_project_name_taken()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>474</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>632</td>
+<td>जाँचता है कि यह नाम, या इससे मिलता-जुलता नाम, किसी परियोजना का पहले से है या नहीं।</td>
 </tr>
 <tr>
 <td><code>bcr_create_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>489</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>646</td>
+<td>नई परियोजना के फ़ोल्डर और शुरुआती जानकारी बनाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_rename_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>501</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>660</td>
+<td>परियोजना का नाम बदलता है और उसकी जानकारी अपडेट करता है।</td>
 </tr>
 <tr>
 <td><code>bcr_delete_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>508</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>666</td>
+<td>सुरक्षा जाँच के बाद परियोजना का फ़ोल्डर मिटाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_export_project_zip()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>524</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>682</td>
+<td>परियोजना का ZIP निर्यात बनाता है।</td>
 </tr>
 <tr>
 <td><code>bcr_find_project_root()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>544</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>717</td>
+<td>आयात किए गए फ़ोल्डरों में परियोजना का मुख्य फ़ोल्डर खोजता है।</td>
 </tr>
 <tr>
 <td><code>bcr_import_project_zip()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>565</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>760</td>
+<td>परियोजना का ZIP जाँचता है और उसे BarCodeR में जोड़ता है।</td>
 </tr>
 <tr>
 <td><code>bcr_duplicate_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>607</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>807</td>
+<td>परियोजना की प्रति नए नाम और नए फ़ोल्डर के साथ बनाता है।</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-8">5.8. अन्य फ़ंक्शन<a aria-label="Permalink" class="heading-anchor" href="#section-5-8">#</a></h3>
+<p>बाकी फ़ंक्शन और कोड में उनका स्थान।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
+<th>पंक्ति</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_item()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>167</td>
+</tr>
+<tr>
+<td><code>item_from_disk()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>216</td>
+</tr>
+<tr>
+<td><code>sig()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>254</td>
+</tr>
+<tr>
+<td><code>refresh_tags()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>315</td>
+</tr>
+<tr>
+<td><code>commit_tags()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>322</td>
+</tr>
+<tr>
+<td><code>toggle_favorite()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>338</td>
+</tr>
+<tr>
+<td><code>kept_filter()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>400</td>
+</tr>
+<tr>
+<td><code>day_start()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>480</td>
+</tr>
+<tr>
+<td><code>esc()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>717</td>
+</tr>
+<tr>
+<td><code>short_descr()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>724</td>
+</tr>
+<tr>
+<td><code>show_detail()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>786</td>
+</tr>
+<tr>
+<td><code>parse_tag_field()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>927</td>
+</tr>
+<tr>
+<td><code>has_items()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>983</td>
+</tr>
+<tr>
+<td><code>apply_composition()</code></td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+<td>1361</td>
+</tr>
+<tr>
+<td><code>mv_snapshot_datasets()</code></td>
+<td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
+<td>72</td>
+</tr>
+<tr>
+<td><code>clean()</code></td>
+<td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
+<td>73</td>
+</tr>
+<tr>
+<td><code>mv_snapshot_time()</code></td>
+<td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
+<td>113</td>
+</tr>
+<tr>
+<td><code>mv_comp_resolve()</code></td>
+<td><code>modules/multiview/_shared/mod_multiview_helpers.R</code></td>
+<td>131</td>
+</tr>
+<tr>
+<td><code>.bcr_scrub_omb_credentials()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>.bcr_sanitise_project_ui_file()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>.bcr_existing_project_dir()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>80</td>
+</tr>
+<tr>
+<td><code>bcr_resolve_project_slug()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>89</td>
+</tr>
+<tr>
+<td><code>bcr_set_pending_left_intact()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>117</td>
+</tr>
+<tr>
+<td><code>bcr_take_pending_left_intact()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>121</td>
+</tr>
+<tr>
+<td><code>bcr_path_below()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>209</td>
+</tr>
+<tr>
+<td><code>bcr_figure_stamp()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>231</td>
+</tr>
+<tr>
+<td><code>.bcr_rds_readable()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>281</td>
+</tr>
+<tr>
+<td><code>.bcr_fold_legacy_registry()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>290</td>
+</tr>
+<tr>
+<td><code>bcr_registry_backup_path()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>365</td>
+</tr>
+<tr>
+<td><code>bcr_write_rds_atomic()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>374</td>
+</tr>
+<tr>
+<td><code>bcr_read_figure_marks()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>393</td>
+</tr>
+<tr>
+<td><code>bcr_update_figure_marks()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>402</td>
+</tr>
+<tr>
+<td><code>.bcr_registry_stamp()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>413</td>
+</tr>
+<tr>
+<td><code>bcr_set_aside_registry()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>418</td>
+</tr>
+<tr>
+<td><code>.bcr_saved_dataset_count()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>483</td>
+</tr>
+<tr>
+<td><code>bcr_project_exists()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>613</td>
+</tr>
+<tr>
+<td><code>bcr_zip_refusal()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>735</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-6">6. उपयोग किए गए बाहरी पैकेज और फ़ंक्शन<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>इस टैब में इस्तेमाल होने वाले पैकेज फ़ंक्शन। बेस R फ़ंक्शन (<code>sum</code>, <code>merge</code>, <code>data.frame</code> आदि) यहाँ नहीं दिए गए हैं।</p>
+<p>MultiView कोई वैज्ञानिक परिणाम दोबारा नहीं निकालता। ये पैकेज पहले से बने चित्रों को देखने, छाँटने और दिखाने के काम आते हैं।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>श्रेणी</th>
+<th>पैकेज</th>
+<th>फ़ंक्शन</th>
+<th>BarCodeR में उपयोग</th>
+<th>मुख्य स्रोत</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>विज़ुअलाइज़ेशन / इंटरफ़ेस</td>
+<td><code>DT</code></td>
+<td><code>DT::datatable()</code></td>
+<td>चित्रों की लाइब्रेरी को इंटरैक्टिव तालिका में दिखाता है।</td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
+</tr>
+<tr>
+<td>विज़ुअलाइज़ेशन / इंटरफ़ेस</td>
+<td><code>shinyWidgets</code></td>
+<td><code>shinyWidgets::airDatepickerInput()</code>, <code>shinyWidgets::updateAirDateInput()</code>, <code>shinyWidgets::pickerInput()</code>, <code>shinyWidgets::prettyCheckbox()</code>, <code>shinyWidgets::prettySwitch()</code></td>
+<td>तारीख के फ़िल्टर, चयन सूचियाँ, पसंदीदा और गैलरी के नियंत्रण बनाता है।</td>
+<td><code>modules/multiview/mod_multiview_ui.R / mod_multiview_server.R</code></td>
+</tr>
+<tr>
+<td>फ़ाइल / सिस्टम</td>
+<td><code>tools</code></td>
+<td><code>tools::file_path_sans_ext()</code></td>
+<td>PNG, RDS और संयोजन फ़ाइलों को जोड़ने के लिए बिना एक्सटेंशन का नाम निकालता है।</td>
+<td><code>modules/multiview/mod_multiview_server.R</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1078,9 +1423,9 @@
   </main>
   <aside class="toc" aria-label="इस पृष्ठ पर">
     <div class="toc-title">इस पृष्ठ पर</div>
-    <nav><a class="toc-l2" href="#section-1">1. स्रोत फ़ाइलें</a><a class="toc-l2" href="#section-2">2. आर्किटेक्चर और मुख्य डेटा प्रवाह</a><a class="toc-l3" href="#section-2-1">2.1. Reactive state और memory</a><a class="toc-l3" href="#section-2-2">2.2. Main flows</a><a class="toc-l2" href="#section-3">3. Shiny inputs</a><a class="toc-l2" href="#section-4">4. Shiny outputs</a><a class="toc-l2" href="#section-5">5. आंतरिक functions</a><a class="toc-l3" href="#section-5-1">5.1. Configuration</a><a class="toc-l3" href="#section-5-2">5.2. Files और serialization</a><a class="toc-l3" href="#section-5-3">5.3. General</a><a class="toc-l3" href="#section-5-4">5.4. State / cleanup</a><a class="toc-l3" href="#section-5-5">5.5. UI / rendering</a><a class="toc-l3" href="#section-5-6">5.6. Validation / formatting</a><a class="toc-l3" href="#section-5-7">5.7. Phyloseq / datasets</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. स्रोत फ़ाइलें</a><a class="toc-l2" href="#section-2">2. आर्किटेक्चर और मुख्य डेटा प्रवाह</a><a class="toc-l3" href="#section-2-1">2.1. रिएक्टिव अवस्था और स्मृति</a><a class="toc-l3" href="#section-2-2">2.2. मुख्य प्रवाह</a><a class="toc-l2" href="#section-3">3. Shiny इनपुट</a><a class="toc-l2" href="#section-4">4. Shiny आउटपुट</a><a class="toc-l2" href="#section-5">5. आंतरिक फ़ंक्शन</a><a class="toc-l3" href="#section-5-1">5.1. कॉन्फ़िगरेशन</a><a class="toc-l3" href="#section-5-2">5.2. फ़ाइलें और सीरियलाइज़ेशन</a><a class="toc-l3" href="#section-5-3">5.3. सामान्य</a><a class="toc-l3" href="#section-5-4">5.4. अवस्था / सफ़ाई</a><a class="toc-l3" href="#section-5-5">5.5. इंटरफ़ेस / रेंडरिंग</a><a class="toc-l3" href="#section-5-6">5.6. सत्यापन / प्रारूपण</a><a class="toc-l3" href="#section-5-7">5.7. Phyloseq / डेटासेट</a><a class="toc-l3" href="#section-5-8">5.8. अन्य फ़ंक्शन</a><a class="toc-l2" href="#section-6">6. उपयोग किए गए बाहरी पैकेज और फ़ंक्शन</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · MultiView</span><span>दस्तावेज़ संस्करण 1.9.0</span></footer>
+<footer><span>BarCodeR · MultiView</span><span>दस्तावेज़ संस्करण 1.11.0</span></footer>
 </body>
 </html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>App Theme — Guides méthodologiques — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="fr" data-kind="guide" data-module="app-theme" data-no-result="Aucun résultat trouvé dans cette page.">
+<a class="skip-link" href="#doc-content">Aller au contenu</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentation BarCodeR</strong><small>Documentation en ligne</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>Retour à BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="fr" aria-label="Language">
+    <option value="fr" selected>Français</option><option value="en" >English</option><option value="es" >Español</option><option value="zh" >中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">Premiers pas</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">Input data</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">Datasets</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">Description</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">Data Edition</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtration</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">Exploration</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">Analyse</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      
+    
+      <a class="module-link active" href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+      <nav class="level-nav">
+        <a class="active" href="guides-methodologiques.html">Guides méthodologiques</a>
+        <a class="" href="references-techniques.html">Références techniques</a>
+      </nav>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Paramètres</a>
+      
+    
+    <div class="version-block"><span>Version de la documentation</span><strong>1.11.0</strong><span>Générée le 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">App Theme</a><span>›</span><span>Guides méthodologiques</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="Rechercher dans cette page…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>Aucun résultat trouvé dans cette page.</div>
+    <article class="doc-article"><h1 id="top">App Theme — Guide méthodologique</h1>
+<h2 id="section-1">1. Choisir un thème<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>App Theme</strong> change les couleurs de l’interface : barre du haut, menu, fonds, champs, onglets, liens et boutons. Un clic sur une vignette applique le thème tout de suite. Aucune analyse n’est relancée. Les couleurs des données dans une figure (groupes, taxons, échelles) se règlent dans l’onglet qui produit la figure.</p>
+<p>La galerie propose 30 thèmes, en 6 familles de 5 : neutres et gris, bleus, verts, chauds, roses et rouges, violets. Chaque vignette est dessinée avec les couleurs du thème. Le nom du thème en cours est écrit au-dessus de la galerie. <strong>Aucun preset identique</strong> s’affiche quand les couleurs chargées ne correspondent à aucun thème de la galerie.</p>
+<p>Les couleurs ne se changent pas une par une, et un thème ne peut être ni créé, ni importé, ni exporté.</p>
+<h2 id="section-2">2. Aperçu<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>La colonne de droite montre une petite interface dans les couleurs du thème. Au repos, les boutons ont le même fond que les encadrés et ne prennent leur couleur qu’au survol : c’est voulu, pour ne pas charger l’écran. Un grand tableau ou un long formulaire se juge mieux dans son propre onglet.</p>
+<h2 id="section-3">3. Lisibilité<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>Le panneau calcule le contraste WCAG entre un texte et son fond, pour 13 endroits de l’interface : texte sur le fond et dans les encadrés, liens, titres, menu, barre du haut, onglet actif et en-têtes des six couleurs de statut.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Contraste</th>
+<th>Lecture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AAA</strong></td>
+<td>7 ou plus</td>
+<td>confortable, même longtemps</td>
+</tr>
+<tr>
+<td><strong>AA</strong></td>
+<td>de 4,5 à 7</td>
+<td>minimum pour du texte courant</td>
+</tr>
+<tr>
+<td><strong>échec</strong></td>
+<td>moins de 4,5</td>
+<td>pénible</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un message compte les paires sous le seuil AA. Le thème reste utilisable. Sur les en-têtes de couleur, BarCodeR prend le texte clair ou le texte foncé, selon le meilleur contraste. La taille des textes et la navigation au clavier ne sont pas évaluées.</p>
+<h2 id="section-4">4. Thème au démarrage<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>Le thème choisi est enregistré sur l’ordinateur, pour tous les projets, et revient au démarrage suivant. Pour ouvrir toujours sur le même, choisir <strong>Toujours démarrer sur un thème précis</strong> dans <strong>Paramètres</strong>, bloc <strong>Au démarrage</strong>. Le dernier thème choisi dans la galerie reste mémorisé et revient avec <strong>Reprendre le dernier thème utilisé</strong>. Sans thème enregistré, BarCodeR s’ouvre en <strong>Bleu ciel</strong>.</p>
+<p>Si l’enregistrement échoue, un message s’affiche. Le thème reste actif jusqu’à la fermeture, mais ne reviendra pas.</p>
+<p>Le navigateur garde lui aussi les dernières couleurs reçues, pour ne pas afficher le thème par défaut pendant le chargement. Si elles diffèrent du thème de démarrage, l’écran change de couleur une fois. Deux fenêtres ouvertes peuvent garder des thèmes différents jusqu’à leur rechargement.</p>
+<p>Les couleurs lues sur le disque sont vérifiées. Une valeur incorrecte est remplacée par une couleur de secours.</p>
+<h2 id="section-5">5. En cas de problème<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Explication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un autre thème revient au démarrage</td>
+<td><strong>Toujours démarrer sur un thème précis</strong> est choisi dans <strong>Paramètres</strong>.</td>
+</tr>
+<tr>
+<td>Le thème choisi n’est pas revenu</td>
+<td>L’enregistrement a échoué. Vérifier que le dossier <code>.BarCodeR_theme</code>, dans le dossier personnel, est accessible en écriture.</td>
+</tr>
+<tr>
+<td>Les couleurs d’une figure ne changent pas</td>
+<td>Elles se règlent dans l’onglet de la figure.</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="Sur cette page">
+    <div class="toc-title">Sur cette page</div>
+    <nav><a class="toc-l2" href="#section-1">1. Choisir un thème</a><a class="toc-l2" href="#section-2">2. Aperçu</a><a class="toc-l2" href="#section-3">3. Lisibilité</a><a class="toc-l2" href="#section-4">4. Thème au démarrage</a><a class="toc-l2" href="#section-5">5. En cas de problème</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · App Theme</span><span>Version de la documentation 1.11.0</span></footer>
+</body>
+</html>

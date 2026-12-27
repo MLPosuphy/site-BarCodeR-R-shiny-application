@@ -14,14 +14,10 @@
   }
 
   const back=document.getElementById('back-to-app');
-  const embedded=window.self!==window.top;
-  if(embedded){
-    root.classList.add('embedded-documentation');
-    if(back)back.remove();
-  }else if(back){
+  if(back){
     back.addEventListener('click',()=>{
-      window.close();
-      setTimeout(()=>history.back(),80);
+      const code=document.body.dataset.lang||'en';
+      location.href=code==='en'?'/':'/'+code;
     });
   }
 
@@ -31,12 +27,14 @@
   const select=document.getElementById('language-select');
   if(select){
     select.addEventListener('change',()=>{
-      const page=document.body.dataset.kind==='reference'?'references-techniques.html':'guides-methodologiques.html';
+      const page=document.body.dataset.kind==='reference'?(moduleName==='analyse'?'references-techniques.html':'references-techniques.html'):'guides-methodologiques.html';
       const anchor=location.hash;
       localStorage.setItem('barcoder-doc-lang',select.value);
       location.href='../../'+select.value+'/'+moduleName+'/'+page+anchor;
     });
   }
+
+  const tocLinks=[...document.querySelectorAll('.toc a')];
 
   const input=document.getElementById('doc-search');
   const article=document.querySelector('.doc-article');
@@ -49,16 +47,25 @@
         nodes.push(n);
         n=n.nextElementSibling;
       }
-      return {h,nodes,text:nodes.map(x=>x.innerText||'').join(' ').toLowerCase()};
+      return {h,nodes,text:nodes.map(x=>x.innerText||'').join(' ').toLowerCase(),show:true};
     });
+    // Links each entry of the right-hand outline to its section, so that both are
+    // hidden together when the page is filtered.
+    const ownerOf=target=>target?blocks.find(b=>b.h===target||b.nodes.some(n=>n===target||n.contains(target))):null;
+    const linkOwner=tocLinks.map(a=>ownerOf(document.getElementById(a.hash.slice(1))));
     const apply=()=>{
       const q=input.value.trim().toLowerCase();
       let visible=0;
       blocks.forEach(block=>{
         const show=!q||block.text.includes(q);
+        block.show=show;
         block.nodes.forEach(node=>node.classList.toggle('search-hidden',!show));
         block.h.classList.toggle('search-match',show&&!!q);
         if(show) visible++;
+      });
+      tocLinks.forEach((a,i)=>{
+        const owner=linkOwner[i];
+        a.classList.toggle('search-hidden',!!q&&!!owner&&!owner.show);
       });
       if(empty) empty.hidden=visible>0;
     };
@@ -71,7 +78,6 @@
     });
   }
 
-  const tocLinks=[...document.querySelectorAll('.toc a')];
   const heads=tocLinks.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
   if('IntersectionObserver' in window&&heads.length){
     const observer=new IntersectionObserver(entries=>{

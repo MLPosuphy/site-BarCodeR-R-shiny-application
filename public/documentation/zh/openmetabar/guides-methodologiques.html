@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>OpenMetaBar — 方法指南 — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="zh" data-kind="guide" data-module="openmetabar" data-no-result="本页未找到结果。">
-<a class="skip-link" href="#doc-content">方法指南</a>
+<a class="skip-link" href="#doc-content">跳到主要内容</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>内置文档 — 可离线使用</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>在线文档</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>返回 BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -25,6 +25,9 @@
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">模块</div>
     
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">入门</a>
+      
+    
       <a class="module-link active" href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
       <nav class="level-nav">
@@ -33,7 +36,7 @@
       </nav>
       
     
-      <a class="module-link " href="../input-data/guides-methodologiques.html">输入数据</a>
+      <a class="module-link " href="../input-data/guides-methodologiques.html">数据导入</a>
       
     
       <a class="module-link " href="../datasets/guides-methodologiques.html">数据集</a>
@@ -45,7 +48,7 @@
       <a class="module-link " href="../data-edition/guides-methodologiques.html">数据编辑</a>
       
     
-      <a class="module-link " href="../filtration/guides-methodologiques.html">过滤</a>
+      <a class="module-link " href="../filtration/guides-methodologiques.html">筛选</a>
       
     
       <a class="module-link " href="../exploration/guides-methodologiques.html">探索</a>
@@ -54,10 +57,16 @@
       <a class="module-link " href="../analyse/guides-methodologiques.html">分析</a>
       
     
-      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      <a class="module-link " href="../multiview/guides-methodologiques.html">多视图</a>
       
     
-    <div class="version-block"><span>文档版本</span><strong>1.9.0</strong><span>生成日期 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">应用主题</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">参数</a>
+      
+    
+    <div class="version-block"><span>文档版本</span><strong>1.11.0</strong><span>生成日期 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,848 +75,1401 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>本页未找到结果。</div>
     <article class="doc-article"><h1 id="top">OpenMetaBar — 方法指南</h1>
-<h2 id="section-1">1. 总体介绍<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p><strong>OpenMetaBar</strong> 选项卡用于从 FASTQ 文件启动并监控完整的宏条形码（metabarcoding）数据处理流程。</p>
-<p>分析并不是直接在 Shiny 应用中执行。BarCodeR 负责准备、提交和监控：</p>
-<ol>
-<li>用户选择分析的生物学和技术背景；</li>
-<li>选择 FASTQ 文件、实验设计文件和参考数据库；</li>
-<li>BarCodeR 检查文件并准备传输；</li>
-<li>用户配置集群资源和流程参数；</li>
-<li>BarCodeR 为本次运行创建隔离目录；</li>
-<li>应用内置的 OpenMetaBar 流程被复制到集群；</li>
-<li>检查或安装所需的 Singularity 镜像；</li>
-<li>提交 Slurm 作业；</li>
-<li>应用持续监控执行状态并检测生成的文件；</li>
-<li>最后可将 phyloseq 对象导入 BarCodeR。</li>
-</ol>
-<p>OpenMetaBar 支持多种技术和分析路线：</p>
-<ul>
-<li>Oxford Nanopore Technologies（ONT）；</li>
-<li>PacBio；</li>
-<li>Illumina；</li>
-<li>LotuS3；</li>
-<li>NextITS；</li>
-<li>IDMABIO 报告路线。</li>
-</ul>
-<h2 id="section-2">2. OpenMetaBar 会做什么，不会做什么<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<h3 id="section-2-1">2.1. 自动完成的工作<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
-<p>OpenMetaBar 可自动完成：</p>
-<ul>
-<li>工作目录准备；</li>
-<li>文件初步验证；</li>
-<li>本地文件传输；</li>
-<li>在 design file 中重写 FASTQ 路径；</li>
-<li>生成 Nextflow 配置；</li>
-<li>准备 Slurm 资源；</li>
-<li>部署流程；</li>
-<li>管理 Singularity 镜像；</li>
-<li>提交作业；</li>
-<li>监控 Slurm 状态；</li>
-<li>检测结果；</li>
-<li>导入 phyloseq 对象。</li>
-</ul>
-<h3 id="section-2-2">2.2. 仍由用户负责的内容<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
-<p>应用无法自动判断：</p>
-<ul>
-<li>所选 marker 是否真正对应实验使用的引物；</li>
-<li>输入的预期长度是否具有生物学合理性；</li>
-<li>参考数据库是否适合该 marker 和研究对象；</li>
-<li>质量阈值是否适合所用测序技术；</li>
-<li>编码序列过滤是否适用；</li>
-<li>聚类或去噪方法是否符合研究目标；</li>
-<li>分类学参数能否提供足够可靠的鉴定；</li>
-<li>请求的 Slurm 资源是否适合数据规模。</li>
-</ul>
-<blockquote>
-<p><strong>重要原则 —</strong> 应用提供的默认值不等于通用推荐值。</p>
-</blockquote>
-<h2 id="section-3">3. 推荐操作流程<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>建议按以下顺序操作：</p>
-<ol>
-<li><strong>检查或建立集群连接。</strong></li>
-<li><strong>定义分析背景。</strong></li>
-<li><strong>验证背景。</strong></li>
-<li><strong>选择 FASTQ、design file 和参考数据库。</strong></li>
-<li><strong>必要时创建或修正 design file。</strong></li>
-<li><strong>验证文件并准备传输。</strong></li>
-<li><strong>配置运行和 Slurm 资源。</strong></li>
-<li><strong>验证通用配置。</strong></li>
-<li><strong>配置所选路线专用参数。</strong></li>
-<li><strong>检查可选预览。</strong></li>
-<li><strong>启动分析。</strong></li>
-<li><strong>查看步骤和执行日志。</strong></li>
-<li><strong>检查结果。</strong></li>
-<li><strong>将 phyloseq 导入 BarCodeR。</strong></li>
-<li><strong>从历史记录管理运行。</strong></li>
-</ol>
-<p>验证分析背景不要求连接集群。但浏览远程文件、传输文件、检查远程目录、检测 Slurm 分区、准备容器、提交和监控运行以及查看历史记录都需要有效连接。</p>
-<h2 id="section-4">4. 选择分析路线<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>组合 <strong>测序技术 + marker + 分析引擎</strong> 决定执行哪个子流程。</p>
-<h3 id="section-4-1">4.1. 可用路线<a aria-label="Permalink" class="heading-anchor" href="#section-4-1">#</a></h3>
+<h2 id="section-1">1. OpenMetaBar 的用途<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>OpenMetaBar</strong>从 FASTQ 文件出发，生成丰度表、分类学注释和 phyloseq 对象。计算在由 Slurm 管理的集群上进行。BarCodeR 准备文件、提交作业、跟踪进度并导入结果。</p>
+<p>作业提交后不再依赖应用。关闭 BarCodeR 或断开连接都不会停止计算。之后可以在历史记录中找到这次运行。</p>
+<p>测序技术、标记和分析引擎决定路线，也就是要执行的一系列步骤：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>技术</th>
-<th>Marker</th>
-<th>可用引擎</th>
-<th>主路线</th>
+<th>标记</th>
+<th>引擎</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>ONT</td>
-<td>COI</td>
+<td>COI、16S、18S</td>
 <td>LotuS3</td>
-<td>标准 ONT</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>16S</td>
-<td>LotuS3</td>
-<td>标准 ONT</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>18S</td>
-<td>LotuS3</td>
-<td>标准 ONT</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>COI-idmabio</td>
-<td>LotuS3 + IDMABIO</td>
-<td>ONT IDMABIO</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>16S-idmabio</td>
-<td>LotuS3 + IDMABIO</td>
-<td>ONT IDMABIO</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>18S-idmabio</td>
-<td>LotuS3 + IDMABIO</td>
-<td>ONT IDMABIO</td>
 </tr>
 <tr>
 <td>PacBio</td>
 <td>16S</td>
 <td>LotuS3</td>
-<td>PacBio 16S</td>
 </tr>
 <tr>
 <td>PacBio</td>
-<td>ITS</td>
+<td>ITS、LSU</td>
 <td>LotuS3 或 NextITS</td>
-<td>PacBio ITS</td>
-</tr>
-<tr>
-<td>PacBio</td>
-<td>LSU</td>
-<td>LotuS3 或 NextITS</td>
-<td>PacBio LSU</td>
 </tr>
 <tr>
 <td>Illumina</td>
-<td>16S</td>
+<td>16S、ITS、LSU</td>
 <td>LotuS3</td>
-<td>Illumina</td>
-</tr>
-<tr>
-<td>Illumina</td>
-<td>ITS</td>
-<td>LotuS3</td>
-<td>Illumina</td>
-</tr>
-<tr>
-<td>Illumina</td>
-<td>LSU</td>
-<td>LotuS3</td>
-<td>Illumina</td>
 </tr>
 </tbody>
 </table></div>
-<p>只有应用识别到兼容的 biglogin 集群连接时，才会显示 <code>-idmabio</code> 变体。</p>
-<h3 id="section-4-2">4.2. 路线选择的影响<a aria-label="Permalink" class="heading-anchor" href="#section-4-2">#</a></h3>
-<p>背景会决定：</p>
-<ul>
-<li>是否显示 MiniBar；</li>
-<li>是否允许 NextITS；</li>
-<li>显示哪些参数；</li>
-<li>哪些 Singularity 镜像为必需；</li>
-<li>执行哪些流程步骤；</li>
-<li>可生成哪些输出。</li>
-</ul>
-<p>验证后如果修改技术、marker 或引擎，背景会失效，相关步骤必须重新检查。</p>
-<h2 id="section-5">5. 连接集群<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<h3 id="section-5-1">5.1. 打开连接窗口<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
-<p>选项卡顶部按钮显示连接状态：</p>
-<ul>
-<li><strong>集群未连接</strong>：没有活动 SSH 连接；</li>
-<li><strong>连接已建立但需检查</strong>：SSH 已连接，但部分集群前置条件尚未确认；</li>
-<li><strong>集群已连接</strong>：连接和主要必需命令均已检测到。</li>
-</ul>
-<p>点击按钮可打开连接窗口。</p>
-<h3 id="section-5-2">5.2. 需要提供的信息<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
-<p>连接需要服务器地址、SSH 端口、用户名以及必要时的密码。如果已配置并可使用 SSH 密钥认证，密码可以留空。</p>
-<h3 id="section-5-3">5.3. 自动检查<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
-<p>连接后，BarCodeR 会检查 Bash、<code>find</code>、<code>tar</code>、<code>sbatch</code>、<code>squeue</code>、<code>sacct</code>、<code>scancel</code>、<code>sinfo</code>、Rscript、可用 Slurm 分区以及时间、内存和 CPU 限制。</p>
-<p>因此，SSH 连接成功并不一定意味着集群已经满足运行 OpenMetaBar 的条件。</p>
-<h3 id="section-5-4">5.4. biglogin 情况<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
-<p>在支持的基础设施上，应用可以直接连接，也可以在直接连接不可用时通过 bigm9 中继。该过程由应用自动管理。</p>
-<h3 id="section-5-5">5.5. 运行期间断开连接<a aria-label="Permalink" class="heading-anchor" href="#section-5-5">#</a></h3>
-<p>断开应用不会取消 Slurm 作业。作业提交后会继续在集群运行。重新连接到同一集群、使用兼容的根目录并具备相应权限后，可从历史记录恢复该运行。</p>
-<h2 id="section-6">6. 定义分析背景<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>第一个配置卡决定流程路线。</p>
-<h3 id="section-6-1">6.1. 测序技术<a aria-label="Permalink" class="heading-anchor" href="#section-6-1">#</a></h3>
-<h4>Oxford Nanopore Technologies</h4>
-<p>选择 <strong>ONT</strong> 会显示 COI、16S 和 18S，可在兼容环境中显示 IDMABIO 变体，显示 MiniBar，并使用 ONT + LotuS3 路线。</p>
-<h4>PacBio</h4>
-<p>选择 <strong>PacBio</strong> 会显示 16S、ITS 和 LSU。ITS/LSU 可选择 LotuS3 或 NextITS；MiniBar 隐藏；使用 PacBio 专用路线。</p>
-<h4>Illumina</h4>
-<p>选择 <strong>Illumina</strong> 会显示 16S、ITS 和 LSU，使用 LotuS3，隐藏 MiniBar，并根据 design file 支持单端或双端文件。</p>
-<h3 id="section-6-2">6.2. Marker 或目标区域<a aria-label="Permalink" class="heading-anchor" href="#section-6-2">#</a></h3>
-<p>Marker 用于选择路线、建议数据库类型、建议 NextITS 区域、识别 IDMABIO 变体并调整可见参数。它不会验证 design file 中的引物是否真正扩增该 marker。</p>
+<p>应用会检查文件是否存在、能否读取、是否相互对应。它无法知道设计文件中的引物是否针对所选标记，参考数据库是否适合所研究的生物，也无法知道某个阈值是否适合实验方案。建议值只是起点。请把每项选择的理由与结果一起记录下来。</p>
+<h2 id="section-2">2. 启动前的五个步骤<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>准备工作分为五张带编号的卡片。完成一张，下一张才会解锁。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Marker</th>
-<th>建议数据库类型</th>
+<th>卡片</th>
+<th>内容</th>
+<th>确认按钮</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>COI</td>
-<td>BOLD</td>
+<td>1. <strong>技术环境</strong></td>
+<td>集群文件夹、资源、模块</td>
+<td><strong>确认技术环境</strong></td>
 </tr>
 <tr>
-<td>16S</td>
-<td>SILVA</td>
+<td>2. <strong>科学背景</strong></td>
+<td>技术、标记、数据库类型、引擎</td>
+<td><strong>确认背景</strong></td>
 </tr>
 <tr>
-<td>18S</td>
-<td>PR2</td>
+<td>3. <strong>运行文件</strong></td>
+<td>FASTQ、设计文件、参考数据库</td>
+<td><strong>确认运行文件</strong></td>
 </tr>
 <tr>
-<td>ITS</td>
-<td>UNITE</td>
+<td>4. <strong>参数</strong></td>
+<td>引物、过滤、引擎设置</td>
+<td><strong>确认参数</strong></td>
 </tr>
 <tr>
-<td>LSU</td>
-<td>SILVA</td>
+<td>5. <strong>启动前检查</strong></td>
+<td>最后检查，然后提交</td>
+<td><strong>运行分析</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>建议只会更改<strong>声明的数据库类型</strong>，不会自动选择新的 FASTA 文件。</p>
-<h3 id="section-6-3">6.3. 参考数据库类型<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
-<p>可选 BOLD、SILVA、PR2、UNITE、NCBI nt 和自定义。声明类型主要用于告诉流程如何解析 FASTA 头并构建分类学映射。</p>
-<p>声明类型与实际选中的 FASTA 是两个独立信息，必须一致。把个人 FASTA 声明为 BOLD 并不会使它成为 BOLD 数据库。</p>
-<h3 id="section-6-4">6.4. 分析引擎<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
-<p>仅在 PacBio + ITS 或 PacBio + LSU 时显示。可选 <strong>LotuS3</strong> 和 <strong>NextITS</strong>。其他情况下该选择器隐藏且不影响路线。</p>
-<h3 id="section-6-5">6.5. 验证背景<a aria-label="Permalink" class="heading-anchor" href="#section-6-5">#</a></h3>
-<p>点击 <strong>验证背景</strong> 后才能选择文件。随后修改技术、marker 或引擎会再次锁定该步骤。</p>
-<h2 id="section-7">7. 选择运行文件<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>验证背景后，<strong>选择运行文件</strong> 按钮可用。必须定义 FASTQ、design file 和参考数据库；NextITS 还需要嵌合体数据库。</p>
-<h3 id="section-7-1">7.1. 选择 FASTQ<a aria-label="Permalink" class="heading-anchor" href="#section-7-1">#</a></h3>
-<h4>本地来源</h4>
-<p>本地 FASTQ 通过应用文件浏览器选择。它们不是普通的网页上传：BarCodeR 使用真实路径，然后传输到集群。</p>
-<p>因此不受常规 Shiny 上传大小限制，但在传输完成前文件必须保持可访问。</p>
-<h4>集群来源</h4>
-<p>文件也可以已经存在于集群上，可通过输入路径或远程浏览器选择。需要活动 SSH 连接。</p>
-<h4>一个或多个 FASTQ</h4>
-<p>应用可接受多个文件，并保持独立，不自动拼接。会保留文件名，因此不同目录下同名文件会冲突。</p>
-<p>有问题的示例：</p>
-<pre tabindex="0"><code class="language-text">/run1/sample.fastq.gz
-/run2/sample.fastq.gz
+<p>卡片左侧的线条为绿色表示步骤已确认，红色表示尚未确认。提交之后线条变为橙色，表示下一次运行前需要重新检查该步骤。</p>
+<p>有些改动会重新锁定步骤：</p>
+<ul>
+<li>更改根目录会锁定步骤 1；</li>
+<li>更改技术、标记或引擎会锁定步骤 2 和 4；</li>
+<li>更改文件会锁定步骤 3。</li>
+</ul>
+<p>打开选项卡时，设置模块处于收起状态。无论模块展开还是收起，其中的值都会用于运行。</p>
+<h2 id="section-3">3. 连接到集群<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>选项卡顶部的按钮显示连接状态，并打开<strong>连接到 OpenMetaBar 服务器</strong>窗口。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>按钮</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>集群未连接</strong></td>
+<td>没有打开的连接。</td>
+</tr>
+<tr>
+<td><strong>活动连接待核查</strong></td>
+<td>连接已打开，但缺少必需的命令。</td>
+</tr>
+<tr>
+<td><strong>集群已连接</strong></td>
+<td>集群已就绪。</td>
+</tr>
+</tbody>
+</table></div>
+<p>填写<strong>SSH 主机</strong>、<strong>端口</strong>（通常为 22）和<strong>登录名</strong>。如果已配置 SSH 密钥，密码留空。密码从不保存。</p>
+<p>首次连接时，BarCodeR 会显示服务器的指纹并要求确认。请与计算中心公布的指纹进行比较。如果已知服务器的密钥发生变化，连接会在发送密码之前被拒绝：请向服务器管理员确认该变化是否正常。</p>
+<p>连接时，BarCodeR 会检查 <code>bash</code>、<code>find</code>、<code>tar</code> 和 <code>sbatch</code> 是否可用。缺少它们就无法准备运行。<code>squeue</code>、<code>sacct</code> 和 <code>scancel</code> 用于跟踪和取消：缺少时，这些功能会受限。应用还会读取各分区及其上限，并在账户空间剩余不足 8 GB 时发出提醒。</p>
+<h3 id="heading">找到的工具和模块<a aria-label="Permalink" class="heading-anchor" href="#heading">#</a></h3>
+<p><strong>登录时发现的工具</strong>列出服务器上可见的命令和模块。搜索在后台进行。如果超出预定时间，列表可能不完整：点击<strong>刷新工具列表</strong>可重新搜索。这份列表有助于填写模块字段。它不能证明某个工具可以运行，也不能证明版本合适。</p>
+<h3 id="heading-2">保存服务器<a aria-label="Permalink" class="heading-anchor" href="#heading-2">#</a></h3>
+<p>连接成功后，地址、端口、登录名、根目录、Slurm 资源和模块会在下次打开时自动填入。<strong>将此服务器保存为</strong>用一个名称保存它们。<strong>已保存的服务器</strong>重新载入，<strong>忘记此服务器</strong>将其删除。载入服务器不会改变已选文件，也不会改变分析设置。</p>
+<h3 id="heading-3">连接中断时<a aria-label="Permalink" class="heading-anchor" href="#heading-3">#</a></h3>
+<p>跟踪停止，作业继续。重新连接后即可恢复跟踪。</p>
+<h2 id="section-4">4. 步骤 1：技术环境<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>这一步排在最前面，因为从步骤 3 开始，文件和软件镜像就会存放到根目录下。</p>
+<h3 id="heading-4">位置和资源<a aria-label="Permalink" class="heading-anchor" href="#heading-4">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+<th>字段为空时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>集群上运行的根目录</strong></td>
+<td>每次运行都在这里创建自己的文件夹。含有空格的路径会被拒绝。</td>
+<td><code>~/openmetabar_runs</code></td>
+</tr>
+<tr>
+<td><strong>Slurm 分区</strong></td>
+<td>集群的队列。</td>
+<td>集群的默认分区</td>
+</tr>
+<tr>
+<td><strong>LotuS3 的内存</strong></td>
+<td>LotuS3 步骤的内存，需带单位：<code>70G</code>。只写数字会被当作兆字节。</td>
+<td>建议值：<code>70G</code></td>
+</tr>
+<tr>
+<td><strong>LotuS3 的核心数</strong></td>
+<td>LotuS3 步骤的处理器数，至少为 1。</td>
+<td>建议值：70</td>
+</tr>
+<tr>
+<td><strong>作业最长时限</strong></td>
+<td>控制整个运行的作业的时长：<code>2-00:00:00</code> 或 <code>12:00:00</code>。</td>
+<td>分区的最长时限</td>
+</tr>
+</tbody>
+</table></div>
+<p>除 FASTQ 和结果之外，根目录下还要为软件镜像预留约 5 GB。</p>
+<p>所申请的内存从不减少。如果分区中没有节点能提供这么多内存，启动会被拒绝，消息中会给出可用的最大值。核心数则会降到同时具备该内存的节点所能提供的最大值。运行预览和日志中会写明这一调整。增加核心数不一定能加快计算：LotuS3 的好几个步骤只使用一个核心。</p>
+<p>使用 NextITS 时，这两个字段不显示。流程自行申请 96 个核心和 160 GB 内存，需要重试时申请 200 GB。</p>
+<p>如果账户的时限比分区更短，时长字段为空时 Slurm 会拒绝提交。这种情况下，请填写允许的时长。</p>
+<h3 id="heading-5">模块<a aria-label="Permalink" class="heading-anchor" href="#heading-5">#</a></h3>
+<p>在许多集群上，软件要用 <code>module load</code> 启用。可以选择连接时找到的名称，也可以自行输入。多个名称之间用空格分隔。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>何时填写</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>容器模块</strong></td>
+<td>用于获得 <code>singularity</code> 命令。如果该命令已经可用，选择<strong>不加载模块（PATH）</strong>。</td>
+</tr>
+<tr>
+<td><strong>Nextflow 模块</strong></td>
+<td>用于获得 <code>nextflow</code> 命令。</td>
+</tr>
+<tr>
+<td><strong>Java 模块</strong></td>
+<td>当 Nextflow 模块不提供 Java 17 或更高版本时填写。没有 Java，运行会停止并显示 <code>Cannot find Java</code>。</td>
+</tr>
+<tr>
+<td><strong>Go 模块</strong></td>
+<td>当准备镜像时停止并显示 <code>go: command not found</code> 时填写。</td>
+</tr>
+</tbody>
+</table></div>
+<p>模块按以下顺序加载：Java、Go、容器、Nextflow。</p>
+<h3 id="heading-6">名称和中间文件<a aria-label="Permalink" class="heading-anchor" href="#heading-6">#</a></h3>
+<p><strong>运行名称</strong>便于在历史记录中找到这次运行。应用会加上日期和标识符。</p>
+<p><strong>保留中间文件（调试）</strong> 会在运行成功后保留 <code>work/</code> 文件夹和 Nextflow 的续跑缓存。它们通常占用最多空间。运行失败时，这些文件一律保留。运行日志始终保留。</p>
+<h3 id="heading-7">运行结束时接收通知<a aria-label="Permalink" class="heading-anchor" href="#heading-7">#</a></h3>
+<p>这两个字段可以不填。格式错误的地址会被忽略并给出提醒，运行照常启动。</p>
+<ul>
+<li><strong>电子邮件地址（运行结束）</strong>：无论作业成功还是失败，Slurm 都会发送通知。如果集群没有配置邮件服务，则收不到任何邮件。在 biglogin 上，只有 <code>@inrae.fr</code> 地址能收到邮件。</li>
+<li><strong>通知地址（webhook）</strong>：流程向 <code>http://</code> 或 <code>https://</code> 地址发送 JSON 消息。支持识别 Slack 和 Microsoft Teams。</li>
+</ul>
+<p>通知说明运行已结束，不说明结果是否可用。</p>
+<h2 id="section-5">5. 步骤 2：科学背景<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p><strong>测序技术</strong>和<strong>标记 / 目标</strong>决定路线（第 1 节）。<strong>分析引擎</strong>只在 PacBio 搭配 ITS 或 LSU 时出现。更换路线会改变执行的步骤和显示的设置。用不同路线得到的两次运行不能逐个单元比较。</p>
+<p><strong>参考数据库类型</strong>说明如何读取 FASTA 中的分类学信息。标记会给出建议类型：COI 用 BOLD，16S 和 LSU 用 SILVA，18S 用 PR2，ITS 用 UNITE。这项选择不会选定任何文件。它必须与步骤 3 中选择的文件一致。</p>
+<h3 id="fasta">检查 FASTA 的标题行<a aria-label="Permalink" class="heading-anchor" href="#fasta">#</a></h3>
+<p>将 FASTA 的第一行与预期格式对照：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>预期格式</th>
+<th>留空的等级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BOLD</td>
+<td>最后一个字段中有 7、8 或 9 个名称，用逗号分隔。亚科和族被忽略。</td>
+<td>名称数量不同时，全部留空。如果种名不能印证属名（7 或 9 个名称），属和种留空。</td>
+</tr>
+<tr>
+<td>SILVA</td>
+<td>空格之后是用分号分隔的名称。最后一个是种。</td>
+<td>真核生物从门到科留空。其他生物超过七级时，除域和种外全部留空。</td>
+</tr>
+<tr>
+<td>PR2</td>
+<td>四个字段，然后是 8 个等级（版本 4）或 9 个等级（版本 5），用竖线分隔。</td>
+<td>等级数量不同时，全部留空。</td>
+</tr>
+<tr>
+<td>UNITE</td>
+<td>最后一个字段中，从 <code>k__</code> 到 <code>s__</code> 的带前缀等级。</td>
+<td>缺少的等级。</td>
+</tr>
+<tr>
+<td>NCBI nt</td>
+<td>空格之后是带前缀的等级。第一个是 <code>d__</code> 或 <code>k__</code>。</td>
+<td>标题不含这些前缀时，全部留空。</td>
+</tr>
+<tr>
+<td><strong>自定义</strong></td>
+<td>竖线之后正好七个等级，从域到种，用逗号或分号分隔。</td>
+<td>空位。等级数量错误会使转换停止。</td>
+</tr>
+</tbody>
+</table></div>
+<p>示例：</p>
+<pre tabindex="0"><code class="language-text">BOLD    &gt;B1|COI|FR|Animalia,Arthropoda,Insecta,Hymenoptera,Apidae,Apinae,Apis,Apis mellifera
+SILVA   &gt;S1.1.1800 Eukaryota;SAR;Alveolata;Ciliophora;Peniculida;Paramecium;Paramecium caudatum
+PR2     &gt;P1|18S|nucleus||Eukaryota|TSAR|Alveolata|Dinoflagellata|Dinophyceae|Gonyaulacales|Pyrocystaceae|Alexandrium|Alexandrium_minutum
+UNITE   &gt;Amanita_muscaria|AB1|SH1.10FU|refs|k__Fungi;p__Basidiomycota;c__Agaricomycetes;o__Agaricales;f__Amanitaceae;g__Amanita;s__Amanita_muscaria
+NCBI nt &gt;N1 d__Bacteria;p__Firmicutes;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+自定义  &gt;H1|Fungi,Basidiomycota,,Agaricales,Amanitaceae,Amanita,Amanita muscaria
 </code></pre>
-<p>预期扩展名：<code>.fastq</code>、<code>.fastq.gz</code>、<code>.fq</code> 或 <code>.fq.gz</code>。</p>
-<h4>已拆分样本的 FASTQ</h4>
-<p>如果每个文件已经对应一个样本，ONT 应关闭 MiniBar，design 每行一个样本，并映射到正确文件。</p>
-<h4>未拆分的 FASTQ</h4>
-<p>如果一个文件包含多个带 barcode 的样本，启用 MiniBar，并为每个样本填写 barcode 和引物。多行 design 可以指向同一个 FASTQ。</p>
-<h3 id="section-7-2">7.2. 选择 design file<a aria-label="Permalink" class="heading-anchor" href="#section-7-2">#</a></h3>
-<p>Design file 可以来自本地、集群，或通过内置编辑器创建/修改。支持 TSV 和 CSV。</p>
-<h4>流程要求的列</h4>
+<p>使用 PR2 时，门在版本 4 中对应 division，在版本 5 中对应 subdivision。不要直接比较用这两个版本得到的结果。</p>
+<p>等级为空不代表该生物不存在。在条形图中，它的读段可能归入“未知”。</p>
+<p>同一标识符多次出现且内容不同时，后面的条目会加上 <code>_dup2</code>、<code>_dup3</code> 等。完全相同的副本会被删除。原始 FASTA 不会改动。在 <code>Steps/tax_db</code> 中，<code>.native.tsv.gz</code> 文件给出每个条目的原始标题，<code>.reference_check.tsv</code> 统计遇到的问题。</p>
+<h2 id="section-6">6. 步骤 3：运行文件<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p><strong>选择运行文件</strong>打开一个包含三项选择的窗口。每个文件可以在电脑上，也可以在集群上，通过路径或文件浏览器选择。</p>
+<h3 id="fastq">FASTQ<a aria-label="Permalink" class="heading-anchor" href="#fastq">#</a></h3>
+<p>一个 FASTQ 对应一个样本，一对 R1/R2 也是如此。接受的扩展名为 <code>.fastq</code>、<code>.fq</code>、<code>.fastq.gz</code> 和 <code>.fq.gz</code>。文件名可以自由选择：由设计文件说明它属于哪个样本。来自不同文件夹的两个文件不能同名。</p>
+<ul>
+<li><strong>浏览本地 FASTQ</strong>逐个选择文件。Ctrl+单击添加一个，Shift+单击选取一段。</li>
+<li><strong>选取整个文件夹</strong>用该文件夹中的全部 FASTQ 替换本地选择。<strong>包含子文件夹</strong>扩大搜索范围。</li>
+<li><strong>浏览集群</strong>打开远程浏览器。切换文件夹时选择会保留。<strong>选择此文件夹中的全部</strong>选取当前文件夹中的 FASTQ；如果没有识别到 FASTQ，则选取其中的全部文件。</li>
+</ul>
+<p>在传输结束之前，本地文件必须保持可访问。</p>
+<h3 id="heading-8">设计文件<a aria-label="Permalink" class="heading-anchor" href="#heading-8">#</a></h3>
+<p>设计文件把每个样本与它的 FASTQ 和引物对应起来，每个样本一行。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>列</th>
-<th>用途</th>
+<th>内容</th>
+<th>是否必需</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>Sample_ID</code></td>
-<td>唯一样本标识符</td>
+<td>唯一标识符，位于第一列</td>
+<td>是</td>
 </tr>
 <tr>
 <td><code>fastq_path</code></td>
-<td>一个或多个 FASTQ 路径</td>
+<td>FASTQ 的名称或路径，位于第二列</td>
+<td>是</td>
 </tr>
 <tr>
-<td><code>barcodeF</code></td>
-<td>Forward barcode</td>
+<td><code>primerF</code>、<code>primerR</code></td>
+<td>引物，从 5’ 到 3’，接受 IUPAC 代码</td>
+<td>是，除非已声明引物被去除</td>
 </tr>
 <tr>
-<td><code>barcodeR</code></td>
-<td>Reverse barcode</td>
-</tr>
-<tr>
-<td><code>primerF</code></td>
-<td>Forward primer</td>
-</tr>
-<tr>
-<td><code>primerR</code></td>
-<td>Reverse primer</td>
+<td><code>barcodeF</code>、<code>barcodeR</code></td>
+<td>条形码</td>
+<td>仅限 MiniBar</td>
 </tr>
 </tbody>
 </table></div>
-<p>即使不使用 barcode，这些列也必须存在。根据流程要求，可以用明确的 <code>NA</code> 而不是空单元格。</p>
-<blockquote>
-<p><strong>注意 —</strong> 编辑器可能认为两列表格“可编辑”，但完整流程验证要求上述六列。编辑器显示“结构一致”并不保证启动时通过验证。</p>
-</blockquote>
-<h4>样本标识符</h4>
-<p>必须非空、唯一，建议只使用 <code>A-Z</code>、<code>a-z</code>、<code>0-9</code>、<code>.</code>、<code>-</code> 和 <code>_</code>。</p>
-<p>自动修正会转写重音字符、替换无效字符、清理首尾分隔符并为重复名称添加后缀。大小写会保留。</p>
-<h4>路径列</h4>
-<p>第二列必须被识别为路径列。支持 <code>path</code>、<code>fastq_path</code>、<code>filepath</code>、<code>file_path</code>、<code>input_dir</code>、<code>directory</code>、<code>dir</code>、<code>folder</code>。为避免歧义，建议直接使用 <code>fastq_path</code>。</p>
-<p>启动前该列会被统一命名为 <code>fastq_path</code>，并重写为远程运行目录中的路径。</p>
-<h4>双端文件</h4>
-<p>Illumina 双端数据可在 <code>fastq_path</code> 中用逗号分隔两个文件：</p>
-<pre tabindex="0"><code class="language-text">sample_R1.fastq.gz,sample_R2.fastq.gz
-</code></pre>
-<p>两个文件都必须已选择，名称必须完全一致。</p>
-<h4>Design 与 FASTQ 的一致性</h4>
-<p>Design 中引用的每个文件必须匹配已选择文件名。扩展名、大小写、后缀或拼写差异都会导致错误。</p>
-<h4>单一 FASTQ 情况</h4>
-<p>如果所有行都指向同一个原始文件，应用可以重写路径，使所有样本使用同一个远程 FASTQ，常用于 MiniBar 前。</p>
-<h3 id="section-7-3">7.3. Design 中的引物<a aria-label="Permalink" class="heading-anchor" href="#section-7-3">#</a></h3>
-<p><code>primerF</code> 和 <code>primerR</code> 用于方向校正。必须按 5′→3′ 输入，使用有效 IUPAC 核苷酸字符且不含空格。支持简并碱基。</p>
-<p>启用方向校正时，每个 FASTQ 必须对应唯一一对引物。找不到引物、多对不同引物对应同一 FASTQ，或包含非法字符都会报错。</p>
-<h3 id="section-7-4">7.4. Design 中的 barcode<a aria-label="Permalink" class="heading-anchor" href="#section-7-4">#</a></h3>
-<p>MiniBar 使用 <code>barcodeF</code> 和 <code>barcodeR</code>。如果 barcode 彼此过近且允许较多错误，样本误分配风险会增加。</p>
-<h3 id="section-7-5">7.5. 选择参考数据库<a aria-label="Permalink" class="heading-anchor" href="#section-7-5">#</a></h3>
-<p>数据库可以是本地或远程的兼容 FASTA（<code>.fa</code>、<code>.fna</code>、<code>.fasta</code>、<code>.fas</code>，也可 gzip 压缩）。</p>
-<p>它用于生成清理后的 FASTA、从头信息提取分类学表并执行分类学注释。</p>
-<p>应检查：marker 匹配、字母表正确、标识符唯一、头信息含可用分类学信息、声明类型匹配，并且集群可读取。</p>
-<h2 id="section-8">8. 使用 design 编辑器<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<h3 id="section-8-1">8.1. 编辑单元格<a aria-label="Permalink" class="heading-anchor" href="#section-8-1">#</a></h3>
-<p>可直接编辑。每次修改后，应用会重新检查最小结构、路径列、样本名和 FASTQ 对应关系。</p>
-<h3 id="section-8-2">8.2. 添加或删除行<a aria-label="Permalink" class="heading-anchor" href="#section-8-2">#</a></h3>
-<p>可以添加行或批量删除。完全空白的行在保存时被忽略，但会产生警告。</p>
-<h3 id="section-8-3">8.3. 添加、重命名或删除列<a aria-label="Permalink" class="heading-anchor" href="#section-8-3">#</a></h3>
-<p>支持三种操作，至少保留两列。完整 design 必须包含 <code>Sample_ID</code>、<code>fastq_path</code>、<code>barcodeF</code>、<code>barcodeR</code>、<code>primerF</code>、<code>primerR</code>。</p>
-<h3 id="section-8-4">8.4. 修正样本名称<a aria-label="Permalink" class="heading-anchor" href="#section-8-4">#</a></h3>
-<p>按钮会清理字符、防止空名称并保证唯一。必须复核，因为这些名称会进入结果和 phyloseq。</p>
-<h3 id="section-8-5">8.5. 从 FASTQ 生成 design<a aria-label="Permalink" class="heading-anchor" href="#section-8-5">#</a></h3>
-<p>仅在 MiniBar 关闭时可用。应用初始生成 <code>SampleID</code> 和 <code>path</code>。</p>
-<p>这还不是完整 design。需要重命名为 <code>Sample_ID</code> 和 <code>fastq_path</code>，添加另外四列并填写所需值。</p>
-<h3 id="section-8-6">8.6. 保存 design<a aria-label="Permalink" class="heading-anchor" href="#section-8-6">#</a></h3>
-<p>检测到结构错误时不能保存。保存后会用临时本地文件 <code>design_edite.tsv</code> 替换当前选择。完整流程验证在启动时进行。</p>
-<h2 id="section-9">9. 验证并准备文件<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p><strong>验证并传输</strong> 需要活动连接。该步骤检查文件选择、存在性、FASTQ 开头、design 的部分问题、样本名和远程磁盘空间；将本地文件传到暂存区，并保留远程文件路径。</p>
-<p>磁盘空间检查是预防性的，在某些系统上可能只是估算。完成后主按钮显示 <strong>文件已准备好</strong>。</p>
-<h2 id="section-10">10. 配置运行和集群<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<h3 id="section-10-1">10.1. 运行根目录<a aria-label="Permalink" class="heading-anchor" href="#section-10-1">#</a></h3>
-<p>每次运行都会在该根目录下创建唯一子目录。用户需要创建、写入、执行、读取和清理权限。内置流程被复制到运行目录，并按清理逻辑删除。</p>
-<h3 id="section-10-2">10.2. Slurm 分区<a aria-label="Permalink" class="heading-anchor" href="#section-10-2">#</a></h3>
-<p>如果 <code>sinfo</code> 可用，应用会显示检测到的分区。分区影响资源、最长时间、优先级和账户限制。可见不代表有权使用。</p>
-<h3 id="section-10-3">10.3. LotuS3 内存<a aria-label="Permalink" class="heading-anchor" href="#section-10-3">#</a></h3>
-<p>内存必须带单位，例如 <code>16G</code>、<code>70G</code>、<code>120G</code>。不要只输入 <code>70</code>，Slurm 可能把它解释为约 70 MB。</p>
-<p>过小可能导致 <code>OUT_OF_MEMORY</code>，过大可能增加排队时间。</p>
-<h3 id="section-10-4">10.4. LotuS3 CPU 核数<a aria-label="Permalink" class="heading-anchor" href="#section-10-4">#</a></h3>
-<p>该值控制 Slurm CPU、LotuS3 线程和部分子进程资源。更多 CPU 不保证线性加速，也可能更难调度。</p>
-<h3 id="section-10-5">10.5. 容器模块<a aria-label="Permalink" class="heading-anchor" href="#section-10-5">#</a></h3>
-<p>必须与提供 Singularity 或 Singularity-CE 的模块名完全一致，例如 <code>singularity-ce/4.1.0</code>。</p>
-<h3 id="section-10-6">10.6. Nextflow 模块<a aria-label="Permalink" class="heading-anchor" href="#section-10-6">#</a></h3>
-<p>指定 Nextflow 版本，例如 <code>nextflow/25.10.4</code>。不存在或不兼容的模块会阻止启动。</p>
-<h3 id="section-10-7">10.7. 运行名称<a aria-label="Permalink" class="heading-anchor" href="#section-10-7">#</a></h3>
-<p>用于识别目录、Slurm 作业和历史记录。应用会自动添加日期、会话标识和随机后缀。避免过长、特殊字符和敏感信息。</p>
-<h3 id="section-10-8">10.8. 保留中间文件<a aria-label="Permalink" class="heading-anchor" href="#section-10-8">#</a></h3>
-<p>调试选项会在成功后保留 <code>work/</code>。它有助于检查命令和诊断，但可能非常大。失败后中间文件本就会保留。之后可从历史记录清理。</p>
-<h2 id="section-11">11. 理解初始值<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>应用初始值主要针对 <strong>ONT + COI</strong>：方向校正开启、长度过滤开启、长度 658、最低质量 20、编码过滤开启、翻译表 5。</p>
-<p>这些值不自动适合 16S、18S、ITS 或 LSU。至少应重新检查编码过滤、长度、遗传密码、扩增子类型和分类群。</p>
-<p>首次修改某些参数时会提示初始值已优化。这只表示存在受控初值，不表示适用于所有实验方案。</p>
-<h2 id="section-12">12. MiniBar 拆分 — ONT 路线<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<h3 id="section-12-1">12.1. 启用或关闭 MiniBar<a aria-label="Permalink" class="heading-anchor" href="#section-12-1">#</a></h3>
-<p>一个 FASTQ 中含多个 barcode 样本且 design 信息完整时启用。MiniBar 会生成每样本 FASTQ 和拆分/保留 reads 指标。未知或歧义 reads 不会作为已分配样本发布。</p>
-<p>文件已按样本拆分或上游已完成拆分时关闭。</p>
-<h3 id="section-12-2">12.2. 识别方法 — <code>M</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-2">#</a></h3>
-<p>方法 1、2、3 直接作为 <code>-M</code> 传给 MiniBar，改变基于 barcode 和引物的内部分配策略。</p>
-<p>应用没有说明算法差异。应保持已验证的方法；比较的批次之间不要无理由改变；修改后检查指标。</p>
-<h3 id="section-12-3">12.3. Barcode 最大错误数 — <code>e</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-3">#</a></h3>
-<p>低值提高特异性但可能丢失有测序错误的 reads；高值可恢复更多错误 barcode，但更容易混淆相似 barcode。<code>0</code> 要求完全匹配。</p>
-<h3 id="section-12-4">12.4. 引物最大错误数 — <code>E</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-4">#</a></h3>
-<p>较高容差可恢复更多噪声 reads，但可能增加非特异匹配；较低容差更严格，但可能删除有效 reads。</p>
-<h3 id="section-12-5">12.5. MiniBar 参数 — <code>l</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-5">#</a></h3>
-<p>界面将其描述为<strong>搜索窗口</strong>，而流程 schema 描述为<strong>最小 read 长度</strong>。该值直接传给 <code>-l</code>。</p>
-<p>由于定义不一致，在没有验证过的值时建议留空，不要随意解释，并比较修改前后的拆分指标。</p>
-<h2 id="section-13">13. 扩增子方向校正<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<h3 id="section-13-1">13.1. 单端 reads<a aria-label="Permalink" class="heading-anchor" href="#section-13-1">#</a></h3>
-<p>流程寻找引物、检测两个方向、将序列转为 <code>primerF → primerR</code>、去除引物并保留内部区域。缺少完整引物对的 reads 被删除。</p>
-<h3 id="section-13-2">13.2. 非简并和简并引物<a aria-label="Permalink" class="heading-anchor" href="#section-13-2">#</a></h3>
-<p>引物只含 A/C/G/T 时，目前最多允许一个差异。含简并 IUPAC 字符时使用简并模式匹配，不启用额外差异模式。</p>
-<h3 id="section-13-3">13.3. 双端 reads<a aria-label="Permalink" class="heading-anchor" href="#section-13-3">#</a></h3>
-<p>FASTQ 对会跳过方向校正，并报告 <code>SKIPPED_PAIRED_END</code>。因此该步骤不会对双端 reads 重定向或去除引物。</p>
-<h3 id="section-13-4">13.4. NextITS 路线<a aria-label="Permalink" class="heading-anchor" href="#section-13-4">#</a></h3>
-<p>NextITS 有自己的 ITS 区域和引物处理，因此通用方向步骤并非以相同方式应用。</p>
-<h3 id="section-13-5">13.5. 何时关闭方向校正<a aria-label="Permalink" class="heading-anchor" href="#section-13-5">#</a></h3>
-<p>如果引物已经去除、所有序列方向一致，或上游流程保证了方向，则可关闭。</p>
-<h2 id="section-14">14. 过滤顺序<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
-<p>过滤是累积的，顺序为：质量、长度、编码。每一步只接收前一步保留的 reads。多个中等严格条件叠加后可能极其严格。没有 reads 时流程停止。</p>
-<h2 id="section-15">15. 长度过滤<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<h3 id="section-15-1">15.1. 启用和输入<a aria-label="Permalink" class="heading-anchor" href="#section-15-1">#</a></h3>
-<p>关闭时输入长度不生效。启用时输入一个或多个逗号分隔整数，例如 <code>480</code> 或 <code>450,550</code>。</p>
-<h3 id="section-15-2">15.2. 实际区间<a aria-label="Permalink" class="heading-anchor" href="#section-15-2">#</a></h3>
-<p>流程对每个长度使用 <strong>±100 nt</strong> 容差。</p>
-<p><code>658</code> 对应 <code>558–758</code>；<code>500,800</code> 对应 <code>400–600</code> 和 <code>700–900</code>。</p>
-<h3 id="section-15-3">15.3. 如何选择长度<a aria-label="Permalink" class="heading-anchor" href="#section-15-3">#</a></h3>
-<p>应根据引物之间的区域、过滤时是否仍含引物、生物学变异、技术和目标类群决定。<code>658</code> 仅属于初始 COI 背景，不应自动保留。</p>
-<h3 id="section-15-4">15.4. 空值或无效值<a aria-label="Permalink" class="heading-anchor" href="#section-15-4">#</a></h3>
-<p>当前实现可能把空值或无法解析的值静默替换为 <code>658</code>。启用过滤时不要留空，除非确实需要 658。</p>
-<h3 id="section-15-5">15.5. 双端 reads<a aria-label="Permalink" class="heading-anchor" href="#section-15-5">#</a></h3>
-<p>R1 和 R2 在重新配对前分别过滤。评估的是单个 read 长度，不是合并后的扩增子。250 nt reads 使用 658 会删除两端。</p>
-<h3 id="section-15-6">15.6. 重新同步<a aria-label="Permalink" class="heading-anchor" href="#section-15-6">#</a></h3>
-<p>过滤后按标识符重新配对。没有保留配对端的 read 成为 orphan。只有完整配对继续。</p>
-<h2 id="section-16">16. 质量过滤<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
-<p>最低阈值传给 SeqKit。高值更严格、reads 更少；低值保留更多深度，也保留更多噪声。应根据技术、测序代次和上游预处理选择。</p>
-<p>双端数据对 R1、R2 分别过滤，再同步。只删除一端时，另一端成为 orphan。</p>
-<h2 id="section-17">17. 编码序列过滤<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
-<p>该过滤保留至少一个阅读框可按所选遗传密码翻译且无内部终止密码子的 reads，并测试当前方向的三个阅读框。</p>
-<p>主要适用于 COI 等编码区，通常不适合 16S、18S、ITS、LSU。若方向校正关闭，反向的编码序列可能被拒绝。</p>
+<p>对于配对读段，在同一单元格中先写 R1 再写 R2，用逗号分隔：<code>S1_R1.fastq.gz,S1_R2.fastq.gz</code>。所有行要么都是配对，要么都是单个文件。不支持分布在多条 lane 上的样本。其他列作为元数据保留。</p>
+<p>接受的格式：<code>.xlsx</code>、<code>.xlsm</code>、<code>.xls</code>、<code>.et</code>、<code>.ods</code>、<code>.tsv</code>、<code>.csv</code> 和 <code>.txt</code>。文件内容比扩展名更重要。对于工作簿，应用读取第一张可用的工作表，名称中含有 <code>design</code> 的优先。旧版 WPS 的 <code>.et</code> 文件会被拒绝：请另存为 <code>.xlsx</code>。</p>
+<p>标识符由字母、数字、点、连字符和下划线组成。否则，应用会提出更正，并在应用之前显示每一处改动。只要有名称不符合要求，就无法启动。</p>
+<h3 id="heading-9">创建或更正设计文件<a aria-label="Permalink" class="heading-anchor" href="#heading-9">#</a></h3>
+<p><strong>编辑 / 创建设计文件</strong>在应用中打开一个表格。单元格可直接修改，按钮可添加、重命名或删除行和列。错误列在表格下方，存在错误时无法保存。</p>
+<ul>
+<li><strong>从 FASTQ 生成</strong>为每个选中的文件创建一行，包含六列。引物需要自行填写。使用 MiniBar 时，该按钮不显示。</li>
+<li><strong>修正样本名称</strong>把字母和数字以外的所有字符（包括点和连字符）替换为下划线，并使名称不重复。</li>
+</ul>
+<p>更正后的设计文件是一份副本。原始文件不变。</p>
+<h3 id="heading-10">参考数据库<a aria-label="Permalink" class="heading-anchor" href="#heading-10">#</a></h3>
+<p>选择一个 FASTA（<code>.fa</code>、<code>.fna</code>、<code>.fasta</code> 或 <code>.fas</code>，可以用 <code>.gz</code> 压缩），路径中不能有空格。它必须适合标记以及步骤 2 中声明的类型。</p>
+<h3 id="heading-11">确认并传输<a aria-label="Permalink" class="heading-anchor" href="#heading-11">#</a></h3>
+<p><strong>确认并传输</strong>检查三项选择和可用空间，然后把本地文件复制到集群。已在集群上的文件不会重新发送。这一步还会安装软件镜像，之后同一根目录下的所有运行共用这些镜像。</p>
+<p>右下角的面板在可以测量时显示进度、速度和剩余时间。<strong>中止</strong>停止传输。再次确认会从中断处继续。</p>
+<p>当按钮显示<strong>文件就绪</strong>时，点击<strong>确认运行文件</strong>。</p>
+<h2 id="section-7">7. 步骤 4：各项设置的共同点<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>只显示对所选路线有用的设置。<strong>标准视图</strong>显示主要设置，<strong>高级视图</strong>显示其余设置。切换视图不会改变任何值。</p>
+<h3 id="heading-12">空字段和建议值<a aria-label="Permalink" class="heading-anchor" href="#heading-12">#</a></h3>
+<p>空字段以灰色显示将要使用的值。这个值来自流程为该技术提供的设置文件，或来自引擎本身。字段下方的<strong>恢复默认值</strong>可恢复建议值。</p>
+<p><strong>扩增子类型（必填）</strong> 没有建议值：只要为空，启动就会被拒绝。NextITS 例外，因为它不使用该设置。预期长度 658 和遗传密码 5 适用于无脊椎动物的 COI。使用其他标记时请更改。</p>
+<h3 id="heading-13">查看预定设置<a aria-label="Permalink" class="heading-anchor" href="#heading-13">#</a></h3>
+<p><strong>预设配置摘要</strong>给出每项设置的值和来源。保存在项目中但在所选路线上不起作用的设置，会标注<strong>在此情境下无效。</strong> <strong>引擎方案的阈值与选项</strong>模块列出 LotuS3 或 NextITS 将收到的阈值。</p>
+<p><strong>确认此设置</strong>把一个模块标记为已查看。它只是便于记录进度，对启动没有影响。</p>
+<h3 id="heading-14">解复用<a aria-label="Permalink" class="heading-anchor" href="#heading-14">#</a></h3>
+<p>FASTQ 必须已按样本分开。只有平台的一条内部路线接受多个样本共用的文件：勾选<strong>启用 MiniBar 解复用</strong>后，MiniBar 根据条形码和引物将其拆分。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>值</th>
-<th>遗传密码表</th>
+<th>设置</th>
+<th>作用</th>
+<th>初始值</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><strong>MiniBar 识别方法 (M)</strong></td>
+<td>MiniBar 的 <code>-M</code> 选项，从 1 到 3。</td>
 <td>1</td>
-<td>标准密码表</td>
 </tr>
 <tr>
-<td>2</td>
-<td>脊椎动物线粒体</td>
+<td><strong>条形码最大错误数 (e)</strong></td>
+<td>0 要求两个条形码完全正确。1 允许每个条形码有一处错误：保留的读段更多，分到错误样本的读段也略多。</td>
+<td>0</td>
 </tr>
 <tr>
-<td>5</td>
-<td>无脊椎动物线粒体</td>
+<td><strong>引物最大错误数 (E)</strong></td>
+<td>引物中允许的错误数。</td>
+<td>4</td>
 </tr>
 <tr>
-<td>11</td>
-<td>细菌、古菌和质体</td>
+<td><strong>搜索窗口 (l)</strong></td>
+<td>MiniBar 的 <code>-l</code> 选项。请留空：界面把它描述为搜索窗口，流程把它描述为最小长度。</td>
+<td>空</td>
 </tr>
 </tbody>
 </table></div>
-<p>表 5 是针对无脊椎动物线粒体 COI 的初始建议，但并不适用于所有 COI 或其他 marker。</p>
-<p>双端数据在同步前分别过滤两端。如果每个 read 只覆盖编码区的一部分，需要谨慎解释。</p>
-<h2 id="section-18">18. LotuS3 — 聚类与分类注释<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>除 PacBio ITS/LSU 使用 NextITS 作为主引擎外，其他路线均显示 LotuS3 参数。</p>
-<h3 id="section-18-1">18.1. 平台<a aria-label="Permalink" class="heading-anchor" href="#section-18-1">#</a></h3>
-<p>可选 auto、PacBio、454、miSeq、hiSeq。auto 时 BarCodeR 不强制赋值。显式值会改变内部策略，必须与技术和预处理一致。</p>
-<h3 id="section-18-2">18.2. 扩增子类型<a aria-label="Permalink" class="heading-anchor" href="#section-18-2">#</a></h3>
-<p>可选 SSU、LSU、ITS、ITS1、ITS2、custom。应对应实际扩增区域，而不是仅对应项目的宽泛 marker 名称。</p>
-<h3 id="section-18-3">18.3. 分类群<a aria-label="Permalink" class="heading-anchor" href="#section-18-3">#</a></h3>
-<p>可选 auto、bacteria、fungi、eukarya。显式值会指导部分分类决策。异质样本或未验证情形宜使用 auto。</p>
-<h3 id="section-18-4">18.4. 聚类或去噪<a aria-label="Permalink" class="heading-anchor" href="#section-18-4">#</a></h3>
-<p>可选 UPARSE、Swarm、CD-HIT、UNOISE、DADA2、VSEARCH。不同方法不一定产生相同生物学单位，可能改变单位数量、丰度、稀有序列敏感度和错误处理。不同方法的结果不能直接视为等价。</p>
-<h3 id="section-18-5">18.5. 分类学工具<a aria-label="Permalink" class="heading-anchor" href="#section-18-5">#</a></h3>
-<p>可选 RDP classifier、BLAST、Lambda、UTAX、SINTAX、VSEARCH、USEARCH。选择会影响算法、速度、灵敏度、远缘序列处理和可用得分。</p>
-<h3 id="section-18-6">18.6. RDP 置信阈值<a aria-label="Permalink" class="heading-anchor" href="#section-18-6">#</a></h3>
-<p>仅在 <code>RDP_classifier</code> 时显示。高值更严格但未分类更多；低值分类更多但稳健性可能下降。</p>
-<h3 id="section-18-7">18.7. 保留未分类单位<a aria-label="Permalink" class="heading-anchor" href="#section-18-7">#</a></h3>
-<p><code>0</code> 删除，<code>1</code> 保留。保留有助于研究未知多样性和后续重新注释，但后续分析需要明确处理。</p>
-<h3 id="section-18-8">18.8. 分类排除<a aria-label="Permalink" class="heading-anchor" href="#section-18-8">#</a></h3>
-<p>输入模式用于排除分类群。过宽表达式可能删除大量结果。应检查数据库用词、测试模式并记录排除规则。</p>
-<h2 id="section-19">19. 保存拆分后的 reads<a aria-label="Permalink" class="heading-anchor" href="#section-19">#</a></h2>
+<p>允许一处错误时，设计文件中任意两个条形码必须至少相差三个碱基，否则启动会被拒绝。在模拟数据的试验中，这一设置多保留了 18% 的读段，分到错误样本的读段为 0.3%，原来为 0.1%。</p>
+<h2 id="section-8">8. 引物和读段方向<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>LotuS3 只在一个方向上比较读段。如果同一生物在两个方向上都被读取，就会得到两个单元，计数也被分开。因此，读段必须方向一致，并且不含引物。</p>
+<h3 id="heading-15">回答关于引物的问题<a aria-label="Permalink" class="heading-anchor" href="#heading-15">#</a></h3>
+<p>使用 LotuS3 时，启动前必须回答<strong>PCR 引物是否仍存在于 FASTQ 中？</strong></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>模式</th>
+<th>回答</th>
+<th>运行的处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>是</strong></td>
+<td>在过滤之前，Cutadapt 去除引物，并使读段方向一致。</td>
+</tr>
+<tr>
+<td><strong>否，已被去除</strong></td>
+<td>不截断，也不翻转。运行会检查读段的方向。</td>
+</tr>
+<tr>
+<td><strong>不确定</strong></td>
+<td>无法启动。请先进行诊断。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>运行前及运行中的引物诊断（Cutadapt，只读）</strong> 在 FASTQ 中查找设计文件里的引物，并说明其方向，不做任何改动。它最初未勾选。确认参数时，一个小作业读取每个文件的前 1 000 条读段，最多十分钟。文件开头可能与其余部分不同。运行期间，诊断会读取全部读段。更正之后，点击<strong>重新运行</strong>可重新诊断。</p>
+<h3 id="heading-16">引物仍存在时<a aria-label="Permalink" class="heading-anchor" href="#heading-16">#</a></h3>
+<p><strong>要求含有引物 F（primerF）</strong> 和<strong>要求含有引物 R（primerR）</strong> 会剔除缺少引物的读段或配对。<strong>根据文件决定</strong>要求两个引物都存在；单文件 Illumina 例外，因为读段往往在到达引物 R 之前就结束。</p>
+<p><strong>引物允许的错误数</strong>可设为 0 到 2，初始为 2。只有 Nanopore 允许插入和缺失。</p>
+<p>出现以下情况时，运行会在 LotuS3 之前停止：带有引物的读段不足 10%，某个样本截断后为空，或者最小长度超过截断后最长的读段。如果某个样本中带有引物的读段不到一半，会给出提示。汇总位于 <code>results/Steps/primer_cut/</code>。</p>
+<p>有两点局限。如果读段在第二个引物中间结束，末尾可能会多截掉几个真实碱基。如果不要求任何引物，则不检查无引物读段的方向。</p>
+<h3 id="heading-17">引物已被去除时<a aria-label="Permalink" class="heading-anchor" href="#heading-17">#</a></h3>
+<p>设计文件中的 <code>primerF</code> 和 <code>primerR</code> 变为可选。填写后，它们用于查找引物残留。同一行中，要么两个都填，要么都不填。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>以下情况运行停止</th>
+<th>以下情况给出提醒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读段方向：每个文件取 1 000 条读段与分类数据库比较</td>
+<td>方向相反的读段至少占已识别读段的 1%，且至少 10 条</td>
+<td>所有读段的方向都与数据库相反</td>
+</tr>
+<tr>
+<td>无法检查方向：已识别的读段少于 300 条，或数据库包含两个方向</td>
+<td>方向未经确认</td>
+<td>方向已经确认</td>
+</tr>
+<tr>
+<td>R1 与 R2 是否配对</td>
+<td>不到一半的读段有对应读段</td>
+<td>不到 90% 的读段有对应读段</td>
+</tr>
+<tr>
+<td>引物残留</td>
+<td>某个文件中带有残留的读段至少占 1%，且至少 10 条</td>
+<td>残留更少</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>如果无法检查方向，仍然继续：我的所有读段方向一致</strong>适用于数据库中没有的生物和非常小的数据集。两个方向混在一起时，勾选此项也不能解除停止。这时，请统一读段方向，或改用带有引物的 FASTQ 并回答<strong>是</strong>。</p>
+<p>低于 1% 的混合不会提示。每个文件的详情位于 <code>Steps/primer_free_check/</code>，运行停止时也会生成。</p>
+<h3 id="nextits">使用 NextITS 时以及在内部路线上<a aria-label="Permalink" class="heading-anchor" href="#nextits">#</a></h3>
+<p>NextITS 自行查找引物，并使读段方向一致。找不到引物的读段会被剔除。这里同样会询问引物问题，只有回答<strong>是</strong>才能启动。如果引物已被去除，请选择 LotuS3。整个运行只能使用一对引物。如果勾选了诊断且找到的引物过少，需要在查看之后确认回答，否则运行会在 NextITS 的第一步之前停止。</p>
+<p>在平台的内部路线上，不会询问这个问题。<strong>重新定向 reads 并去除引物</strong>让 Cutadapt 保留两个引物之间的区域，并统一方向。没有同时含有两个引物的读段会被剔除。该选项最初未勾选。汇总位于 <code>Steps/filters/orient/</code>：一条读段可以产生多条序列，这些序列单独计数。</p>
+<h2 id="section-9">9. 过滤读段<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<p>过滤按以下顺序进行：质量、长度、编码区。每一步只接收上一步保留的读段。如果没有读段剩下，运行停止。三项过滤最初都未勾选。</p>
+<p>之后，LotuS3 和 NextITS 会按自己的阈值再过滤一次。应用会让这些阈值与所选过滤相一致。取消勾选某项过滤并不会取消引擎的阈值。</p>
+<p>对于配对读段，R1 和 R2 分别过滤。其中一条被剔除，另一条也被剔除。</p>
+<h3 id="heading-18">质量<a aria-label="Permalink" class="heading-anchor" href="#heading-18">#</a></h3>
+<p><strong>按平均质量过滤</strong>剔除平均质量低于<strong>最低平均质量（Phred）</strong> 的读段，初始为 20。这个平均值按错误概率计算，而不是按 Phred 分数计算：低质量片段的影响更大。</p>
+<p>其他质量检查由引擎完成：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
 <th>效果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0</td>
-<td>不发布专门的拆分 FASTQ</td>
+<td><strong>质量窗口宽度（nt）</strong> 和<strong>窗口内的最低质量</strong></td>
+<td>如果有一段该宽度的片段低于阈值，则剔除整条读段。</td>
 </tr>
 <tr>
-<td>1</td>
-<td>保留所有未过滤的拆分 reads</td>
+<td><strong>修剪窗口宽度（nt）</strong> 和<strong>修剪前的最低质量</strong></td>
+<td>修剪读段末端，而不是剔除读段。</td>
 </tr>
 <tr>
-<td>2</td>
-<td>保留拆分 reads 后停止流程</td>
-</tr>
-<tr>
-<td>3</td>
-<td>保留质量过滤后的拆分 reads</td>
+<td><strong>最大期望错误数</strong></td>
+<td>限制由质量分数预测的错误数。使用 LotuS3 时，会缩短读段以满足该限制。</td>
 </tr>
 </tbody>
 </table></div>
-<p>如果期望 phyloseq 或完整分析，不要使用模式 2。模式 1 和 3 会增加磁盘占用，但便于检查和复用。</p>
-<h2 id="section-20">20. LCA 与高级分类<a aria-label="Permalink" class="heading-anchor" href="#section-20">#</a></h2>
-<h3 id="section-20-1">20.1. 分类模式<a aria-label="Permalink" class="heading-anchor" href="#section-20-1">#</a></h3>
-<p>反直觉约定：<code>0</code> 启用 LCA；<code>1</code> 使用最佳 BLAST hit。</p>
-<p>LCA 寻找多个兼容 hit 的共同祖先，通常更保守。最佳 hit 表面上更精确，但更易受错误参考、不平衡数据库或近似等价 hit 影响。</p>
-<h3 id="section-20-2">20.2. 最低覆盖度<a aria-label="Permalink" class="heading-anchor" href="#section-20-2">#</a></h3>
-<p>范围 0–1。高值要求序列大部分对齐；低值接受部分匹配。短片段高 identity 不等同于整个扩增子高 identity。</p>
-<h3 id="section-20-3">20.3. 各分类等级 identity 阈值<a aria-label="Permalink" class="heading-anchor" href="#section-20-3">#</a></h3>
-<p>初始示例 <code>97,95,93,91,88,78</code>。它们不是 identity 与分类等级之间的通用映射。差异取决于 marker、类群、数据库和区域长度。修改会直接改变可接受的分类深度。</p>
-<h3 id="section-20-4">20.4. 一致比例<a aria-label="Permalink" class="heading-anchor" href="#section-20-4">#</a></h3>
-<p>高值要求更强共识，可能返回更高分类等级；低值允许较少一致，冲突可能增加。</p>
-<h3 id="section-20-5">20.5. 系统发育树<a aria-label="Permalink" class="heading-anchor" href="#section-20-5">#</a></h3>
-<p><code>0</code> 不建树；<code>1</code> FastTree；<code>2</code> IQ-TREE 2。建树增加计算量并要求可用比对，IQ-TREE 2 通常更耗资源。</p>
-<h3 id="section-20-6">20.6. 最大 read 重叠<a aria-label="Permalink" class="heading-anchor" href="#section-20-6">#</a></h3>
-<p>主要用于短双端 reads。应与 read 长度、扩增子长度和 R1/R2 理论重叠一致。</p>
-<h2 id="section-21">21. 标准 ONT 路线<a aria-label="Permalink" class="heading-anchor" href="#section-21">#</a></h2>
-<p>适用于 ONT + COI、16S 或 18S。</p>
-<p>根据设置可执行 design 验证、MiniBar、每样本 FASTQ、方向校正、过滤、映射准备、LotuS3、分类和报告。</p>
-<p>COI 应检查真实长度、引物、目标生物、遗传密码、编码过滤和数据库。16S/18S 通常应关闭编码过滤，替换或关闭 658，并选择正确扩增子类型、类群和数据库。</p>
-<h2 id="section-22">22. ONT IDMABIO 路线<a aria-label="Permalink" class="heading-anchor" href="#section-22">#</a></h2>
-<p>适用于 <code>COI-idmabio</code>、<code>16S-idmabio</code>、<code>18S-idmabio</code>。仅在识别到兼容集群时出现。由 marker 后缀触发，而不是分析引擎选择器。</p>
-<p>它在 ONT 步骤基础上增加 ZOTU hit 验证、IDMABIO 输出、MAFFT 比对和 Word 报告。</p>
-<h3 id="section-22-1">22.1. 基因类型<a aria-label="Permalink" class="heading-anchor" href="#section-22-1">#</a></h3>
-<p>可选 auto、coding、non-coding。auto 时 COI 视为编码，其他视为非编码。显式选择会覆盖推断。</p>
-<h3 id="section-22-2">22.2. 保留的 BLAST hits<a aria-label="Permalink" class="heading-anchor" href="#section-22-2">#</a></h3>
-<p>定义最多保留多少 hits。高值增加信息、文件大小和可能的处理时间；低值可能隐藏有用次级 hits。</p>
-<h3 id="section-22-3">22.3. 每样本比对数<a aria-label="Permalink" class="heading-anchor" href="#section-22-3">#</a></h3>
-<p>控制输出中显示多少比对，不等于总保留 hit 数。</p>
-<h3 id="section-22-4">22.4. 报告语言<a aria-label="Permalink" class="heading-anchor" href="#section-22-4">#</a></h3>
-<p>可选法语或英语，控制生成的 Word 报告。</p>
-<h2 id="section-23">23. PacBio + LotuS3 路线<a aria-label="Permalink" class="heading-anchor" href="#section-23">#</a></h2>
-<p>适用于 PacBio + 16S，或 PacBio + ITS/LSU 且选择 LotuS3。MiniBar 不使用。</p>
-<p>如果启用方向校正，应确认 reads 仍含引物；长度应匹配实际 reads；16S/ITS/LSU 应关闭编码过滤；质量阈值应适合校正后的 PacBio reads。</p>
-<p>随后配置平台、扩增子类型、类群、聚类方法、分类工具和 LCA。</p>
-<h2 id="section-24">24. PacBio + NextITS 路线<a aria-label="Permalink" class="heading-anchor" href="#section-24">#</a></h2>
-<p>仅适用于 PacBio + ITS 或 LSU 且选择 NextITS。</p>
-<p>该路线执行验证、启用的预过滤、NextITS、ITSx、校正与聚类、嵌合体检测、专用 LotuS3 分类、phyloseq 生成和汇总。</p>
-<h3 id="section-24-1">24.1. ITS 区域<a aria-label="Permalink" class="heading-anchor" href="#section-24-1">#</a></h3>
-<p>可选 ITS1、ITS2、LSU、SSU、ALL。LSU 会建议 LSU，ITS 初始建议 ITS1，但不代表真实扩增区域已验证。</p>
-<h3 id="section-24-2">24.2. ITSx 类群<a aria-label="Permalink" class="heading-anchor" href="#section-24-2">#</a></h3>
-<p>可选 all、fungi、tracheophyta、metazoa。过窄的类群可能不适合异质环境样本。</p>
-<h3 id="section-24-3">24.3. NextITS 聚类<a aria-label="Permalink" class="heading-anchor" href="#section-24-3">#</a></h3>
-<p>可选 UNOISE、VSEARCH、Swarm。会改变聚类或去噪；不同方法输出不应视为完全相同。</p>
-<h3 id="section-24-4">24.4. UNOISE 选项<a aria-label="Permalink" class="heading-anchor" href="#section-24-4">#</a></h3>
-<p>启用单独的 UNOISE 去噪步骤，与通用方法选择器不同。</p>
-<h3 id="section-24-5">24.5. 同聚物校正<a aria-label="Permalink" class="heading-anchor" href="#section-24-5">#</a></h3>
-<p>启用 homopolymer polishing。它会改变序列；用于比较的运行应保持一致。</p>
-<h3 id="section-24-6">24.6. 嵌合体数据库<a aria-label="Permalink" class="heading-anchor" href="#section-24-6">#</a></h3>
-<p>可本地或远程，必须存在、可读、格式正确并匹配类群和区域。初始建议路径可能只适用于开发环境，应明确重新选择。</p>
-<h3 id="section-24-7">24.7. 引物一致性<a aria-label="Permalink" class="heading-anchor" href="#section-24-7">#</a></h3>
-<p>路线期望一致的引物对。同一运行中使用不同引物对可能报错或产生非预期行为。</p>
-<h2 id="section-25">25. Illumina + LotuS3 路线<a aria-label="Permalink" class="heading-anchor" href="#section-25">#</a></h2>
-<p>适用于 Illumina + 16S、ITS 或 LSU。</p>
-<p>Design 中单端使用一个文件，双端使用逗号分隔两个文件。双端会跳过方向步骤，因此该步骤不去除引物。</p>
-<p>质量、长度、编码过滤分别作用于 R1/R2，再同步。长度过滤不是针对合并扩增子。配对端被删除时，另一端成为 orphan。</p>
-<p>16S/ITS/LSU 通常应关闭编码过滤，替换或关闭 658，并检查扩增子类型、类群和数据库。</p>
-<h2 id="section-26">26. Design 与目标路径预览<a aria-label="Permalink" class="heading-anchor" href="#section-26">#</a></h2>
-<p>预览为可选，初始关闭。会显示运行名、示例 Run ID、design、未来目录、FASTQ 目标、重写后的 design 路径、配置、技术、marker、数据库类型和路径、分区、资源和 Singularity 缓存。</p>
-<p>预览显示初始 design；路径只在启动时重写。</p>
-<h2 id="section-27">27. 生成配置预览<a aria-label="Permalink" class="heading-anchor" href="#section-27">#</a></h2>
-<p>显示根据表单构建的 Nextflow overlay：路径、启用参数、数值、LotuS3、IDMABIO、NextITS 参数和 Singularity 目录。</p>
-<p>文件可能包含其他路线的参数，并不表示都会使用。但 <code>nf-schema</code> 会验证发出的值，因此无效值可能在任何进程启动前阻止运行。</p>
-<h2 id="section-28">28. 启动前检查<a aria-label="Permalink" class="heading-anchor" href="#section-28">#</a></h2>
-<h3 id="section">背景<a aria-label="Permalink" class="heading-anchor" href="#section">#</a></h3>
-<ul>
-<li>技术正确；</li>
-<li>marker 与引物一致；</li>
-<li>引擎正确；</li>
-<li>数据库类型与 FASTA 一致。</li>
-</ul>
-<h3 id="fastq">FASTQ<a aria-label="Permalink" class="heading-anchor" href="#fastq">#</a></h3>
-<ul>
-<li>所有文件已选择；</li>
-<li>没有重复文件名；</li>
-<li>扩展名正确；</li>
-<li>R1/R2 顺序正确。</li>
-</ul>
-<h3 id="design">Design<a aria-label="Permalink" class="heading-anchor" href="#design">#</a></h3>
-<ul>
-<li>六列齐全；</li>
-<li>标识符唯一；</li>
-<li>路径完全一致；</li>
-<li>引物为 5′→3′；</li>
-<li>MiniBar 开启时 barcode 完整；</li>
-<li>引物对一致。</li>
-</ul>
-<h3 id="section-29">过滤<a aria-label="Permalink" class="heading-anchor" href="#section-29">#</a></h3>
-<ul>
-<li>长度适当；</li>
-<li>编码过滤适用；</li>
-<li>遗传密码正确；</li>
-<li>质量阈值适合；</li>
-<li>方向设置兼容。</li>
-</ul>
-<h3 id="section-30">集群<a aria-label="Permalink" class="heading-anchor" href="#section-30">#</a></h3>
-<ul>
-<li>连接为绿色；</li>
-<li>目录可访问；</li>
-<li>分区可用；</li>
-<li>内存带单位；</li>
-<li>模块存在；</li>
-<li>磁盘空间足够。</li>
-</ul>
-<h3 id="nextits">NextITS<a aria-label="Permalink" class="heading-anchor" href="#nextits">#</a></h3>
-<ul>
-<li>嵌合体数据库存在；</li>
-<li>区域正确；</li>
-<li>ITSx 类群适合；</li>
-<li>引物一致。</li>
-</ul>
-<h2 id="section-29-2">29. 启动时发生什么<a aria-label="Permalink" class="heading-anchor" href="#section-29-2">#</a></h2>
-<p>BarCodeR 重新读取背景，检查 FASTQ，阻止同名文件，重新检查 design、样本名和数据库，创建 Run ID，建立 <code>results/</code>、<code>work/</code>、<code>meta/</code>，重写 design，整理 FASTQ，传输文件，准备镜像，解压流程，生成配置和 Slurm 脚本，写入元数据，使用 <code>sbatch</code> 提交，获取 Job ID 并启动监控。</p>
-<p>如果当前会话已监控另一个运行，会要求确认。新提交不会自动取消旧运行。</p>
-<h2 id="section-30-2">30. Singularity 镜像<a aria-label="Permalink" class="heading-anchor" href="#section-30-2">#</a></h2>
-<p>根据路线，OpenMetaBar 使用 SeqKit、LotuS3、报告、MiniBar、MAFFT、phyloseq 和 NextITS 镜像，保存在 <code>&lt;remote_root&gt;/_barcoder_singularity</code>。</p>
-<p>应用尝试使用或复制共享镜像、准备或下载缺失镜像，并检查存在性和大小。不是所有路线都需要全部镜像：ONT 需要 MiniBar，IDMABIO 需要 MAFFT，NextITS 需要 NextITS 和 phyloseq 环境。缺失必需镜像会阻止启动。</p>
-<h2 id="section-31">31. 阅读运行时间线<a aria-label="Permalink" class="heading-anchor" href="#section-31">#</a></h2>
-<p>显示步骤：FASTQ 已选择、连接、design 就绪、远程目录、传输、Singularity 镜像、流程部署、<code>sbatch</code> 提交、Slurm 监控。</p>
-<p>时间线结合本地操作、SSH、提交状态、Slurm 状态和文件检测。等待、运行、成功、警告和错误都应在具体步骤背景下解释。</p>
-<h2 id="section-32">32. 理解 Slurm 状态<a aria-label="Permalink" class="heading-anchor" href="#section-32">#</a></h2>
-<h3 id="pending">PENDING<a aria-label="Permalink" class="heading-anchor" href="#pending">#</a></h3>
-<p>等待资源。原因可能为资源不足、优先级、分区繁忙、内存/CPU 请求过高、账户限制或依赖。修改配置前先阅读 Slurm 原因。</p>
-<h3 id="running">RUNNING<a aria-label="Permalink" class="heading-anchor" href="#running">#</a></h3>
-<p>正在执行。暂时没有新文件不一定表示卡住。</p>
-<h3 id="completed">COMPLETED<a aria-label="Permalink" class="heading-anchor" href="#completed">#</a></h3>
-<p>Slurm 脚本成功结束。仍需检查 Nextflow 退出码、结果、phyloseq 和报告。</p>
-<h3 id="failed">FAILED<a aria-label="Permalink" class="heading-anchor" href="#failed">#</a></h3>
-<p>查看错误日志、Slurm 输出、<code>.nextflow.log</code>、报告和历史记录。</p>
-<h3 id="out-of-memory">OUT_OF_MEMORY<a aria-label="Permalink" class="heading-anchor" href="#out-of-memory">#</a></h3>
-<p>内存超限。增加数值前先判断是全局内存、特定进程、LotuS3、报告还是 NextITS。</p>
-<h3 id="timeout">TIMEOUT<a aria-label="Permalink" class="heading-anchor" href="#timeout">#</a></h3>
-<p>达到最长时间。选择更合适分区、降低复杂度或申请更高限制。</p>
-<h3 id="cancelled">CANCELLED<a aria-label="Permalink" class="heading-anchor" href="#cancelled">#</a></h3>
-<p>被用户、管理员、规则或依赖取消。</p>
-<h3 id="section-33">未知或作业消失<a aria-label="Permalink" class="heading-anchor" href="#section-33">#</a></h3>
-<p>不再出现在 <code>squeue</code> 的作业可能在 <code>sacct</code> 中有最终状态。BarCodeR 在可能时查询两者。</p>
-<h2 id="section-33-2">33. 执行日志<a aria-label="Permalink" class="heading-anchor" href="#section-33-2">#</a></h2>
-<h3 id="section-33-1">33.1. 本地操作<a aria-label="Permalink" class="heading-anchor" href="#section-33-1">#</a></h3>
-<p>包括 BarCodeR 的选择、验证、连接、建目录、传输、准备、启动和文件检测。</p>
-<h3 id="section-33-2-2">33.2. Monitoring<a aria-label="Permalink" class="heading-anchor" href="#section-33-2-2">#</a></h3>
-<p>包括 Job ID、Slurm 状态、检测到的进度、新输出、结束状态和 phyloseq 检测。</p>
-<h3 id="section-33-3">33.3. Standard output 与 standard error<a aria-label="Permalink" class="heading-anchor" href="#section-33-3">#</a></h3>
-<p>它们不是当前日志的两个主标签页，但可在历史详情、运行文件、错误预览和下载中查看。</p>
-<h3 id="section-33-4">33.4. <code>.nextflow.log</code><a aria-label="Permalink" class="heading-anchor" href="#section-33-4">#</a></h3>
-<p>详细记录进程、命令、错误、恢复、工作文件和验证，是主要诊断来源。</p>
-<h2 id="section-34">34. 生成的结果<a aria-label="Permalink" class="heading-anchor" href="#section-34">#</a></h2>
-<p>根据路线可能位于：</p>
-<ul>
-<li><code>Steps/files</code>：准备文件和发布输入；</li>
-<li><code>Steps/demultiplexing_files</code>：拆分结果和指标；</li>
-<li><code>Steps/filters</code>：方向、质量、长度、编码和 orphan；</li>
-<li><code>Steps/lotus3</code>：LotuS3 输出；</li>
-<li><code>Steps/nextITS</code>：NextITS 输出；</li>
-<li><code>Steps/lotus3_taxo</code>：NextITS 相关分类；</li>
-<li><code>Steps/phyloseq</code>：NextITS phyloseq 生成/存储；</li>
-<li><code>Steps/tax_db</code>：清理数据库和提取分类；</li>
-<li><code>OMB_logs</code>：汇总、报告、timeline、trace、流程图、版本和参数；</li>
-<li><code>final_table/idmabio_outputs</code>：IDMABIO 表、比对和报告。</li>
-</ul>
-<p>具体结构取决于路线和选项。</p>
-<h2 id="section-35">35. 导入 phyloseq 对象<a aria-label="Permalink" class="heading-anchor" href="#section-35">#</a></h2>
-<p>BarCodeR 搜索可能含 phyloseq 的 <code>.rds</code>、<code>.rda</code> 或 <code>.RData</code> 文件。文件名看起来像 phyloseq 不代表内容有效。</p>
-<p>导入时，应用临时下载文件、打开、查找 phyloseq 对象、检查兼容性、必要时让用户选择，并添加所选对象。</p>
-<p>名称根据运行、文件和对象生成并保证唯一。运行参数可以附加到对象以保留来源。</p>
-<p>失败运行中也可能检测到 phyloseq。它可能不完整或在失败步骤之前生成。使用前应检查日志和内容。</p>
-<h2 id="section-36">36. 提交后的操作<a aria-label="Permalink" class="heading-anchor" href="#section-36">#</a></h2>
-<h3 id="section-36-1">36.1. 调整后重新运行<a aria-label="Permalink" class="heading-anchor" href="#section-36-1">#</a></h3>
-<p>保留文件和参数，允许修改并准备新提交。不会取消旧运行。</p>
-<h3 id="section-36-2">36.2. 新分析 — 从头开始<a aria-label="Permalink" class="heading-anchor" href="#section-36-2">#</a></h3>
-<p>重置文件、背景、分析参数和时间线，保留连接和部分集群设置。已提交的作业继续运行并保留在历史记录。</p>
-<h3 id="section-36-3">36.3. 不重新运行<a aria-label="Permalink" class="heading-anchor" href="#section-36-3">#</a></h3>
-<p>只关闭选择面板，不取消或改变监控，可稍后重新打开。</p>
-<h2 id="section-37">37. 分析历史<a aria-label="Permalink" class="heading-anchor" href="#section-37">#</a></h2>
-<p>扫描会在配置的根目录下查找运行。结果取决于路径、权限、元数据、文件和 Slurm。</p>
-<p>可显示 Run ID、目录、Job ID、状态、日期、时长、FASTQ 和样本数、大小、内存、CPU、phyloseq 和清理状态。</p>
-<h3 id="section-37-1">37.1. 详情与恢复监控<a aria-label="Permalink" class="heading-anchor" href="#section-37-1">#</a></h3>
-<p>详情显示参数、路径、退出码、Slurm 信息、文件和错误。恢复监控只重新连接界面，不会重新计算。</p>
-<h3 id="section-37-2">37.2. 浏览文件<a aria-label="Permalink" class="heading-anchor" href="#section-37-2">#</a></h3>
-<p>支持搜索、展开分组、预览文本最后 200 行、下载和导入 phyloseq。</p>
-<h3 id="section-37-3">37.3. 取消作业<a aria-label="Permalink" class="heading-anchor" href="#section-37-3">#</a></h3>
-<p>通过 Slurm 取消主作业和可识别的子作业。目录和已生成文件仍保留。</p>
-<h3 id="section-37-4">37.4. 清理运行<a aria-label="Permalink" class="heading-anchor" href="#section-37-4">#</a></h3>
-<p>删除中间文件，通常保留 <code>results/</code> 和 <code>meta/</code>。该操作不可逆，能释放空间，但会删除恢复缓存和诊断材料。</p>
-<h3 id="section-37-5">37.5. 删除运行<a aria-label="Permalink" class="heading-anchor" href="#section-37-5">#</a></h3>
-<p>删除整个远程目录，包括结果、元数据、日志、中间文件和 phyloseq。操作前先备份需要的文件。</p>
-<h2 id="section-38">38. 故障排查<a aria-label="Permalink" class="heading-anchor" href="#section-38">#</a></h2>
+<p>填写 <code>-1</code> 可关闭窗口质量、修剪或期望错误数检查。</p>
+<h3 id="heading-19">长度<a aria-label="Permalink" class="heading-anchor" href="#heading-19">#</a></h3>
+<p><strong>按长度过滤</strong>保留长度在某个范围内的读段，包含边界值。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>现象</th>
-<th>可能原因</th>
-<th>检查 / 修正</th>
+<th>模式</th>
+<th>保留的范围</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>文件按钮仍锁定</td>
-<td>背景未验证或已修改</td>
-<td>重新验证技术、marker 和引擎</td>
+<td><strong>预期长度 ± 容差</strong></td>
+<td>每个长度的附近。<code>313,658</code> 配合容差 30，保留 283–343 和 628–688。初始为 658 ± 100。</td>
 </tr>
 <tr>
-<td>连接为黄色</td>
-<td>SSH 已开但前置条件不完整</td>
-<td>检查 Slurm、<code>tar</code>、模块、权限和根目录</td>
+<td><strong>介于两个长度之间</strong></td>
+<td>从最小长度到最大长度。</td>
 </tr>
 <tr>
-<td>SSH 被拒绝</td>
-<td>主机、端口、用户、密钥或中继错误</td>
-<td>在 BarCodeR 外测试相同设置</td>
+<td><strong>至少 X bp</strong></td>
+<td>达到最小长度的全部读段。</td>
 </tr>
 <tr>
-<td>找不到本地文件</td>
-<td>文件移动或挂载断开</td>
-<td>重新选择并传输</td>
-</tr>
-<tr>
-<td>两个 FASTQ 同名</td>
-<td>文件名冲突</td>
-<td>选择前重命名</td>
-</tr>
-<tr>
-<td>Design 先接受后拒绝</td>
-<td>编辑器只验证了两列</td>
-<td>提供完整六列</td>
-</tr>
-<tr>
-<td>Design 中 FASTQ 缺失</td>
-<td>名称、扩展名、大小写或路径不同</td>
-<td>精确比较文件名</td>
-</tr>
-<tr>
-<td>样本名被拒绝</td>
-<td>空格、重音、特殊字符或重复</td>
-<td>自动修正后复核</td>
-</tr>
-<tr>
-<td>方向步骤找不到引物</td>
-<td>引物缺失、反向、已去除或错误</td>
-<td>检查 FASTQ 和 5′→3′ 序列</td>
-</tr>
-<tr>
-<td>没有保留 reads</td>
-<td>过滤过严或不一致</td>
-<td>找到第一个降为零的指标</td>
-</tr>
-<tr>
-<td>长度过滤删除 Illumina</td>
-<td>扩增子长度用于 R1/R2</td>
-<td>使用单 read 长度或关闭</td>
-</tr>
-<tr>
-<td><code>nf-schema</code> 错误</td>
-<td>值或文件无效</td>
-<td>查看日志和 <code>.nextflow.log</code></td>
-</tr>
-<tr>
-<td>缺少 Singularity 镜像</td>
-<td>缓存、下载、模块、空间或权限</td>
-<td>检查 <code>_barcoder_singularity</code> 和资源</td>
-</tr>
-<tr>
-<td>长时间 PENDING</td>
-<td>资源、优先级、分区或账户</td>
-<td>修改请求前查看 Slurm 原因</td>
-</tr>
-<tr>
-<td>OUT_OF_MEMORY</td>
-<td>全局或进程内存不足</td>
-<td>在 trace 和日志中定位进程</td>
-</tr>
-<tr>
-<td>COMPLETED 但无 phyloseq</td>
-<td>步骤未运行、文件在别处或不完整</td>
-<td>检查 <code>results/</code>、<code>Steps/</code> 和 Nextflow 退出码</td>
-</tr>
-<tr>
-<td>失败后仍有 phyloseq</td>
-<td>对象在错误前已生成</td>
-<td>检查维度、reads、分类和完成步骤</td>
-</tr>
-<tr>
-<td>历史为空</td>
-<td>根目录、集群或权限错误</td>
-<td>修正根目录并重新扫描</td>
-</tr>
-<tr>
-<td>清理后无法恢复</td>
-<td><code>work/</code> 缓存已删除</td>
-<td>使用最终结果或重新提交</td>
+<td><strong>最多 X bp</strong></td>
+<td>不超过最大长度的全部读段。</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-39">39. 最终检查表<a aria-label="Permalink" class="heading-anchor" href="#section-39">#</a></h2>
-<h3 id="section-40">背景<a aria-label="Permalink" class="heading-anchor" href="#section-40">#</a></h3>
+<p>如果运行会去除引物，长度在去除之后测量。使用 NextITS 时，过滤测量的是整条读段。对于配对读段，长度指每条读段的长度：2 × 250 的数据如果设预期长度为 658，会剔除全部读段。</p>
+<p><strong>要排除的区间（可选）</strong> 从范围中去掉一个区间，例如用 <code>100-200</code> 去掉引物二聚体。<strong>超出后截断（bp）</strong> 缩短过长的读段，而不是剔除它们。</p>
+<h3 id="heading-20">序列内容<a aria-label="Permalink" class="heading-anchor" href="#heading-20">#</a></h3>
+<p><strong>最多不确定碱基数</strong>限制 N 的数量。<strong>最长同聚物（nt）</strong> 限制同一碱基连续重复的长度。<strong>read 起始处去除的碱基数</strong>在所有检查之前截掉固定数量的碱基。</p>
+<p><strong>仅保留可翻译的 reads</strong>保留至少有一个阅读框不含终止密码子的读段。该过滤适用于 COI。对于 16S、18S、ITS 和 LSU，请不要勾选。<strong>遗传密码</strong>提供四个密码表：1（标准）、2（脊椎动物线粒体）、5（无脊椎动物线粒体）和 11（细菌、古菌和质体）。只检验所给方向的三个阅读框。如果配对只覆盖编码区的一部分，解读结果时要谨慎。</p>
+<h3 id="lotus3">LotuS3 的阈值<a aria-label="Permalink" class="heading-anchor" href="#lotus3">#</a></h3>
+<p>LotuS3 用 SDM 程序过滤读段。空字段采用流程提供的值：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阈值</th>
+<th>Nanopore</th>
+<th>PacBio</th>
+<th>Illumina</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>长度</td>
+<td>100 至 2 000 bp</td>
+<td>900 至 2 300 bp</td>
+<td>110 至 1 000 bp</td>
+</tr>
+<tr>
+<td>平均质量</td>
+<td>20</td>
+<td>27</td>
+<td>27</td>
+</tr>
+<tr>
+<td>N 碱基</td>
+<td>10</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>同聚物</td>
+<td>22</td>
+<td>16</td>
+<td>8</td>
+</tr>
+<tr>
+<td>窗口内的质量</td>
+<td>10（150 nt）</td>
+<td>无</td>
+<td>25（50 nt）</td>
+</tr>
+<tr>
+<td>末端修剪</td>
+<td>无</td>
+<td>无</td>
+<td>低于 25（20 nt）</td>
+</tr>
+<tr>
+<td>期望错误数</td>
+<td>不限</td>
+<td>不限</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>条形码错误数</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>勾选长度过滤时，应用会放宽 SDM 的范围，使其包含所要求的范围。勾选质量过滤时，SDM 采用相同的最低质量。未勾选某项过滤时，采用表中的值。例如，不使用长度过滤时，600 bp 的 PacBio ITS 会因 900 bp 的最小值而全部被剔除，得到的表为空。这种情况下，SDM 日志会给出超出限制的读段数。</p>
+<p>高级视图中有三个模块涉及 SDM 的其他设置：</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>技术、marker 和路线正确。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>数据库类型与文件一致。</li>
+<li><strong>6. 条形码、引物与接头</strong>：条形码允许的错误数、要去除的接头、序列中是否保留条形码。保留条形码或引物会使聚类结果失真。如果接头含有 IUPAC 字母以外的字符，则会被忽略，字段下方会有提示。</li>
+<li><strong>7. 在读段中识别扩增子</strong>，仅限内部路线：深入查找引物、扩增子短于读段、反向读段、互换的配对。最初全部启用。关闭这些检查会丢失不典型的读段。</li>
+<li><strong>8. 误差模型</strong>，仅限 Illumina：期望错误数最多 2.5，alpha 阈值为 0.005。这项检查与质量模块中的检查同时生效。</li>
 </ul>
-<h3 id="design-2">Design<a aria-label="Permalink" class="heading-anchor" href="#design-2">#</a></h3>
+<h3 id="nextits-2">NextITS 的阈值<a aria-label="Permalink" class="heading-anchor" href="#nextits-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>提供的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>去除引物后的最小长度</td>
+<td>10 bp</td>
+</tr>
+<tr>
+<td>每碱基期望错误率</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>N 碱基</td>
+<td>4</td>
+</tr>
+<tr>
+<td>同聚物</td>
+<td>25</td>
+</tr>
+<tr>
+<td>引物错误数</td>
+<td>2</td>
+</tr>
+<tr>
+<td>期望错误总数</td>
+<td>不限，除非填写该字段</td>
+</tr>
+</tbody>
+</table></div>
+<p>NextITS 没有最大长度。因此，不使用长度过滤时，读段的长度没有上限。它也不检验平均质量：应用会把所要求的质量换算成错误率，20 换算为 0.01。这两种度量接近，但不完全相同。</p>
+<h2 id="section-10">10. 根据读段选择阈值<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
+<h3 id="heading-21">质量和长度预览<a aria-label="Permalink" class="heading-anchor" href="#heading-21">#</a></h3>
+<p><strong>交互选择读段质量和长度</strong>读取最多五个文件的开头：电脑上每个文件 20 000 条读段，集群上每个文件 5 000 条。图中每条读段按长度和平均质量定位。绿色区域表示当前设置会保留的部分。红线表示引擎的阈值。</p>
+<p>显示的长度已考虑引物去除。备注给出减去的碱基数。</p>
+<p>用鼠标画一个矩形，然后选择：</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>六列齐全。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>标识符唯一且安全。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>FASTQ 引用正确。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Barcode 和引物正确。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>引物对一致。</li>
+<li><strong>保留该选区</strong>填入长度范围；如果矩形没有延伸到底部，还会填入最低质量；</li>
+<li><strong>排除该区间</strong>把该区间加入要排除的长度。</li>
 </ul>
-<h3 id="section-41">参数<a aria-label="Permalink" class="heading-anchor" href="#section-41">#</a></h3>
+<p>保留比例根据文件开头估算，可能与运行的实际比例不同。如果有少数读段特别长，坐标轴只显示到第 99.5 百分位，并注明这些读段的数量。</p>
+<h3 id="illumina">在集群上测量 Illumina 读段<a aria-label="Permalink" class="heading-anchor" href="#illumina">#</a></h3>
+<p>在步骤 3 中，确认文件之后，<strong>测量我的读段</strong>会提交一个作业，使用一个核心，最多一小时。它统计全部读段，并在每个文件中从头到尾均匀抽取最多 10 000 条进行测量。这项测量可以不做，不影响启动运行。</p>
+<p>表格按样本给出配对数、配对是否同步、Q20 和 Q30 碱基的比例，以及未找到重叠的配对比例。查找的重叠至少为 20 个碱基。图中显示读段各位置的质量。如果文件或设计文件发生变化，结果会标注为已过期。</p>
+<p><strong>模拟阈值</strong>根据质量、长度、N 的数量和期望错误数计算保留读段的比例。两条读段都通过，配对才会保留。<strong>采用这些阈值</strong>把这些值复制到运行设置中，期望错误数除外；它单独显示，因为 SDM 用它来缩短读段。</p>
+<h2 id="section-11">11. LotuS3 的设置<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
+<p>LotuS3 把读段归为单元（OTU、ASV 或 ZOTU），去除嵌合体，再给每个单元命名。只有方法、阈值和数据库都相同时，比较两次运行才有意义。</p>
+<h3 id="heading-22">序列聚类<a aria-label="Permalink" class="heading-anchor" href="#heading-22">#</a></h3>
+<p><strong>扩增子类型（必填）</strong>：SSU、LSU、ITS、ITS1、ITS2 或 custom，取决于实际扩增的区域。<strong>平台 (LotuS3)</strong> 和<strong>分类群</strong>在多数情况下保持自动值：它们根据技术和标记推断。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>聚类 / 去噪</strong></th>
+<th>得到的单元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unoise</code>（初始）、<code>dada2</code></td>
+<td>校正错误后的精确变体。</td>
+</tr>
+<tr>
+<td><code>uparse</code></td>
+<td>97% 的 OTU，阈值固定。</td>
+</tr>
+<tr>
+<td><code>cdhit</code>、<code>vsearch</code></td>
+<td>按<strong>OTU 相似度 (%)</strong> 中选择的阈值得到 OTU，50 至 100%，初始为 97。</td>
+</tr>
+<tr>
+<td><code>swarm</code></td>
+<td>按<strong>Swarm 距离</strong>逐步连接的序列（为空时取 1）。</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>高级设置</th>
+<th>作用</th>
+<th>字段为空时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>聚类前的最低丰度</strong></td>
+<td>要求的拷贝数，格式为 <code>拷贝数:样本数</code>。<code>8:1,4:2,3:3</code> 保留在一个样本中出现 8 次、在两个样本中出现 4 次或在三个样本中出现 3 次的序列。调高可去除噪声，也会去除稀有分类单元。</td>
+<td><code>8:1,4:2,3:3</code>，PacBio 为 <code>0</code></td>
+</tr>
+<tr>
+<td><strong>VSEARCH 同一性定义</strong></td>
+<td>同一性百分比的计算公式，用于聚类和嵌合体检测。</td>
+<td>VSEARCH 的公式</td>
+</tr>
+<tr>
+<td><strong>回贴同一性（%）</strong></td>
+<td>将读段计入某个单元所需的同一性，50 至 100%。调低会计入更多读段。</td>
+<td>聚类阈值；UNOISE 和 DADA2 为 99%</td>
+</tr>
+<tr>
+<td><strong>聚类前合并配对读段</strong></td>
+<td>仅限 Illumina。<code>0</code> 先聚类再合并。<code>1</code> 先合并：LotuS3 将此模式标为实验性。</td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="heading-23">给单元命名<a aria-label="Permalink" class="heading-anchor" href="#heading-23">#</a></h3>
+<p><strong>分类指派</strong>提供 RDP classifier、BLAST、Lambda、UTAX、SINTAX、VSEARCH 和 USEARCH。初始选择为 BLAST。<strong>RDP 置信度阈值</strong>（初始为 0.8）和<strong>SINTAX/UTAX 置信度阈值</strong>（为空时取 0.8）在选择相应工具时出现。阈值越高，名称越可靠，未命名的单元也越多。</p>
+<p><strong>指派模式</strong>：<code>0</code> 查找相近参考序列的共同祖先（LCA），<code>1</code> 取最佳参考。如果同一属的三个种同样匹配，LCA 停在属。最佳参考给出更多种名，但数据库中只要有一处错误，就可能误导结果。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>LCA 设置</th>
+<th>作用</th>
+<th>初始值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LCA 最小覆盖度</strong></td>
+<td>序列中必须比对上的比例。</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><strong>各等级的同一性阈值</strong></td>
+<td>从种到门所要求的同一性。这些值取决于标记和所研究的类群。</td>
+<td><code>97,95,93,91,88,78</code></td>
+</tr>
+<tr>
+<td><strong>LCA 一致比例</strong></td>
+<td>必须一致的参考序列比例。</td>
+<td>0.9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>分类排除</strong>从表中去除名称含有某个模式的单元：<code>Chloroplast|Mitochondria</code> 会去除这两类。空格、撇号、斜杠、分号、&amp; 符号和尖括号会被拒绝。请先确认数据库中的拼写。</p>
+<h3 id="heading-24">去除嵌合体并校正单元<a aria-label="Permalink" class="heading-anchor" href="#heading-24">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+<th>字段为空时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>嵌合体检测</strong></td>
+<td><strong>参考库 + 从头</strong>（初始）需要一个 FASTA 格式的嵌合体数据库。<strong>仅从头</strong>在序列之间相互比较。<strong>不检测</strong>只保留聚类方法自身的检查。</td>
+<td>始终有值</td>
+</tr>
+<tr>
+<td><strong>嵌合体丰度偏斜</strong></td>
+<td>亲本的丰度必须高出多少倍。调低会去除更多序列，其中包括真实的稀有序列。最小为 1。</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>LULU 合并冗余单元</strong></td>
+<td>把稀有单元与出现在相同样本中、序列相近且丰度更高的单元合并。</td>
+<td>启用</td>
+</tr>
+<tr>
+<td><strong>ITSx 提取</strong></td>
+<td>仅限 ITS。保留被识别为 ITS 的序列，去除其余序列。</td>
+<td>启用</td>
+</tr>
+<tr>
+<td><strong>允许的部分 ITS（%）</strong></td>
+<td>ITS 中允许缺失的比例，0 至 100。</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>在指定序列后截断</strong></td>
+<td>在某个模式之后截断代表序列，例如反向引物。只能使用 IUPAC 字母，否则启动会被拒绝。</td>
+<td>不截断</td>
+</tr>
+</tbody>
+</table></div>
+<p>用<strong>选择 LotuS3 嵌合体数据库</strong>选择嵌合体数据库。它与 NextITS 使用的数据库不同。与数据库比较适用于 Swarm、CD-HIT、UNOISE 和 VSEARCH。没有数据库时无法启动：请选择一个，或改为<strong>仅从头</strong>。</p>
+<h3 id="heading-25">剔除或保护已知序列<a aria-label="Permalink" class="heading-anchor" href="#heading-25">#</a></h3>
+<p>这两个数据库可以不填。它们是未压缩的 FASTA，路径中不能有空格。</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>MiniBar 只在需要时启用。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>错误容差有依据。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>方向设置兼容。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>长度适当，启用时不留空。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>质量阈值适合。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>编码过滤和遗传密码适用。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>扩增子类型和类群正确。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>已记录聚类和分类模式。</li>
+<li><strong>非目标序列数据库</strong>：不应出现的序列，例如宿主基因组或污染物。如果单元与参考序列共有的部分超过参考长度的一半，或在比对区域内的同一性超过 90%，则会被剔除。任何情况下 LotuS3 都会去除 PhiX。</li>
+<li><strong>受保护序列数据库</strong>：必须保留的序列，例如阳性对照。被识别的单元会保留，不受其他过滤影响。</li>
 </ul>
-<h3 id="nextits-2">NextITS<a aria-label="Permalink" class="heading-anchor" href="#nextits-2">#</a></h3>
+<p><strong>被剔除单元的去向</strong>：<code>0</code> 将其去除（默认），<code>1</code> 以另一个名称保留，以便计数。这项选择也适用于 PhiX、ITSx 和 LULU。</p>
+<p><strong>未分类单元</strong>：<code>1</code> 保留（默认），<code>0</code> 去除。保留可使读段总数不变。</p>
+<h3 id="heading-26">系统发育树、重叠和诊断<a aria-label="Permalink" class="heading-anchor" href="#heading-26">#</a></h3>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>区域、ITSx 类群和嵌合体数据库正确。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>引物一致。</li>
+<li><strong>系统发育树</strong>：初始为无，可选 FastTree 或较慢的 IQ-TREE 2。UniFrac 距离需要系统发育树。</li>
+<li><strong>reads 最大重叠</strong>：初始为 300，用于短的配对读段。</li>
+<li><strong>对截断 FASTQ 的容忍</strong>：<code>0</code> 遇到损坏的文件时停止运行（默认）。<code>1</code> 忽略无法读取的读段，且不计数：请先检查文件大小。</li>
+<li><strong>保留的拆分读段</strong>：<code>0</code> 不保留（初始），<code>2</code> 每个样本写一个过滤后的文件，<code>3</code> 写一个共用文件。文件发布在 <code>Steps/lotus3</code> 下，占用的空间与原始数据相当。</li>
 </ul>
-<h3 id="section-42">集群<a aria-label="Permalink" class="heading-anchor" href="#section-42">#</a></h3>
+<h2 id="section-12">12. NextITS 的设置<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
+<p>NextITS 1.1.0 分两个阶段处理 PacBio 的 ITS 和 LSU。第一阶段逐个样本处理：引物、区域提取、同聚物、嵌合体、索引跳跃。第二阶段汇集所有样本，构建单元并加以校正。之后由 LotuS3 给单元命名。</p>
+<p>空字段采用 NextITS 的值，见各表。取决于某种方法的字段，只在选择该方法时出现。</p>
+<h3 id="1">区域和同聚物（阶段 1）<a aria-label="Permalink" class="heading-anchor" href="#1">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+<th>NextITS 的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ITSx 提取的区域</strong></td>
+<td>保留的区域。ITS 建议 ITS1，LSU 建议 LSU：请对照引物确认。引物离边界太近时，<code>ITS1_5.8S_ITS2</code> 可重新拼出 ITS。<code>none</code> 只去除引物。</td>
+<td><code>full</code>，完整 ITS</td>
+</tr>
+<tr>
+<td><strong>ITSx 的 HMM 模型</strong></td>
+<td>要查找的生物类群，共 19 个。不在列表中的类群会丢失其序列。不选时使用全部。BarCodeR 建议 <code>fungi</code>。</td>
+<td>全部</td>
+</tr>
+<tr>
+<td><strong>正向引物的最小重叠（碱基）</strong> 和<strong>反向引物的最小重叠（碱基）</strong></td>
+<td>需要找到的引物碱基数，1 至 100。</td>
+<td>引物长度减 2</td>
+</tr>
+<tr>
+<td><strong>ITSx 的 E 值阈值</strong></td>
+<td>调低会排除不可靠的边界。</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td><strong>保留的部分区域（碱基）</strong></td>
+<td>只识别到一侧边界的区域的最小长度，0 至 500。<code>0</code> 将其排除。</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>ITSx 检索的链</strong></td>
+<td><code>T</code> 在两条链上搜索，耗时加倍。NextITS 已经统一了读段方向。</td>
+<td><code>F</code></td>
+</tr>
+<tr>
+<td><strong>同聚物校正</strong></td>
+<td>合并仅在重复长度上不同的读段。</td>
+<td>启用</td>
+</tr>
+<tr>
+<td><strong>同聚物校正的相似度</strong></td>
+<td>0.8 至 1。数值较低时，确实不同的读段也会被合并。</td>
+<td>0.999</td>
+</tr>
+<tr>
+<td><strong>同一性定义（同聚物）</strong></td>
+<td>同一性百分比的计算公式。</td>
+<td>不计未比对的末端</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-2">嵌合体和索引跳跃（阶段 1）<a aria-label="Permalink" class="heading-anchor" href="#1-2">#</a></h3>
+<p><strong>嵌合体检测</strong>使用两种方法。<code>ref</code> 与数据库比较，去除识别出的嵌合体。<code>denovo</code> 在读段中寻找亲本并给出得分：去除在阶段 2 进行。字段为空时两种方法都启用。用<strong>选择嵌合体数据库</strong>选择数据库，只有使用 <code>ref</code> 时才需要。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+<th>NextITS 的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>嵌合体挽回的出现次数（样本数）</strong></td>
+<td>被 <code>ref</code> 剔除的序列，如果出现的样本数多于该值，则予以保留。</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>亲本与嵌合体的丰度差</strong></td>
+<td>亲本的丰度必须高出多少倍，1 至 100。</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>与亲本的最小差异度（%）</strong></td>
+<td>与最接近的亲本之间的差异。</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td><strong>每段最少差异数</strong></td>
+<td>序列与每个亲本不同的位点数，1 至 100。</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>最低 UCHIME 得分</strong></td>
+<td>调高则报告的嵌合体更少。</td>
+<td>0.28</td>
+</tr>
+<tr>
+<td><strong>反对票的权重</strong>和<strong>反对票的伪计数</strong></td>
+<td>调高会使检测更谨慎。</td>
+<td>8 和 1.4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>移除索引跳跃</strong>去除某条序列极微弱的出现，而这条序列在运行的其他样本中丰度很高。这种情况往往来自分到错误样本的读段。初始为启用。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+<th>NextITS 的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>预期交叉污染率</strong></td>
+<td>分配错误的读段比例。调高会去除更多稀有出现，其中包括真实的。</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><strong>UNCROSS 得分的幂次</strong></td>
+<td>0.1 至 10。小于 1 时，界限更分明。</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>预聚类相似度</strong></td>
+<td><code>1</code> 只把完全相同的序列合并计数。</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>同一性定义（索引跳跃）</strong></td>
+<td>相似度小于 1 时使用。</td>
+<td>不计未比对的末端</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2">构建单元（阶段 2）<a aria-label="Permalink" class="heading-anchor" href="#2">#</a></h3>
+<p><strong>NextITS 去噪</strong>校正错误，然后<strong>NextITS 聚类</strong>把相近的序列归到一起。不选时，NextITS 不去噪，并用 <code>vsearch</code> 按 98% 聚类。</p>
+<p>聚类选项 <code>none</code> 只适合用在 <code>unoise</code> 或 <code>dada2</code> 之后，它保留这两种方法得到的精确变体。其他与 <code>none</code> 的组合会在启动前标为阻断，因为 NextITS 无法执行。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>适用于</th>
+<th>作用</th>
+<th>NextITS 的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>vsearch 聚类相似度（%）</strong></td>
+<td><code>vsearch</code></td>
+<td>对单元数量影响最大的设置。50 至 100%。</td>
+<td>98</td>
+</tr>
+<tr>
+<td><strong>同一性定义（聚类）</strong></td>
+<td><code>vsearch</code>、<code>unoise</code></td>
+<td>同一性百分比的计算公式。</td>
+<td>不计未比对的末端</td>
+</tr>
+<tr>
+<td><strong>低复杂度区域屏蔽</strong></td>
+<td><code>vsearch</code>、<code>unoise</code></td>
+<td>预选序列时忽略重复区域。</td>
+<td><code>dust</code></td>
+</tr>
+<tr>
+<td><strong>UNOISE 的 alpha 参数</strong></td>
+<td><code>unoise</code></td>
+<td>数值越大，保留的变体越多。</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>UNOISE 去噪前的最低丰度</strong></td>
+<td><code>unoise</code></td>
+<td>剔除更稀有的序列。</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>swarm 允许的差异数（d）</strong></td>
+<td><code>swarm</code></td>
+<td>两条相邻序列之间相差 0 至 255 个碱基。</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>swarm 的第二轮“fastidious”处理</strong></td>
+<td><code>swarm</code> 且 d = 1</td>
+<td>把小单元归入大单元。</td>
+<td>启用</td>
+</tr>
+<tr>
+<td><strong>大单元的丰度（swarm）</strong></td>
+<td>启用此轮处理的 <code>swarm</code>、<code>swarm_d1</code></td>
+<td>达到多少条读段算作大单元。</td>
+<td>3</td>
+</tr>
+<tr>
+<td>空位开启和延伸</td>
+<td>vsearch 的比对</td>
+<td>内部和末端罚分，0 至 6 553。</td>
+<td>开启 20 和 2，延伸 2 和 1</td>
+</tr>
+<tr>
+<td><strong>大型数据集的分块数</strong></td>
+<td>全部</td>
+<td>2 至 10 000。不同分块中的两条序列无法再归到一起。</td>
+<td>不分块</td>
+</tr>
+<tr>
+<td><strong>分块相似度</strong></td>
+<td>全部，分块时</td>
+<td>把两条序列放入同一分块的同一性。</td>
+<td>0.6</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dada2">用 DADA2 去噪<a aria-label="Permalink" class="heading-anchor" href="#dada2">#</a></h3>
+<p>NextITS 运行 DADA2 时不使用质量分数，并把所有样本合在一起。DADA2 依靠重复出现来识别错误。如果出现多次的序列不到十分之一（长读段中很常见），这种方法就不太适合，NextITS 的日志会给出提示。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>NextITS 的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>用于学习错误的碱基数</strong></td>
+<td>1 000 000</td>
+</tr>
+<tr>
+<td><strong>错误学习迭代次数</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>新变体阈值（OMEGA_A）</strong></td>
+<td>1e-20</td>
+</tr>
+<tr>
+<td><strong>校正阈值（OMEGA_C）</strong>：<code>0</code> 把所有序列都归入某个变体</td>
+<td>1e-40</td>
+</tr>
+<tr>
+<td><strong>比对带宽</strong>：<code>-1</code> 取消限制</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>允许仅由一条读段支持的变体</strong></td>
+<td>是</td>
+</tr>
+<tr>
+<td><strong>相同碱基得分</strong></td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>不同碱基罚分</strong></td>
+<td>-5</td>
+</tr>
+<tr>
+<td><strong>空位罚分</strong></td>
+<td>-8</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-2">筛选并校正单元（阶段 2）<a aria-label="Permalink" class="heading-anchor" href="#2-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>作用</th>
+<th>NextITS 的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>超过该得分即剔除 de novo 嵌合体</strong></td>
+<td>0 至 1。调低会剔除更多序列。</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td><strong>挽回被其他样本反证的嵌合体</strong></td>
+<td>勾选时，在一个样本中被判定为正确的序列在所有样本中都保留，其他可疑序列在所有样本中都去除。未勾选时，按得分逐个样本去除。</td>
+<td>勾选</td>
+</tr>
+<tr>
+<td><strong>最小扩增子长度（碱基）</strong> 和<strong>最大扩增子长度（碱基）</strong></td>
+<td>所提取区域的长度界限，不是原始读段的界限。</td>
+<td>无</td>
+</tr>
+<tr>
+<td><strong>对仅出现一次的单元加以甄别，而不是直接移除</strong></td>
+<td>按质量保留最好的单元。未勾选时全部去除。</td>
+<td>勾选</td>
+</tr>
+<tr>
+<td><strong>予以保留的单例单元的最高 MEEP 得分</strong></td>
+<td>每 100 个碱基的期望错误数。0.5 相当于平均质量约 Q22。</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>聚类后筛除（LULU）</strong> 把稀有单元与出现在相同样本中、序列相近且丰度更高的单元合并。初始为启用。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>LULU 设置</th>
+<th>作用</th>
+<th>NextITS 的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>单元与其亲本之间的最低相似度（%）</strong></td>
+<td>整数。调高则合并的单元更少。</td>
+<td>95</td>
+</tr>
+<tr>
+<td><strong>亲本与单元的最低丰度比</strong></td>
+<td>整数，1 至 1 000。</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>丰度比的汇总方式</strong></td>
+<td><code>min</code> 取最不利的样本，<code>avg</code> 取平均值。</td>
+<td><code>min</code></td>
+</tr>
+<tr>
+<td><strong>最低相对共现率</strong></td>
+<td>在稀有单元出现的样本中，亲本必须出现的比例。</td>
+<td>0.95</td>
+</tr>
+<tr>
+<td><strong>每个单元保留的候选亲本数</strong></td>
+<td>0 至 1 000。<code>0</code> 表示不设上限。</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-13">13. 步骤 5：检查并启动<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
+<p><strong>从 FASTQ 到 phyloseq 对象</strong>按顺序列出运行的十项操作及其设置。未要求的操作仍留在列表中，显示为灰色。列表最后是 phyloseq 对象的内容。只有要求了系统发育树时才会列出它，使用 NextITS 时则从不列出。</p>
+<p><strong>运行预览</strong>显示文件夹、文件以及实际会申请的资源。</p>
+<p>启动前，请重点查看应用无法检查的内容：标记、引物、数据库和扩增子类型必须对应同一区域。</p>
+<h3 id="heading-27">自动检查<a aria-label="Permalink" class="heading-anchor" href="#heading-27">#</a></h3>
+<p><strong>运行分析</strong>首先查询集群，不传输任何内容。如有需要提示的情况，会打开一个窗口。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>级别</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>阻断</strong></td>
+<td>资源超出分区上限、分区未知、空间不足、数据库无法读取、模块无法加载、找不到 Nextflow、<code>singularity</code> 或 Java 17、Slurm 拒绝提交</td>
+</tr>
+<tr>
+<td><strong>注意</strong></td>
+<td>空间少于待发送数据量的三倍、根目录下有 50 个或更多文件夹、没有空闲节点、该账户已有三个作业在等待、读段超过 10 GB 但申请的时间不足两小时</td>
+</tr>
+<tr>
+<td><strong>未知</strong></td>
+<td>某项检查无法完成，例如集群在 45 秒内没有响应</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>仍然启动</strong>会不顾这些问题提交运行，嵌合体数据库无法读取时除外。模块在登录节点上测试：计算节点上的模块可能不同。空间和时长的阈值只是参考，并非对流程的实际测量。</p>
+<p>随后检查 FASTQ 和设计文件：文件标题行、重复名称、列、两者是否对应、样本名称。发现错误时停止启动。</p>
+<h3 id="heading-28">从点击到作业<a aria-label="Permalink" class="heading-anchor" href="#heading-28">#</a></h3>
+<p>应用检查软件镜像，创建运行文件夹，把流程和设计文件复制进去，关联已传输的 FASTQ，然后用 <code>sbatch</code> 提交作业。面板显示每项操作。</p>
+<p>提交之前可以点击<strong>中止</strong>。这时不会创建作业，但运行文件夹会留在集群上。提交之后，要在跟踪区取消作业。</p>
+<p>启动作业在整个运行期间占用 2 个核心和 8 GB 内存，与计算使用同一分区。</p>
+<h3 id="heading-29">软件镜像<a aria-label="Permalink" class="heading-anchor" href="#heading-29">#</a></h3>
+<p>八个镜像包含流程所需的软件：SeqKit、LotuS3、MiniBar、MAFFT、NextITS、Cutadapt、phyloseq 工具和报告工具。它们共约 5 GB，只安装一次，位于根目录下的 <code>_barcoder_singularity</code>。缺少路线所需的镜像时无法启动。中断安装只会停止跟踪，不会停止下载，下载在集群上继续进行。</p>
+<h2 id="section-14">14. 跟踪运行<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
+<p><strong>运行步骤</strong>先显示准备过程，从选择 FASTQ 到跟踪作业。下方的<strong>集群上的流程步骤</strong>显示 Nextflow 的进度。状态每 15 秒读取一次；通过 bigm9 连接 biglogin 时，每 30 秒读取一次。</p>
+<p><strong>运行摘要</strong>给出路线、资源、文件夹和作业编号。执行配置 <code>slurm</code> 为每个步骤创建一个作业。如果集群禁止作业再提交其他作业，则使用 <code>singularity</code> 配置：整个流程在启动作业的两个核心上运行，速度慢得多。</p>
+<h3 id="heading-30">作业状态<a aria-label="Permalink" class="heading-anchor" href="#heading-30">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PENDING</code></td>
+<td>作业正在等待资源。更改设置之前，先查看 Slurm 给出的原因。</td>
+</tr>
+<tr>
+<td><code>RUNNING</code></td>
+<td>正在计算。某个步骤可能运行很久而不产生文件。</td>
+</tr>
+<tr>
+<td><code>COMPLETED</code></td>
+<td>作业已结束。仍需检查结果和 LotuS3 的保留意见。</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>某个步骤失败。请查看错误日志。</td>
+</tr>
+<tr>
+<td><code>OUT_OF_MEMORY</code></td>
+<td>某个步骤超出内存。</td>
+</tr>
+<tr>
+<td><code>TIMEOUT</code></td>
+<td>某个步骤超出时限。</td>
+</tr>
+<tr>
+<td><code>CANCELLED</code></td>
+<td>作业已被取消。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="heading-31">重试<a aria-label="Permalink" class="heading-anchor" href="#heading-31">#</a></h3>
+<p>因内存或时间不足而停止的步骤最多重试两次，每次申请更多资源。因此，日志中出现 <code>OUT_OF_MEMORY</code> 并不表示运行失败。数据或设置中的错误会使运行停止，不再重试。</p>
+<p>LotuS3 的内存不会增加，始终是<strong>LotuS3 的内存</strong>的值。如果超出，请调高该字段并重新启动。</p>
+<h3 id="lotus3-2">LotuS3 的保留意见<a aria-label="Permalink" class="heading-anchor" href="#lotus3-2">#</a></h3>
+<p>LotuS3 可能用自己的值代替某项设置，并正常结束。它的警告显示在摘要上方，保持 LotuS3 所写的英文原文。解读丰度之前，请把警告与所要求的设置对照。例如，<code>UPARSE 10 does only support 97% id OTU clusters</code> 表示聚类按 97% 进行。并非所有警告都与数据有关：LotuS3 用 PacBio 模式处理 Nanopore 读段，可能给出只适用于 PacBio 的建议。</p>
+<h2 id="section-15">15. 阅读日志<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
+<p><strong>本地操作</strong>记录应用所做的操作：检查、传输、提交。<strong>监控</strong>跟踪作业。无论界面使用哪种语言，这些日志都是英文，便于原样转发。</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>连接绿色。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>根目录可访问。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>分区正确。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>内存带单位、CPU 合理。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>模块有效、空间足够。</li>
+<li><strong>复制</strong>和<strong>下载日志</strong>包含这两份日志。</li>
+<li><strong>诊断报告</strong>另外加入集群状态、运行文件夹、作业状态、LotuS3 的警告以及 R 和各软件包的版本。请求帮助时可附上它，但请先看一遍：其中还包含主机、账户名和运行路径。</li>
 </ul>
-<h3 id="section-43">可追溯性<a aria-label="Permalink" class="heading-anchor" href="#section-43">#</a></h3>
+<p>关闭应用时日志会清空。请在关闭前下载报告。</p>
+<p>流程失败的原因几乎总能在集群上的运行文件夹中找到：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>根目录下的 <code>.o</code> 和 <code>.e</code> 文件</td>
+<td>启动脚本的输出和错误</td>
+</tr>
+<tr>
+<td><code>nextflow.log</code></td>
+<td>失败的步骤、退出码和工作文件夹</td>
+</tr>
+<tr>
+<td><code>work/…/.command.sh</code>、<code>.command.err</code>、<code>.command.out</code></td>
+<td>执行的命令和软件的响应</td>
+</tr>
+<tr>
+<td><code>results/OMB_logs/</code></td>
+<td>Nextflow 报告和运行摘要</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-16">16. 结果<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
+<p>根据路线不同，<code>results/</code> 包含：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件夹</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Steps/files</code></td>
+<td>准备好的文件</td>
+</tr>
+<tr>
+<td><code>Steps/demultiplexing_files</code></td>
+<td>解复用</td>
+</tr>
+<tr>
+<td><code>Steps/primer_cut</code>、<code>Steps/primer_free_check</code>、<code>Steps/primer_diagnostic</code></td>
+<td>引物汇总</td>
+</tr>
+<tr>
+<td><code>Steps/filters</code></td>
+<td>定向和过滤</td>
+</tr>
+<tr>
+<td><code>Steps/lotus3</code></td>
+<td>LotuS3 的表、序列、分类学注释和日志</td>
+</tr>
+<tr>
+<td><code>Steps/nextITS</code>、<code>Steps/lotus3_taxo</code>、<code>Steps/phyloseq</code></td>
+<td>NextITS 的结果、分类学注释和 phyloseq</td>
+</tr>
+<tr>
+<td><code>Steps/tax_db</code></td>
+<td>清理后的数据库和分类学注释</td>
+</tr>
+<tr>
+<td><code>OMB_logs</code></td>
+<td>摘要、版本和 Nextflow 报告</td>
+</tr>
+</tbody>
+</table></div>
+<p>后续步骤失败之前，可能已有文件发布。有结果并不能证明运行已全部完成。</p>
+<h3 id="heading-32">我的读段去哪儿了？<a aria-label="Permalink" class="heading-anchor" href="#heading-32">#</a></h3>
+<p><strong>我的读段去哪儿了？</strong> 逐步显示还剩多少读段、其余读段为何消失以及与哪项设置有关。对于配对读段，表中统计的是配对数。表格在运行结束时出现。对于较早的运行，在历史记录中打开其详情，然后点击<strong>读取计数</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标注</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>未测量</strong></td>
+<td>步骤已执行，但没有可靠的计数。损失计入下一步。</td>
+</tr>
+<tr>
+<td><strong>未执行</strong></td>
+<td>运行在该步骤结束前停止。</td>
+</tr>
+<tr>
+<td><strong>部分完成</strong></td>
+<td>有些样本没有经过该步骤。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>每个样本的情况如何？</strong> 显示某个样本在哪一步丢失读段。<strong>单元的去向如何？</strong> 跟踪嵌合体、ITSx 和 LULU。<strong>有名称的比例是多少？</strong> 给出每个等级已命名的比例。<strong>下载计数（TSV）</strong> 保存这些数字。</p>
+<p>LotuS3 不记录合并成功的配对数，NextITS 的内部步骤目前还不能读取。</p>
+<h2 id="section-17">17. 导入 phyloseq 对象<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
+<p><strong>集成到应用中</strong>下载 <code>.rds</code>、<code>.rda</code> 或 <code>.RData</code> 文件，确认其中含有 phyloseq 对象，将其加入数据集，并打开<strong>描述</strong>选项卡。如果文件含有多个对象，会有窗口询问导入哪一个，并显示样本数、分类单元数和已命名的比例。如果能重新读取运行设置，它们会与对象一起保存。</p>
+<p>即使运行失败，也可能存在对象。导入时会给出提醒：使用前请检查样本、读段和分类学注释。</p>
+<p>没有分类学注释的对象可以导入，但会显示错误消息，组成图为空。如果有名称的等级不到一半，会有提醒列出可用的等级。丰度仍然可用。要获得名称，请换用其他数据库或阈值重新启动。</p>
+<h2 id="section-18">18. 重新启动和管理运行<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
+<h3 id="heading-33">准备另一次运行<a aria-label="Permalink" class="heading-anchor" href="#heading-33">#</a></h3>
+<p>提交之后，横幅给出三个选项。它们都不会改变正在进行的作业。</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>运行名称清晰。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>已检查 design 预览。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>已检查生成配置。</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>参数与项目一起保存。</li>
+<li><strong>调整后重新运行</strong>保留文件和设置。</li>
+<li><strong>新分析（从头开始）</strong> 清除文件和分析设置，保留连接和集群设置。</li>
+<li><strong>不重新运行</strong>关闭横幅。<strong>重新运行或更换分析……</strong> 重新打开它。</li>
 </ul>
-<h2 id="section-40-2">40. 解释与可重复性原则<a aria-label="Permalink" class="heading-anchor" href="#section-40-2">#</a></h2>
-<p>结果同时受原始文件、拆分、引物、过滤、聚类方法、数据库、分类算法和阈值影响。参数不同的运行不能在忽略这些差异的情况下直接比较。</p>
-<p>为保证可重复性：</p>
+<p>四个准备步骤变为橙色，需要重新确认。对于文件，打开<strong>重新检查运行文件</strong>并点击<strong>确认并传输</strong>。集群上已有的相同大小的文件不会重新发送。</p>
+<h3 id="heading-34">历史记录<a aria-label="Permalink" class="heading-anchor" href="#heading-34">#</a></h3>
+<p><strong>扫描集群</strong>读取根目录下的运行。从另一台电脑或已关闭的会话启动的运行也会出现。更改根目录或账户可能使运行不再显示，但不会删除它。表格上方的一行注明读取的文件夹和上次成功扫描的时间。</p>
+<p>对于每次运行，可以用按钮：</p>
 <ul>
-<li>保留 design file；</li>
-<li>保留数据库或其版本；</li>
-<li>保留运行参数；</li>
-<li>保留 Nextflow 报告；</li>
-<li>记录所有相对初始值的修改；</li>
-<li>保留软件版本；</li>
-<li>保留每一步的指标；</li>
-<li>不要只解释最终 phyloseq 对象。</li>
+<li>查看详情和错误日志；</li>
+<li>浏览文件，并读取文本文件的最后 200 行；</li>
+<li>下载 ZIP，包含 <code>results/</code>、<code>meta/</code> 和日志，不含 FASTQ 和 <code>work/</code>（运行尚未结束时可能不完整）；</li>
+<li>导入 phyloseq 对象；</li>
+<li>恢复跟踪，不重新计算；</li>
+<li>取消作业，不删除其文件；</li>
+<li>清理：除 <code>results/</code>、<code>meta/</code> 和日志外全部删除，运行无法再从中断处继续；</li>
+<li>删除整个文件夹。</li>
 </ul>
+<p>清理和删除不可恢复。<strong>启动已中断</strong>表示该文件夹的作业从未提交：可以删除。</p>
+<h3 id="heading-35">释放空间<a aria-label="Permalink" class="heading-anchor" href="#heading-35">#</a></h3>
+<p><strong>集群上的传输区</strong>列出每个会话留下的 FASTQ 副本。它们通常在运行或会话结束时删除，但连接中断后可能留下。删除它们不影响已有的运行。当前会话的传输区受保护。</p>
+<h3 id="heading-36">便于重复计算<a aria-label="Permalink" class="heading-anchor" href="#heading-36">#</a></h3>
+<p>请保留 FASTQ、设计文件、参考数据库和嵌合体数据库及其版本、<code>meta/barcoder_params.json</code> 文件和 <code>OMB_logs</code> 文件夹。使用其他版本的流程或数据库时，相同的设置可能得到不同的结果。</p>
+<h2 id="section-19">19. 遇到问题时<a aria-label="Permalink" class="heading-anchor" href="#section-19">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连接被拒绝</td>
+<td>检查主机、端口、登录名和密钥，然后在终端中尝试相同的值。</td>
+</tr>
+<tr>
+<td>连接待核查</td>
+<td>查看缺少哪个命令：<code>bash</code>、<code>find</code>、<code>tar</code> 或 <code>sbatch</code>。</td>
+</tr>
+<tr>
+<td>文件选择被锁定</td>
+<td>确认步骤 1 和 2。</td>
+</tr>
+<tr>
+<td>两个 FASTQ 同名</td>
+<td>重命名其中一个。</td>
+</tr>
+<tr>
+<td>设计文件引用的 FASTQ 不存在</td>
+<td>逐字比较名称，包括扩展名和大小写。</td>
+</tr>
+<tr>
+<td>仍然无法启动</td>
+<td>查看按钮上方的提示框：某个步骤需要重新确认，缺少扩增子类型或引物问题的回答，或者没有选择数据库。</td>
+</tr>
+<tr>
+<td>缺少镜像</td>
+<td>检查可用空间以及容器和 Go 模块。</td>
+</tr>
+<tr>
+<td>作业一直是 <code>PENDING</code></td>
+<td>查看 Slurm 给出的原因。如果与资源有关，减少内存或更换分区。</td>
+</tr>
+<tr>
+<td>运行停止并显示 <code>Cannot find Java</code></td>
+<td>选择 Java 17 或更高版本的模块。</td>
+</tr>
+<tr>
+<td>运行在 LotuS3 之前停止</td>
+<td>在跟踪区查看引物汇总（第 8 节）。</td>
+</tr>
+<tr>
+<td>没有读段剩下</td>
+<td>在<strong>我的读段去哪儿了？</strong> 中查找最先丢失读段的步骤。</td>
+</tr>
+<tr>
+<td>Illumina 读段因长度全部被剔除</td>
+<td>按每条读段的长度设置，而不是按扩增子的长度。</td>
+</tr>
+<tr>
+<td>运行为 <code>COMPLETED</code> 但表为空</td>
+<td>将读段长度与 SDM 的阈值比较（第 9 节）。</td>
+</tr>
+<tr>
+<td>LotuS3 超出内存</td>
+<td>调高<strong>LotuS3 的内存</strong>并重新启动。</td>
+</tr>
+<tr>
+<td>没有检测到 phyloseq</td>
+<td>查看 <code>nextflow.log</code>，然后在 <code>results/</code> 中查找文件。</td>
+</tr>
+<tr>
+<td>历史记录为空</td>
+<td>检查根目录和连接，然后重新扫描。</td>
+</tr>
+</tbody>
+</table></div>
 </article>
   </main>
   <aside class="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <nav><a class="toc-l2" href="#section-1">1. 总体介绍</a><a class="toc-l2" href="#section-2">2. OpenMetaBar 会做什么，不会做什么</a><a class="toc-l3" href="#section-2-1">2.1. 自动完成的工作</a><a class="toc-l3" href="#section-2-2">2.2. 仍由用户负责的内容</a><a class="toc-l2" href="#section-3">3. 推荐操作流程</a><a class="toc-l2" href="#section-4">4. 选择分析路线</a><a class="toc-l3" href="#section-4-1">4.1. 可用路线</a><a class="toc-l3" href="#section-4-2">4.2. 路线选择的影响</a><a class="toc-l2" href="#section-5">5. 连接集群</a><a class="toc-l3" href="#section-5-1">5.1. 打开连接窗口</a><a class="toc-l3" href="#section-5-2">5.2. 需要提供的信息</a><a class="toc-l3" href="#section-5-3">5.3. 自动检查</a><a class="toc-l3" href="#section-5-4">5.4. biglogin 情况</a><a class="toc-l3" href="#section-5-5">5.5. 运行期间断开连接</a><a class="toc-l2" href="#section-6">6. 定义分析背景</a><a class="toc-l3" href="#section-6-1">6.1. 测序技术</a><a class="toc-l3" href="#section-6-2">6.2. Marker 或目标区域</a><a class="toc-l3" href="#section-6-3">6.3. 参考数据库类型</a><a class="toc-l3" href="#section-6-4">6.4. 分析引擎</a><a class="toc-l3" href="#section-6-5">6.5. 验证背景</a><a class="toc-l2" href="#section-7">7. 选择运行文件</a><a class="toc-l3" href="#section-7-1">7.1. 选择 FASTQ</a><a class="toc-l3" href="#section-7-2">7.2. 选择 design file</a><a class="toc-l3" href="#section-7-3">7.3. Design 中的引物</a><a class="toc-l3" href="#section-7-4">7.4. Design 中的 barcode</a><a class="toc-l3" href="#section-7-5">7.5. 选择参考数据库</a><a class="toc-l2" href="#section-8">8. 使用 design 编辑器</a><a class="toc-l3" href="#section-8-1">8.1. 编辑单元格</a><a class="toc-l3" href="#section-8-2">8.2. 添加或删除行</a><a class="toc-l3" href="#section-8-3">8.3. 添加、重命名或删除列</a><a class="toc-l3" href="#section-8-4">8.4. 修正样本名称</a><a class="toc-l3" href="#section-8-5">8.5. 从 FASTQ 生成 design</a><a class="toc-l3" href="#section-8-6">8.6. 保存 design</a><a class="toc-l2" href="#section-9">9. 验证并准备文件</a><a class="toc-l2" href="#section-10">10. 配置运行和集群</a><a class="toc-l3" href="#section-10-1">10.1. 运行根目录</a><a class="toc-l3" href="#section-10-2">10.2. Slurm 分区</a><a class="toc-l3" href="#section-10-3">10.3. LotuS3 内存</a><a class="toc-l3" href="#section-10-4">10.4. LotuS3 CPU 核数</a><a class="toc-l3" href="#section-10-5">10.5. 容器模块</a><a class="toc-l3" href="#section-10-6">10.6. Nextflow 模块</a><a class="toc-l3" href="#section-10-7">10.7. 运行名称</a><a class="toc-l3" href="#section-10-8">10.8. 保留中间文件</a><a class="toc-l2" href="#section-11">11. 理解初始值</a><a class="toc-l2" href="#section-12">12. MiniBar 拆分 — ONT 路线</a><a class="toc-l3" href="#section-12-1">12.1. 启用或关闭 MiniBar</a><a class="toc-l3" href="#section-12-2">12.2. 识别方法 — M</a><a class="toc-l3" href="#section-12-3">12.3. Barcode 最大错误数 — e</a><a class="toc-l3" href="#section-12-4">12.4. 引物最大错误数 — E</a><a class="toc-l3" href="#section-12-5">12.5. MiniBar 参数 — l</a><a class="toc-l2" href="#section-13">13. 扩增子方向校正</a><a class="toc-l3" href="#section-13-1">13.1. 单端 reads</a><a class="toc-l3" href="#section-13-2">13.2. 非简并和简并引物</a><a class="toc-l3" href="#section-13-3">13.3. 双端 reads</a><a class="toc-l3" href="#section-13-4">13.4. NextITS 路线</a><a class="toc-l3" href="#section-13-5">13.5. 何时关闭方向校正</a><a class="toc-l2" href="#section-14">14. 过滤顺序</a><a class="toc-l2" href="#section-15">15. 长度过滤</a><a class="toc-l3" href="#section-15-1">15.1. 启用和输入</a><a class="toc-l3" href="#section-15-2">15.2. 实际区间</a><a class="toc-l3" href="#section-15-3">15.3. 如何选择长度</a><a class="toc-l3" href="#section-15-4">15.4. 空值或无效值</a><a class="toc-l3" href="#section-15-5">15.5. 双端 reads</a><a class="toc-l3" href="#section-15-6">15.6. 重新同步</a><a class="toc-l2" href="#section-16">16. 质量过滤</a><a class="toc-l2" href="#section-17">17. 编码序列过滤</a><a class="toc-l2" href="#section-18">18. LotuS3 — 聚类与分类注释</a><a class="toc-l3" href="#section-18-1">18.1. 平台</a><a class="toc-l3" href="#section-18-2">18.2. 扩增子类型</a><a class="toc-l3" href="#section-18-3">18.3. 分类群</a><a class="toc-l3" href="#section-18-4">18.4. 聚类或去噪</a><a class="toc-l3" href="#section-18-5">18.5. 分类学工具</a><a class="toc-l3" href="#section-18-6">18.6. RDP 置信阈值</a><a class="toc-l3" href="#section-18-7">18.7. 保留未分类单位</a><a class="toc-l3" href="#section-18-8">18.8. 分类排除</a><a class="toc-l2" href="#section-19">19. 保存拆分后的 reads</a><a class="toc-l2" href="#section-20">20. LCA 与高级分类</a><a class="toc-l3" href="#section-20-1">20.1. 分类模式</a><a class="toc-l3" href="#section-20-2">20.2. 最低覆盖度</a><a class="toc-l3" href="#section-20-3">20.3. 各分类等级 identity 阈值</a><a class="toc-l3" href="#section-20-4">20.4. 一致比例</a><a class="toc-l3" href="#section-20-5">20.5. 系统发育树</a><a class="toc-l3" href="#section-20-6">20.6. 最大 read 重叠</a><a class="toc-l2" href="#section-21">21. 标准 ONT 路线</a><a class="toc-l2" href="#section-22">22. ONT IDMABIO 路线</a><a class="toc-l3" href="#section-22-1">22.1. 基因类型</a><a class="toc-l3" href="#section-22-2">22.2. 保留的 BLAST hits</a><a class="toc-l3" href="#section-22-3">22.3. 每样本比对数</a><a class="toc-l3" href="#section-22-4">22.4. 报告语言</a><a class="toc-l2" href="#section-23">23. PacBio + LotuS3 路线</a><a class="toc-l2" href="#section-24">24. PacBio + NextITS 路线</a><a class="toc-l3" href="#section-24-1">24.1. ITS 区域</a><a class="toc-l3" href="#section-24-2">24.2. ITSx 类群</a><a class="toc-l3" href="#section-24-3">24.3. NextITS 聚类</a><a class="toc-l3" href="#section-24-4">24.4. UNOISE 选项</a><a class="toc-l3" href="#section-24-5">24.5. 同聚物校正</a><a class="toc-l3" href="#section-24-6">24.6. 嵌合体数据库</a><a class="toc-l3" href="#section-24-7">24.7. 引物一致性</a><a class="toc-l2" href="#section-25">25. Illumina + LotuS3 路线</a><a class="toc-l2" href="#section-26">26. Design 与目标路径预览</a><a class="toc-l2" href="#section-27">27. 生成配置预览</a><a class="toc-l2" href="#section-28">28. 启动前检查</a><a class="toc-l3" href="#section">背景</a><a class="toc-l3" href="#fastq">FASTQ</a><a class="toc-l3" href="#design">Design</a><a class="toc-l3" href="#section-29">过滤</a><a class="toc-l3" href="#section-30">集群</a><a class="toc-l3" href="#nextits">NextITS</a><a class="toc-l2" href="#section-29-2">29. 启动时发生什么</a><a class="toc-l2" href="#section-30-2">30. Singularity 镜像</a><a class="toc-l2" href="#section-31">31. 阅读运行时间线</a><a class="toc-l2" href="#section-32">32. 理解 Slurm 状态</a><a class="toc-l3" href="#pending">PENDING</a><a class="toc-l3" href="#running">RUNNING</a><a class="toc-l3" href="#completed">COMPLETED</a><a class="toc-l3" href="#failed">FAILED</a><a class="toc-l3" href="#out-of-memory">OUT_OF_MEMORY</a><a class="toc-l3" href="#timeout">TIMEOUT</a><a class="toc-l3" href="#cancelled">CANCELLED</a><a class="toc-l3" href="#section-33">未知或作业消失</a><a class="toc-l2" href="#section-33-2">33. 执行日志</a><a class="toc-l3" href="#section-33-1">33.1. 本地操作</a><a class="toc-l3" href="#section-33-2-2">33.2. Monitoring</a><a class="toc-l3" href="#section-33-3">33.3. Standard output 与 standard error</a><a class="toc-l3" href="#section-33-4">33.4. .nextflow.log</a><a class="toc-l2" href="#section-34">34. 生成的结果</a><a class="toc-l2" href="#section-35">35. 导入 phyloseq 对象</a><a class="toc-l2" href="#section-36">36. 提交后的操作</a><a class="toc-l3" href="#section-36-1">36.1. 调整后重新运行</a><a class="toc-l3" href="#section-36-2">36.2. 新分析 — 从头开始</a><a class="toc-l3" href="#section-36-3">36.3. 不重新运行</a><a class="toc-l2" href="#section-37">37. 分析历史</a><a class="toc-l3" href="#section-37-1">37.1. 详情与恢复监控</a><a class="toc-l3" href="#section-37-2">37.2. 浏览文件</a><a class="toc-l3" href="#section-37-3">37.3. 取消作业</a><a class="toc-l3" href="#section-37-4">37.4. 清理运行</a><a class="toc-l3" href="#section-37-5">37.5. 删除运行</a><a class="toc-l2" href="#section-38">38. 故障排查</a><a class="toc-l2" href="#section-39">39. 最终检查表</a><a class="toc-l3" href="#section-40">背景</a><a class="toc-l3" href="#design-2">Design</a><a class="toc-l3" href="#section-41">参数</a><a class="toc-l3" href="#nextits-2">NextITS</a><a class="toc-l3" href="#section-42">集群</a><a class="toc-l3" href="#section-43">可追溯性</a><a class="toc-l2" href="#section-40-2">40. 解释与可重复性原则</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. OpenMetaBar 的用途</a><a class="toc-l2" href="#section-2">2. 启动前的五个步骤</a><a class="toc-l2" href="#section-3">3. 连接到集群</a><a class="toc-l3" href="#heading">找到的工具和模块</a><a class="toc-l3" href="#heading-2">保存服务器</a><a class="toc-l3" href="#heading-3">连接中断时</a><a class="toc-l2" href="#section-4">4. 步骤 1：技术环境</a><a class="toc-l3" href="#heading-4">位置和资源</a><a class="toc-l3" href="#heading-5">模块</a><a class="toc-l3" href="#heading-6">名称和中间文件</a><a class="toc-l3" href="#heading-7">运行结束时接收通知</a><a class="toc-l2" href="#section-5">5. 步骤 2：科学背景</a><a class="toc-l3" href="#fasta">检查 FASTA 的标题行</a><a class="toc-l2" href="#section-6">6. 步骤 3：运行文件</a><a class="toc-l3" href="#fastq">FASTQ</a><a class="toc-l3" href="#heading-8">设计文件</a><a class="toc-l3" href="#heading-9">创建或更正设计文件</a><a class="toc-l3" href="#heading-10">参考数据库</a><a class="toc-l3" href="#heading-11">确认并传输</a><a class="toc-l2" href="#section-7">7. 步骤 4：各项设置的共同点</a><a class="toc-l3" href="#heading-12">空字段和建议值</a><a class="toc-l3" href="#heading-13">查看预定设置</a><a class="toc-l3" href="#heading-14">解复用</a><a class="toc-l2" href="#section-8">8. 引物和读段方向</a><a class="toc-l3" href="#heading-15">回答关于引物的问题</a><a class="toc-l3" href="#heading-16">引物仍存在时</a><a class="toc-l3" href="#heading-17">引物已被去除时</a><a class="toc-l3" href="#nextits">使用 NextITS 时以及在内部路线上</a><a class="toc-l2" href="#section-9">9. 过滤读段</a><a class="toc-l3" href="#heading-18">质量</a><a class="toc-l3" href="#heading-19">长度</a><a class="toc-l3" href="#heading-20">序列内容</a><a class="toc-l3" href="#lotus3">LotuS3 的阈值</a><a class="toc-l3" href="#nextits-2">NextITS 的阈值</a><a class="toc-l2" href="#section-10">10. 根据读段选择阈值</a><a class="toc-l3" href="#heading-21">质量和长度预览</a><a class="toc-l3" href="#illumina">在集群上测量 Illumina 读段</a><a class="toc-l2" href="#section-11">11. LotuS3 的设置</a><a class="toc-l3" href="#heading-22">序列聚类</a><a class="toc-l3" href="#heading-23">给单元命名</a><a class="toc-l3" href="#heading-24">去除嵌合体并校正单元</a><a class="toc-l3" href="#heading-25">剔除或保护已知序列</a><a class="toc-l3" href="#heading-26">系统发育树、重叠和诊断</a><a class="toc-l2" href="#section-12">12. NextITS 的设置</a><a class="toc-l3" href="#1">区域和同聚物（阶段 1）</a><a class="toc-l3" href="#1-2">嵌合体和索引跳跃（阶段 1）</a><a class="toc-l3" href="#2">构建单元（阶段 2）</a><a class="toc-l3" href="#dada2">用 DADA2 去噪</a><a class="toc-l3" href="#2-2">筛选并校正单元（阶段 2）</a><a class="toc-l2" href="#section-13">13. 步骤 5：检查并启动</a><a class="toc-l3" href="#heading-27">自动检查</a><a class="toc-l3" href="#heading-28">从点击到作业</a><a class="toc-l3" href="#heading-29">软件镜像</a><a class="toc-l2" href="#section-14">14. 跟踪运行</a><a class="toc-l3" href="#heading-30">作业状态</a><a class="toc-l3" href="#heading-31">重试</a><a class="toc-l3" href="#lotus3-2">LotuS3 的保留意见</a><a class="toc-l2" href="#section-15">15. 阅读日志</a><a class="toc-l2" href="#section-16">16. 结果</a><a class="toc-l3" href="#heading-32">我的读段去哪儿了？</a><a class="toc-l2" href="#section-17">17. 导入 phyloseq 对象</a><a class="toc-l2" href="#section-18">18. 重新启动和管理运行</a><a class="toc-l3" href="#heading-33">准备另一次运行</a><a class="toc-l3" href="#heading-34">历史记录</a><a class="toc-l3" href="#heading-35">释放空间</a><a class="toc-l3" href="#heading-36">便于重复计算</a><a class="toc-l2" href="#section-19">19. 遇到问题时</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · OpenMetaBar</span><span>文档版本 1.9.0</span></footer>
+<footer><span>BarCodeR · OpenMetaBar</span><span>文档版本 1.11.0</span></footer>
 </body>
 </html>

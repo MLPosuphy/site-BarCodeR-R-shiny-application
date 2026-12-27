@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>OpenMetaBar — पद्धति संबंधी मार्गदर्शिकाएँ — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="hi" data-kind="guide" data-module="openmetabar" data-no-result="इस पृष्ठ पर कोई परिणाम नहीं मिला।">
-<a class="skip-link" href="#doc-content">पद्धति संबंधी मार्गदर्शिकाएँ</a>
+<a class="skip-link" href="#doc-content">मुख्य सामग्री पर जाएँ</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>एम्बेडेड दस्तावेज़ — ऑफ़लाइन कार्य करता है</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>ऑनलाइन दस्तावेज़</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>BarCodeR पर वापस जाएँ</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">मॉड्यूल</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">पहले कदम</a>
+      
     
       <a class="module-link active" href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -48,7 +51,7 @@
       <a class="module-link " href="../filtration/guides-methodologiques.html">फ़िल्ट्रेशन</a>
       
     
-      <a class="module-link " href="../exploration/guides-methodologiques.html">एक्सप्लोरेशन</a>
+      <a class="module-link " href="../exploration/guides-methodologiques.html">अन्वेषण</a>
       
     
       <a class="module-link " href="../analyse/guides-methodologiques.html">विश्लेषण</a>
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.9.0</strong><span>निर्माण तिथि 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">ऐप थीम</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">पैरामीटर</a>
+      
+    
+    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.11.0</strong><span>निर्माण तिथि 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -65,849 +74,1402 @@
       <div class="search-wrap"><input id="doc-search" type="search" placeholder="इस पृष्ठ में खोजें…" autocomplete="off"><kbd>/</kbd></div>
     </div>
     <div id="search-empty" class="search-empty" hidden>इस पृष्ठ पर कोई परिणाम नहीं मिला।</div>
-    <article class="doc-article"><h1 id="top">OpenMetaBar — पद्धति संबंधी मार्गदर्शिकाएँ</h1>
-<h2 id="section-1">1. सामान्य परिचय<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p><strong>OpenMetaBar</strong> टैब FASTQ फ़ाइलों से पूर्ण मेटाबारकोडिंग डेटा-प्रसंस्करण पाइपलाइन शुरू करने और उसकी निगरानी करने देता है।</p>
-<p>विश्लेषण सीधे Shiny एप्लिकेशन के भीतर नहीं चलता। BarCodeR तैयारी, सबमिशन और मॉनिटरिंग इंटरफ़ेस के रूप में काम करता है:</p>
-<ol>
-<li>उपयोगकर्ता विश्लेषण का जैविक और तकनीकी संदर्भ चुनता है;</li>
-<li>FASTQ फ़ाइलें, प्रयोगात्मक design file और reference database चुने जाते हैं;</li>
-<li>BarCodeR फ़ाइलों की जाँच करता है और उनके transfer की तैयारी करता है;</li>
-<li>उपयोगकर्ता cluster resources और pipeline parameters निर्धारित करता है;</li>
-<li>BarCodeR run के लिए अलग directory बनाता है;</li>
-<li>एप्लिकेशन में शामिल OpenMetaBar pipeline cluster पर कॉपी होता है;</li>
-<li>आवश्यक Singularity images की जाँच या स्थापना होती है;</li>
-<li>Slurm job submit होता है;</li>
-<li>एप्लिकेशन execution की निगरानी करता है और बने हुए files पहचानता है;</li>
-<li>अंत में phyloseq object को BarCodeR में जोड़ा जा सकता है।</li>
-</ol>
-<p>OpenMetaBar कई technologies और analysis routes का समर्थन करता है:</p>
-<ul>
-<li>Oxford Nanopore Technologies (ONT);</li>
-<li>PacBio;</li>
-<li>Illumina;</li>
-<li>LotuS3;</li>
-<li>NextITS;</li>
-<li>IDMABIO report route।</li>
-</ul>
-<h2 id="section-2">2. OpenMetaBar क्या करता है और क्या नहीं करता<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<h3 id="section-2-1">2.1. OpenMetaBar द्वारा स्वचालित कार्य<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
-<p>OpenMetaBar निम्न कार्य स्वचालित करता है:</p>
-<ul>
-<li>working directory की तैयारी;</li>
-<li>files की प्रारम्भिक validation;</li>
-<li>local files का transfer;</li>
-<li>design file में FASTQ paths को दोबारा लिखना;</li>
-<li>Nextflow configuration बनाना;</li>
-<li>Slurm resources तैयार करना;</li>
-<li>pipeline deployment;</li>
-<li>Singularity images का प्रबंधन;</li>
-<li>job submission;</li>
-<li>Slurm status monitoring;</li>
-<li>results की पहचान;</li>
-<li>phyloseq object import।</li>
-</ul>
-<h3 id="section-2-2">2.2. उपयोगकर्ता की जिम्मेदारी<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
-<p>एप्लिकेशन स्वतः यह निर्धारित नहीं कर सकता कि:</p>
-<ul>
-<li>चुना गया marker वास्तव में प्रयोग किए गए primers से मेल खाता है या नहीं;</li>
-<li>दर्ज की गई expected length जैविक रूप से उपयुक्त है या नहीं;</li>
-<li>reference database marker और अध्ययन किए गए organisms के लिए उपयुक्त है या नहीं;</li>
-<li>quality thresholds sequencing technology के अनुसार उचित हैं या नहीं;</li>
-<li>coding-sequence filter उपयोगी है या नहीं;</li>
-<li>clustering या denoising method अध्ययन के उद्देश्य के अनुकूल है या नहीं;</li>
-<li>taxonomic parameters पर्याप्त विश्वसनीय identification देते हैं या नहीं;</li>
-<li>माँगे गए Slurm resources डेटा की मात्रा के लिए पर्याप्त हैं या नहीं।</li>
-</ul>
-<blockquote>
-<p><strong>महत्वपूर्ण सिद्धान्त —</strong> एप्लिकेशन का default value सार्वभौमिक recommendation नहीं है।</p>
-</blockquote>
-<h2 id="section-3">3. कार्यप्रवाह का अवलोकन<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>अनुशंसित क्रम:</p>
-<ol>
-<li><strong>Cluster connection जाँचें या स्थापित करें।</strong></li>
-<li><strong>Analysis context निर्धारित करें।</strong></li>
-<li><strong>Context validate करें।</strong></li>
-<li><strong>FASTQ, design file और reference database चुनें।</strong></li>
-<li><strong>आवश्यक होने पर design file बनाएँ या सुधारें।</strong></li>
-<li><strong>Files validate करें और transfer तैयार करें।</strong></li>
-<li><strong>Run और Slurm resources configure करें।</strong></li>
-<li><strong>General configuration validate करें।</strong></li>
-<li><strong>चुने गए route के विशेष parameters configure करें।</strong></li>
-<li><strong>Optional previews जाँचें।</strong></li>
-<li><strong>Analysis launch करें।</strong></li>
-<li><strong>Steps और execution logs की निगरानी करें।</strong></li>
-<li><strong>Results की जाँच करें।</strong></li>
-<li><strong>Phyloseq को BarCodeR में import करें।</strong></li>
-<li><strong>History से run manage करें।</strong></li>
-</ol>
-<p>Context validation cluster connection के बिना किया जा सकता है। Remote files browse करने, files transfer करने, remote directory जाँचने, Slurm partitions पहचानने, containers तैयार करने, run submit और monitor करने तथा पुराने runs देखने के लिए connection आवश्यक है।</p>
-<h2 id="section-4">4. Analysis route चुनना<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p><strong>Technology + marker + engine</strong> का संयोजन तय करता है कि कौन-सा sub-pipeline चलेगा।</p>
-<h3 id="section-4-1">4.1. उपलब्ध routes<a aria-label="Permalink" class="heading-anchor" href="#section-4-1">#</a></h3>
+    <article class="doc-article"><h1 id="top">OpenMetaBar — पद्धति मार्गदर्शिका</h1>
+<h2 id="section-1">1. OpenMetaBar किस काम आता है<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>OpenMetaBar</strong> FASTQ फ़ाइलों से शुरू करके प्रचुरता तालिका, वर्गिकी और phyloseq ऑब्जेक्ट बनाता है। गणना Slurm से चलने वाले क्लस्टर पर होती है। BarCodeR फ़ाइलें तैयार करता है, जॉब भेजता है, उसकी प्रगति दिखाता है और नतीजा आयात करता है।</p>
+<p>भेजे जाने के बाद जॉब एप्लिकेशन पर निर्भर नहीं रहता। BarCodeR बंद करने या कनेक्शन टूटने से गणना नहीं रुकती। रन बाद में इतिहास में मिल जाता है।</p>
+<p>तकनीक, मार्कर और विश्लेषण इंजन से मार्ग तय होता है, यानी चलाए जाने वाले चरणों का क्रम:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Technology</th>
-<th>Marker</th>
-<th>उपलब्ध engine</th>
-<th>मुख्य route</th>
+<th>तकनीक</th>
+<th>मार्कर</th>
+<th>इंजन</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>ONT</td>
-<td>COI</td>
+<td>COI, 16S, 18S</td>
 <td>LotuS3</td>
-<td>Standard ONT</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>16S</td>
-<td>LotuS3</td>
-<td>Standard ONT</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>18S</td>
-<td>LotuS3</td>
-<td>Standard ONT</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>COI-idmabio</td>
-<td>LotuS3 + IDMABIO</td>
-<td>ONT IDMABIO</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>16S-idmabio</td>
-<td>LotuS3 + IDMABIO</td>
-<td>ONT IDMABIO</td>
-</tr>
-<tr>
-<td>ONT</td>
-<td>18S-idmabio</td>
-<td>LotuS3 + IDMABIO</td>
-<td>ONT IDMABIO</td>
 </tr>
 <tr>
 <td>PacBio</td>
 <td>16S</td>
 <td>LotuS3</td>
-<td>PacBio 16S</td>
 </tr>
 <tr>
 <td>PacBio</td>
-<td>ITS</td>
+<td>ITS, LSU</td>
 <td>LotuS3 या NextITS</td>
-<td>PacBio ITS</td>
-</tr>
-<tr>
-<td>PacBio</td>
-<td>LSU</td>
-<td>LotuS3 या NextITS</td>
-<td>PacBio LSU</td>
 </tr>
 <tr>
 <td>Illumina</td>
-<td>16S</td>
+<td>16S, ITS, LSU</td>
 <td>LotuS3</td>
-<td>Illumina</td>
-</tr>
-<tr>
-<td>Illumina</td>
-<td>ITS</td>
-<td>LotuS3</td>
-<td>Illumina</td>
-</tr>
-<tr>
-<td>Illumina</td>
-<td>LSU</td>
-<td>LotuS3</td>
-<td>Illumina</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>-idmabio</code> variants केवल तब दिखाई देते हैं जब एप्लिकेशन compatible biglogin cluster connection पहचानता है।</p>
-<h3 id="section-4-2">4.2. Route के प्रभाव<a aria-label="Permalink" class="heading-anchor" href="#section-4-2">#</a></h3>
-<p>Context तय करता है:</p>
-<ul>
-<li>MiniBar उपलब्ध होगा या नहीं;</li>
-<li>NextITS engine इस्तेमाल किया जा सकता है या नहीं;</li>
-<li>कौन-से parameters दिखाई देंगे;</li>
-<li>कौन-सी Singularity images अनिवार्य हैं;</li>
-<li>कौन-से pipeline steps चलेंगे;</li>
-<li>कौन-से outputs बन सकते हैं।</li>
-</ul>
-<p>Validation के बाद technology, marker या engine बदलने पर context अमान्य हो जाता है और संबंधित steps फिर से जाँचने पड़ते हैं।</p>
-<h2 id="section-5">5. Cluster से connection<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<h3 id="section-5-1">5.1. Connection window खोलना<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
-<p>टैब के ऊपर स्थित button status दिखाता है:</p>
-<ul>
-<li><strong>Cluster connected नहीं है</strong>: कोई active SSH connection नहीं;</li>
-<li><strong>Connection active है, जाँच बाकी है</strong>: SSH खुला है, लेकिन कुछ prerequisites पुष्ट नहीं हुए;</li>
-<li><strong>Cluster connected है</strong>: connection और मुख्य आवश्यक commands पहचाने गए हैं।</li>
-</ul>
-<p>Button पर क्लिक करने से connection window खुलती है।</p>
-<h3 id="section-5-2">5.2. आवश्यक जानकारी<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
-<p>Server address, SSH port, username और आवश्यकता होने पर password दर्ज करें। यदि SSH key authentication पहले से configured और कार्यरत है तो password खाली छोड़ा जा सकता है।</p>
-<h3 id="section-5-3">5.3. की जाने वाली जाँचें<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
-<p>Connection के बाद BarCodeR Bash, <code>find</code>, <code>tar</code>, <code>sbatch</code>, <code>squeue</code>, <code>sacct</code>, <code>scancel</code>, <code>sinfo</code>, Rscript, उपलब्ध Slurm partitions तथा time, memory और CPU limits की जाँच करता है।</p>
-<p>इसलिए SSH connection खुला होने पर भी cluster OpenMetaBar चलाने के लिए तैयार न माना जा सकता है।</p>
-<h3 id="section-5-4">5.4. biglogin cluster<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
-<p>समर्थित infrastructure में connection सीधे या, direct connection उपलब्ध न होने पर, bigm9 relay से हो सकता है। यह प्रक्रिया एप्लिकेशन स्वतः संभालता है।</p>
-<h3 id="section-5-5">5.5. Run के दौरान disconnect होना<a aria-label="Permalink" class="heading-anchor" href="#section-5-5">#</a></h3>
-<p>एप्लिकेशन से disconnect होने पर Slurm job cancel नहीं होता। Submit होने के बाद computation cluster पर चलता रहता है। उसी cluster से दोबारा जुड़ने, compatible root directory और उचित permissions होने पर run history से पुनः पाया जा सकता है।</p>
-<h2 id="section-6">6. Analysis context निर्धारित करना<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>पहला configuration card pipeline route निर्धारित करता है।</p>
-<h3 id="section-6-1">6.1. Sequencing technology<a aria-label="Permalink" class="heading-anchor" href="#section-6-1">#</a></h3>
-<h4>Oxford Nanopore Technologies</h4>
-<p><strong>ONT</strong> चुनने पर COI, 16S और 18S markers, संभव IDMABIO variants, MiniBar demultiplexing और ONT + LotuS3 route उपलब्ध होते हैं।</p>
-<h4>PacBio</h4>
-<p><strong>PacBio</strong> चुनने पर 16S, ITS और LSU दिखाई देते हैं। ITS/LSU के लिए LotuS3 या NextITS चुना जा सकता है, MiniBar छिपा रहता है और PacBio-specific route चलता है।</p>
-<h4>Illumina</h4>
-<p><strong>Illumina</strong> चुनने पर 16S, ITS और LSU दिखाई देते हैं, LotuS3 उपयोग होता है, MiniBar छिपता है और design file के अनुसार single-end या paired-end files समर्थित होते हैं।</p>
-<h3 id="section-6-2">6.2. Marker या target<a aria-label="Permalink" class="heading-anchor" href="#section-6-2">#</a></h3>
-<p>Marker route चुनने, database type सुझाने, NextITS region सुझाने, IDMABIO variants पहचानने और visible parameters अनुकूलित करने के लिए उपयोग होता है। यह design file के primers की वास्तविक specificity validate नहीं करता।</p>
+<p>एप्लिकेशन जाँचता है कि फ़ाइलें मौजूद हैं, पढ़ी जा सकती हैं और आपस में मेल खाती हैं। वह यह नहीं जान सकता कि डिज़ाइन के प्राइमर चुने हुए मार्कर के हैं या नहीं, संदर्भ डेटाबेस अध्ययन के जीवों के लिए ठीक है या नहीं, और कोई सीमा प्रोटोकॉल के अनुकूल है या नहीं। सुझाए गए मान शुरुआत भर हैं। हर चुनाव का कारण नतीजों के साथ लिख लें।</p>
+<h2 id="section-2">2. शुरू करने से पहले के पाँच चरण<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>तैयारी पाँच क्रमांकित कार्ड में होती है। हर कार्ड अगले का ताला खोलता है।</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Marker</th>
-<th>सुझाया database type</th>
+<th>कार्ड</th>
+<th>सामग्री</th>
+<th>पुष्टि का बटन</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>COI</td>
+<td>1. <strong>तकनीकी संदर्भ</strong></td>
+<td>क्लस्टर का फ़ोल्डर, संसाधन, मॉड्यूल</td>
+<td><strong>तकनीकी संदर्भ की पुष्टि करें</strong></td>
+</tr>
+<tr>
+<td>2. <strong>वैज्ञानिक संदर्भ</strong></td>
+<td>तकनीक, मार्कर, डेटाबेस का प्रकार, इंजन</td>
+<td><strong>संदर्भ मान्य करें</strong></td>
+</tr>
+<tr>
+<td>3. <strong>रन की फ़ाइलें</strong></td>
+<td>FASTQ, डिज़ाइन फ़ाइल, संदर्भ डेटाबेस</td>
+<td><strong>रन की फ़ाइलें सत्यापित करें</strong></td>
+</tr>
+<tr>
+<td>4. <strong>पैरामीटर</strong></td>
+<td>प्राइमर, फ़िल्टर, इंजन की सेटिंग</td>
+<td><strong>पैरामीटर सत्यापित करें</strong></td>
+</tr>
+<tr>
+<td>5. <strong>आरंभ से पूर्व जाँच</strong></td>
+<td>आखिरी जाँच, फिर भेजना</td>
+<td><strong>विश्लेषण चलाएँ</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>कार्ड के बाईं ओर की रेखा चरण की पुष्टि होने पर हरी और न होने पर लाल रहती है। जॉब भेजने के बाद, जब अगले रन के लिए चरण दोबारा देखना हो, वह नारंगी हो जाती है।</p>
+<p>कुछ बदलाव चरण को फिर से बंद कर देते हैं:</p>
+<ul>
+<li>मूल फ़ोल्डर बदलने पर चरण 1 बंद होता है;</li>
+<li>तकनीक, मार्कर या इंजन बदलने पर चरण 2 और 4 बंद होते हैं;</li>
+<li>कोई फ़ाइल बदलने पर चरण 3 बंद होता है।</li>
+</ul>
+<p>टैब खुलने पर सेटिंग के खंड सिमटे रहते हैं। खंड खुला हो या सिमटा, उसके मान रन पर लागू होते हैं।</p>
+<h2 id="section-3">3. क्लस्टर से जुड़ना<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>टैब के ऊपर का बटन कनेक्शन की स्थिति दिखाता है और <strong>OpenMetaBar सर्वर कनेक्शन</strong> विंडो खोलता है।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>बटन</th>
+<th>अर्थ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>क्लस्टर कनेक्ट नहीं</strong></td>
+<td>कोई कनेक्शन खुला नहीं है।</td>
+</tr>
+<tr>
+<td><strong>जाँचने के लिए सक्रिय कनेक्शन</strong></td>
+<td>कनेक्शन खुला है, पर कोई ज़रूरी कमांड नहीं मिली।</td>
+</tr>
+<tr>
+<td><strong>क्लस्टर कनेक्टेड</strong></td>
+<td>क्लस्टर तैयार है।</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>SSH होस्ट</strong>, <strong>पोर्ट</strong> (आम तौर पर 22) और <strong>लॉगिन</strong> भरें। SSH कुंजी पहले से लगी हो तो पासवर्ड खाली छोड़ें। पासवर्ड कभी सहेजा नहीं जाता।</p>
+<p>पहले कनेक्शन पर BarCodeR सर्वर का फ़िंगरप्रिंट दिखाता है और पुष्टि माँगता है। उसे गणना केंद्र द्वारा प्रकाशित फ़िंगरप्रिंट से मिलाएँ। पहले से ज्ञात सर्वर की कुंजी बदल गई हो तो पासवर्ड भेजने से पहले ही कनेक्शन रोक दिया जाता है: सर्वर के व्यवस्थापक से पूछें कि यह बदलाव सामान्य है या नहीं।</p>
+<p>जुड़ते समय BarCodeR देखता है कि <code>bash</code>, <code>find</code>, <code>tar</code> और <code>sbatch</code> उपलब्ध हैं। इनके बिना रन तैयार नहीं हो सकता। <code>squeue</code>, <code>sacct</code> और <code>scancel</code> निगरानी और रद्द करने के काम आते हैं: इनके न होने पर ये सुविधाएँ सीमित रहती हैं। एप्लिकेशन पार्टीशन और उनकी सीमाएँ भी पढ़ता है, और खाते में 8 GB से कम जगह बची हो तो चेतावनी देता है।</p>
+<h3 id="heading">मिले हुए उपकरण और मॉड्यूल<a aria-label="Permalink" class="heading-anchor" href="#heading">#</a></h3>
+<p><strong>कनेक्शन पर मिले टूल</strong> सर्वर पर दिखने वाली कमांड और मॉड्यूल की सूची देता है। खोज पृष्ठभूमि में चलती है। तय समय से ज़्यादा लगे तो सूची अधूरी रह सकती है: <strong>टूल सूची ताज़ा करें</strong> खोज दोबारा चलाता है। यह सूची मॉड्यूल के फ़ील्ड भरने में मदद करती है। इससे यह साबित नहीं होता कि कोई उपकरण चलता है या उसका संस्करण सही है।</p>
+<h3 id="heading-2">सर्वर सहेजना<a aria-label="Permalink" class="heading-anchor" href="#heading-2">#</a></h3>
+<p>सफल कनेक्शन के बाद पता, पोर्ट, लॉगिन, मूल फ़ोल्डर, Slurm के संसाधन और मॉड्यूल अगली बार खोलने पर सुझाए जाते हैं। <strong>इस सर्वर को इस नाम से सहेजें</strong> इन्हें एक नाम से सहेजता है। <strong>सहेजा गया सर्वर</strong> इन्हें वापस लाता है और <strong>इस सर्वर को भूल जाएँ</strong> मिटा देता है। सर्वर लोड करने से न चुनी हुई फ़ाइलें बदलती हैं, न विश्लेषण की सेटिंग।</p>
+<h3 id="heading-3">कनेक्शन टूट जाए तो<a aria-label="Permalink" class="heading-anchor" href="#heading-3">#</a></h3>
+<p>निगरानी रुक जाती है, जॉब चलता रहता है। निगरानी फिर शुरू करने के लिए दोबारा जुड़ें।</p>
+<h2 id="section-4">4. चरण 1: तकनीकी संदर्भ<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>यह चरण सबसे पहले आता है, क्योंकि चरण 3 से ही फ़ाइलें और सॉफ़्टवेयर इमेज मूल फ़ोल्डर में रखी जाती हैं।</p>
+<h3 id="heading-4">जगह और संसाधन<a aria-label="Permalink" class="heading-anchor" href="#heading-4">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>काम</th>
+<th>फ़ील्ड खाली हो तो</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>क्लस्टर पर रन की रूट फ़ोल्डर</strong></td>
+<td>हर रन यहाँ अपना फ़ोल्डर बनाता है। जिस पथ में खाली जगह हो, वह अस्वीकार होता है।</td>
+<td><code>~/openmetabar_runs</code></td>
+</tr>
+<tr>
+<td><strong>Slurm पार्टीशन</strong></td>
+<td>क्लस्टर की कतार।</td>
+<td>क्लस्टर का डिफ़ॉल्ट पार्टीशन</td>
+</tr>
+<tr>
+<td><strong>LotuS3 के लिए स्मृति</strong></td>
+<td>LotuS3 चरण की मेमोरी, इकाई के साथ: <code>70G</code>। केवल संख्या लिखने पर उसे मेगाबाइट माना जाएगा।</td>
+<td>सुझाव: <code>70G</code></td>
+</tr>
+<tr>
+<td><strong>LotuS3 के लिए कोर</strong></td>
+<td>LotuS3 चरण के प्रोसेसर, कम से कम 1।</td>
+<td>सुझाव: 70</td>
+</tr>
+<tr>
+<td><strong>जॉब की अधिकतम अवधि</strong></td>
+<td>रन को चलाने वाले जॉब की अवधि: <code>2-00:00:00</code> या <code>12:00:00</code>।</td>
+<td>पार्टीशन की अधिकतम अवधि</td>
+</tr>
+</tbody>
+</table></div>
+<p>FASTQ और नतीजों के अलावा, सॉफ़्टवेयर इमेज के लिए मूल फ़ोल्डर में करीब 5 GB जगह रखें।</p>
+<p>माँगी गई मेमोरी कभी घटाई नहीं जाती। पार्टीशन का कोई नोड उतनी मेमोरी न दे सके तो रन शुरू नहीं होता और संदेश अधिकतम संभव मान बताता है। कोर की संख्या उस अधिकतम तक घटा दी जाती है जो कोई नोड इतनी मेमोरी के साथ दे सकता है। यह कटौती रन के पूर्वावलोकन और लॉग में लिखी रहती है। ज़्यादा कोर माँगने से गणना हमेशा तेज़ नहीं होती: LotuS3 के कई चरण एक ही कोर पर चलते हैं।</p>
+<p>NextITS के साथ ये दोनों फ़ील्ड नहीं दिखते। पाइपलाइन खुद 96 कोर और 160 GB माँगती है, और दोबारा कोशिश करनी पड़े तो 200 GB।</p>
+<p>खाते की समय-सीमा पार्टीशन से कम हो और अवधि का फ़ील्ड खाली हो, तो Slurm जॉब अस्वीकार करता है। तब अनुमत अवधि लिखें।</p>
+<h3 id="heading-5">मॉड्यूल<a aria-label="Permalink" class="heading-anchor" href="#heading-5">#</a></h3>
+<p>कई क्लस्टर पर सॉफ़्टवेयर <code>module load</code> से चालू होता है। जुड़ते समय मिला कोई नाम चुनें या दूसरा लिखें। कई नामों के बीच खाली जगह रखें।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>फ़ील्ड</th>
+<th>कब भरें</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>कंटेनर मॉड्यूल</strong></td>
+<td><code>singularity</code> कमांड पाने के लिए। वह पहले से उपलब्ध हो तो <strong>कोई मॉड्यूल नहीं (PATH)</strong> ठीक है।</td>
+</tr>
+<tr>
+<td><strong>Nextflow मॉड्यूल</strong></td>
+<td><code>nextflow</code> कमांड पाने के लिए।</td>
+</tr>
+<tr>
+<td><strong>Java मॉड्यूल</strong></td>
+<td>जब Nextflow का मॉड्यूल Java 17 या उससे नया संस्करण न देता हो। Java के बिना रन <code>Cannot find Java</code> पर रुक जाता है।</td>
+</tr>
+<tr>
+<td><strong>Go मॉड्यूल</strong></td>
+<td>जब इमेज की तैयारी <code>go: command not found</code> पर रुक जाए।</td>
+</tr>
+</tbody>
+</table></div>
+<p>मॉड्यूल इस क्रम में लोड होते हैं: Java, Go, कंटेनर, Nextflow।</p>
+<h3 id="heading-6">नाम और बीच की फ़ाइलें<a aria-label="Permalink" class="heading-anchor" href="#heading-6">#</a></h3>
+<p><strong>रन का नाम</strong> से रन इतिहास में आसानी से मिलता है। एप्लिकेशन उसमें तारीख और पहचानकर्ता जोड़ता है।</p>
+<p><strong>मध्यवर्ती फ़ाइलें रखें (डिबग)</strong> सफल रन के बाद <code>work/</code> फ़ोल्डर और Nextflow का पुनरारंभ कैश रखता है। आम तौर पर सबसे ज़्यादा जगह यही लेते हैं। रन विफल हो तो ये हर हाल में रखे जाते हैं। रन के लॉग हमेशा रखे जाते हैं।</p>
+<h3 id="heading-7">रन पूरा होने की सूचना<a aria-label="Permalink" class="heading-anchor" href="#heading-7">#</a></h3>
+<p>दोनों फ़ील्ड वैकल्पिक हैं। गलत ढंग से लिखा पता चेतावनी के साथ छोड़ दिया जाता है और रन फिर भी शुरू होता है।</p>
+<ul>
+<li><strong>ई-मेल पता (रन समाप्ति)</strong>: सूचना Slurm भेजता है, जॉब सफल हो या विफल। क्लस्टर पर मेल सेवा न लगी हो तो कुछ नहीं आता। biglogin पर संदेश केवल <code>@inrae.fr</code> पतों पर पहुँचता है।</li>
+<li><strong>सूचना पता (webhook)</strong>: पाइपलाइन <code>http://</code> या <code>https://</code> पते पर JSON संदेश भेजती है। वह Slack और Microsoft Teams को पहचानती है।</li>
+</ul>
+<p>सूचना बताती है कि रन पूरा हो गया। वह यह नहीं बताती कि नतीजे काम के हैं या नहीं।</p>
+<h2 id="section-5">5. चरण 2: वैज्ञानिक संदर्भ<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p><strong>अनुक्रमण तकनीक</strong> और <strong>मार्कर / लक्ष्य</strong> से मार्ग चुना जाता है (अनुभाग 1)। <strong>विश्लेषण इंजन</strong> केवल PacBio के साथ ITS या LSU पर दिखता है। मार्ग बदलने से चलने वाले चरण और दिखने वाली सेटिंग बदलती हैं। अलग मार्गों से हुए दो रन की इकाइयाँ एक-एक करके नहीं मिलाई जा सकतीं।</p>
+<p><strong>संदर्भ डेटाबेस प्रकार</strong> बताता है कि FASTA में वर्गिकी कैसे पढ़ी जाए। मार्कर एक प्रकार सुझाता है: COI के लिए BOLD, 16S और LSU के लिए SILVA, 18S के लिए PR2, ITS के लिए UNITE। इससे कोई फ़ाइल नहीं चुनी जाती। यह चरण 3 में चुनी गई फ़ाइल से मेल खाना चाहिए।</p>
+<h3 id="fasta">FASTA के शीर्षक जाँचना<a aria-label="Permalink" class="heading-anchor" href="#fasta">#</a></h3>
+<p>FASTA की पहली पंक्ति को अपेक्षित प्रारूप से मिलाएँ:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>प्रकार</th>
+<th>अपेक्षित प्रारूप</th>
+<th>खाली रहने वाले रैंक</th>
+</tr>
+</thead>
+<tbody>
+<tr>
 <td>BOLD</td>
+<td>आखिरी फ़ील्ड में 7, 8 या 9 नाम, अल्पविराम से अलग। उपकुल और ट्राइब छोड़ दिए जाते हैं।</td>
+<td>नामों की संख्या अलग हो तो सभी। जाति का नाम वंश की पुष्टि न करे तो वंश और जाति (7 या 9 नाम)।</td>
 </tr>
 <tr>
-<td>16S</td>
 <td>SILVA</td>
+<td>खाली जगह के बाद नाम, अर्धविराम से अलग। आखिरी नाम जाति का है।</td>
+<td>यूकेरियोट में संघ से कुल तक। बाकी जीवों में सात से ज़्यादा स्तर हों तो डोमेन और जाति छोड़कर सब।</td>
 </tr>
 <tr>
-<td>18S</td>
 <td>PR2</td>
+<td>चार फ़ील्ड, फिर 8 रैंक (संस्करण 4) या 9 रैंक (संस्करण 5), खड़ी रेखाओं से अलग।</td>
+<td>रैंक की संख्या अलग हो तो सभी।</td>
 </tr>
 <tr>
-<td>ITS</td>
 <td>UNITE</td>
+<td>आखिरी फ़ील्ड में <code>k__</code> से <code>s__</code> तक उपसर्ग वाले रैंक।</td>
+<td>जो रैंक नहीं दिए गए।</td>
 </tr>
 <tr>
-<td>LSU</td>
-<td>SILVA</td>
+<td>NCBI nt</td>
+<td>खाली जगह के बाद उपसर्ग वाले रैंक। पहला <code>d__</code> या <code>k__</code> है।</td>
+<td>शीर्षक में ये उपसर्ग न हों तो सभी।</td>
+</tr>
+<tr>
+<td><strong>कस्टम</strong></td>
+<td>खड़ी रेखा के बाद ठीक सात रैंक, डोमेन से जाति तक, अल्पविराम या अर्धविराम से अलग।</td>
+<td>खाली जगहें। रैंक की संख्या गलत हो तो रूपांतरण रुक जाता है।</td>
 </tr>
 </tbody>
 </table></div>
-<p>यह suggestion केवल <strong>declared database type</strong> बदलता है; कोई नया FASTA file स्वतः चयनित नहीं होता।</p>
-<h3 id="section-6-3">6.3. Reference database type<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
-<p>उपलब्ध विकल्प BOLD, SILVA, PR2, UNITE, NCBI nt और custom हैं। Declared type मुख्यतः pipeline को FASTA headers पढ़ने और taxonomy mapping बनाने की विधि बताता है।</p>
-<p>Declared type और चुना गया FASTA अलग जानकारी हैं और दोनों का संगत होना आवश्यक है। Personal FASTA को BOLD घोषित करने से वह BOLD database नहीं बनता।</p>
-<h3 id="section-6-4">6.4. Analysis engine<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
-<p>Selector केवल PacBio + ITS और PacBio + LSU पर दिखाई देता है। विकल्प <strong>LotuS3</strong> और <strong>NextITS</strong> हैं। अन्य contexts में selector छिपा रहता है और route पर प्रभाव नहीं डालता।</p>
-<h3 id="section-6-5">6.5. Context validation<a aria-label="Permalink" class="heading-anchor" href="#section-6-5">#</a></h3>
-<p><strong>Context validate करें</strong> पर क्लिक करने के बाद file selection खुलता है। बाद में technology, marker या engine बदलने पर यह step फिर lock हो जाता है।</p>
-<h2 id="section-7">7. Run files चुनना<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>Context validation के बाद <strong>Run files चुनें</strong> button उपलब्ध होता है। FASTQ files, design file और reference database आवश्यक हैं। NextITS के लिए chimera database भी चाहिए।</p>
-<h3 id="section-7-1">7.1. FASTQ files चुनना<a aria-label="Permalink" class="heading-anchor" href="#section-7-1">#</a></h3>
-<h4>Local source</h4>
-<p>Local FASTQ एप्लिकेशन के file browser से चुने जाते हैं। वे सामान्य web upload के रूप में नहीं जाते; BarCodeR वास्तविक path उपयोग करता है और फिर cluster पर transfer करता है।</p>
-<p>इसलिए सामान्य Shiny upload limit लागू नहीं होती, लेकिन transfer पूरा होने तक files accessible रहने चाहिए।</p>
-<h4>Cluster source</h4>
-<p>FASTQ cluster पर पहले से मौजूद हो सकते हैं। Path दर्ज करके या remote browser से चुने जा सकते हैं। Active SSH connection आवश्यक है।</p>
-<h4>एक या अनेक FASTQ</h4>
-<p>एप्लिकेशन अनेक files स्वीकार करता है और उन्हें अलग रखता है; स्वतः concatenate नहीं करता। Basename सुरक्षित रहता है, इसलिए अलग directories में समान filename collision पैदा करता है।</p>
-<p>समस्या वाला उदाहरण:</p>
-<pre tabindex="0"><code class="language-text">/run1/sample.fastq.gz
-/run2/sample.fastq.gz
+<p>उदाहरण:</p>
+<pre tabindex="0"><code class="language-text">BOLD    &gt;B1|COI|FR|Animalia,Arthropoda,Insecta,Hymenoptera,Apidae,Apinae,Apis,Apis mellifera
+SILVA   &gt;S1.1.1800 Eukaryota;SAR;Alveolata;Ciliophora;Peniculida;Paramecium;Paramecium caudatum
+PR2     &gt;P1|18S|nucleus||Eukaryota|TSAR|Alveolata|Dinoflagellata|Dinophyceae|Gonyaulacales|Pyrocystaceae|Alexandrium|Alexandrium_minutum
+UNITE   &gt;Amanita_muscaria|AB1|SH1.10FU|refs|k__Fungi;p__Basidiomycota;c__Agaricomycetes;o__Agaricales;f__Amanitaceae;g__Amanita;s__Amanita_muscaria
+NCBI nt &gt;N1 d__Bacteria;p__Firmicutes;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+कस्टम   &gt;H1|Fungi,Basidiomycota,,Agaricales,Amanitaceae,Amanita,Amanita muscaria
 </code></pre>
-<p>अपेक्षित extensions: <code>.fastq</code>, <code>.fastq.gz</code>, <code>.fq</code>, <code>.fq.gz</code>।</p>
-<h4>पहले से demultiplexed FASTQ</h4>
-<p>यदि प्रत्येक file एक sample है, ONT में MiniBar बंद करें, design में प्रति row एक sample रखें और सही FASTQ जोड़ें।</p>
-<h4>Demultiplex न किए गए FASTQ</h4>
-<p>यदि एक file में barcode द्वारा पहचाने जाने वाले कई samples हैं, MiniBar चालू करें और प्रत्येक sample के barcodes तथा primers दर्ज करें। कई design rows एक ही FASTQ की ओर संकेत कर सकती हैं।</p>
-<h3 id="section-7-2">7.2. Design file चुनना<a aria-label="Permalink" class="heading-anchor" href="#section-7-2">#</a></h3>
-<p>Design local, remote या integrated editor में बनाया/बदला जा सकता है। TSV और CSV समर्थित हैं।</p>
-<h4>Pipeline द्वारा आवश्यक columns</h4>
+<p>PR2 में संघ संस्करण 4 के division और संस्करण 5 के subdivision के बराबर है। दोनों संस्करणों से मिले नतीजों की सीधी तुलना न करें।</p>
+<p>खाली रैंक का मतलब यह नहीं कि जीव मौजूद नहीं है। बार चार्ट में उसके रीड “अज्ञात” में जुड़ सकते हैं।</p>
+<p>एक ही पहचानकर्ता अलग सामग्री के साथ कई बार आए तो अगली प्रविष्टियों में <code>_dup2</code>, <code>_dup3</code> आदि जुड़ते हैं। हूबहू प्रतियाँ हटा दी जाती हैं। मूल FASTA नहीं बदलता। <code>Steps/tax_db</code> में <code>.native.tsv.gz</code> फ़ाइल हर प्रविष्टि का मूल शीर्षक देती है और <code>.reference_check.tsv</code> मिली समस्याओं की गिनती।</p>
+<h2 id="section-6">6. चरण 3: रन की फ़ाइलें<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p><strong>रन फ़ाइलें चुनें</strong> तीन चुनावों वाली विंडो खोलता है। हर फ़ाइल कंप्यूटर पर या क्लस्टर पर होती है, और उसे पथ से या फ़ाइल ब्राउज़र से चुना जाता है।</p>
+<h3 id="fastq">FASTQ<a aria-label="Permalink" class="heading-anchor" href="#fastq">#</a></h3>
+<p>एक FASTQ एक ही नमूने की होती है, और R1/R2 की एक जोड़ी भी। मान्य एक्सटेंशन <code>.fastq</code>, <code>.fq</code>, <code>.fastq.gz</code> और <code>.fq.gz</code> हैं। फ़ाइल का नाम कुछ भी हो सकता है: वह किस नमूने की है, यह डिज़ाइन फ़ाइल बताती है। अलग फ़ोल्डर की दो फ़ाइलों का नाम एक जैसा नहीं हो सकता।</p>
+<ul>
+<li><strong>स्थानीय FASTQ ब्राउज़ करें</strong> से फ़ाइलें एक-एक करके चुनी जाती हैं। Ctrl+क्लिक एक जोड़ता है, Shift+क्लिक पूरी श्रेणी लेता है।</li>
+<li><strong>पूरा फ़ोल्डर लें</strong> स्थानीय चयन की जगह फ़ोल्डर की सभी FASTQ रखता है। <strong>उप-फ़ोल्डर शामिल करें</strong> खोज को उप-फ़ोल्डर तक बढ़ाता है।</li>
+<li><strong>क्लस्टर ब्राउज़ करें</strong> दूरस्थ ब्राउज़र खोलता है। फ़ोल्डर बदलने पर चयन बना रहता है। <strong>इस फ़ोल्डर में सब कुछ चुनें</strong> दिख रहे फ़ोल्डर की FASTQ लेता है, या कोई FASTQ न पहचानी जाए तो उसकी सभी फ़ाइलें।</li>
+</ul>
+<p>स्थानांतरण पूरा होने तक स्थानीय फ़ाइलें उपलब्ध रहनी चाहिए।</p>
+<h3 id="heading-8">डिज़ाइन फ़ाइल<a aria-label="Permalink" class="heading-anchor" href="#heading-8">#</a></h3>
+<p>डिज़ाइन फ़ाइल हर नमूने को उसकी FASTQ और उसके प्राइमर से जोड़ती है, प्रति नमूना एक पंक्ति।</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Column</th>
-<th>भूमिका</th>
+<th>कॉलम</th>
+<th>सामग्री</th>
+<th>अनिवार्य</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>Sample_ID</code></td>
-<td>Unique sample identifier</td>
+<td>अनोखा पहचानकर्ता, पहले कॉलम में</td>
+<td>हाँ</td>
 </tr>
 <tr>
 <td><code>fastq_path</code></td>
-<td>एक या अनेक FASTQ का path</td>
+<td>FASTQ का नाम या पथ, दूसरे कॉलम में</td>
+<td>हाँ</td>
 </tr>
 <tr>
-<td><code>barcodeF</code></td>
-<td>Forward barcode</td>
+<td><code>primerF</code>, <code>primerR</code></td>
+<td>प्राइमर, 5’ से 3’ तक, IUPAC कोड मान्य</td>
+<td>हाँ, सिवाय तब जब प्राइमर पहले से हटाए हुए बताए गए हों</td>
 </tr>
 <tr>
-<td><code>barcodeR</code></td>
-<td>Reverse barcode</td>
-</tr>
-<tr>
-<td><code>primerF</code></td>
-<td>Forward primer</td>
-</tr>
-<tr>
-<td><code>primerR</code></td>
-<td>Reverse primer</td>
+<td><code>barcodeF</code>, <code>barcodeR</code></td>
+<td>बारकोड</td>
+<td>केवल MiniBar के साथ</td>
 </tr>
 </tbody>
 </table></div>
-<p>Barcodes उपयोग न होने पर भी columns मौजूद होने चाहिए। Pipeline की अपेक्षा के अनुसार खाली cell की जगह स्पष्ट <code>NA</code> उपयोग करना उपयुक्त हो सकता है।</p>
-<blockquote>
-<p><strong>ध्यान दें —</strong> Integrated editor दो-column table को editable मान सकता है, लेकिन पूर्ण pipeline validation को छह exact columns चाहिए। Editor में “consistent” design भी launch पर reject हो सकता है।</p>
-</blockquote>
-<h4>Sample identifiers</h4>
-<p>Identifiers भरे हुए, unique और preferably <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>.</code>, <code>-</code>, <code>_</code> तक सीमित हों।</p>
-<p>Automatic correction accents transliterate करता है, invalid characters बदलता है, शुरुआत/अंत के separators हटाता है और duplicates में suffix जोड़ता है। Case सुरक्षित रहता है।</p>
-<h4>Path column</h4>
-<p>दूसरे column को path column के रूप में पहचाना जाना चाहिए। Supported names में <code>path</code>, <code>fastq_path</code>, <code>filepath</code>, <code>file_path</code>, <code>input_dir</code>, <code>directory</code>, <code>dir</code>, <code>folder</code> शामिल हैं। अस्पष्टता से बचने के लिए <code>fastq_path</code> उपयोग करें।</p>
-<p>Launch से पहले column <code>fastq_path</code> नाम से लिखा जाता है और remote run directory के paths डाले जाते हैं।</p>
-<h4>Paired-end files</h4>
-<p>Illumina pair के लिए <code>fastq_path</code> में comma-separated files हो सकती हैं:</p>
-<pre tabindex="0"><code class="language-text">sample_R1.fastq.gz,sample_R2.fastq.gz
-</code></pre>
-<p>दोनों files चुनी हुई हों और filenames exact match करें।</p>
-<h4>Design और FASTQ matching</h4>
-<p>हर referenced file किसी selected filename से match होनी चाहिए। Extension, case, suffix या typing error समस्या पैदा कर सकता है।</p>
-<h4>Single FASTQ case</h4>
-<p>यदि सभी rows एक raw file की ओर संकेत करती हैं, एप्लिकेशन paths को rewrite कर सकता है ताकि सभी samples वही remote FASTQ उपयोग करें, विशेषतः MiniBar से पहले।</p>
-<h3 id="section-7-3">7.3. Design file में primers<a aria-label="Permalink" class="heading-anchor" href="#section-7-3">#</a></h3>
-<p><code>primerF</code> और <code>primerR</code> orientation के लिए उपयोग होते हैं। इन्हें 5′→3′ दिशा में valid IUPAC nucleotide characters और बिना spaces के दर्ज करें। Degenerate bases समर्थित हैं।</p>
-<p>Orientation enabled होने पर प्रत्येक FASTQ के लिए unique primer pair अपेक्षित है। Pair न मिलना, एक FASTQ के लिए कई अलग pairs या invalid character error पैदा करते हैं।</p>
-<h3 id="section-7-4">7.4. Design file में barcodes<a aria-label="Permalink" class="heading-anchor" href="#section-7-4">#</a></h3>
-<p>MiniBar <code>barcodeF</code> और <code>barcodeR</code> उपयोग करता है। बहुत समान barcodes और अधिक error tolerance गलत sample assignment का जोखिम बढ़ाते हैं।</p>
-<h3 id="section-7-5">7.5. Reference database चुनना<a aria-label="Permalink" class="heading-anchor" href="#section-7-5">#</a></h3>
-<p>Database local या remote compatible FASTA (<code>.fa</code>, <code>.fna</code>, <code>.fasta</code>, <code>.fas</code>, संभवतः gzip compressed) हो सकता है।</p>
-<p>यह cleaned FASTA, headers से taxonomy table और taxonomic assignment बनाने में उपयोग होता है।</p>
-<p>Marker compatibility, सही alphabet, unique identifiers, usable taxonomy headers, declared type consistency और cluster readability जाँचें।</p>
-<h2 id="section-8">8. Design editor का उपयोग<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<h3 id="section-8-1">8.1. Cells बदलना<a aria-label="Permalink" class="heading-anchor" href="#section-8-1">#</a></h3>
-<p>Cells सीधे बदले जा सकते हैं। हर change के बाद minimum structure, path column, sample identifiers और FASTQ matching फिर जाँचे जाते हैं।</p>
-<h3 id="section-8-2">8.2. Rows जोड़ना या हटाना<a aria-label="Permalink" class="heading-anchor" href="#section-8-2">#</a></h3>
-<p>एक row जोड़ी और कई rows हटाई जा सकती हैं। पूरी तरह खाली rows save पर ignore होती हैं, लेकिन warning देती हैं।</p>
-<h3 id="section-8-3">8.3. Column जोड़ना, rename करना या हटाना<a aria-label="Permalink" class="heading-anchor" href="#section-8-3">#</a></h3>
-<p>तीनों operations समर्थित हैं। कम-से-कम दो columns रहें। पूर्ण design में <code>Sample_ID</code>, <code>fastq_path</code>, <code>barcodeF</code>, <code>barcodeR</code>, <code>primerF</code>, <code>primerR</code> हों।</p>
-<h3 id="section-8-4">8.4. Sample names सुधारना<a aria-label="Permalink" class="heading-anchor" href="#section-8-4">#</a></h3>
-<p>Correction button characters साफ करता है, empty identifiers रोकता है और names unique बनाता है। Changes जाँचें, क्योंकि यही names results और phyloseq में आएँगे।</p>
-<h3 id="section-8-5">8.5. FASTQ से design बनाना<a aria-label="Permalink" class="heading-anchor" href="#section-8-5">#</a></h3>
-<p>केवल MiniBar disabled होने पर उपलब्ध। एप्लिकेशन प्रारम्भ में <code>SampleID</code> और <code>path</code> बनाता है।</p>
-<p>यह पूर्ण design नहीं है। Columns को <code>Sample_ID</code>, <code>fastq_path</code> rename करें, बाकी चार columns जोड़ें और values भरें।</p>
-<h3 id="section-8-6">8.6. Design save करना<a aria-label="Permalink" class="heading-anchor" href="#section-8-6">#</a></h3>
-<p>Structural error होने पर save blocked रहता है। चयन temporary local file <code>design_edite.tsv</code> से बदलता है। Full pipeline validation launch पर होती है।</p>
-<h2 id="section-9">9. Files validate और prepare करना<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p><strong>Validate और transfer</strong> के लिए active connection चाहिए। यह selections, file existence, FASTQ शुरुआत, design की कुछ समस्याएँ, sample names और remote disk space जाँचता है। Local files staging area में भेजता है और remote files के paths रखता है।</p>
-<p>Disk-space check preventive है और कुछ systems पर approximate हो सकता है। पूरा होने पर button <strong>Files ready</strong> दिखाता है।</p>
-<h2 id="section-10">10. Run और cluster configuration<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<h3 id="section-10-1">10.1. Run root directory<a aria-label="Permalink" class="heading-anchor" href="#section-10-1">#</a></h3>
-<p>हर run के लिए unique subdirectory बनती है। User को create, write, execute, read और cleanup permissions चाहिए। Embedded pipeline run directory में copy होता है और cleanup logic के अनुसार हटता है।</p>
-<h3 id="section-10-2">10.2. Slurm partition<a aria-label="Permalink" class="heading-anchor" href="#section-10-2">#</a></h3>
-<p><code>sinfo</code> उपलब्ध होने पर detected partitions दिखते हैं। Partition resources, maximum duration, priority और account restrictions प्रभावित करता है। Visible partition उपयोग के लिए authorised हो, यह आवश्यक नहीं।</p>
-<h3 id="section-10-3">10.3. LotuS3 memory<a aria-label="Permalink" class="heading-anchor" href="#section-10-3">#</a></h3>
-<p>Memory में unit होनी चाहिए, जैसे <code>16G</code>, <code>70G</code>, <code>120G</code>। केवल <code>70</code> न दें; Slurm इसे लगभग 70 MB समझ सकता है।</p>
-<p>कम memory <code>OUT_OF_MEMORY</code> दे सकती है; बहुत अधिक memory queue time बढ़ा सकती है।</p>
-<h3 id="section-10-4">10.4. LotuS3 cores<a aria-label="Permalink" class="heading-anchor" href="#section-10-4">#</a></h3>
-<p>Core count Slurm CPUs, LotuS3 threads और कुछ child-process resources निर्धारित करता है। अधिक cores समान अनुपात में speed नहीं देते और scheduling कठिन कर सकते हैं।</p>
-<h3 id="section-10-5">10.5. Container module<a aria-label="Permalink" class="heading-anchor" href="#section-10-5">#</a></h3>
-<p>Singularity या Singularity-CE देने वाले module से exact match होना चाहिए, जैसे <code>singularity-ce/4.1.0</code>।</p>
-<h3 id="section-10-6">10.6. Nextflow module<a aria-label="Permalink" class="heading-anchor" href="#section-10-6">#</a></h3>
-<p>Nextflow version, जैसे <code>nextflow/25.10.4</code>। Missing या incompatible module launch रोकता है।</p>
-<h3 id="section-10-7">10.7. Run name<a aria-label="Permalink" class="heading-anchor" href="#section-10-7">#</a></h3>
-<p>Directory, Slurm job और history पहचानने में सहायक। एप्लिकेशन date, session identifier और random suffix जोड़ता है। बहुत लंबे नाम, special characters और sensitive information से बचें।</p>
-<h3 id="section-10-8">10.8. Intermediate files रखना<a aria-label="Permalink" class="heading-anchor" href="#section-10-8">#</a></h3>
-<p>Debug option success के बाद <code>work/</code> रखता है। यह commands और diagnosis के लिए उपयोगी लेकिन बहुत बड़ा हो सकता है। Failure के बाद intermediates पहले से सुरक्षित रहते हैं। बाद में history से साफ किया जा सकता है।</p>
-<h2 id="section-11">11. Initial values समझना<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>एप्लिकेशन की प्रारम्भिक settings मुख्यतः <strong>ONT + COI</strong> के लिए हैं: orientation enabled, length filter enabled, expected length 658, minimum quality 20, coding filter enabled और translation table 5।</p>
-<p>ये values 16S, 18S, ITS या LSU के लिए स्वतः उपयुक्त नहीं हैं। Coding filter, length, genetic code, amplicon type और taxonomic group पुनः जाँचें।</p>
-<p>कुछ parameters पहली बार बदलने पर “optimised initial value” warning दिखाते हैं। इसका अर्थ केवल controlled initial value है, universal optimum नहीं।</p>
-<h2 id="section-12">12. MiniBar demultiplexing — ONT routes<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<h3 id="section-12-1">12.1. MiniBar enable या disable<a aria-label="Permalink" class="heading-anchor" href="#section-12-1">#</a></h3>
-<p>एक FASTQ में कई barcode-labelled samples और पूर्ण design information होने पर enable करें। MiniBar sample-wise FASTQ और demultiplexed/retained read metrics बनाता है। Unknown या ambiguous reads assigned samples के रूप में publish नहीं होते।</p>
-<p>Files पहले से sample-wise हों या upstream demultiplexing हो चुका हो तो disable करें।</p>
-<h3 id="section-12-2">12.2. Identification method — <code>M</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-2">#</a></h3>
-<p>Methods 1, 2 और 3 <code>-M</code> के साथ सीधे MiniBar को भेजे जाते हैं और internal assignment strategy बदलते हैं।</p>
-<p>एप्लिकेशन algorithmic differences नहीं बताता। Validated method बनाए रखें, comparable batches के बीच बिना कारण न बदलें और change के बाद metrics जाँचें।</p>
-<h3 id="section-12-3">12.3. Maximum barcode errors — <code>e</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-3">#</a></h3>
-<p>Low value specificity बढ़ाता है लेकिन noisy reads खो सकता है। High value altered barcodes recover करता है लेकिन similar barcodes confuse कर सकता है। <code>0</code> exact match है।</p>
-<h3 id="section-12-4">12.4. Maximum primer errors — <code>E</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-4">#</a></h3>
-<p>Higher tolerance noisy reads recover करती है लेकिन non-specific matches बढ़ा सकती है। Lower tolerance अधिक specific है लेकिन valid reads हट सकते हैं।</p>
-<h3 id="section-12-5">12.5. MiniBar parameter — <code>l</code><a aria-label="Permalink" class="heading-anchor" href="#section-12-5">#</a></h3>
-<p>Interface इसे <strong>search window</strong> कहता है, जबकि pipeline schema इसे <strong>minimum read length</strong> बताता है। Value सीधे <code>-l</code> में जाता है।</p>
-<p>इस inconsistency के कारण validated value के बिना field खाली रखें, arbitrary interpretation न करें और change से पहले/बाद metrics compare करें।</p>
-<h2 id="section-13">13. Amplicon orientation<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<h3 id="section-13-1">13.1. Single-end reads<a aria-label="Permalink" class="heading-anchor" href="#section-13-1">#</a></h3>
-<p>Pipeline primers खोजता है, दोनों orientations पहचानता है, sequences को <code>primerF → primerR</code> दिशा में रखता है, primers हटाता है और internal region रखता है। Complete primer pair के बिना reads हटते हैं।</p>
-<h3 id="section-13-2">13.2. Non-degenerate और degenerate primers<a aria-label="Permalink" class="heading-anchor" href="#section-13-2">#</a></h3>
-<p>केवल A/C/G/T primers पर वर्तमान step एक mismatch तक स्वीकार करता है। Degenerate IUPAC codes पर degenerate-pattern matching होता है, अतिरिक्त mismatch mode नहीं।</p>
-<h3 id="section-13-3">13.3. Paired-end reads<a aria-label="Permalink" class="heading-anchor" href="#section-13-3">#</a></h3>
-<p>FASTQ pair के लिए orientation skip होती है और <code>SKIPPED_PAIRED_END</code> मिलता है। इसलिए यह process reads reorient या primers remove नहीं करता।</p>
-<h3 id="section-13-4">13.4. NextITS route<a aria-label="Permalink" class="heading-anchor" href="#section-13-4">#</a></h3>
-<p>NextITS ITS regions और primers के लिए स्वयं processing करता है; general orientation step उसी रूप में लागू नहीं होता।</p>
-<h3 id="section-13-5">13.5. Orientation कब disable करें<a aria-label="Permalink" class="heading-anchor" href="#section-13-5">#</a></h3>
-<p>यदि primers पहले हट चुके हैं, सभी sequences एक दिशा में हैं या upstream processing इसकी गारंटी देता है, तो disable करें।</p>
-<h2 id="section-14">14. Filters का क्रम<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
-<p>Filters cumulative हैं: quality, length, coding। प्रत्येक filter पिछले filter से बचे reads पर चलता है। कई मध्यम strict settings मिलकर अत्यधिक strict हो सकती हैं। Reads शून्य होने पर pipeline रुकता है।</p>
-<h2 id="section-15">15. Length filter<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<h3 id="section-15-1">15.1. Activation और input<a aria-label="Permalink" class="heading-anchor" href="#section-15-1">#</a></h3>
-<p>Disabled होने पर entered length ignore होती है। Enabled होने पर comma-separated integers दें, जैसे <code>480</code> या <code>450,550</code>।</p>
-<h3 id="section-15-2">15.2. वास्तविक interval<a aria-label="Permalink" class="heading-anchor" href="#section-15-2">#</a></h3>
-<p>Pipeline प्रत्येक expected length के आसपास <strong>±100 nucleotides</strong> margin रखता है।</p>
-<p><code>658</code> के लिए <code>558–758</code>; <code>500,800</code> के लिए <code>400–600</code> और <code>700–900</code>।</p>
-<h3 id="section-15-3">15.3. Length कैसे चुनें<a aria-label="Permalink" class="heading-anchor" href="#section-15-3">#</a></h3>
-<p>Primers के बीच region, filter के समय primers मौजूद हैं या नहीं, biological variation, technology और target groups पर निर्भर करता है। <code>658</code> initial COI context का value है, इसे automatically न रखें।</p>
-<h3 id="section-15-4">15.4. Empty या invalid field<a aria-label="Permalink" class="heading-anchor" href="#section-15-4">#</a></h3>
-<p>Current implementation empty/unparsable value को silently <code>658</code> से बदल सकती है। Filter enabled होने पर field खाली न रखें जब तक वास्तव में 658 न चाहिए।</p>
-<h3 id="section-15-5">15.5. Paired-end reads<a aria-label="Permalink" class="heading-anchor" href="#section-15-5">#</a></h3>
-<p>R1 और R2 पर अलग-अलग filter होता है, फिर resynchronisation। यह merged amplicon नहीं बल्कि प्रत्येक read की length देखता है। 250-nt reads के लिए 658 दोनों mates हटाएगा।</p>
-<h3 id="section-15-6">15.6. Resynchronisation<a aria-label="Permalink" class="heading-anchor" href="#section-15-6">#</a></h3>
-<p>Filtering के बाद identifiers से pairs फिर match होते हैं। Retained mate के बिना reads orphan बनते हैं। केवल complete pairs आगे बढ़ते हैं।</p>
-<h2 id="section-16">16. Quality filter<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
-<p>Minimum threshold SeqKit को भेजा जाता है। High value अधिक stringent और कम reads; low value अधिक depth तथा अधिक noise रखता है। Technology, sequencing generation और upstream preprocessing के अनुसार चुनें।</p>
-<p>Paired-end में R1/R2 पर अलग filter और फिर resynchronisation होती है। केवल एक mate हटने पर दूसरा orphan बनता है।</p>
-<h2 id="section-17">17. Coding-sequence filter<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
-<p>चुने genetic code के अनुसार कम-से-कम एक reading frame बिना internal stop codon translate होने पर read रखा जाता है। Current orientation के तीन frames test होते हैं।</p>
-<p>यह COI जैसे coding region के लिए उपयुक्त है और सामान्यतः 16S, 18S, ITS, LSU के लिए नहीं। Orientation disabled होने पर reverse coding sequences reject हो सकती हैं।</p>
+<p>युग्मित रीड के लिए एक ही सेल में पहले R1 फिर R2 लिखें, अल्पविराम से अलग: <code>S1_R1.fastq.gz,S1_R2.fastq.gz</code>। या तो सभी पंक्तियाँ जोड़ी में हों, या सभी एक फ़ाइल वाली। कई लेन में बँटे नमूने समर्थित नहीं हैं। बाकी कॉलम मेटाडेटा के रूप में रखे जाते हैं।</p>
+<p>मान्य प्रारूप: <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, <code>.et</code>, <code>.ods</code>, <code>.tsv</code>, <code>.csv</code> और <code>.txt</code>। फ़ाइल की सामग्री उसके एक्सटेंशन से ज़्यादा मायने रखती है। वर्कबुक में एप्लिकेशन पहली काम की शीट पढ़ता है, और जिसके नाम में <code>design</code> हो उसे प्राथमिकता देता है। WPS की पुरानी <code>.et</code> फ़ाइलें अस्वीकार होती हैं: उन्हें <code>.xlsx</code> में दोबारा सहेजें।</p>
+<p>पहचानकर्ता में अक्षर, अंक, बिंदु, हाइफ़न और अंडरस्कोर हो सकते हैं। ऐसा न हो तो एप्लिकेशन सुधार सुझाता है और लागू करने से पहले हर बदलाव दिखाता है। जब तक कोई नाम नियम के अनुसार न हो, रन शुरू नहीं हो सकता।</p>
+<h3 id="heading-9">डिज़ाइन बनाना या सुधारना<a aria-label="Permalink" class="heading-anchor" href="#heading-9">#</a></h3>
+<p><strong>डिज़ाइन संपादित करें / बनाएँ</strong> एप्लिकेशन में एक तालिका खोलता है। सेल सीधे बदले जाते हैं, और बटन पंक्तियाँ और कॉलम जोड़ते, हटाते या उनका नाम बदलते हैं। त्रुटियाँ तालिका के नीचे दिखती हैं और उनके रहते सहेजना संभव नहीं होता।</p>
+<ul>
+<li><strong>FASTQ से उत्पन्न करें</strong> चुनी गई हर फ़ाइल के लिए छह कॉलम वाली एक पंक्ति बनाता है। प्राइमर भरना बाकी रहता है। MiniBar के साथ यह बटन नहीं दिखता।</li>
+<li><strong>नमूना नाम ठीक करें</strong> अक्षर या अंक के सिवा हर वर्ण की जगह, बिंदु और हाइफ़न समेत, अंडरस्कोर रखता है और नामों को अनोखा बनाता है।</li>
+</ul>
+<p>सुधारा हुआ डिज़ाइन एक प्रति है। मूल फ़ाइल नहीं बदलती।</p>
+<h3 id="heading-10">संदर्भ डेटाबेस<a aria-label="Permalink" class="heading-anchor" href="#heading-10">#</a></h3>
+<p>ऐसी FASTA चुनें (<code>.fa</code>, <code>.fna</code>, <code>.fasta</code> या <code>.fas</code>, <code>.gz</code> में संपीड़ित हो या न हो) जिसके पथ में खाली जगह न हो। वह मार्कर और चरण 2 में बताए गए प्रकार के अनुकूल होनी चाहिए।</p>
+<h3 id="heading-11">पुष्टि और स्थानांतरण<a aria-label="Permalink" class="heading-anchor" href="#heading-11">#</a></h3>
+<p><strong>पुष्टि करें और स्थानांतरित करें</strong> तीनों चुनाव और खाली जगह जाँचता है, फिर स्थानीय फ़ाइलें क्लस्टर पर कॉपी करता है। जो फ़ाइलें पहले से क्लस्टर पर हैं, वे दोबारा नहीं भेजी जातीं। इसी चरण में सॉफ़्टवेयर इमेज भी लगती हैं, जो फिर उसी मूल फ़ोल्डर के सभी रन के काम आती हैं।</p>
+<p>नीचे दाईं ओर का पैनल प्रगति दिखाता है, और मापे जा सकें तो गति और बचा समय भी। <strong>रोकें</strong> स्थानांतरण रोकता है। दोबारा पुष्टि करने पर वह वहीं से आगे बढ़ता है।</p>
+<p>बटन पर <strong>फ़ाइलें तैयार</strong> दिखे तो <strong>रन की फ़ाइलें सत्यापित करें</strong> पर क्लिक करें।</p>
+<h2 id="section-7">7. चरण 4: सेटिंग में एक जैसी बातें<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>केवल वे सेटिंग दिखती हैं जो चुने हुए मार्ग के काम की हैं। <strong>मानक दृश्य</strong> मुख्य सेटिंग दिखाता है और <strong>उन्नत दृश्य</strong> बाकी जोड़ता है। दृश्य बदलने से कोई मान नहीं बदलता।</p>
+<h3 id="heading-12">खाली फ़ील्ड और सुझाए गए मान<a aria-label="Permalink" class="heading-anchor" href="#heading-12">#</a></h3>
+<p>खाली फ़ील्ड में धूसर रंग से वह मान दिखता है जो लागू होगा। यह मान पाइपलाइन के साथ उस तकनीक के लिए दी गई सेटिंग फ़ाइल से आता है, या खुद इंजन से। फ़ील्ड के नीचे <strong>डिफ़ॉल्ट पुनर्स्थापित करें</strong> सुझाया गया मान लौटा देता है।</p>
+<p><strong>एम्प्लिकॉन का प्रकार (अनिवार्य)</strong> का कोई सुझाया मान नहीं है: वह खाली रहे तो रन शुरू नहीं होता। NextITS में ऐसा नहीं है, क्योंकि वह इसका उपयोग नहीं करता। अपेक्षित लंबाई 658 और आनुवंशिक कोड 5 अकशेरुकी जीवों के COI के लिए हैं। किसी और मार्कर के लिए इन्हें बदलें।</p>
+<h3 id="heading-13">तय सेटिंग दोबारा देखना<a aria-label="Permalink" class="heading-anchor" href="#heading-13">#</a></h3>
+<p><strong>नियोजित सेटिंग का सारांश</strong> हर सेटिंग का मान और स्रोत देता है। जो सेटिंग परियोजना में सहेजी है पर चुने हुए मार्ग में बेकार है, उस पर <strong>इस संदर्भ में कोई प्रभाव नहीं है।</strong> लिखा रहता है। <strong>इंजन योजना की सीमाएँ और विकल्प</strong> खंड उन सीमाओं की सूची देता है जो LotuS3 या NextITS को मिलेंगी।</p>
+<p><strong>यह सेटिंग सत्यापित करें</strong> खंड पर देखे जाने का निशान लगाता है। यह केवल याद रखने के लिए है, रन शुरू करने पर इसका असर नहीं पड़ता।</p>
+<h3 id="heading-14">डीमल्टीप्लेक्सिंग<a aria-label="Permalink" class="heading-anchor" href="#heading-14">#</a></h3>
+<p>FASTQ पहले से नमूनों के अनुसार अलग होनी चाहिए। केवल प्लेटफ़ॉर्म का एक आंतरिक मार्ग कई नमूनों की साझा फ़ाइल लेता है, जिसे <strong>MiniBar डिमल्टिप्लेक्सिंग सक्षम करें</strong> चुने होने पर MiniBar बारकोड और प्राइमर के आधार पर अलग करता है।</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Value</th>
-<th>Genetic code</th>
+<th>सेटिंग</th>
+<th>काम</th>
+<th>शुरू में</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><strong>MiniBar पहचान विधि (M)</strong></td>
+<td>MiniBar का <code>-M</code> विकल्प, 1 से 3 तक।</td>
 <td>1</td>
-<td>Standard code</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Vertebrate mitochondrial</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Invertebrate mitochondrial</td>
-</tr>
-<tr>
-<td>11</td>
-<td>Bacterial, archaeal and plastid</td>
-</tr>
-</tbody>
-</table></div>
-<p>Table 5 invertebrate mitochondrial COI के लिए initial suggestion है, लेकिन हर COI या अन्य marker के लिए नहीं।</p>
-<p>Paired-end में दोनों reads पर अलग filter होता है। यदि हर read coding region का केवल हिस्सा cover करता है तो सावधानी से interpret करें।</p>
-<h2 id="section-18">18. LotuS3 — clustering और assignment<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>PacBio ITS/LSU में NextITS main engine होने के अलावा सभी routes पर LotuS3 parameters दिखते हैं।</p>
-<h3 id="section-18-1">18.1. Platform<a aria-label="Permalink" class="heading-anchor" href="#section-18-1">#</a></h3>
-<p>Options: auto, PacBio, 454, miSeq, hiSeq। Auto में BarCodeR value force नहीं करता। Explicit value internal strategies बदलता है और technology/preprocessing से संगत होना चाहिए।</p>
-<h3 id="section-18-2">18.2. Amplicon type<a aria-label="Permalink" class="heading-anchor" href="#section-18-2">#</a></h3>
-<p>Options: SSU, LSU, ITS, ITS1, ITS2, custom। वास्तविक amplified region के अनुरूप होना चाहिए, केवल project marker name के नहीं।</p>
-<h3 id="section-18-3">18.3. Taxonomic group<a aria-label="Permalink" class="heading-anchor" href="#section-18-3">#</a></h3>
-<p>Options: auto, bacteria, fungi, eukarya। Explicit value कुछ taxonomic decisions प्रभावित करता है। Heterogeneous context या unvalidated case में auto बेहतर है।</p>
-<h3 id="section-18-4">18.4. Clustering या denoising<a aria-label="Permalink" class="heading-anchor" href="#section-18-4">#</a></h3>
-<p>Options: UPARSE, Swarm, CD-HIT, UNOISE, DADA2, VSEARCH। ये समान biological units नहीं देते। Unit count, abundance, rare-sequence sensitivity और error treatment बदल सकते हैं। अलग methods के outputs सीधे equivalent नहीं हैं।</p>
-<h3 id="section-18-5">18.5. Taxonomic assignment tool<a aria-label="Permalink" class="heading-anchor" href="#section-18-5">#</a></h3>
-<p>Options: RDP classifier, BLAST, Lambda, UTAX, SINTAX, VSEARCH, USEARCH। Algorithm, speed, sensitivity, distant sequences और scores प्रभावित होते हैं।</p>
-<h3 id="section-18-6">18.6. RDP confidence threshold<a aria-label="Permalink" class="heading-anchor" href="#section-18-6">#</a></h3>
-<p>केवल <code>RDP_classifier</code> पर दिखता है। High value अधिक stringent और अधिक unassigned; low value अधिक assignments लेकिन कम robustness दे सकता है।</p>
-<h3 id="section-18-7">18.7. Unclassified units रखना<a aria-label="Permalink" class="heading-anchor" href="#section-18-7">#</a></h3>
-<p><code>0</code> हटाता है; <code>1</code> रखता है। Unknown diversity और later reassignment के लिए उपयोगी, लेकिन downstream analyses में स्पष्ट handling चाहिए।</p>
-<h3 id="section-18-8">18.8. Taxonomic exclusion<a aria-label="Permalink" class="heading-anchor" href="#section-18-8">#</a></h3>
-<p>Entered pattern taxa हटाता है। बहुत broad expression अनेक assignments हटा सकता है। Database vocabulary जाँचें, pattern test करें और exclusion document करें।</p>
-<h2 id="section-19">19. Demultiplexed reads save करना<a aria-label="Permalink" class="heading-anchor" href="#section-19">#</a></h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Mode</th>
-<th>प्रभाव</th>
-</tr>
-</thead>
-<tbody>
-<tr>
+<td><strong>अधिकतम बारकोड त्रुटियाँ (e)</strong></td>
+<td>0 में दोनों बारकोड बिल्कुल सही होने चाहिए। 1 में हर बारकोड में एक त्रुटि चलती है: ज़्यादा रीड बचते हैं, और गलत नमूने में जाने वाले रीड थोड़े बढ़ते हैं।</td>
 <td>0</td>
-<td>विशेष demultiplexed FASTQ publish न करें</td>
 </tr>
 <tr>
-<td>1</td>
-<td>सभी unfiltered demultiplexed reads रखें</td>
+<td><strong>अधिकतम प्राइमर त्रुटियाँ (E)</strong></td>
+<td>प्राइमर में स्वीकार की जाने वाली त्रुटियाँ।</td>
+<td>4</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Demultiplexed reads रखकर pipeline रोकें</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Quality-filtered demultiplexed reads रखें</td>
+<td><strong>खोज विंडो (l)</strong></td>
+<td>MiniBar का <code>-l</code> विकल्प। खाली छोड़ें: स्क्रीन इसे खोज विंडो बताती है, पाइपलाइन न्यूनतम लंबाई।</td>
+<td>खाली</td>
 </tr>
 </tbody>
 </table></div>
-<p>Phyloseq या complete analysis अपेक्षित हो तो mode 2 उपयोग न करें। Modes 1 और 3 disk usage बढ़ाते हैं लेकिन checking/reuse आसान करते हैं।</p>
-<h2 id="section-20">20. LCA और advanced assignment<a aria-label="Permalink" class="heading-anchor" href="#section-20">#</a></h2>
-<h3 id="section-20-1">20.1. Assignment mode<a aria-label="Permalink" class="heading-anchor" href="#section-20-1">#</a></h3>
-<p>Counter-intuitive convention: <code>0</code> LCA enable करता है; <code>1</code> best BLAST hit उपयोग करता है।</p>
-<p>LCA compatible hits का common ancestor खोजता है और अक्सर conservative होता है। Best hit अधिक precise दिख सकता है, लेकिन गलत references, imbalanced database या nearly equal hits से प्रभावित हो सकता है।</p>
-<h3 id="section-20-2">20.2. Minimum coverage<a aria-label="Permalink" class="heading-anchor" href="#section-20-2">#</a></h3>
-<p>0–1 value। High coverage अधिकांश sequence alignment माँगता है; low coverage partial matches स्वीकारता है। Short fragment पर high identity पूरे amplicon पर high identity के बराबर नहीं।</p>
-<h3 id="section-20-3">20.3. Rank-specific identity thresholds<a aria-label="Permalink" class="heading-anchor" href="#section-20-3">#</a></h3>
-<p>Initial example <code>97,95,93,91,88,78</code>। Identity और taxonomic rank का universal mapping नहीं है। Marker, group, database और region length पर निर्भर करता है। Change taxonomic depth बदलता है।</p>
-<h3 id="section-20-4">20.4. Agreement fraction<a aria-label="Permalink" class="heading-anchor" href="#section-20-4">#</a></h3>
-<p>High value मजबूत consensus माँगता है और higher rank दे सकता है। Low value कम agreement पर decision देता है और conflicts बढ़ा सकता है।</p>
-<h3 id="section-20-5">20.5. Phylogenetic tree<a aria-label="Permalink" class="heading-anchor" href="#section-20-5">#</a></h3>
-<p><code>0</code>: कोई tree नहीं; <code>1</code>: FastTree; <code>2</code>: IQ-TREE 2। Tree computation बढ़ाता है और usable alignment चाहिए। IQ-TREE 2 अधिक costly होता है।</p>
-<h3 id="section-20-6">20.6. Maximum read overlap<a aria-label="Permalink" class="heading-anchor" href="#section-20-6">#</a></h3>
-<p>मुख्यतः paired short reads के लिए। Read length, amplicon length और expected R1/R2 overlap से संगत होना चाहिए।</p>
-<h2 id="section-21">21. Standard ONT route<a aria-label="Permalink" class="heading-anchor" href="#section-21">#</a></h2>
-<p>ONT + COI, 16S या 18S।</p>
-<p>Settings के अनुसार design validation, optional MiniBar, sample FASTQ recovery, orientation, filters, mapping preparation, LotuS3, assignment और reports होते हैं।</p>
-<p>COI के लिए वास्तविक length, primers, target organism, genetic code, coding filter और database जाँचें। 16S/18S के लिए coding filter सामान्यतः बंद करें, 658 बदलें/बंद करें और सही amplicon type, group तथा database चुनें।</p>
-<h2 id="section-22">22. ONT IDMABIO route<a aria-label="Permalink" class="heading-anchor" href="#section-22">#</a></h2>
-<p><code>COI-idmabio</code>, <code>16S-idmabio</code>, <code>18S-idmabio</code>। Compatible cluster पहचानने पर ही उपलब्ध। Route marker suffix से trigger होता है, engine selector से नहीं।</p>
-<p>ONT steps के साथ ZOTU-hit validation, IDMABIO outputs, MAFFT alignments और Word report जोड़ता है।</p>
-<h3 id="section-22-1">22.1. Gene type<a aria-label="Permalink" class="heading-anchor" href="#section-22-1">#</a></h3>
-<p>Options: auto, coding, non-coding। Auto में COI coding और अन्य non-coding माने जाते हैं। Explicit value inference override करता है।</p>
-<h3 id="section-22-2">22.2. Retained BLAST hits<a aria-label="Permalink" class="heading-anchor" href="#section-22-2">#</a></h3>
-<p>Maximum hits निर्धारित करता है। High value अधिक information, file size और संभव processing time; low value useful secondary hits छिपा सकता है।</p>
-<h3 id="section-22-3">22.3. Alignments per sample<a aria-label="Permalink" class="heading-anchor" href="#section-22-3">#</a></h3>
-<p>Outputs में कितने alignments दिखेंगे। यह total retained hits से अलग है।</p>
-<h3 id="section-22-4">22.4. Report language<a aria-label="Permalink" class="heading-anchor" href="#section-22-4">#</a></h3>
-<p>French या English; generated Word report नियंत्रित करता है।</p>
-<h2 id="section-23">23. PacBio + LotuS3 route<a aria-label="Permalink" class="heading-anchor" href="#section-23">#</a></h2>
-<p>PacBio + 16S, या PacBio + ITS/LSU with LotuS3। MiniBar उपयोग नहीं होता।</p>
-<p>Orientation enabled हो तो reads में primers मौजूद हों; expected length वास्तविक reads से मेल खाए; 16S/ITS/LSU में coding filter बंद हो; quality threshold corrected PacBio reads के अनुसार हो।</p>
-<p>फिर platform, amplicon type, group, clustering method, taxonomic tool और LCA options configure करें।</p>
-<h2 id="section-24">24. PacBio + NextITS route<a aria-label="Permalink" class="heading-anchor" href="#section-24">#</a></h2>
-<p>केवल PacBio + ITS या LSU with NextITS।</p>
-<p>Validation, enabled prefilters, NextITS, ITSx, correction/clustering, chimera detection, dedicated LotuS3 assignment, phyloseq generation और summaries चलते हैं।</p>
-<h3 id="section-24-1">24.1. ITS region<a aria-label="Permalink" class="heading-anchor" href="#section-24-1">#</a></h3>
-<p>Options: ITS1, ITS2, LSU, SSU, ALL। LSU marker LSU सुझाता है और ITS प्रारम्भ में ITS1, लेकिन यह वास्तविक amplified region validate नहीं करता।</p>
-<h3 id="section-24-2">24.2. ITSx group<a aria-label="Permalink" class="heading-anchor" href="#section-24-2">#</a></h3>
-<p>Options: all, fungi, tracheophyta, metazoa। बहुत restrictive group heterogeneous environmental samples के लिए अनुपयुक्त हो सकता है।</p>
-<h3 id="section-24-3">24.3. NextITS clustering<a aria-label="Permalink" class="heading-anchor" href="#section-24-3">#</a></h3>
-<p>Options: UNOISE, VSEARCH, Swarm। Clustering/denoising बदलता है। Different methods के outputs सीधे identical नहीं हैं।</p>
-<h3 id="section-24-4">24.4. UNOISE option<a aria-label="Permalink" class="heading-anchor" href="#section-24-4">#</a></h3>
-<p>अलग UNOISE denoising step enable करता है; general method selector से अलग है।</p>
-<h3 id="section-24-5">24.5. Homopolymer correction<a aria-label="Permalink" class="heading-anchor" href="#section-24-5">#</a></h3>
-<p>Homopolymer polishing enable करता है। Sequences बदलती हैं; comparable runs में setting consistent रखें।</p>
-<h3 id="section-24-6">24.6. Chimera database<a aria-label="Permalink" class="heading-anchor" href="#section-24-6">#</a></h3>
-<p>Local या remote हो सकती है; मौजूद, readable, expected format और सही group/region की हो। Initial path development environment का हो सकता है; database explicitly चुनें।</p>
-<h3 id="section-24-7">24.7. Primer consistency<a aria-label="Permalink" class="heading-anchor" href="#section-24-7">#</a></h3>
-<p>Route consistent primer pair अपेक्षित करता है। एक run में अलग pairs error या unexpected behaviour दे सकते हैं।</p>
-<h2 id="section-25">25. Illumina + LotuS3 route<a aria-label="Permalink" class="heading-anchor" href="#section-25">#</a></h2>
-<p>Illumina + 16S, ITS या LSU।</p>
-<p>Design single-end के लिए एक file या paired-end के लिए comma-separated दो files देता है। Paired data पर orientation skip होती है, इसलिए primers इस step से नहीं हटते।</p>
-<p>Quality, length और coding filters R1/R2 पर अलग चलते हैं और फिर resynchronisation होती है। Length filter merged amplicon पर नहीं चलता। Mate हटने पर दूसरा read orphan बनता है।</p>
-<p>16S/ITS/LSU में coding filter सामान्यतः बंद करें, 658 बदलें/बंद करें और amplicon type, group, database जाँचें।</p>
-<h2 id="section-26">26. Design और destination preview<a aria-label="Permalink" class="heading-anchor" href="#section-26">#</a></h2>
-<p>Previews optional और प्रारम्भ में disabled हैं। Preview run name, example Run ID, design, future directory, FASTQ destinations, rewritten design path, configuration, technology, marker, database type/path, partition, resources और Singularity cache दिखाता है।</p>
-<p>Design का initial content दिखता है; paths launch पर ही rewrite होते हैं।</p>
-<h2 id="section-27">27. Generated configuration preview<a aria-label="Permalink" class="heading-anchor" href="#section-27">#</a></h2>
-<p>Form से बना Nextflow overlay दिखाता है: paths, enabled parameters, numerical values, LotuS3, IDMABIO, NextITS और Singularity directory।</p>
-<p>File में अन्य routes के parameters भी हो सकते हैं; इसका अर्थ उपयोग होना नहीं। <code>nf-schema</code> emitted values validate करता है, इसलिए invalid value process शुरू होने से पहले run रोक सकता है।</p>
-<h2 id="section-28">28. Launch से पहले जाँच<a aria-label="Permalink" class="heading-anchor" href="#section-28">#</a></h2>
-<h3 id="context">Context<a aria-label="Permalink" class="heading-anchor" href="#context">#</a></h3>
-<ul>
-<li>सही technology;</li>
-<li>primers से संगत marker;</li>
-<li>सही engine;</li>
-<li>FASTA से संगत database type।</li>
-</ul>
-<h3 id="fastq">FASTQ<a aria-label="Permalink" class="heading-anchor" href="#fastq">#</a></h3>
-<ul>
-<li>सभी files selected;</li>
-<li>duplicate basenames नहीं;</li>
-<li>सही extensions;</li>
-<li>सही R1/R2 order।</li>
-</ul>
-<h3 id="design">Design<a aria-label="Permalink" class="heading-anchor" href="#design">#</a></h3>
-<ul>
-<li>छह required columns;</li>
-<li>unique identifiers;</li>
-<li>exact paths;</li>
-<li>primers 5′→3′;</li>
-<li>MiniBar होने पर barcodes;</li>
-<li>consistent primer pairs।</li>
-</ul>
-<h3 id="filters">Filters<a aria-label="Permalink" class="heading-anchor" href="#filters">#</a></h3>
-<ul>
-<li>उचित length;</li>
-<li>relevant coding filter;</li>
-<li>सही genetic code;</li>
-<li>उचित quality;</li>
-<li>compatible orientation।</li>
-</ul>
-<h3 id="cluster">Cluster<a aria-label="Permalink" class="heading-anchor" href="#cluster">#</a></h3>
-<ul>
-<li>green connection;</li>
-<li>accessible directory;</li>
-<li>authorised partition;</li>
-<li>unit सहित memory;</li>
-<li>existing modules;</li>
-<li>पर्याप्त space।</li>
-</ul>
-<h3 id="nextits">NextITS<a aria-label="Permalink" class="heading-anchor" href="#nextits">#</a></h3>
-<ul>
-<li>मौजूद chimera database;</li>
-<li>सही region;</li>
-<li>appropriate ITSx group;</li>
-<li>consistent primers।</li>
-</ul>
-<h2 id="section-29">29. Launch पर क्या होता है<a aria-label="Permalink" class="heading-anchor" href="#section-29">#</a></h2>
-<p>BarCodeR context फिर पढ़ता है, FASTQ जाँचता है, duplicate names रोकता है, design/identifiers/databases जाँचता है, Run ID बनाता है, <code>results/</code>, <code>work/</code>, <code>meta/</code> बनाता है, design rewrite करता है, FASTQ इकट्ठा करता है, files transfer करता है, images तैयार करता है, pipeline extract करता है, configuration और Slurm script बनाता है, metadata लिखता है, <code>sbatch</code> submit करता है, Job ID लेता है और monitoring शुरू करता है।</p>
-<p>Session में दूसरा run monitor हो रहा हो तो confirmation माँगी जाती है। नया submission पिछले run को स्वतः cancel नहीं करता।</p>
-<h2 id="section-30">30. Singularity images<a aria-label="Permalink" class="heading-anchor" href="#section-30">#</a></h2>
-<p>Route के अनुसार SeqKit, LotuS3, reports, MiniBar, MAFFT, phyloseq और NextITS images उपयोग होती हैं। Location: <code>&lt;remote_root&gt;/_barcoder_singularity</code>।</p>
-<p>एप्लिकेशन shared image उपयोग/copy करने, missing image prepare/download करने और presence/size verify करने का प्रयास करता है। हर route में हर image आवश्यक नहीं: ONT के लिए MiniBar, IDMABIO के लिए MAFFT, NextITS के लिए NextITS तथा phyloseq environment। Mandatory image missing होने पर launch रुकता है।</p>
-<h2 id="section-31">31. Run timeline पढ़ना<a aria-label="Permalink" class="heading-anchor" href="#section-31">#</a></h2>
-<p>Steps: FASTQ selected, connection, design ready, remote directory, transfers, Singularity images, pipeline deployment, <code>sbatch</code> submission, Slurm monitoring।</p>
-<p>Timeline local actions, SSH operations, submission status, Slurm status और file detection को जोड़ती है। Pending, running, success, warning और error को संबंधित step के संदर्भ में पढ़ें।</p>
-<h2 id="section-32">32. Slurm states समझना<a aria-label="Permalink" class="heading-anchor" href="#section-32">#</a></h2>
-<h3 id="pending">PENDING<a aria-label="Permalink" class="heading-anchor" href="#pending">#</a></h3>
-<p>Job resources का इंतज़ार कर रहा है। कारण: unavailable resources, priority, busy partition, high memory/core requests, account limits या dependencies। Configuration बदलने से पहले Slurm reason पढ़ें।</p>
-<h3 id="running">RUNNING<a aria-label="Permalink" class="heading-anchor" href="#running">#</a></h3>
-<p>Job चल रहा है। कुछ समय तक नई files न आना हमेशा blockage नहीं।</p>
-<h3 id="completed">COMPLETED<a aria-label="Permalink" class="heading-anchor" href="#completed">#</a></h3>
-<p>Slurm script सफलतापूर्वक समाप्त। फिर भी Nextflow exit code, results, phyloseq और reports जाँचें।</p>
-<h3 id="failed">FAILED<a aria-label="Permalink" class="heading-anchor" href="#failed">#</a></h3>
-<p>Error log, Slurm outputs, <code>.nextflow.log</code>, report और history देखें।</p>
-<h3 id="out-of-memory">OUT_OF_MEMORY<a aria-label="Permalink" class="heading-anchor" href="#out-of-memory">#</a></h3>
-<p>Memory limit पार हुई। Value बढ़ाने से पहले global memory, specific process, LotuS3, report या NextITS पहचानें।</p>
-<h3 id="timeout">TIMEOUT<a aria-label="Permalink" class="heading-anchor" href="#timeout">#</a></h3>
-<p>Maximum duration पहुँची। अधिक उपयुक्त partition चुनें, complexity घटाएँ या बड़ा limit माँगें।</p>
-<h3 id="cancelled">CANCELLED<a aria-label="Permalink" class="heading-anchor" href="#cancelled">#</a></h3>
-<p>Manual, administrator, rule या dependency से cancel।</p>
-<h3 id="unknown-missing-job">Unknown या missing job<a aria-label="Permalink" class="heading-anchor" href="#unknown-missing-job">#</a></h3>
-<p><code>squeue</code> में न दिखने वाला job <code>sacct</code> में final state रख सकता है। BarCodeR संभव होने पर दोनों query करता है।</p>
-<h2 id="section-33">33. Execution log<a aria-label="Permalink" class="heading-anchor" href="#section-33">#</a></h2>
-<h3 id="section-33-1">33.1. Local operations<a aria-label="Permalink" class="heading-anchor" href="#section-33-1">#</a></h3>
-<p>Selection, validation, connection, directory creation, transfer, preparation, launch और file detection।</p>
-<h3 id="section-33-2">33.2. Monitoring<a aria-label="Permalink" class="heading-anchor" href="#section-33-2">#</a></h3>
-<p>Job ID, Slurm status, detected progress, new outputs, completion और phyloseq presence।</p>
-<h3 id="section-33-3">33.3. Standard output और standard error<a aria-label="Permalink" class="heading-anchor" href="#section-33-3">#</a></h3>
-<p>Current log के मुख्य tabs नहीं, लेकिन history details, run files, error preview और downloads में उपलब्ध हैं।</p>
-<h3 id="section-33-4">33.4. <code>.nextflow.log</code><a aria-label="Permalink" class="heading-anchor" href="#section-33-4">#</a></h3>
-<p>Processes, commands, errors, resume, work files और validation का विस्तृत log; मुख्य diagnostic source।</p>
-<h2 id="section-34">34. Produced results<a aria-label="Permalink" class="heading-anchor" href="#section-34">#</a></h2>
-<p>Route के अनुसार:</p>
-<ul>
-<li><code>Steps/files</code>: preparatory files और published inputs;</li>
-<li><code>Steps/demultiplexing_files</code>: demultiplexing और metrics;</li>
-<li><code>Steps/filters</code>: orientation, quality, length, coding और orphans;</li>
-<li><code>Steps/lotus3</code>: LotuS3 outputs;</li>
-<li><code>Steps/nextITS</code>: NextITS outputs;</li>
-<li><code>Steps/lotus3_taxo</code>: NextITS-associated taxonomy;</li>
-<li><code>Steps/phyloseq</code>: NextITS phyloseq generation/storage;</li>
-<li><code>Steps/tax_db</code>: cleaned database और extracted taxonomy;</li>
-<li><code>OMB_logs</code>: summaries, reports, timeline, trace, graph, versions, parameters;</li>
-<li><code>final_table/idmabio_outputs</code>: IDMABIO tables, alignments और report।</li>
-</ul>
-<p>Exact structure route और options पर निर्भर करती है।</p>
-<h2 id="section-35">35. Phyloseq object import<a aria-label="Permalink" class="heading-anchor" href="#section-35">#</a></h2>
-<p>BarCodeR <code>.rds</code>, <code>.rda</code> या <code>.RData</code> files खोजता है जिनमें phyloseq हो सकता है। Filename valid object की गारंटी नहीं।</p>
-<p>Import के दौरान file अस्थायी रूप से download, open, phyloseq objects खोजे, compatibility जाँची, आवश्यकता पर choice दी और selected object जोड़ा जाता है।</p>
-<p>Run, file और object से unique name बनता है। Provenance के लिए run parameters attach हो सकते हैं।</p>
-<p>Failed run में भी phyloseq मिल सकता है। वह partial या failure से पहले बना हो सकता है। उपयोग से पहले logs और content जाँचें।</p>
-<h2 id="section-36">36. Submission के बाद actions<a aria-label="Permalink" class="heading-anchor" href="#section-36">#</a></h2>
-<h3 id="section-36-1">36.1. Adjust करके relaunch<a aria-label="Permalink" class="heading-anchor" href="#section-36-1">#</a></h3>
-<p>Files और parameters रखता है, modifications की अनुमति देता है और नया submission तैयार करता है। Previous run cancel नहीं होता।</p>
-<h3 id="section-36-2">36.2. New analysis — शुरुआत से<a aria-label="Permalink" class="heading-anchor" href="#section-36-2">#</a></h3>
-<p>Files, context, analysis parameters और timeline reset करता है; connection और कुछ cluster settings रखता है। Submitted job चलता रहता है और history में रहता है।</p>
-<h3 id="section-36-3">36.3. Relaunch न करें<a aria-label="Permalink" class="heading-anchor" href="#section-36-3">#</a></h3>
-<p>Panel बंद करता है, monitoring या job नहीं बदलता। बाद में दोबारा खोला जा सकता है।</p>
-<h2 id="section-37">37. Analysis history<a aria-label="Permalink" class="heading-anchor" href="#section-37">#</a></h2>
-<p>Scan configured root directory के नीचे runs खोजता है। Results path, permissions, metadata, files और Slurm availability पर निर्भर हैं।</p>
-<p>History Run ID, directory, Job ID, state, dates, duration, FASTQ/sample counts, size, memory, CPU, phyloseq और cleanup status दिखा सकती है।</p>
-<h3 id="section-37-1">37.1. Details और monitoring resume<a aria-label="Permalink" class="heading-anchor" href="#section-37-1">#</a></h3>
-<p>Parameters, paths, exit codes, Slurm information, files और errors दिखते हैं। Resume monitoring interface को run से जोड़ता है, computation फिर शुरू नहीं करता।</p>
-<h3 id="section-37-2">37.2. Files browse करना<a aria-label="Permalink" class="heading-anchor" href="#section-37-2">#</a></h3>
-<p>Search, groups open करना, text files की अंतिम 200 lines preview, download और phyloseq import।</p>
-<h3 id="section-37-3">37.3. Job cancel करना<a aria-label="Permalink" class="heading-anchor" href="#section-37-3">#</a></h3>
-<p>Slurm से main job और identifiable child jobs cancel होते हैं। Directory और पहले बने files रहते हैं।</p>
-<h3 id="section-37-4">37.4. Run cleanup<a aria-label="Permalink" class="heading-anchor" href="#section-37-4">#</a></h3>
-<p>Intermediate files हटाता है और सामान्यतः <code>results/</code>, <code>meta/</code> रखता है। Irreversible है: space बचता है, लेकिन resume cache और diagnostic material हटते हैं।</p>
-<h3 id="section-37-5">37.5. Run delete करना<a aria-label="Permalink" class="heading-anchor" href="#section-37-5">#</a></h3>
-<p>पूरा remote directory—results, metadata, logs, intermediates, phyloseq—हटता है। पहले आवश्यक files सुरक्षित करें।</p>
-<h2 id="section-38">38. Troubleshooting<a aria-label="Permalink" class="heading-anchor" href="#section-38">#</a></h2>
+<p>एक त्रुटि स्वीकार हो तो डिज़ाइन के किन्हीं दो बारकोड में कम से कम तीन क्षार का अंतर होना चाहिए, वरना रन शुरू नहीं होता। नकली डेटा पर एक परीक्षण में इस सेटिंग से 18% ज़्यादा रीड बचे, और 0.1% की जगह 0.3% रीड गलत नमूने में गए।</p>
+<h2 id="section-8">8. प्राइमर और रीड की दिशा<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>LotuS3 रीड की तुलना एक ही दिशा में करता है। कोई जीव दोनों दिशाओं में पढ़ा जाए तो उसकी दो इकाइयाँ बनती हैं और गिनती बँट जाती है। इसलिए रीड एक ही दिशा में और बिना प्राइमर के होने चाहिए।</p>
+<h3 id="heading-15">प्राइमर के सवाल का जवाब देना<a aria-label="Permalink" class="heading-anchor" href="#heading-15">#</a></h3>
+<p>LotuS3 के साथ रन शुरू करने से पहले इस सवाल का जवाब चाहिए: <strong>क्या PCR प्राइमर अभी भी FASTQ में मौजूद हैं?</strong></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>लक्षण</th>
-<th>संभावित कारण</th>
-<th>जाँच / सुधार</th>
+<th>जवाब</th>
+<th>रन क्या करता है</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>File button locked</td>
-<td>Context validate नहीं या बदला गया</td>
-<td>Technology, marker, engine फिर validate करें</td>
+<td><strong>हाँ</strong></td>
+<td>फ़िल्टर से पहले Cutadapt प्राइमर हटाता है और रीड को एक ही दिशा में लाता है।</td>
 </tr>
 <tr>
-<td>Connection yellow</td>
-<td>SSH खुला लेकिन prerequisites अधूरे</td>
-<td>Slurm, <code>tar</code>, modules, permissions, root जाँचें</td>
+<td><strong>नहीं, वे पहले ही हटाए जा चुके हैं</strong></td>
+<td>न कुछ काटा जाता है, न पलटा जाता है। रन रीड की दिशा जाँचता है।</td>
 </tr>
 <tr>
-<td>SSH refused</td>
-<td>Host, port, user, key या relay गलत</td>
-<td>BarCodeR के बाहर वही settings test करें</td>
-</tr>
-<tr>
-<td>Local files नहीं मिलते</td>
-<td>Files moved या mount unavailable</td>
-<td>फिर चुनें और transfer करें</td>
-</tr>
-<tr>
-<td>दो FASTQ same name</td>
-<td>Basename collision</td>
-<td>Selection से पहले rename करें</td>
-</tr>
-<tr>
-<td>Design पहले accept, फिर reject</td>
-<td>Editor ने केवल दो columns जाँचे</td>
-<td>छह exact columns दें</td>
-</tr>
-<tr>
-<td>Design FASTQ missing</td>
-<td>Name, extension, case या path अलग</td>
-<td>Basenames exact compare करें</td>
-</tr>
-<tr>
-<td>Sample names rejected</td>
-<td>Spaces, accents, characters, duplicates</td>
-<td>Automatic correction लगाकर review करें</td>
-</tr>
-<tr>
-<td>Orientation primer नहीं पाता</td>
-<td>Primer absent, reverse, removed या गलत</td>
-<td>FASTQ और 5′→3′ sequences जाँचें</td>
-</tr>
-<tr>
-<td>कोई read नहीं बचा</td>
-<td>Filters strict या inconsistent</td>
-<td>पहली zero metric पहचानें</td>
-</tr>
-<tr>
-<td>Length Illumina हटाता है</td>
-<td>Amplicon length R1/R2 पर लागू</td>
-<td>Individual read length दें या disable करें</td>
-</tr>
-<tr>
-<td><code>nf-schema</code> error</td>
-<td>Invalid value या file</td>
-<td>Logs और <code>.nextflow.log</code> पढ़ें</td>
-</tr>
-<tr>
-<td>Singularity image missing</td>
-<td>Cache, download, module, space, permissions</td>
-<td><code>_barcoder_singularity</code> और resources जाँचें</td>
-</tr>
-<tr>
-<td>लंबे समय PENDING</td>
-<td>Resources, priority, partition, account</td>
-<td>Requests बदलने से पहले Slurm reason पढ़ें</td>
-</tr>
-<tr>
-<td>OUT_OF_MEMORY</td>
-<td>Global या process memory कम</td>
-<td>Trace/logs में failing process पहचानें</td>
-</tr>
-<tr>
-<td>COMPLETED लेकिन phyloseq नहीं</td>
-<td>Step नहीं चला, file अन्यत्र या incomplete</td>
-<td><code>results/</code>, <code>Steps/</code>, exit code जाँचें</td>
-</tr>
-<tr>
-<td>Failure के बाद phyloseq</td>
-<td>Error से पहले object बना</td>
-<td>Dimensions, reads, taxonomy, steps जाँचें</td>
-</tr>
-<tr>
-<td>History empty</td>
-<td>गलत root, cluster या permissions</td>
-<td>Root सुधारकर scan करें</td>
-</tr>
-<tr>
-<td>Cleanup के बाद resume नहीं</td>
-<td><code>work/</code> cache हट गया</td>
-<td>Final results उपयोग करें या नया run submit करें</td>
+<td><strong>मुझे नहीं पता</strong></td>
+<td>रन शुरू नहीं हो सकता। पहले निदान चलाएँ।</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-39">39. Final checklist<a aria-label="Permalink" class="heading-anchor" href="#section-39">#</a></h2>
-<h3 id="context-2">Context<a aria-label="Permalink" class="heading-anchor" href="#context-2">#</a></h3>
+<p><strong>रन से पहले और दौरान प्राइमर निदान (Cutadapt, केवल पठन)</strong> डिज़ाइन के प्राइमर FASTQ में खोजता है और उनकी दिशा बताता है, कुछ बदले बिना। यह शुरू में चुना हुआ नहीं होता। पैरामीटर की पुष्टि करते समय एक छोटा जॉब हर फ़ाइल के पहले 1,000 रीड पढ़ता है, ज़्यादा से ज़्यादा दस मिनट में। फ़ाइल की शुरुआत बाकी हिस्से से अलग हो सकती है। रन के दौरान निदान सभी रीड पढ़ता है। सुधार के बाद <strong>पुनः चलाएँ</strong> इसे दोबारा चलाता है।</p>
+<h3 id="heading-16">जब प्राइमर मौजूद हों<a aria-label="Permalink" class="heading-anchor" href="#heading-16">#</a></h3>
+<p><strong>प्राइमर F (primerF) अनिवार्य करें</strong> और <strong>प्राइमर R (primerR) अनिवार्य करें</strong> उन रीड या जोड़ियों को हटाते हैं जिनमें वह प्राइमर नहीं है। <strong>फ़ाइलों के अनुसार</strong> दोनों प्राइमर माँगता है, सिवाय एक फ़ाइल वाले Illumina के, जहाँ रीड अक्सर प्राइमर R से पहले खत्म हो जाता है।</p>
+<p><strong>प्राइमर पर सहन योग्य त्रुटियाँ</strong> 0 से 2 तक होता है, शुरू में 2। क्षार का जुड़ना या छूटना केवल Nanopore में चलता है।</p>
+<p>रन LotuS3 से पहले रुक जाता है अगर 10% से कम रीड में प्राइमर हों, कटाई के बाद कोई नमूना खाली हो, या न्यूनतम लंबाई सबसे लंबे कटे रीड से ज़्यादा हो। जिस नमूने के आधे से कम रीड में प्राइमर हों, उसकी सूचना दी जाती है। ब्योरा <code>results/Steps/primer_cut/</code> में है।</p>
+<p>दो कमियाँ हैं। रीड दूसरे प्राइमर के बीच में खत्म हो तो अंत के कुछ असली क्षार भी कट सकते हैं। कोई प्राइमर अनिवार्य न हो तो बिना प्राइमर वाले रीड की दिशा नहीं जाँची जाती।</p>
+<h3 id="heading-17">जब प्राइमर पहले ही हटाए जा चुके हों<a aria-label="Permalink" class="heading-anchor" href="#heading-17">#</a></h3>
+<p>डिज़ाइन में <code>primerF</code> और <code>primerR</code> वैकल्पिक हो जाते हैं। भरे हों तो वे प्राइमर के बचे अंश खोजने के काम आते हैं। एक ही पंक्ति में दोनों भरें या कोई नहीं।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>जाँच</th>
+<th>रन रुकता है अगर</th>
+<th>चेतावनी मिलती है अगर</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>रीड की दिशा, हर फ़ाइल के 1,000 रीड को वर्गिकी डेटाबेस से मिलाकर</td>
+<td>पहचाने गए रीड में से कम से कम 1%, और कम से कम 10, उलटी दिशा में हों</td>
+<td>सभी रीड डेटाबेस की उलटी दिशा में हों</td>
+</tr>
+<tr>
+<td>दिशा जाँचना संभव नहीं: 300 से कम रीड पहचाने गए, या डेटाबेस दोनों दिशाओं में लिखा है</td>
+<td>दिशा की पुष्टि नहीं की गई</td>
+<td>दिशा की पुष्टि की गई है</td>
+</tr>
+<tr>
+<td>R1 और R2 का मेल</td>
+<td>आधे से कम रीड का जोड़ा मिले</td>
+<td>90% से कम रीड का जोड़ा मिले</td>
+</tr>
+<tr>
+<td>प्राइमर के बचे अंश</td>
+<td>किसी फ़ाइल के कम से कम 1% रीड में, और कम से कम 10 में, अंश हों</td>
+<td>इससे कम बचे हों</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>यदि दिशा की जाँच नहीं हो सकती, तब भी जारी रखें: मेरे सभी रीड्स एक ही दिशा में हैं</strong> उन जीवों के लिए है जो डेटाबेस में नहीं हैं, और बहुत छोटे डेटा के लिए। दोनों दिशाएँ मिली हुई हों तो यह विकल्प रन को रुकने से नहीं बचाता। तब रीड को एक ही दिशा में लाएँ, या प्राइमर वाली FASTQ से शुरू करके <strong>हाँ</strong> चुनें।</p>
+<p>1% से कम मिलावट की सूचना नहीं दी जाती। हर फ़ाइल का ब्योरा <code>Steps/primer_free_check/</code> में रहता है, रन रुक गया हो तब भी।</p>
+<h3 id="nextits">NextITS के साथ और आंतरिक मार्ग पर<a aria-label="Permalink" class="heading-anchor" href="#nextits">#</a></h3>
+<p>NextITS खुद प्राइमर खोजता है और रीड को एक ही दिशा में लाता है। जिस रीड में प्राइमर न मिलें, उसे वह हटा देता है। प्राइमर का सवाल यहाँ भी पूछा जाता है, और केवल <strong>हाँ</strong> जवाब पर रन शुरू होता है। प्राइमर हटाए जा चुके हों तो LotuS3 चुनें। पूरे रन में प्राइमर की एक ही जोड़ी होनी चाहिए। निदान चुना हो और उसे बहुत कम प्राइमर मिलें, तो उसे पढ़कर जवाब की पुष्टि करनी होती है, वरना रन NextITS के पहले चरण से पहले रुक जाता है।</p>
+<p>प्लेटफ़ॉर्म के आंतरिक मार्ग पर यह सवाल नहीं पूछा जाता। <strong>reads को पुन: दिशा दें और प्राइमर हटाएँ</strong> Cutadapt से दोनों प्राइमर के बीच का हिस्सा एक ही दिशा में रखवाता है। जिस रीड में दोनों प्राइमर न हों, वह हटा दिया जाता है। यह विकल्प शुरू में चुना हुआ नहीं होता। ब्योरा <code>Steps/filters/orient/</code> में है: एक रीड से कई अनुक्रम निकल सकते हैं, जो अलग गिने जाते हैं।</p>
+<h2 id="section-9">9. रीड फ़िल्टर करना<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<p>फ़िल्टर इस क्रम में लगते हैं: गुणवत्ता, लंबाई, फिर कोडिंग। हर फ़िल्टर को केवल वही रीड मिलते हैं जो पिछले से बचे हों। कोई रीड न बचे तो रन रुक जाता है। तीनों फ़िल्टर शुरू में बंद रहते हैं।</p>
+<p>इसके बाद LotuS3 और NextITS अपनी सीमाओं से दोबारा फ़िल्टर करते हैं। एप्लिकेशन इन सीमाओं को चुने हुए फ़िल्टर से मिला देता है। फ़िल्टर बंद करने से इंजन की सीमा नहीं हटती।</p>
+<p>युग्मित रीड में R1 और R2 अलग-अलग फ़िल्टर होते हैं। एक हटे तो दूसरा भी हटता है।</p>
+<h3 id="heading-18">गुणवत्ता<a aria-label="Permalink" class="heading-anchor" href="#heading-18">#</a></h3>
+<p><strong>औसत गुणवत्ता के आधार पर filter करें</strong> उन रीड को हटाता है जिनकी औसत गुणवत्ता <strong>न्यूनतम औसत गुणवत्ता (Phred)</strong> से कम हो, जो शुरू में 20 है। यह औसत त्रुटि की संभावनाओं पर निकलता है, Phred स्कोर पर नहीं: खराब गुणवत्ता वाले हिस्से का असर ज़्यादा पड़ता है।</p>
+<p>गुणवत्ता की बाकी जाँच इंजन करता है:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>असर</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>गुणवत्ता विंडो की चौड़ाई (nt)</strong> और <strong>विंडो के भीतर न्यूनतम गुणवत्ता</strong></td>
+<td>इतनी चौड़ाई का कोई हिस्सा सीमा से नीचे हो तो रीड हटाता है।</td>
+</tr>
+<tr>
+<td><strong>Trimming विंडो की चौड़ाई (nt)</strong> और <strong>Trimming से पहले न्यूनतम गुणवत्ता</strong></td>
+<td>रीड को हटाने की जगह उसका अंत काटता है।</td>
+</tr>
+<tr>
+<td><strong>अधिकतम अपेक्षित त्रुटियाँ</strong></td>
+<td>गुणवत्ता स्कोर से अनुमानित त्रुटियों की संख्या सीमित करता है। LotuS3 में इस संख्या के भीतर रहने के लिए रीड छोटा किया जाता है।</td>
+</tr>
+</tbody>
+</table></div>
+<p>विंडो की गुणवत्ता, कटाई या अपेक्षित त्रुटियों की जाँच बंद करने के लिए <code>-1</code> लिखें।</p>
+<h3 id="heading-19">लंबाई<a aria-label="Permalink" class="heading-anchor" href="#heading-19">#</a></h3>
+<p><strong>लंबाई के आधार पर filter करें</strong> एक दायरे के रीड रखता है, दोनों छोर समेत।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>तरीका</th>
+<th>रखा जाने वाला दायरा</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>अपेक्षित लंबाई ± सहिष्णुता</strong></td>
+<td>हर लंबाई के आसपास। <code>313,658</code> और सहिष्णुता 30 से 283–343 और 628–688 बचते हैं। शुरू में: 658 ± 100।</td>
+</tr>
+<tr>
+<td><strong>दो लंबाइयों के बीच</strong></td>
+<td>न्यूनतम लंबाई से अधिकतम लंबाई तक।</td>
+</tr>
+<tr>
+<td><strong>कम से कम X bp</strong></td>
+<td>न्यूनतम लंबाई तक पहुँचने वाले सभी।</td>
+</tr>
+<tr>
+<td><strong>अधिकतम X bp</strong></td>
+<td>अधिकतम लंबाई से आगे न जाने वाले सभी।</td>
+</tr>
+</tbody>
+</table></div>
+<p>रन प्राइमर हटाता हो तो लंबाई उन्हें हटाने के बाद मापी जाती है। NextITS के साथ फ़िल्टर पूरा रीड मापता है। युग्मित रीड में लंबाई हर रीड की होती है: 2 × 250 के साथ अपेक्षित लंबाई 658 रखने पर सब हट जाएगा।</p>
+<p><strong>बहिष्कृत करने के लिए परास (वैकल्पिक)</strong> दायरे में से एक अंतराल निकाल देता है, जैसे प्राइमर डाइमर के लिए <code>100-200</code>। <strong>इससे आगे काटें (bp)</strong> बहुत लंबे रीड को हटाने की जगह छोटा करता है।</p>
+<h3 id="heading-20">अनुक्रम की सामग्री<a aria-label="Permalink" class="heading-anchor" href="#heading-20">#</a></h3>
+<p><strong>अधिकतम अनिर्धारित क्षार</strong> N की संख्या सीमित करता है। <strong>अधिकतम होमोपॉलिमर (nt)</strong> एक ही क्षार के लगातार दोहराव की लंबाई सीमित करता है। <strong>read के आरंभ में हटाए गए क्षार</strong> हर जाँच से पहले तय संख्या में क्षार काटता है।</p>
+<p><strong>केवल अनुवाद-योग्य reads रखें</strong> वे रीड रखता है जिनके कम से कम एक पठन फ़्रेम में स्टॉप कोडॉन न हो। यह फ़िल्टर COI के लिए ठीक है। 16S, 18S, ITS और LSU के लिए इसे न चुनें। <strong>आनुवंशिक कोड</strong> में चार तालिकाएँ हैं: 1 (मानक), 2 (कशेरुकी माइटोकॉन्ड्रिया), 5 (अकशेरुकी माइटोकॉन्ड्रिया) और 11 (जीवाणु, आर्किया और प्लास्टिड)। केवल दी गई दिशा के तीन फ़्रेम जाँचे जाते हैं। जोड़ी कोडिंग हिस्से का केवल एक अंश ढकती हो तो नतीजा सावधानी से पढ़ें।</p>
+<h3 id="lotus3">LotuS3 की सीमाएँ<a aria-label="Permalink" class="heading-anchor" href="#lotus3">#</a></h3>
+<p>LotuS3 अपने SDM प्रोग्राम से रीड फ़िल्टर करता है। खाली फ़ील्ड में पाइपलाइन के साथ दिया गया मान रहता है:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सीमा</th>
+<th>Nanopore</th>
+<th>PacBio</th>
+<th>Illumina</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>लंबाई</td>
+<td>100 से 2,000 bp</td>
+<td>900 से 2,300 bp</td>
+<td>110 से 1,000 bp</td>
+</tr>
+<tr>
+<td>औसत गुणवत्ता</td>
+<td>20</td>
+<td>27</td>
+<td>27</td>
+</tr>
+<tr>
+<td>N क्षार</td>
+<td>10</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>होमोपॉलिमर</td>
+<td>22</td>
+<td>16</td>
+<td>8</td>
+</tr>
+<tr>
+<td>विंडो में गुणवत्ता</td>
+<td>150 nt पर 10</td>
+<td>कोई नहीं</td>
+<td>50 nt पर 25</td>
+</tr>
+<tr>
+<td>अंत की कटाई</td>
+<td>कोई नहीं</td>
+<td>कोई नहीं</td>
+<td>20 nt पर 25 से नीचे</td>
+</tr>
+<tr>
+<td>अपेक्षित त्रुटियाँ</td>
+<td>कोई सीमा नहीं</td>
+<td>कोई सीमा नहीं</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>बारकोड में त्रुटियाँ</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>लंबाई का फ़िल्टर चुना हो तो एप्लिकेशन SDM का दायरा इतना बढ़ाता है कि माँगा गया दायरा उसमें आ जाए। गुणवत्ता का फ़िल्टर चुना हो तो SDM को वही न्यूनतम गुणवत्ता मिलती है। फ़िल्टर बंद हो तो तालिका का मान लागू होता है। जैसे, लंबाई के फ़िल्टर के बिना 600 bp का PacBio ITS न्यूनतम 900 bp की वजह से पूरा हट जाता है और तालिका खाली मिलती है। ऐसे में SDM का लॉग सीमाओं से बाहर के रीड की संख्या देता है।</p>
+<p>उन्नत दृश्य के तीन खंड SDM की दूसरी सेटिंग तक पहुँचाते हैं:</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>सही technology, marker और route।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Database type और file संगत।</li>
+<li><strong>6. बारकोड, प्राइमर और एडाप्टर</strong>: बारकोड में स्वीकार त्रुटियाँ, हटाया जाने वाला एडाप्टर, अनुक्रमों में बारकोड रखना या न रखना। बारकोड या प्राइमर रखने से क्लस्टरिंग बिगड़ती है। एडाप्टर में IUPAC अक्षरों के अलावा कुछ हो तो उसे छोड़ दिया जाता है और फ़ील्ड के नीचे संदेश यह बताता है।</li>
+<li><strong>7. रीड के भीतर एम्प्लिकॉन की पहचान</strong>, केवल आंतरिक मार्ग पर: प्राइमर की गहरी खोज, रीड से छोटा एम्प्लिकॉन, उलटे रीड, अदला-बदली वाली जोड़ियाँ। शुरू में सब चालू रहता है। ये जाँच बंद करने पर असामान्य रीड छूट जाते हैं।</li>
+<li><strong>8. त्रुटि मॉडल</strong>, केवल Illumina: ज़्यादा से ज़्यादा 2.5 अपेक्षित त्रुटियाँ और 0.005 की अल्फ़ा सीमा। यह जाँच गुणवत्ता वाले खंड की जाँच के अलावा होती है।</li>
 </ul>
-<h3 id="design-2">Design<a aria-label="Permalink" class="heading-anchor" href="#design-2">#</a></h3>
+<h3 id="nextits-2">NextITS की सीमाएँ<a aria-label="Permalink" class="heading-anchor" href="#nextits-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>जाँच</th>
+<th>दिया गया मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>प्राइमर हटाने के बाद न्यूनतम लंबाई</td>
+<td>10 bp</td>
+</tr>
+<tr>
+<td>प्रति क्षार अपेक्षित त्रुटि दर</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>N क्षार</td>
+<td>4</td>
+</tr>
+<tr>
+<td>होमोपॉलिमर</td>
+<td>25</td>
+</tr>
+<tr>
+<td>प्राइमर में त्रुटियाँ</td>
+<td>2</td>
+</tr>
+<tr>
+<td>अपेक्षित त्रुटियों की कुल संख्या</td>
+<td>कोई सीमा नहीं, जब तक फ़ील्ड न भरा जाए</td>
+</tr>
+</tbody>
+</table></div>
+<p>NextITS में अधिकतम लंबाई नहीं है। इसलिए लंबाई के फ़िल्टर के बिना रीड के आकार पर कोई रोक नहीं रहती। वह औसत गुणवत्ता भी नहीं जाँचता: एप्लिकेशन माँगी गई गुणवत्ता को त्रुटि दर में बदलता है, और 20 का 0.01 हो जाता है। दोनों माप करीब हैं, पर एक जैसे नहीं।</p>
+<h2 id="section-10">10. रीड देखकर सीमाएँ चुनना<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
+<h3 id="heading-21">गुणवत्ता और लंबाई का पूर्वावलोकन<a aria-label="Permalink" class="heading-anchor" href="#heading-21">#</a></h3>
+<p><strong>रीड की गुणवत्ता और लंबाई का इंटरैक्टिव चयन</strong> ज़्यादा से ज़्यादा पाँच फ़ाइलों की शुरुआत पढ़ता है: कंप्यूटर पर प्रति फ़ाइल 20,000 रीड, क्लस्टर पर 5,000। चित्र हर रीड को उसकी लंबाई और औसत गुणवत्ता के अनुसार रखता है। हरा हिस्सा दिखाता है कि मौजूदा सेटिंग क्या रखेंगी। लाल रेखाएँ इंजन की सीमाएँ हैं।</p>
+<p>दिखाई गई लंबाइयों में प्राइमर हटाने का हिसाब शामिल है। एक टिप्पणी घटाए गए क्षार की संख्या बताती है।</p>
+<p>माउस से एक आयत बनाएँ, फिर चुनें:</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>छह required columns।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Unique और safe identifiers।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>FASTQ सही referenced।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>सही barcodes और primers।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Consistent primer pairs।</li>
+<li><strong>यह चयन रखें</strong> लंबाई का दायरा भरता है, और आयत नीचे तक न जाता हो तो न्यूनतम गुणवत्ता भी;</li>
+<li><strong>यह परास बाहर करें</strong> उस अंतराल को हटाई जाने वाली लंबाइयों में जोड़ता है।</li>
 </ul>
-<h3 id="parameters">Parameters<a aria-label="Permalink" class="heading-anchor" href="#parameters">#</a></h3>
+<p>बचने वाला हिस्सा फ़ाइलों की शुरुआत से आँका जाता है। रन में वह अलग हो सकता है। कुछ रीड बहुत लंबे हों तो अक्ष 99.5वें पर्सेंटाइल पर रुकता है और उनकी संख्या बताई जाती है।</p>
+<h3 id="illumina">क्लस्टर पर Illumina रीड मापना<a aria-label="Permalink" class="heading-anchor" href="#illumina">#</a></h3>
+<p>चरण 3 में, फ़ाइलों की पुष्टि के बाद, <strong>मेरे रीड मापें</strong> एक कोर और ज़्यादा से ज़्यादा एक घंटे का जॉब भेजता है। वह सभी रीड गिनता है और हर फ़ाइल में शुरू से अंत तक फैले हुए 10,000 तक रीड मापता है। यह माप वैकल्पिक है और इसके बिना भी रन शुरू हो सकता है।</p>
+<p>तालिका हर नमूने के लिए जोड़ियों की संख्या, उनका मेल, Q20 और Q30 क्षार का हिस्सा और उन जोड़ियों का हिस्सा देती है जिनमें ओवरलैप नहीं मिला। कम से कम 20 क्षार का ओवरलैप खोजा जाता है। चित्र रीड की लंबाई के साथ गुणवत्ता दिखाता है। फ़ाइलें या डिज़ाइन बदलें तो नतीजे पर पुराना होने का निशान लगता है।</p>
+<p><strong>सीमाएँ सिमुलेट करें</strong> दी गई गुणवत्ता, लंबाई, N की संख्या और अपेक्षित त्रुटियों की संख्या के लिए बचने वाले रीड का हिस्सा निकालता है। जोड़ी तभी बचती है जब उसके दोनों रीड पास हों। <strong>इन सीमाओं को अपनाएँ</strong> ये मान रन की सेटिंग में कॉपी करता है, अपेक्षित त्रुटियों को छोड़कर, जो अलग दिखाई जाती हैं क्योंकि SDM उनसे रीड छोटे करता है।</p>
+<h2 id="section-11">11. LotuS3 की सेटिंग<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
+<p>LotuS3 रीड को इकाइयों (OTU, ASV या ZOTU) में समूहित करता है, काइमेरा हटाता है और फिर हर इकाई को नाम देता है। दो रन की तुलना तभी सार्थक है जब विधि, सीमा और डेटाबेस एक ही हों।</p>
+<h3 id="heading-22">अनुक्रमों का समूहन<a aria-label="Permalink" class="heading-anchor" href="#heading-22">#</a></h3>
+<p><strong>एम्प्लिकॉन का प्रकार (अनिवार्य)</strong>: SSU, LSU, ITS, ITS1, ITS2 या custom, वास्तव में प्रवर्धित क्षेत्र के अनुसार। <strong>प्लेटफ़ॉर्म (LotuS3)</strong> और <strong>वर्गिकी समूह</strong> ज़्यादातर मामलों में स्वचालित मान पर रहते हैं: वे तकनीक और मार्कर से तय होते हैं।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>क्लस्टरिंग / डीनॉइज़िंग</strong></th>
+<th>मिलने वाली इकाइयाँ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unoise</code> (शुरू में), <code>dada2</code></td>
+<td>त्रुटि सुधार के बाद सटीक वेरिएंट।</td>
+</tr>
+<tr>
+<td><code>uparse</code></td>
+<td>97% पर OTU, सीमा तय है।</td>
+</tr>
+<tr>
+<td><code>cdhit</code>, <code>vsearch</code></td>
+<td><strong>OTU समानता (%)</strong> में चुनी सीमा पर OTU, 50 से 100%, शुरू में 97।</td>
+</tr>
+<tr>
+<td><code>swarm</code></td>
+<td><strong>स्वार्म दूरी</strong> के अनुसार एक से एक जुड़ते अनुक्रम (खाली हो तो 1)।</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>उन्नत सेटिंग</th>
+<th>काम</th>
+<th>फ़ील्ड खाली हो तो</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>क्लस्टरिंग से पहले न्यूनतम प्रचुरता</strong></td>
+<td>माँगी गई प्रतियों की संख्या, <code>प्रतियाँ:नमूने</code> के रूप में। <code>8:1,4:2,3:3</code> उस अनुक्रम को रखता है जो एक नमूने में 8 बार, दो में 4 बार या तीन में 3 बार दिखे। इसे बढ़ाने से शोर भी घटता है और दुर्लभ टैक्सॉन भी।</td>
+<td><code>8:1,4:2,3:3</code>, और PacBio के लिए <code>0</code></td>
+</tr>
+<tr>
+<td><strong>VSEARCH सादृश्य परिभाषा</strong></td>
+<td>समानता प्रतिशत का सूत्र, क्लस्टरिंग और काइमेरा के लिए।</td>
+<td>VSEARCH का सूत्र</td>
+</tr>
+<tr>
+<td><strong>पुनर्संरेखण सादृश्य (%)</strong></td>
+<td>किसी इकाई में रीड गिनने के लिए ज़रूरी समानता, 50 से 100%। घटाने पर ज़्यादा रीड गिने जाते हैं।</td>
+<td>क्लस्टरिंग की सीमा, या UNOISE और DADA2 में 99%</td>
+</tr>
+<tr>
+<td><strong>क्लस्टरिंग से पहले युग्म विलय</strong></td>
+<td>केवल Illumina। <code>0</code> पहले समूह बनाता है, फिर जोड़ियाँ मिलाता है। <code>1</code> पहले मिलाता है: LotuS3 इसे प्रायोगिक बताता है।</td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="heading-23">इकाइयों को नाम देना<a aria-label="Permalink" class="heading-anchor" href="#heading-23">#</a></h3>
+<p><strong>वर्गिकी निर्धारण</strong> में RDP classifier, BLAST, Lambda, UTAX, SINTAX, VSEARCH और USEARCH हैं। शुरू में BLAST चुना रहता है। <strong>RDP विश्वास सीमा</strong> (शुरू में 0.8) और <strong>SINTAX/UTAX विश्वास सीमा</strong> (खाली हो तो 0.8) अपने-अपने उपकरण के साथ दिखते हैं। ऊँची सीमा से नाम ज़्यादा भरोसेमंद होते हैं और बिना नाम की इकाइयाँ बढ़ती हैं।</p>
+<p><strong>निर्धारण मोड</strong>: <code>0</code> करीबी संदर्भों का साझा पूर्वज (LCA) खोजता है, <code>1</code> सबसे अच्छा संदर्भ लेता है। एक ही वंश की तीन जातियाँ बराबर मेल खाएँ तो LCA वंश पर रुकता है। सबसे अच्छा संदर्भ ज़्यादा जाति-नाम देता है, पर डेटाबेस की एक गलती भी उसे भटका सकती है।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>LCA की सेटिंग</th>
+<th>काम</th>
+<th>शुरू में</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>न्यूनतम LCA कवरेज</strong></td>
+<td>अनुक्रम का जितना हिस्सा संरेखित होना चाहिए।</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><strong>प्रति रैंक पहचान सीमाएँ</strong></td>
+<td>जाति से संघ तक माँगी गई समानता। ये मान मार्कर और अध्ययन के समूह पर निर्भर हैं।</td>
+<td><code>97,95,93,91,88,78</code></td>
+</tr>
+<tr>
+<td><strong>LCA सहमति अंश</strong></td>
+<td>जितने संदर्भों का सहमत होना ज़रूरी है।</td>
+<td>0.9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>वर्गिकी बहिष्करण</strong> तालिका से वे इकाइयाँ हटाता है जिनके नाम में कोई पैटर्न हो: <code>Chloroplast|Mitochondria</code> दोनों को हटाता है। खाली जगह, एपॉस्ट्रॉफ़ी, तिरछी रेखा, अर्धविराम, &amp; और कोण कोष्ठक अस्वीकार होते हैं। पहले देख लें कि डेटाबेस में वर्तनी क्या है।</p>
+<h3 id="heading-24">काइमेरा हटाना और इकाइयाँ सुधारना<a aria-label="Permalink" class="heading-anchor" href="#heading-24">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>काम</th>
+<th>फ़ील्ड खाली हो तो</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>काइमेरा जाँच</strong></td>
+<td><strong>संदर्भ + de novo</strong> (शुरू में) के लिए FASTA में काइमेरा डेटाबेस चाहिए। <strong>केवल de novo</strong> अनुक्रमों की आपस में तुलना करता है। <strong>कोई जाँच नहीं</strong> में केवल क्लस्टरिंग विधि की अपनी जाँच रहती है।</td>
+<td>हमेशा भरा रहता है</td>
+</tr>
+<tr>
+<td><strong>काइमेरा प्रचुरता विषमता</strong></td>
+<td>पैतृक अनुक्रम कितने गुना प्रचुर होने चाहिए। घटाने पर ज़्यादा अनुक्रम हटते हैं, जिनमें असली दुर्लभ अनुक्रम भी होते हैं। न्यूनतम 1।</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>अनावश्यक इकाइयों का LULU विलय</strong></td>
+<td>दुर्लभ इकाई को उन्हीं नमूनों में मौजूद किसी करीबी और ज़्यादा प्रचुर इकाई से मिला देता है।</td>
+<td>चालू</td>
+</tr>
+<tr>
+<td><strong>ITSx निष्कर्षण</strong></td>
+<td>केवल ITS। ITS के रूप में पहचाने अनुक्रम रखता है और बाकी हटाता है।</td>
+<td>चालू</td>
+</tr>
+<tr>
+<td><strong>स्वीकार्य आंशिक ITS (%)</strong></td>
+<td>ITS का जितना हिस्सा गायब हो सकता है, 0 से 100।</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>किसी अनुक्रम के बाद कटाई</strong></td>
+<td>प्रतिनिधि अनुक्रम को किसी पैटर्न के बाद काटता है, जैसे रिवर्स प्राइमर। केवल IUPAC अक्षर, वरना रन शुरू नहीं होता।</td>
+<td>कोई कटाई नहीं</td>
+</tr>
+</tbody>
+</table></div>
+<p>काइमेरा डेटाबेस <strong>LotuS3 काइमेरा डेटाबेस चुनें</strong> से चुना जाता है। यह NextITS वाले से अलग है। डेटाबेस से तुलना Swarm, CD-HIT, UNOISE और VSEARCH के साथ चलती है। डेटाबेस के बिना रन शुरू नहीं होता: एक चुनें, या <strong>केवल de novo</strong> पर जाएँ।</p>
+<h3 id="heading-25">जाने-पहचाने अनुक्रम हटाना या बचाना<a aria-label="Permalink" class="heading-anchor" href="#heading-25">#</a></h3>
+<p>ये दोनों डेटाबेस वैकल्पिक हैं। ये बिना संपीड़न वाली FASTA हैं और इनके पथ में खाली जगह नहीं होनी चाहिए।</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>MiniBar केवल आवश्यकता पर।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Error tolerances justified।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Orientation compatible।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Length उचित और enabled होने पर field non-empty।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Quality threshold उचित।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Coding filter और genetic code relevant।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Amplicon type और group सही।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Clustering और taxonomic modes documented।</li>
+<li><strong>लक्ष्य-बाह्य अनुक्रम डेटाबेस</strong>: जो नहीं होना चाहिए, जैसे परपोषी का जीनोम या कोई संदूषक। इकाई हटाई जाती है अगर वह संदर्भ की आधी से ज़्यादा लंबाई साझा करे, या संरेखित हिस्से पर 90% से ज़्यादा समान हो। LotuS3 PhiX को हर हाल में हटाता है।</li>
+<li><strong>संरक्षित अनुक्रम डेटाबेस</strong>: जो बचना चाहिए, जैसे धनात्मक नियंत्रण। पहचानी गई इकाई बाकी फ़िल्टर के बावजूद रखी जाती है।</li>
 </ul>
-<h3 id="nextits-2">NextITS<a aria-label="Permalink" class="heading-anchor" href="#nextits-2">#</a></h3>
+<p><strong>हटाई गई इकाइयों का परिणाम</strong>: <code>0</code> उन्हें हटाता है (डिफ़ॉल्ट), <code>1</code> दूसरे नाम से रखता है ताकि उन्हें गिना जा सके। यह चुनाव PhiX, ITSx और LULU पर भी लागू होता है।</p>
+<p><strong>बिना वर्गीकरण वाली इकाइयाँ</strong>: <code>1</code> उन्हें रखता है (डिफ़ॉल्ट), <code>0</code> हटाता है। रखने से रीड का कुल जोड़ बना रहता है।</p>
+<h3 id="heading-26">वृक्ष, ओवरलैप और निदान<a aria-label="Permalink" class="heading-anchor" href="#heading-26">#</a></h3>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>सही region, ITSx group और chimera database।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Homogeneous primers।</li>
+<li><strong>फाइलोजेनेटिक वृक्ष</strong>: शुरू में कोई नहीं, फिर FastTree या IQ-TREE 2, जो धीमा है। UniFrac दूरियों के लिए वृक्ष ज़रूरी है।</li>
+<li><strong>अधिकतम रीड ओवरलैप</strong>: शुरू में 300, छोटे युग्मित रीड के लिए।</li>
+<li><strong>अधूरी FASTQ फ़ाइलों के प्रति सहनशीलता</strong>: <code>0</code> खराब फ़ाइल पर रन रोकता है (डिफ़ॉल्ट)। <code>1</code> न पढ़े जा सकने वाले रीड छोड़ देता है और उन्हें गिनता नहीं: पहले फ़ाइलों का आकार जाँच लें।</li>
+<li><strong>सहेजी गई डीमल्टीप्लेक्स रीड</strong>: <code>0</code> कोई नहीं रखता (शुरू में), <code>2</code> हर नमूने की एक फ़िल्टर की हुई फ़ाइल लिखता है, <code>3</code> एक साझा फ़ाइल। फ़ाइलें <code>Steps/lotus3</code> में प्रकाशित होती हैं और मूल डेटा जितनी जगह लेती हैं।</li>
 </ul>
-<h3 id="cluster-2">Cluster<a aria-label="Permalink" class="heading-anchor" href="#cluster-2">#</a></h3>
+<h2 id="section-12">12. NextITS की सेटिंग<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
+<p>NextITS 1.1.0 PacBio के ITS और LSU को दो चरणों में संसाधित करता है। पहला एक-एक नमूने पर चलता है: प्राइमर, क्षेत्र निकालना, होमोपॉलिमर, काइमेरा, इंडेक्स-जंप। दूसरा नमूनों को इकट्ठा करता है, इकाइयाँ बनाता है और उन्हें सुधारता है। इसके बाद LotuS3 इकाइयों को नाम देता है।</p>
+<p>खाली फ़ील्ड में NextITS का मान रहता है, जो तालिकाओं में दिया है। किसी विधि पर निर्भर फ़ील्ड तभी दिखते हैं जब वह विधि चुनी जाए।</p>
+<h3 id="1">क्षेत्र और होमोपॉलिमर (चरण 1)<a aria-label="Permalink" class="heading-anchor" href="#1">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>काम</th>
+<th>NextITS का मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ITSx द्वारा निकाला गया क्षेत्र</strong></td>
+<td>रखा जाने वाला क्षेत्र। ITS के लिए ITS1 और LSU के लिए LSU सुझाया जाता है: प्राइमर से मिलाकर देखें। प्राइमर किनारों के बहुत पास हों तो <code>ITS1_5.8S_ITS2</code> ITS को फिर से जोड़ता है। <code>none</code> केवल प्राइमर हटाता है।</td>
+<td><code>full</code>, पूरा ITS</td>
+</tr>
+<tr>
+<td><strong>ITSx के HMM प्रोफ़ाइल</strong></td>
+<td>खोजे जाने वाले जीव-समूह, कुल 19 में से। जो समूह सूची में न हो, उसके अनुक्रम छूट जाते हैं। कुछ न चुनें तो सभी लगते हैं। BarCodeR <code>fungi</code> सुझाता है।</td>
+<td>सभी</td>
+</tr>
+<tr>
+<td><strong>फ़ॉरवर्ड प्राइमर का न्यूनतम ओवरलैप (बेस)</strong> और <strong>रिवर्स प्राइमर का न्यूनतम ओवरलैप (बेस)</strong></td>
+<td>प्राइमर के जितने क्षार मिलने चाहिए, 1 से 100।</td>
+<td>प्राइमर की लंबाई से 2 कम</td>
+</tr>
+<tr>
+<td><strong>ITSx की E-value सीमा</strong></td>
+<td>घटाने पर संदिग्ध किनारे हट जाते हैं।</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td><strong>रखे गए आंशिक क्षेत्र (बेस)</strong></td>
+<td>जिस क्षेत्र का एक ही किनारा पहचाना गया हो, उसकी न्यूनतम लंबाई, 0 से 500। <code>0</code> ऐसे क्षेत्र हटाता है।</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>ITSx द्वारा खोजी गई शृंखलाएँ</strong></td>
+<td><code>T</code> दोनों शृंखलाओं पर खोजता है और समय दोगुना लेता है। NextITS रीड को पहले ही एक दिशा में ला चुका होता है।</td>
+<td><code>F</code></td>
+</tr>
+<tr>
+<td><strong>होमोपॉलिमर सुधार</strong></td>
+<td>उन रीड को मिलाता है जिनमें केवल किसी दोहराव की लंबाई का अंतर हो।</td>
+<td>चालू</td>
+</tr>
+<tr>
+<td><strong>होमोपॉलिमर सुधार की समानता</strong></td>
+<td>0.8 से 1। कम रखने पर वास्तव में अलग रीड भी मिल जाते हैं।</td>
+<td>0.999</td>
+</tr>
+<tr>
+<td><strong>पहचान की परिभाषा (होमोपॉलिमर)</strong></td>
+<td>समानता प्रतिशत का सूत्र।</td>
+<td>असंरेखित सिरों को छोड़कर</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-2">काइमेरा और इंडेक्स-जंप (चरण 1)<a aria-label="Permalink" class="heading-anchor" href="#1-2">#</a></h3>
+<p><strong>काइमेरा की पहचान</strong> में दो विधियाँ हैं। <code>ref</code> डेटाबेस से तुलना करके पहचाने गए काइमेरा हटाता है। <code>denovo</code> रीड में से पैतृक अनुक्रम खोजकर एक स्कोर देता है: हटाना चरण 2 में होता है। फ़ील्ड खाली हो तो दोनों चालू रहती हैं। डेटाबेस <strong>काइमेरा डेटाबेस चुनें</strong> से चुना जाता है और केवल <code>ref</code> के साथ माँगा जाता है।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>काम</th>
+<th>NextITS का मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>काइमेरा को वापस लेने की आवृत्ति (नमूने)</strong></td>
+<td><code>ref</code> से हटाया गया अनुक्रम रख लिया जाता है अगर वह इस संख्या से ज़्यादा नमूनों में मौजूद हो।</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>पैतृक/काइमेरा बहुतायत अंतर</strong></td>
+<td>पैतृक अनुक्रम कितने गुना प्रचुर होना चाहिए, 1 से 100।</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>पैतृक अनुक्रम से न्यूनतम विचलन (%)</strong></td>
+<td>सबसे करीबी पैतृक अनुक्रम से अंतर।</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td><strong>प्रति खंड न्यूनतम अंतर</strong></td>
+<td>जितनी जगहों पर अनुक्रम हर पैतृक अनुक्रम से अलग हो, 1 से 100।</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>न्यूनतम UCHIME स्कोर</strong></td>
+<td>बढ़ाने पर कम काइमेरा बताए जाते हैं।</td>
+<td>0.28</td>
+</tr>
+<tr>
+<td><strong>विरोधी मतों का भार</strong> और <strong>विरोधी मतों की छद्म-गणना</strong></td>
+<td>बढ़ाने पर पहचान ज़्यादा सतर्क होती है।</td>
+<td>8 और 1.4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>इंडेक्स-जंप हटाना</strong> ऐसे अनुक्रम की बहुत कम उपस्थिति हटाता है जो रन में कहीं और प्रचुर हो। ऐसा अक्सर गलत नमूने में गए रीड से होता है। यह शुरू में चालू रहता है।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>काम</th>
+<th>NextITS का मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>अपेक्षित क्रॉस-संदूषण दर</strong></td>
+<td>गलत नमूने में गए रीड का हिस्सा। बढ़ाने पर ज़्यादा दुर्लभ उपस्थितियाँ हटती हैं, असली भी।</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><strong>UNCROSS स्कोर की घात</strong></td>
+<td>0.1 से 10। 1 से कम पर विभाजन ज़्यादा साफ़ होता है।</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>पूर्व-समूहन की समानता</strong></td>
+<td><code>1</code> केवल हूबहू अनुक्रमों को साथ गिनता है।</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>समानता की परिभाषा (इंडेक्स-जंप)</strong></td>
+<td>समानता 1 से कम हो तब काम आता है।</td>
+<td>असंरेखित सिरों को छोड़कर</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2">इकाइयाँ बनाना (चरण 2)<a aria-label="Permalink" class="heading-anchor" href="#2">#</a></h3>
+<p><strong>NextITS डीनॉइज़िंग</strong> त्रुटियाँ सुधारता है, फिर <strong>NextITS क्लस्टरिंग</strong> करीबी अनुक्रमों को जोड़ता है। कुछ न चुनें तो NextITS डीनॉइज़िंग नहीं करता और <code>vsearch</code> से 98% पर क्लस्टर बनाता है।</p>
+<p><code>none</code> क्लस्टरिंग केवल <code>unoise</code> या <code>dada2</code> के बाद ठीक है, जिनके सटीक वेरिएंट वह वैसे ही रखता है। <code>none</code> के बाकी मेल शुरू करने से पहले अवरोधक बताए जाते हैं, क्योंकि NextITS उन्हें चला नहीं सकता।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>किस पर लागू</th>
+<th>काम</th>
+<th>NextITS का मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>vsearch क्लस्टरिंग समानता (%)</strong></td>
+<td><code>vsearch</code></td>
+<td>इकाइयों की संख्या पर सबसे ज़्यादा असर इसी का है। 50 से 100%।</td>
+<td>98</td>
+</tr>
+<tr>
+<td><strong>पहचान की परिभाषा (क्लस्टरिंग)</strong></td>
+<td><code>vsearch</code>, <code>unoise</code></td>
+<td>समानता प्रतिशत का सूत्र।</td>
+<td>असंरेखित सिरों को छोड़कर</td>
+</tr>
+<tr>
+<td><strong>कम जटिलता वाले क्षेत्रों का मास्किंग</strong></td>
+<td><code>vsearch</code>, <code>unoise</code></td>
+<td>अनुक्रमों के शुरुआती चयन में दोहराव वाले हिस्से छोड़ता है।</td>
+<td><code>dust</code></td>
+</tr>
+<tr>
+<td><strong>UNOISE का alpha पैरामीटर</strong></td>
+<td><code>unoise</code></td>
+<td>जितना बड़ा, उतने ज़्यादा वेरिएंट बचते हैं।</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>UNOISE डीनॉइज़िंग से पहले न्यूनतम प्रचुरता</strong></td>
+<td><code>unoise</code></td>
+<td>इससे दुर्लभ अनुक्रम हटाता है।</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>swarm द्वारा सहन किए गए अंतर (d)</strong></td>
+<td><code>swarm</code></td>
+<td>दो पड़ोसी अनुक्रमों के बीच 0 से 255 क्षार।</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>swarm का दूसरा “fastidious” चरण</strong></td>
+<td>d = 1 वाला <code>swarm</code></td>
+<td>छोटी इकाइयों को किसी बड़ी से जोड़ता है।</td>
+<td>चालू</td>
+</tr>
+<tr>
+<td><strong>बड़ी इकाई की प्रचुरता (swarm)</strong></td>
+<td>इस चरण वाला <code>swarm</code>, <code>swarm_d1</code></td>
+<td>कितने रीड से इकाई बड़ी मानी जाए।</td>
+<td>3</td>
+</tr>
+<tr>
+<td>गैप खोलना और बढ़ाना</td>
+<td>vsearch के संरेखण</td>
+<td>आंतरिक और अंतिम दंड, 0 से 6,553।</td>
+<td>खोलना 20 और 2, बढ़ाना 2 और 1</td>
+</tr>
+<tr>
+<td><strong>बड़े डेटासेट के लिए खंडों की संख्या</strong></td>
+<td>सभी</td>
+<td>2 से 10,000। अलग खंडों के दो अनुक्रम फिर साथ नहीं आ सकते।</td>
+<td>कोई विभाजन नहीं</td>
+</tr>
+<tr>
+<td><strong>खंडों में विभाजन की समानता</strong></td>
+<td>सभी, विभाजन होने पर</td>
+<td>वह समानता जिस पर दो अनुक्रम एक ही खंड में रखे जाते हैं।</td>
+<td>0.6</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dada2">DADA2 से डीनॉइज़िंग<a aria-label="Permalink" class="heading-anchor" href="#dada2">#</a></h3>
+<p>NextITS सभी नमूनों को मिलाकर, गुणवत्ता स्कोर के बिना DADA2 चलाता है। DADA2 त्रुटियों को उनके दोहराव से पहचानता है। दस में से एक से कम अनुक्रम कई बार दिखे, जो लंबे रीड में आम है, तो यह विधि ठीक नहीं बैठती और NextITS का लॉग यह बताता है।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>NextITS का मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>त्रुटियाँ सीखने के लिए प्रयुक्त बेस</strong></td>
+<td>1,000,000</td>
+</tr>
+<tr>
+<td><strong>त्रुटि-अधिगम की पुनरावृत्तियाँ</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>नए वेरिएंट की सीमा (OMEGA_A)</strong></td>
+<td>1e-20</td>
+</tr>
+<tr>
+<td><strong>सुधार सीमा (OMEGA_C)</strong>: <code>0</code> हर अनुक्रम को किसी वेरिएंट से जोड़ता है</td>
+<td>1e-40</td>
+</tr>
+<tr>
+<td><strong>संरेखण की बैंड चौड़ाई</strong>: <code>-1</code> सीमा हटाता है</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>केवल एक रीड वाले वेरिएंट की अनुमति दें</strong></td>
+<td>हाँ</td>
+</tr>
+<tr>
+<td><strong>समान बेस का स्कोर</strong></td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>भिन्न बेस का दंड</strong></td>
+<td>-5</td>
+</tr>
+<tr>
+<td><strong>गैप दंड</strong></td>
+<td>-8</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-2">इकाइयाँ छाँटना और सुधारना (चरण 2)<a aria-label="Permalink" class="heading-anchor" href="#2-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>काम</th>
+<th>NextITS का मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>जिस स्कोर से ऊपर de novo काइमेरा हटा दी जाती है</strong></td>
+<td>0 से 1। घटाने पर ज़्यादा अनुक्रम हटते हैं।</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td><strong>किसी अन्य नमूने द्वारा खंडित काइमेरा को वापस लेना</strong></td>
+<td>चुना हो तो एक नमूने में सही माना गया अनुक्रम हर जगह रखा जाता है, और बाकी संदिग्ध अनुक्रम हर जगह से हटते हैं। न चुना हो तो स्कोर के अनुसार एक-एक नमूने में हटाया जाता है।</td>
+<td>चुना हुआ</td>
+</tr>
+<tr>
+<td><strong>न्यूनतम एम्प्लिकॉन लंबाई (क्षार)</strong> और <strong>अधिकतम एम्प्लिकॉन लंबाई (क्षार)</strong></td>
+<td>निकाले गए क्षेत्र की सीमाएँ, मूल रीड की नहीं।</td>
+<td>कोई नहीं</td>
+</tr>
+<tr>
+<td><strong>केवल एक बार दिखी इकाइयों को हटाने के बजाय उनकी छँटाई करना</strong></td>
+<td>गुणवत्ता के अनुसार सबसे अच्छी इकाइयाँ रखता है। न चुना हो तो सब हटती हैं।</td>
+<td>चुना हुआ</td>
+</tr>
+<tr>
+<td><strong>रखी जाने वाली एकल इकाई का अधिकतम MEEP स्कोर</strong></td>
+<td>प्रति 100 क्षार अपेक्षित त्रुटियाँ। 0.5 करीब Q22 की औसत गुणवत्ता के बराबर है।</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>क्लस्टरिंग के बाद की छँटाई (LULU)</strong> दुर्लभ इकाई को उन्हीं नमूनों में मौजूद किसी करीबी और ज़्यादा प्रचुर इकाई से मिला देता है। यह शुरू में चालू रहता है।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>LULU की सेटिंग</th>
+<th>काम</th>
+<th>NextITS का मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>इकाई और उसके पैरेंट के बीच न्यूनतम समानता (%)</strong></td>
+<td>पूर्णांक। बढ़ाने पर कम इकाइयाँ मिलाई जाती हैं।</td>
+<td>95</td>
+</tr>
+<tr>
+<td><strong>न्यूनतम पैरेंट/इकाई बहुतायत अनुपात</strong></td>
+<td>पूर्णांक, 1 से 1,000।</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>बहुतायत अनुपात का सारांश</strong></td>
+<td><code>min</code> सबसे प्रतिकूल नमूना लेता है, <code>avg</code> औसत।</td>
+<td><code>min</code></td>
+</tr>
+<tr>
+<td><strong>न्यूनतम सापेक्ष सह-उपस्थिति</strong></td>
+<td>दुर्लभ इकाई के जितने नमूनों में पैरेंट का होना ज़रूरी है, उनका हिस्सा।</td>
+<td>0.95</td>
+</tr>
+<tr>
+<td><strong>प्रति इकाई रखे गए संभावित पैरेंट</strong></td>
+<td>0 से 1,000। <code>0</code> में कोई सीमा नहीं।</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-13">13. चरण 5: जाँचना और शुरू करना<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
+<p><strong>FASTQ से phyloseq ऑब्जेक्ट तक</strong> रन की दस क्रियाएँ क्रम से दिखाता है, हर एक की सेटिंग के साथ। जो क्रिया नहीं माँगी गई, वह भी धूसर रंग में सूची में रहती है। सूची के अंत में phyloseq ऑब्जेक्ट की सामग्री होती है। वृक्ष उसमें तभी होता है जब माँगा गया हो, और NextITS के साथ कभी नहीं।</p>
+<p><strong>रन का पूर्वावलोकन</strong> फ़ोल्डर, फ़ाइलें और वे संसाधन दिखाता है जो सचमुच माँगे जाएँगे।</p>
+<p>शुरू करने से पहले खास तौर पर वह देखें जो एप्लिकेशन नहीं जाँच सकता: मार्कर, प्राइमर, डेटाबेस और एम्प्लिकॉन का प्रकार एक ही क्षेत्र के होने चाहिए।</p>
+<h3 id="heading-27">स्वचालित जाँच<a aria-label="Permalink" class="heading-anchor" href="#heading-27">#</a></h3>
+<p><strong>विश्लेषण चलाएँ</strong> पहले क्लस्टर से पूछता है, कुछ भी स्थानांतरित किए बिना। बताने लायक कुछ हो तो एक विंडो खुलती है।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>स्तर</th>
+<th>उदाहरण</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>अवरोधक</strong></td>
+<td>पार्टीशन से ज़्यादा संसाधन, अज्ञात पार्टीशन, जगह की कमी, न पढ़ा जा सकने वाला डेटाबेस, लोड न होने वाला मॉड्यूल, Nextflow, <code>singularity</code> या Java 17 का न मिलना, Slurm का जॉब लेने से इनकार</td>
+</tr>
+<tr>
+<td><strong>ध्यान दें</strong></td>
+<td>भेजे जाने वाले डेटा के तीन गुने से कम जगह, मूल फ़ोल्डर में 50 या ज़्यादा फ़ोल्डर, कोई नोड खाली नहीं, खाते के तीन जॉब पहले से प्रतीक्षा में, 10 GB से ज़्यादा रीड के लिए दो घंटे से कम समय</td>
+</tr>
+<tr>
+<td><strong>अज्ञात</strong></td>
+<td>कोई जाँच नहीं हो सकी, जैसे क्लस्टर 45 सेकंड में जवाब न दे</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>फिर भी चलाएँ</strong> इन बातों के बावजूद रन भेजता है, सिवाय तब जब काइमेरा डेटाबेस पढ़ा न जा सके। मॉड्यूल लॉगिन नोड पर आज़माए जाते हैं: गणना नोड पर दूसरे मॉड्यूल हो सकते हैं। जगह और अवधि की सीमाएँ अंदाज़े हैं, पाइपलाइन की माप नहीं।</p>
+<p>इसके बाद FASTQ और डिज़ाइन जाँचे जाते हैं: फ़ाइलों के शीर्षक, दोहराए गए नाम, कॉलम, दोनों का मेल, नमूनों के नाम। त्रुटि मिलने पर रन शुरू नहीं होता।</p>
+<h3 id="heading-28">क्लिक से जॉब तक<a aria-label="Permalink" class="heading-anchor" href="#heading-28">#</a></h3>
+<p>एप्लिकेशन सॉफ़्टवेयर इमेज जाँचता है, रन का फ़ोल्डर बनाता है, उसमें पाइपलाइन और डिज़ाइन कॉपी करता है, पहले से भेजी गई FASTQ जोड़ता है और फिर <code>sbatch</code> से जॉब भेजता है। एक पैनल हर क्रिया दिखाता है।</p>
+<p><strong>रोकें</strong> जॉब भेजे जाने तक काम करता है। तब कोई जॉब नहीं बनता, पर रन का फ़ोल्डर क्लस्टर पर रह जाता है। भेजने के बाद जॉब निगरानी वाले हिस्से से रद्द होता है।</p>
+<p>शुरू करने वाला जॉब पूरे रन के दौरान 2 कोर और 8 GB रखता है, उसी पार्टीशन पर जहाँ गणनाएँ चलती हैं।</p>
+<h3 id="heading-29">सॉफ़्टवेयर इमेज<a aria-label="Permalink" class="heading-anchor" href="#heading-29">#</a></h3>
+<p>आठ इमेज में पाइपलाइन के सॉफ़्टवेयर हैं: SeqKit, LotuS3, MiniBar, MAFFT, NextITS, Cutadapt, phyloseq के उपकरण और रिपोर्ट के उपकरण। उनका कुल आकार करीब 5 GB है और वे मूल फ़ोल्डर के भीतर <code>_barcoder_singularity</code> में एक ही बार लगाई जाती हैं। मार्ग के लिए ज़रूरी इमेज न हो तो रन शुरू नहीं होता। लगाने का काम रोकने से केवल निगरानी रुकती है, डाउनलोड नहीं; वह क्लस्टर पर चलता रहता है।</p>
+<h2 id="section-14">14. रन पर नज़र रखना<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
+<p><strong>रन के चरण</strong> पहले तैयारी दिखाता है, FASTQ के चयन से जॉब की निगरानी तक। उसके नीचे <strong>क्लस्टर पर पाइपलाइन के चरण</strong> Nextflow की प्रगति दिखाता है। स्थिति हर 15 सेकंड में पढ़ी जाती है, या biglogin का कनेक्शन bigm9 से होकर जाता हो तो हर 30 सेकंड में।</p>
+<p><strong>रन का सारांश</strong> मार्ग, संसाधन, फ़ोल्डर और जॉब की संख्या देता है। <code>slurm</code> निष्पादन प्रोफ़ाइल हर चरण के लिए एक जॉब बनाती है। <code>singularity</code> प्रोफ़ाइल तब लगती है जब क्लस्टर किसी जॉब को दूसरे जॉब भेजने नहीं देता: तब पूरी पाइपलाइन शुरू करने वाले जॉब के दो कोर पर चलती है और रन बहुत धीमा होता है।</p>
+<h3 id="heading-30">जॉब की स्थितियाँ<a aria-label="Permalink" class="heading-anchor" href="#heading-30">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>स्थिति</th>
+<th>अर्थ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PENDING</code></td>
+<td>जॉब संसाधनों की प्रतीक्षा में है। सेटिंग बदलने से पहले Slurm का बताया कारण पढ़ें।</td>
+</tr>
+<tr>
+<td><code>RUNNING</code></td>
+<td>गणना चल रही है। कोई चरण देर तक बिना फ़ाइल बनाए चल सकता है।</td>
+</tr>
+<tr>
+<td><code>COMPLETED</code></td>
+<td>जॉब पूरा हो गया। नतीजे और LotuS3 की टिप्पणियाँ अभी जाँचनी हैं।</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>कोई चरण विफल हुआ। त्रुटि लॉग पढ़ें।</td>
+</tr>
+<tr>
+<td><code>OUT_OF_MEMORY</code></td>
+<td>कोई चरण अपनी मेमोरी से आगे चला गया।</td>
+</tr>
+<tr>
+<td><code>TIMEOUT</code></td>
+<td>कोई चरण अपनी अवधि से आगे चला गया।</td>
+</tr>
+<tr>
+<td><code>CANCELLED</code></td>
+<td>जॉब रद्द किया गया।</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="heading-31">दोबारा कोशिश<a aria-label="Permalink" class="heading-anchor" href="#heading-31">#</a></h3>
+<p>मेमोरी या समय की कमी से रुका चरण ज़्यादा संसाधनों के साथ अधिकतम दो बार फिर चलाया जाता है। इसलिए लॉग में <code>OUT_OF_MEMORY</code> दिखने का मतलब यह नहीं कि रन विफल हुआ। डेटा या सेटिंग की गलती पर रन बिना दोबारा कोशिश के रुक जाता है।</p>
+<p>LotuS3 की मेमोरी नहीं बढ़ती: वह <strong>LotuS3 के लिए स्मृति</strong> का मान है। वह कम पड़े तो यह फ़ील्ड बढ़ाकर दोबारा शुरू करें।</p>
+<h3 id="lotus3-2">LotuS3 की टिप्पणियाँ<a aria-label="Permalink" class="heading-anchor" href="#lotus3-2">#</a></h3>
+<p>LotuS3 किसी सेटिंग की जगह अपना मान रखकर सामान्य ढंग से पूरा हो सकता है। उसकी चेतावनियाँ सारांश के ऊपर अंग्रेज़ी में दिखती हैं, जैसी LotuS3 ने लिखी हों। प्रचुरता की व्याख्या से पहले उन्हें माँगी गई सेटिंग से मिलाएँ। जैसे <code>UPARSE 10 does only support 97% id OTU clusters</code> का मतलब है कि क्लस्टरिंग 97% पर हुई। हर चेतावनी डेटा के बारे में नहीं होती: LotuS3 Nanopore रीड को अपने PacBio मोड से संसाधित करता है और PacBio वाली सलाह दे सकता है।</p>
+<h2 id="section-15">15. लॉग पढ़ना<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
+<p><strong>स्थानीय संचालन</strong> में वह है जो एप्लिकेशन करता है: जाँच, स्थानांतरण, जॉब भेजना। <strong>निगरानी</strong> जॉब पर नज़र रखता है। इंटरफ़ेस की भाषा कोई भी हो, ये लॉग अंग्रेज़ी में रहते हैं, ताकि इन्हें ज्यों का त्यों भेजा जा सके।</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Green connection।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Accessible root।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>सही partition।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Unit सहित memory और realistic cores।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Valid modules और पर्याप्त space।</li>
+<li><strong>कॉपी करें</strong> और <strong>लॉग डाउनलोड करें</strong> दोनों लॉग लेते हैं।</li>
+<li><strong>निदान रिपोर्ट</strong> इनमें क्लस्टर की स्थिति, रन का फ़ोल्डर, जॉब की स्थिति, LotuS3 की चेतावनियाँ और R तथा पैकेजों के संस्करण जोड़ता है। मदद माँगते समय इसे साथ भेजें, पर पहले पढ़ लें: इसमें होस्ट, खाते का नाम और रन के पथ भी होते हैं।</li>
 </ul>
-<h3 id="traceability">Traceability<a aria-label="Permalink" class="heading-anchor" href="#traceability">#</a></h3>
+<p>एप्लिकेशन बंद होने पर लॉग खाली हो जाते हैं। बंद करने से पहले रिपोर्ट डाउनलोड करें।</p>
+<p>पाइपलाइन की विफलता का कारण लगभग हमेशा क्लस्टर पर रन के फ़ोल्डर में मिलता है:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>फ़ाइल</th>
+<th>सामग्री</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>मूल स्तर की <code>.o</code> और <code>.e</code> फ़ाइलें</td>
+<td>शुरू करने वाली स्क्रिप्ट का आउटपुट और त्रुटियाँ</td>
+</tr>
+<tr>
+<td><code>nextflow.log</code></td>
+<td>विफल चरण, निकास कोड और कार्य फ़ोल्डर</td>
+</tr>
+<tr>
+<td><code>work/…/.command.sh</code>, <code>.command.err</code>, <code>.command.out</code></td>
+<td>चलाई गई कमांड और सॉफ़्टवेयर का जवाब</td>
+</tr>
+<tr>
+<td><code>results/OMB_logs/</code></td>
+<td>Nextflow की रिपोर्टें और रन का सारांश</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-16">16. नतीजे<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
+<p>मार्ग के अनुसार <code>results/</code> में ये होते हैं:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>फ़ोल्डर</th>
+<th>सामग्री</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Steps/files</code></td>
+<td>तैयार की गई फ़ाइलें</td>
+</tr>
+<tr>
+<td><code>Steps/demultiplexing_files</code></td>
+<td>डीमल्टीप्लेक्सिंग</td>
+</tr>
+<tr>
+<td><code>Steps/primer_cut</code>, <code>Steps/primer_free_check</code>, <code>Steps/primer_diagnostic</code></td>
+<td>प्राइमर का ब्योरा</td>
+</tr>
+<tr>
+<td><code>Steps/filters</code></td>
+<td>दिशा और फ़िल्टर</td>
+</tr>
+<tr>
+<td><code>Steps/lotus3</code></td>
+<td>LotuS3 की तालिकाएँ, अनुक्रम, वर्गिकी और लॉग</td>
+</tr>
+<tr>
+<td><code>Steps/nextITS</code>, <code>Steps/lotus3_taxo</code>, <code>Steps/phyloseq</code></td>
+<td>NextITS के नतीजे, वर्गिकी और phyloseq</td>
+</tr>
+<tr>
+<td><code>Steps/tax_db</code></td>
+<td>साफ़ किया हुआ डेटाबेस और वर्गिकी</td>
+</tr>
+<tr>
+<td><code>OMB_logs</code></td>
+<td>सारांश, संस्करण और Nextflow की रिपोर्टें</td>
+</tr>
+</tbody>
+</table></div>
+<p>किसी अगले चरण के विफल होने से पहले भी फ़ाइलें प्रकाशित हो सकती हैं। नतीजा मौजूद होने से यह साबित नहीं होता कि रन अंत तक पहुँचा।</p>
+<h3 id="heading-32">मेरे रीड कहाँ गए?<a aria-label="Permalink" class="heading-anchor" href="#heading-32">#</a></h3>
+<p><strong>मेरे रीड्स कहाँ गए?</strong> हर चरण पर दिखाता है कि कितने रीड बचे, बाकी क्यों गए और इसमें कौन-सी सेटिंग शामिल है। युग्मित रीड में तालिका जोड़ियाँ गिनती है। तालिका रन के अंत में दिखती है। पुराने रन के लिए इतिहास में उसका ब्योरा खोलें और <strong>गिनतियाँ पढ़ें</strong> पर क्लिक करें।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>टिप्पणी</th>
+<th>अर्थ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>मापा नहीं गया</strong></td>
+<td>चरण हुआ, पर भरोसेमंद गिनती नहीं है। नुकसान अगले चरण में गिना जाता है।</td>
+</tr>
+<tr>
+<td><strong>नहीं किया गया</strong></td>
+<td>रन इस चरण के पूरे होने से पहले रुक गया।</td>
+</tr>
+<tr>
+<td><strong>आंशिक रूप से किया गया</strong></td>
+<td>कुछ नमूने इस चरण से नहीं गुज़रे।</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>और हर नमूने में?</strong> दिखाता है कि कोई नमूना अपने रीड कहाँ खोता है। <strong>इकाइयों का क्या हुआ?</strong> काइमेरा, ITSx और LULU का हिसाब देता है। <strong>कितने हिस्से का नाम है?</strong> हर रैंक पर नाम पाए हिस्से को बताता है। <strong>गिनतियाँ डाउनलोड करें (TSV)</strong> ये संख्याएँ सहेजता है।</p>
+<p>LotuS3 मिलाई गई जोड़ियों की संख्या नहीं लिखता, और NextITS के भीतरी चरण अभी नहीं पढ़े जाते।</p>
+<h2 id="section-17">17. phyloseq ऑब्जेक्ट आयात करना<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
+<p><strong>एप्लिकेशन में एकीकृत करें</strong> <code>.rds</code>, <code>.rda</code> या <code>.RData</code> फ़ाइल डाउनलोड करता है, देखता है कि उसमें phyloseq ऑब्जेक्ट है, उसे डेटासेट में जोड़ता है और <strong>विवरण</strong> टैब खोलता है। फ़ाइल में कई ऑब्जेक्ट हों तो एक विंडो पूछती है कि कौन-सा लेना है, और नमूनों की संख्या, टैक्सॉन की संख्या और नाम पाया हिस्सा दिखाती है। रन की सेटिंग दोबारा पढ़ी जा सकें तो ऑब्जेक्ट के साथ रखी जाती हैं।</p>
+<p>रन विफल होने पर भी ऑब्जेक्ट मौजूद हो सकता है। आयात एक चेतावनी दिखाता है: इस्तेमाल से पहले नमूने, रीड और वर्गिकी जाँचें।</p>
+<p>बिना वर्गिकी वाला ऑब्जेक्ट त्रुटि संदेश के साथ आयात होता है और संरचना के चित्र खाली रहते हैं। आधे से कम रैंक भरे हों तो चेतावनी काम के रैंक बताती है। प्रचुरता फिर भी काम आती है। नाम पाने के लिए दूसरे डेटाबेस या दूसरी सीमाओं के साथ दोबारा शुरू करें।</p>
+<h2 id="section-18">18. दोबारा चलाना और रन सँभालना<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
+<h3 id="heading-33">दूसरा रन तैयार करना<a aria-label="Permalink" class="heading-anchor" href="#heading-33">#</a></h3>
+<p>जॉब भेजने के बाद एक पट्टी तीन विकल्प देती है। इनमें से कोई भी चल रहे जॉब को नहीं बदलता।</p>
 <ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>स्पष्ट run name।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Design preview checked।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Generated configuration checked।</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Parameters project के साथ सुरक्षित।</li>
+<li><strong>समायोजन के साथ पुनः चलाएँ</strong> फ़ाइलें और सेटिंग रखता है।</li>
+<li><strong>नया विश्लेषण (शुरू से)</strong> फ़ाइलें और विश्लेषण की सेटिंग मिटाता है, कनेक्शन और क्लस्टर की सेटिंग रखता है।</li>
+<li><strong>पुनः न चलाएँ</strong> पट्टी बंद करता है। <strong>पुनः चलाएँ या विश्लेषण बदलें…</strong> उसे फिर खोलता है।</li>
 </ul>
-<h2 id="section-40">40. Interpretation और reproducibility<a aria-label="Permalink" class="heading-anchor" href="#section-40">#</a></h2>
-<p>Results raw files, demultiplexing, primers, filters, clustering method, database, taxonomic algorithm और thresholds सभी पर निर्भर करते हैं। अलग parameters वाले runs की तुलना इन differences को ध्यान में रखे बिना नहीं करनी चाहिए।</p>
-<p>Reproducibility के लिए:</p>
+<p>तैयारी के चारों चरण नारंगी हो जाते हैं और उनकी दोबारा पुष्टि करनी होती है। फ़ाइलों के लिए <strong>रन की फ़ाइलें फिर से देखें</strong> खोलें और <strong>पुष्टि करें और स्थानांतरित करें</strong> पर क्लिक करें। क्लस्टर पर पहले से मौजूद उसी आकार की फ़ाइल दोबारा नहीं भेजी जाती।</p>
+<h3 id="heading-34">इतिहास<a aria-label="Permalink" class="heading-anchor" href="#heading-34">#</a></h3>
+<p><strong>क्लस्टर स्कैन करें</strong> मूल फ़ोल्डर के रन पढ़ता है। दूसरे कंप्यूटर या बंद हो चुके सत्र से शुरू किया गया रन भी उसमें दिखता है। मूल फ़ोल्डर या खाता बदलने से रन छिप सकता है, मिटता नहीं। तालिका के ऊपर की पंक्ति पढ़ा गया फ़ोल्डर और पिछले सफल स्कैन का समय बताती है।</p>
+<p>हर रन के लिए बटनों से ये काम होते हैं:</p>
 <ul>
-<li>design file रखें;</li>
-<li>database या version रखें;</li>
-<li>run parameters रखें;</li>
-<li>Nextflow reports रखें;</li>
-<li>initial values से हर change document करें;</li>
-<li>software versions रखें;</li>
-<li>हर step की metrics रखें;</li>
-<li>केवल final phyloseq object पर interpretation आधारित न करें।</li>
+<li>ब्योरा और त्रुटि लॉग देखना;</li>
+<li>फ़ाइलें देखना और पाठ फ़ाइल की आखिरी 200 पंक्तियाँ पढ़ना;</li>
+<li><code>results/</code>, <code>meta/</code> और लॉग वाली ZIP डाउनलोड करना, FASTQ और <code>work/</code> के बिना (रन चल रहा हो तो वह अधूरी हो सकती है);</li>
+<li>phyloseq ऑब्जेक्ट आयात करना;</li>
+<li>गणना दोबारा चलाए बिना निगरानी फिर शुरू करना;</li>
+<li>जॉब रद्द करना, उसकी फ़ाइलें मिटाए बिना;</li>
+<li>सफ़ाई: <code>results/</code>, <code>meta/</code> और लॉग को छोड़कर सब मिट जाता है, और रन अब वहीं से आगे नहीं बढ़ सकता जहाँ रुका था;</li>
+<li>पूरा फ़ोल्डर मिटाना।</li>
 </ul>
+<p>सफ़ाई और मिटाना वापस नहीं हो सकते। <strong>लॉन्च बाधित</strong> ऐसे फ़ोल्डर पर लिखा रहता है जिसका जॉब कभी भेजा नहीं गया: उसे मिटाया जा सकता है।</p>
+<h3 id="heading-35">जगह खाली करना<a aria-label="Permalink" class="heading-anchor" href="#heading-35">#</a></h3>
+<p><strong>क्लस्टर पर ट्रांसफ़र क्षेत्र</strong> हर सत्र की छोड़ी हुई FASTQ प्रतियाँ दिखाता है। वे आम तौर पर रन या सत्र के अंत में मिट जाती हैं, पर कनेक्शन टूटने के बाद रह सकती हैं। उन्हें मिटाने से मौजूदा रन पर कोई असर नहीं पड़ता। चालू सत्र का क्षेत्र सुरक्षित रहता है।</p>
+<h3 id="heading-36">गणना दोहरा सकने के लिए<a aria-label="Permalink" class="heading-anchor" href="#heading-36">#</a></h3>
+<p>FASTQ, डिज़ाइन, संदर्भ और काइमेरा डेटाबेस और उनके संस्करण, <code>meta/barcoder_params.json</code> फ़ाइल और <code>OMB_logs</code> फ़ोल्डर रखें। पाइपलाइन या डेटाबेस का संस्करण बदलने पर वही सेटिंग अलग नतीजा दे सकती हैं।</p>
+<h2 id="section-19">19. समस्या होने पर<a aria-label="Permalink" class="heading-anchor" href="#section-19">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>समस्या</th>
+<th>क्या करें</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>कनेक्शन अस्वीकार होता है</td>
+<td>होस्ट, पोर्ट, लॉगिन और कुंजी जाँचें, फिर वही मान टर्मिनल में आज़माएँ।</td>
+</tr>
+<tr>
+<td>कनेक्शन की जाँच करनी है</td>
+<td>देखें कि कौन-सी कमांड नहीं मिली: <code>bash</code>, <code>find</code>, <code>tar</code> या <code>sbatch</code>।</td>
+</tr>
+<tr>
+<td>फ़ाइलों का चुनाव बंद है</td>
+<td>चरण 1 और 2 की पुष्टि करें।</td>
+</tr>
+<tr>
+<td>दो FASTQ का नाम एक ही है</td>
+<td>उनमें से एक का नाम बदलें।</td>
+</tr>
+<tr>
+<td>डिज़ाइन में ऐसी FASTQ है जो मौजूद नहीं</td>
+<td>एक्सटेंशन और बड़े-छोटे अक्षरों समेत नाम हूबहू मिलाएँ।</td>
+</tr>
+<tr>
+<td>रन अब भी शुरू नहीं होता</td>
+<td>बटन के ऊपर का बॉक्स पढ़ें: किसी चरण की दोबारा पुष्टि करनी है, एम्प्लिकॉन का प्रकार या प्राइमर वाला जवाब नहीं दिया गया, या कोई डेटाबेस नहीं चुना गया।</td>
+</tr>
+<tr>
+<td>कोई इमेज नहीं मिली</td>
+<td>खाली जगह और कंटेनर तथा Go के मॉड्यूल जाँचें।</td>
+</tr>
+<tr>
+<td>जॉब <code>PENDING</code> पर रुका है</td>
+<td>Slurm का बताया कारण पढ़ें। वह संसाधनों के बारे में हो तो कम मेमोरी या दूसरा पार्टीशन माँगें।</td>
+</tr>
+<tr>
+<td>रन <code>Cannot find Java</code> पर रुकता है</td>
+<td>Java 17 या उससे नया मॉड्यूल चुनें।</td>
+</tr>
+<tr>
+<td>रन LotuS3 से पहले रुकता है</td>
+<td>निगरानी वाले हिस्से में प्राइमर का ब्योरा पढ़ें (अनुभाग 8)।</td>
+</tr>
+<tr>
+<td>कोई रीड नहीं बचता</td>
+<td><strong>मेरे रीड्स कहाँ गए?</strong> में वह पहला चरण खोजें जहाँ रीड जाते हैं।</td>
+</tr>
+<tr>
+<td>लंबाई की वजह से Illumina के सभी रीड हटते हैं</td>
+<td>हर रीड की लंबाई के अनुसार सेट करें, एम्प्लिकॉन की लंबाई के अनुसार नहीं।</td>
+</tr>
+<tr>
+<td>रन <code>COMPLETED</code> है पर तालिका खाली है</td>
+<td>रीड की लंबाई को SDM की सीमाओं से मिलाएँ (अनुभाग 9)।</td>
+</tr>
+<tr>
+<td>LotuS3 की मेमोरी कम पड़ती है</td>
+<td><strong>LotuS3 के लिए स्मृति</strong> बढ़ाकर दोबारा शुरू करें।</td>
+</tr>
+<tr>
+<td>कोई phyloseq नहीं मिलता</td>
+<td><code>nextflow.log</code> पढ़ें, फिर <code>results/</code> में फ़ाइल खोजें।</td>
+</tr>
+<tr>
+<td>इतिहास खाली है</td>
+<td>मूल फ़ोल्डर और कनेक्शन जाँचें, फिर दोबारा स्कैन करें।</td>
+</tr>
+</tbody>
+</table></div>
 </article>
   </main>
   <aside class="toc" aria-label="इस पृष्ठ पर">
     <div class="toc-title">इस पृष्ठ पर</div>
-    <nav><a class="toc-l2" href="#section-1">1. सामान्य परिचय</a><a class="toc-l2" href="#section-2">2. OpenMetaBar क्या करता है और क्या नहीं करता</a><a class="toc-l3" href="#section-2-1">2.1. OpenMetaBar द्वारा स्वचालित कार्य</a><a class="toc-l3" href="#section-2-2">2.2. उपयोगकर्ता की जिम्मेदारी</a><a class="toc-l2" href="#section-3">3. कार्यप्रवाह का अवलोकन</a><a class="toc-l2" href="#section-4">4. Analysis route चुनना</a><a class="toc-l3" href="#section-4-1">4.1. उपलब्ध routes</a><a class="toc-l3" href="#section-4-2">4.2. Route के प्रभाव</a><a class="toc-l2" href="#section-5">5. Cluster से connection</a><a class="toc-l3" href="#section-5-1">5.1. Connection window खोलना</a><a class="toc-l3" href="#section-5-2">5.2. आवश्यक जानकारी</a><a class="toc-l3" href="#section-5-3">5.3. की जाने वाली जाँचें</a><a class="toc-l3" href="#section-5-4">5.4. biglogin cluster</a><a class="toc-l3" href="#section-5-5">5.5. Run के दौरान disconnect होना</a><a class="toc-l2" href="#section-6">6. Analysis context निर्धारित करना</a><a class="toc-l3" href="#section-6-1">6.1. Sequencing technology</a><a class="toc-l3" href="#section-6-2">6.2. Marker या target</a><a class="toc-l3" href="#section-6-3">6.3. Reference database type</a><a class="toc-l3" href="#section-6-4">6.4. Analysis engine</a><a class="toc-l3" href="#section-6-5">6.5. Context validation</a><a class="toc-l2" href="#section-7">7. Run files चुनना</a><a class="toc-l3" href="#section-7-1">7.1. FASTQ files चुनना</a><a class="toc-l3" href="#section-7-2">7.2. Design file चुनना</a><a class="toc-l3" href="#section-7-3">7.3. Design file में primers</a><a class="toc-l3" href="#section-7-4">7.4. Design file में barcodes</a><a class="toc-l3" href="#section-7-5">7.5. Reference database चुनना</a><a class="toc-l2" href="#section-8">8. Design editor का उपयोग</a><a class="toc-l3" href="#section-8-1">8.1. Cells बदलना</a><a class="toc-l3" href="#section-8-2">8.2. Rows जोड़ना या हटाना</a><a class="toc-l3" href="#section-8-3">8.3. Column जोड़ना, rename करना या हटाना</a><a class="toc-l3" href="#section-8-4">8.4. Sample names सुधारना</a><a class="toc-l3" href="#section-8-5">8.5. FASTQ से design बनाना</a><a class="toc-l3" href="#section-8-6">8.6. Design save करना</a><a class="toc-l2" href="#section-9">9. Files validate और prepare करना</a><a class="toc-l2" href="#section-10">10. Run और cluster configuration</a><a class="toc-l3" href="#section-10-1">10.1. Run root directory</a><a class="toc-l3" href="#section-10-2">10.2. Slurm partition</a><a class="toc-l3" href="#section-10-3">10.3. LotuS3 memory</a><a class="toc-l3" href="#section-10-4">10.4. LotuS3 cores</a><a class="toc-l3" href="#section-10-5">10.5. Container module</a><a class="toc-l3" href="#section-10-6">10.6. Nextflow module</a><a class="toc-l3" href="#section-10-7">10.7. Run name</a><a class="toc-l3" href="#section-10-8">10.8. Intermediate files रखना</a><a class="toc-l2" href="#section-11">11. Initial values समझना</a><a class="toc-l2" href="#section-12">12. MiniBar demultiplexing — ONT routes</a><a class="toc-l3" href="#section-12-1">12.1. MiniBar enable या disable</a><a class="toc-l3" href="#section-12-2">12.2. Identification method — M</a><a class="toc-l3" href="#section-12-3">12.3. Maximum barcode errors — e</a><a class="toc-l3" href="#section-12-4">12.4. Maximum primer errors — E</a><a class="toc-l3" href="#section-12-5">12.5. MiniBar parameter — l</a><a class="toc-l2" href="#section-13">13. Amplicon orientation</a><a class="toc-l3" href="#section-13-1">13.1. Single-end reads</a><a class="toc-l3" href="#section-13-2">13.2. Non-degenerate और degenerate primers</a><a class="toc-l3" href="#section-13-3">13.3. Paired-end reads</a><a class="toc-l3" href="#section-13-4">13.4. NextITS route</a><a class="toc-l3" href="#section-13-5">13.5. Orientation कब disable करें</a><a class="toc-l2" href="#section-14">14. Filters का क्रम</a><a class="toc-l2" href="#section-15">15. Length filter</a><a class="toc-l3" href="#section-15-1">15.1. Activation और input</a><a class="toc-l3" href="#section-15-2">15.2. वास्तविक interval</a><a class="toc-l3" href="#section-15-3">15.3. Length कैसे चुनें</a><a class="toc-l3" href="#section-15-4">15.4. Empty या invalid field</a><a class="toc-l3" href="#section-15-5">15.5. Paired-end reads</a><a class="toc-l3" href="#section-15-6">15.6. Resynchronisation</a><a class="toc-l2" href="#section-16">16. Quality filter</a><a class="toc-l2" href="#section-17">17. Coding-sequence filter</a><a class="toc-l2" href="#section-18">18. LotuS3 — clustering और assignment</a><a class="toc-l3" href="#section-18-1">18.1. Platform</a><a class="toc-l3" href="#section-18-2">18.2. Amplicon type</a><a class="toc-l3" href="#section-18-3">18.3. Taxonomic group</a><a class="toc-l3" href="#section-18-4">18.4. Clustering या denoising</a><a class="toc-l3" href="#section-18-5">18.5. Taxonomic assignment tool</a><a class="toc-l3" href="#section-18-6">18.6. RDP confidence threshold</a><a class="toc-l3" href="#section-18-7">18.7. Unclassified units रखना</a><a class="toc-l3" href="#section-18-8">18.8. Taxonomic exclusion</a><a class="toc-l2" href="#section-19">19. Demultiplexed reads save करना</a><a class="toc-l2" href="#section-20">20. LCA और advanced assignment</a><a class="toc-l3" href="#section-20-1">20.1. Assignment mode</a><a class="toc-l3" href="#section-20-2">20.2. Minimum coverage</a><a class="toc-l3" href="#section-20-3">20.3. Rank-specific identity thresholds</a><a class="toc-l3" href="#section-20-4">20.4. Agreement fraction</a><a class="toc-l3" href="#section-20-5">20.5. Phylogenetic tree</a><a class="toc-l3" href="#section-20-6">20.6. Maximum read overlap</a><a class="toc-l2" href="#section-21">21. Standard ONT route</a><a class="toc-l2" href="#section-22">22. ONT IDMABIO route</a><a class="toc-l3" href="#section-22-1">22.1. Gene type</a><a class="toc-l3" href="#section-22-2">22.2. Retained BLAST hits</a><a class="toc-l3" href="#section-22-3">22.3. Alignments per sample</a><a class="toc-l3" href="#section-22-4">22.4. Report language</a><a class="toc-l2" href="#section-23">23. PacBio + LotuS3 route</a><a class="toc-l2" href="#section-24">24. PacBio + NextITS route</a><a class="toc-l3" href="#section-24-1">24.1. ITS region</a><a class="toc-l3" href="#section-24-2">24.2. ITSx group</a><a class="toc-l3" href="#section-24-3">24.3. NextITS clustering</a><a class="toc-l3" href="#section-24-4">24.4. UNOISE option</a><a class="toc-l3" href="#section-24-5">24.5. Homopolymer correction</a><a class="toc-l3" href="#section-24-6">24.6. Chimera database</a><a class="toc-l3" href="#section-24-7">24.7. Primer consistency</a><a class="toc-l2" href="#section-25">25. Illumina + LotuS3 route</a><a class="toc-l2" href="#section-26">26. Design और destination preview</a><a class="toc-l2" href="#section-27">27. Generated configuration preview</a><a class="toc-l2" href="#section-28">28. Launch से पहले जाँच</a><a class="toc-l3" href="#context">Context</a><a class="toc-l3" href="#fastq">FASTQ</a><a class="toc-l3" href="#design">Design</a><a class="toc-l3" href="#filters">Filters</a><a class="toc-l3" href="#cluster">Cluster</a><a class="toc-l3" href="#nextits">NextITS</a><a class="toc-l2" href="#section-29">29. Launch पर क्या होता है</a><a class="toc-l2" href="#section-30">30. Singularity images</a><a class="toc-l2" href="#section-31">31. Run timeline पढ़ना</a><a class="toc-l2" href="#section-32">32. Slurm states समझना</a><a class="toc-l3" href="#pending">PENDING</a><a class="toc-l3" href="#running">RUNNING</a><a class="toc-l3" href="#completed">COMPLETED</a><a class="toc-l3" href="#failed">FAILED</a><a class="toc-l3" href="#out-of-memory">OUT_OF_MEMORY</a><a class="toc-l3" href="#timeout">TIMEOUT</a><a class="toc-l3" href="#cancelled">CANCELLED</a><a class="toc-l3" href="#unknown-missing-job">Unknown या missing job</a><a class="toc-l2" href="#section-33">33. Execution log</a><a class="toc-l3" href="#section-33-1">33.1. Local operations</a><a class="toc-l3" href="#section-33-2">33.2. Monitoring</a><a class="toc-l3" href="#section-33-3">33.3. Standard output और standard error</a><a class="toc-l3" href="#section-33-4">33.4. .nextflow.log</a><a class="toc-l2" href="#section-34">34. Produced results</a><a class="toc-l2" href="#section-35">35. Phyloseq object import</a><a class="toc-l2" href="#section-36">36. Submission के बाद actions</a><a class="toc-l3" href="#section-36-1">36.1. Adjust करके relaunch</a><a class="toc-l3" href="#section-36-2">36.2. New analysis — शुरुआत से</a><a class="toc-l3" href="#section-36-3">36.3. Relaunch न करें</a><a class="toc-l2" href="#section-37">37. Analysis history</a><a class="toc-l3" href="#section-37-1">37.1. Details और monitoring resume</a><a class="toc-l3" href="#section-37-2">37.2. Files browse करना</a><a class="toc-l3" href="#section-37-3">37.3. Job cancel करना</a><a class="toc-l3" href="#section-37-4">37.4. Run cleanup</a><a class="toc-l3" href="#section-37-5">37.5. Run delete करना</a><a class="toc-l2" href="#section-38">38. Troubleshooting</a><a class="toc-l2" href="#section-39">39. Final checklist</a><a class="toc-l3" href="#context-2">Context</a><a class="toc-l3" href="#design-2">Design</a><a class="toc-l3" href="#parameters">Parameters</a><a class="toc-l3" href="#nextits-2">NextITS</a><a class="toc-l3" href="#cluster-2">Cluster</a><a class="toc-l3" href="#traceability">Traceability</a><a class="toc-l2" href="#section-40">40. Interpretation और reproducibility</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. OpenMetaBar किस काम आता है</a><a class="toc-l2" href="#section-2">2. शुरू करने से पहले के पाँच चरण</a><a class="toc-l2" href="#section-3">3. क्लस्टर से जुड़ना</a><a class="toc-l3" href="#heading">मिले हुए उपकरण और मॉड्यूल</a><a class="toc-l3" href="#heading-2">सर्वर सहेजना</a><a class="toc-l3" href="#heading-3">कनेक्शन टूट जाए तो</a><a class="toc-l2" href="#section-4">4. चरण 1: तकनीकी संदर्भ</a><a class="toc-l3" href="#heading-4">जगह और संसाधन</a><a class="toc-l3" href="#heading-5">मॉड्यूल</a><a class="toc-l3" href="#heading-6">नाम और बीच की फ़ाइलें</a><a class="toc-l3" href="#heading-7">रन पूरा होने की सूचना</a><a class="toc-l2" href="#section-5">5. चरण 2: वैज्ञानिक संदर्भ</a><a class="toc-l3" href="#fasta">FASTA के शीर्षक जाँचना</a><a class="toc-l2" href="#section-6">6. चरण 3: रन की फ़ाइलें</a><a class="toc-l3" href="#fastq">FASTQ</a><a class="toc-l3" href="#heading-8">डिज़ाइन फ़ाइल</a><a class="toc-l3" href="#heading-9">डिज़ाइन बनाना या सुधारना</a><a class="toc-l3" href="#heading-10">संदर्भ डेटाबेस</a><a class="toc-l3" href="#heading-11">पुष्टि और स्थानांतरण</a><a class="toc-l2" href="#section-7">7. चरण 4: सेटिंग में एक जैसी बातें</a><a class="toc-l3" href="#heading-12">खाली फ़ील्ड और सुझाए गए मान</a><a class="toc-l3" href="#heading-13">तय सेटिंग दोबारा देखना</a><a class="toc-l3" href="#heading-14">डीमल्टीप्लेक्सिंग</a><a class="toc-l2" href="#section-8">8. प्राइमर और रीड की दिशा</a><a class="toc-l3" href="#heading-15">प्राइमर के सवाल का जवाब देना</a><a class="toc-l3" href="#heading-16">जब प्राइमर मौजूद हों</a><a class="toc-l3" href="#heading-17">जब प्राइमर पहले ही हटाए जा चुके हों</a><a class="toc-l3" href="#nextits">NextITS के साथ और आंतरिक मार्ग पर</a><a class="toc-l2" href="#section-9">9. रीड फ़िल्टर करना</a><a class="toc-l3" href="#heading-18">गुणवत्ता</a><a class="toc-l3" href="#heading-19">लंबाई</a><a class="toc-l3" href="#heading-20">अनुक्रम की सामग्री</a><a class="toc-l3" href="#lotus3">LotuS3 की सीमाएँ</a><a class="toc-l3" href="#nextits-2">NextITS की सीमाएँ</a><a class="toc-l2" href="#section-10">10. रीड देखकर सीमाएँ चुनना</a><a class="toc-l3" href="#heading-21">गुणवत्ता और लंबाई का पूर्वावलोकन</a><a class="toc-l3" href="#illumina">क्लस्टर पर Illumina रीड मापना</a><a class="toc-l2" href="#section-11">11. LotuS3 की सेटिंग</a><a class="toc-l3" href="#heading-22">अनुक्रमों का समूहन</a><a class="toc-l3" href="#heading-23">इकाइयों को नाम देना</a><a class="toc-l3" href="#heading-24">काइमेरा हटाना और इकाइयाँ सुधारना</a><a class="toc-l3" href="#heading-25">जाने-पहचाने अनुक्रम हटाना या बचाना</a><a class="toc-l3" href="#heading-26">वृक्ष, ओवरलैप और निदान</a><a class="toc-l2" href="#section-12">12. NextITS की सेटिंग</a><a class="toc-l3" href="#1">क्षेत्र और होमोपॉलिमर (चरण 1)</a><a class="toc-l3" href="#1-2">काइमेरा और इंडेक्स-जंप (चरण 1)</a><a class="toc-l3" href="#2">इकाइयाँ बनाना (चरण 2)</a><a class="toc-l3" href="#dada2">DADA2 से डीनॉइज़िंग</a><a class="toc-l3" href="#2-2">इकाइयाँ छाँटना और सुधारना (चरण 2)</a><a class="toc-l2" href="#section-13">13. चरण 5: जाँचना और शुरू करना</a><a class="toc-l3" href="#heading-27">स्वचालित जाँच</a><a class="toc-l3" href="#heading-28">क्लिक से जॉब तक</a><a class="toc-l3" href="#heading-29">सॉफ़्टवेयर इमेज</a><a class="toc-l2" href="#section-14">14. रन पर नज़र रखना</a><a class="toc-l3" href="#heading-30">जॉब की स्थितियाँ</a><a class="toc-l3" href="#heading-31">दोबारा कोशिश</a><a class="toc-l3" href="#lotus3-2">LotuS3 की टिप्पणियाँ</a><a class="toc-l2" href="#section-15">15. लॉग पढ़ना</a><a class="toc-l2" href="#section-16">16. नतीजे</a><a class="toc-l3" href="#heading-32">मेरे रीड कहाँ गए?</a><a class="toc-l2" href="#section-17">17. phyloseq ऑब्जेक्ट आयात करना</a><a class="toc-l2" href="#section-18">18. दोबारा चलाना और रन सँभालना</a><a class="toc-l3" href="#heading-33">दूसरा रन तैयार करना</a><a class="toc-l3" href="#heading-34">इतिहास</a><a class="toc-l3" href="#heading-35">जगह खाली करना</a><a class="toc-l3" href="#heading-36">गणना दोहरा सकने के लिए</a><a class="toc-l2" href="#section-19">19. समस्या होने पर</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · OpenMetaBar</span><span>दस्तावेज़ संस्करण 1.9.0</span></footer>
+<footer><span>BarCodeR · OpenMetaBar</span><span>दस्तावेज़ संस्करण 1.11.0</span></footer>
 </body>
 </html>

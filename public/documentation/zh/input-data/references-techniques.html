@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>输入数据 — 技术参考 — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <title>数据导入 — 技术参考 — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="zh" data-kind="reference" data-module="input-data" data-no-result="本页未找到结果。">
-<a class="skip-link" href="#doc-content">技术参考</a>
+<a class="skip-link" href="#doc-content">跳到主要内容</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>内置文档 — 可离线使用</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>在线文档</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>返回 BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -25,10 +25,13 @@
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">模块</div>
     
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">入门</a>
+      
+    
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
     
-      <a class="module-link active" href="../input-data/guides-methodologiques.html">输入数据</a>
+      <a class="module-link active" href="../input-data/guides-methodologiques.html">数据导入</a>
       
       <nav class="level-nav">
         <a class="" href="guides-methodologiques.html">方法指南</a>
@@ -45,7 +48,7 @@
       <a class="module-link " href="../data-edition/guides-methodologiques.html">数据编辑</a>
       
     
-      <a class="module-link " href="../filtration/guides-methodologiques.html">过滤</a>
+      <a class="module-link " href="../filtration/guides-methodologiques.html">筛选</a>
       
     
       <a class="module-link " href="../exploration/guides-methodologiques.html">探索</a>
@@ -54,53 +57,60 @@
       <a class="module-link " href="../analyse/guides-methodologiques.html">分析</a>
       
     
-      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      <a class="module-link " href="../multiview/guides-methodologiques.html">多视图</a>
       
     
-    <div class="version-block"><span>文档版本</span><strong>1.9.0</strong><span>生成日期 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">应用主题</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">参数</a>
+      
+    
+    <div class="version-block"><span>文档版本</span><strong>1.11.0</strong><span>生成日期 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
-      <div class="breadcrumbs"><a href="guides-methodologiques.html">输入数据</a><span>›</span><span>技术参考</span></div>
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">数据导入</a><span>›</span><span>技术参考</span></div>
       <div class="search-wrap"><input id="doc-search" type="search" placeholder="在本页搜索…" autocomplete="off"><kbd>/</kbd></div>
     </div>
     <div id="search-empty" class="search-empty" hidden>本页未找到结果。</div>
-    <article class="doc-article"><h1 id="top">输入数据 — 技术参考</h1>
-<p>根据当前 BarCodeR 版本中实际代码自动生成的技术清单。</p>
-<blockquote>
-<p><strong>本页由 documentation-src/build_docs.py 重新生成。函数名、标识符和行号来自当前源代码。</strong></p>
-</blockquote>
+    <article class="doc-article"><h1 id="top">数据导入 — 技术参考</h1>
+<p>本页介绍“数据导入”选项卡的代码：文件、输入、提示、检查和函数。使用方法见指南。</p>
 <h2 id="section-1">1. 源文件<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>作用</th>
-<th>Path</th>
+<th>路径</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>加载器界面</td>
+<td>选项卡界面</td>
 <td><code>modules/data/mod_data_loader_ui.R</code></td>
 </tr>
 <tr>
-<td>读取、检测、弹窗与插入</td>
+<td>读取文件、窗口、清理和加载</td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
 </tr>
 <tr>
-<td>数据集名称清理</td>
+<td>读取表格、示例数据集和模板</td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+</tr>
+<tr>
+<td>数据集命名规则</td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
 </tr>
 <tr>
-<td>Phyloseq 完整性保护</td>
+<td>表格检查和计数说明</td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
 </tr>
 <tr>
-<td>全局注册表与上传限制</td>
+<td>文件大小上限、项目保存</td>
 <td><code>app.R</code></td>
 </tr>
 <tr>
-<td>文档源</td>
+<td>文档源文件</td>
 <td><code>documentation-src/zh/input-data/</code></td>
 </tr>
 <tr>
@@ -110,16 +120,30 @@
 </tbody>
 </table></div>
 <h2 id="section-2">2. 架构与主要数据流<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<pre tabindex="0"><code class="language-text">fileInput rds_input
+<p>选择文件后立即读取。对象先等待用户确认，然后加入 <code>datasets()</code>。内存为空时，项目无需确认即可加载。</p>
+<pre tabindex="0"><code class="language-text">rds_input
   → read_serialized_input()
   → detect_supported_object_type()
-  → pending_obj / pending_type / pending_candidates
-  → selection or confirmation modal
+
+dataset
+  → build_dataset_load_modal()
+  → bcr_guard_ps()
   → mt_prepare_loaded_phyloseq()
-  → bcr_guard_ps() for a single dataset
-  → datasets() registry
-  → active_ds()
-  → unsaved project state
+  → bcr_guard_ps()
+  → datasets(), active_ds()
+  → build_dataset_report_modal()
+
+project
+  → build_project_load_modal()
+  → load_pending_project()
+  → clean_project_phyloseq_list()
+  → datasets(), active_ds()
+  → build_project_report_modal()
+
+tab_counts, tab_tax, tab_meta
+  → bcr_read_id_table()
+  → bcr_assemble_tables()
+  → build_dataset_load_modal()
 </code></pre>
 <h3 id="section-2-1">2.1. 反应式状态与内存<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
 <div class="table-wrap"><table>
@@ -131,58 +155,63 @@
 </thead>
 <tbody>
 <tr>
-<td><code>pending_obj()</code></td>
-<td>等待用户确认的已加载对象。</td>
+<td><code>tables</code></td>
+<td>表格面板中读取的各表，附内容或错误信息。</td>
 </tr>
 <tr>
-<td><code>pending_type()</code></td>
-<td>检测类型：数据集或项目。</td>
+<td><code>pending_obj()</code>, <code>pending_type()</code></td>
+<td>等待确认的对象及其类型：数据集或项目。</td>
 </tr>
 <tr>
-<td><code>pending_file_name()</code></td>
-<td>上传文件的原始名称。</td>
-</tr>
-<tr>
-<td><code>pending_object_name()</code></td>
-<td>在 RData 文件中选择的对象名称。</td>
+<td><code>pending_file_name()</code>, <code>pending_object_name()</code></td>
+<td>文件名和 R 对象名，会显示在报告中。</td>
 </tr>
 <tr>
 <td><code>pending_candidates()</code></td>
-<td>多对象 RData 中找到的兼容候选对象。</td>
+<td>含多个可用对象的 <code>.RData</code> 中的候选对象。</td>
 </tr>
 <tr>
-<td><code>datasets()</code></td>
-<td>当前 BarCodeR 项目中全部数据集的反应式注册表。</td>
-</tr>
-<tr>
-<td><code>active_ds()</code></td>
-<td>下游模块默认使用的数据集名称。</td>
+<td><code>datasets()</code>, <code>active_ds()</code></td>
+<td>内存中的数据集和活动数据集的名称，所有选项卡共用。</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-2">2.2. 可追溯链<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
-<pre tabindex="0"><code class="language-text">single phyloseq
-  → proposed label
-  → add or replace modal
-  → mt_prepare_loaded_phyloseq()
-  → bcr_guard_ps()
-  → datasets(new_registry)
-  → active_ds(final_label)
-  → detailed cleaning report
-</code></pre>
-<pre tabindex="0"><code class="language-text">project object
-  → datasets / ps_registry / list-of-phyloseq extraction
-  → clean_project_phyloseq_list()
-  → name collision resolution
-  → merge or replace datasets()
-  → active dataset restoration
-  → aggregate restoration report
-</code></pre>
+<h3 id="section-2-2">2.2. 数据集名称与样本名称<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>函数</th>
+<th>保留的字符</th>
+<th>重复名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据集</td>
+<td><code>bcr_clean_label()</code>, <code>bcr_make_unique_label()</code></td>
+<td>字母、数字、<code>_</code> 和 <code>-</code></td>
+<td><code>COI</code>, <code>COI_2</code>, <code>COI_3</code></td>
+</tr>
+<tr>
+<td>样本</td>
+<td><code>sanitize_sample_names()</code></td>
+<td>各种文字的字母及其附加符号、数字和 <code>_</code></td>
+<td><code>S_1</code>, <code>S_1_1</code>, <code>S_1_2</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-3">2.3. 清理前后的检查<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<p>无论是单个数据集还是项目中的每个数据集，都会调用两次 <code>bcr_guard_ps()</code>。清理前未通过，该数据集被排除。清理后未通过，原因是名称发生了变化：此时加载原始对象，并使用 <code>untouched_report()</code> 的报告。</p>
+<p>项目中某个数据集未通过不影响其他数据集。全部未通过时，<code>datasets()</code> 不会改变。</p>
+<h3 id="section-2-4">2.4. 保存<a aria-label="Permalink" class="heading-anchor" href="#section-2-4">#</a></h3>
+<p>本选项卡不写入磁盘。<code>app.R</code> 发现 <code>datasets()</code> 或 <code>active_ds()</code> 改变后，记录项目尚未保存；在下一次手动或自动保存时写入。</p>
 <h2 id="section-3">3. Shiny 输入<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>标识符</th>
+<th>Shiny 命名空间</th>
 <th>控件</th>
 <th>UI 来源</th>
 <th>服务器引用</th>
@@ -191,148 +220,238 @@
 <tbody>
 <tr>
 <td><code>cancel_load_dataset</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:629</code></td>
-<td><code>mod_data_loader_server.R:1082</code></td>
+<td><code>mod_data_loader_server.R:698</code></td>
+<td><code>mod_data_loader_server.R:1310</code></td>
 </tr>
 <tr>
 <td><code>cancel_project_load</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:772</code></td>
-<td><code>mod_data_loader_server.R:1158</code></td>
+<td><code>mod_data_loader_server.R:889</code></td>
+<td><code>mod_data_loader_server.R:1402</code></td>
 </tr>
 <tr>
 <td><code>cancel_rdata_choice</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:574</code></td>
-<td><code>mod_data_loader_server.R:1032</code></td>
+<td><code>mod_data_loader_server.R:637</code></td>
+<td><code>mod_data_loader_server.R:1260</code></td>
 </tr>
 <tr>
 <td><code>close_dataset_report</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:730</code></td>
-<td><code>mod_data_loader_server.R:735</code></td>
+<td><code>mod_data_loader_server.R:813</code></td>
+<td><code>mod_data_loader_server.R:824</code></td>
 </tr>
 <tr>
 <td><code>close_info_modal</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:539</code></td>
-<td><code>mod_data_loader_server.R:544</code></td>
+<td><code>mod_data_loader_server.R:598</code></td>
+<td><code>mod_data_loader_server.R:603</code></td>
 </tr>
 <tr>
 <td><code>close_loader_modal_top</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_data_loader_server.R:548</code></td>
+<td><code>modules/data</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_data_loader_server.R:490</code></td>
+<td><code>mod_data_loader_server.R:609</code></td>
 </tr>
 <tr>
 <td><code>close_project_report</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:832</code></td>
-<td><code>mod_data_loader_server.R:837</code></td>
+<td><code>mod_data_loader_server.R:996</code></td>
+<td><code>mod_data_loader_server.R:1001</code></td>
 </tr>
 <tr>
 <td><code>confirm_load_dataset</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:630</code></td>
-<td><code>mod_data_loader_server.R:1088</code></td>
+<td><code>mod_data_loader_server.R:699</code></td>
+<td><code>mod_data_loader_server.R:1316</code></td>
 </tr>
 <tr>
 <td><code>confirm_project_load</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:773</code></td>
-<td><code>mod_data_loader_server.R:1164</code></td>
+<td><code>mod_data_loader_server.R:890</code></td>
+<td><code>mod_data_loader_server.R:1408</code></td>
 </tr>
 <tr>
 <td><code>confirm_rdata_choice</code></td>
+<td><code>modules/data</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_data_loader_server.R:575</code></td>
-<td><code>mod_data_loader_server.R:1038</code></td>
+<td><code>mod_data_loader_server.R:638</code></td>
+<td><code>mod_data_loader_server.R:1266</code></td>
 </tr>
 <tr>
 <td><code>dataset_import_mode</code></td>
+<td><code>modules/data</code></td>
 <td><code>radioButtons</code></td>
-<td><code>mod_data_loader_server.R:606</code></td>
-<td><code>mod_data_loader_server.R:1095</code></td>
+<td><code>mod_data_loader_server.R:670</code></td>
+<td><code>mod_data_loader_server.R:1323</code></td>
 </tr>
 <tr>
 <td><code>dataset_label_modal</code></td>
+<td><code>modules/data</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_data_loader_server.R:596</code></td>
-<td><code>mod_data_loader_server.R:1096</code></td>
+<td><code>mod_data_loader_server.R:660</code></td>
+<td><code>mod_data_loader_server.R:1324</code></td>
+</tr>
+<tr>
+<td><code>load_example</code></td>
+<td><code>modules/data</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_data_loader_ui.R:463</code></td>
+<td><code>mod_data_loader_server.R:1499</code></td>
+</tr>
+<tr>
+<td><code>next_after_report</code></td>
+<td><code>modules/data</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_data_loader_server.R:816</code></td>
+<td><code>mod_data_loader_server.R:827</code></td>
 </tr>
 <tr>
 <td><code>project_import_mode</code></td>
+<td><code>modules/data</code></td>
 <td><code>radioButtons</code></td>
-<td><code>mod_data_loader_server.R:756</code></td>
-<td><code>mod_data_loader_server.R:1165</code></td>
+<td><code>mod_data_loader_server.R:874</code></td>
+<td><code>mod_data_loader_server.R:1409</code></td>
 </tr>
 <tr>
 <td><code>rdata_object_choice</code></td>
+<td><code>modules/data</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_data_loader_server.R:562</code></td>
-<td><code>mod_data_loader_server.R:1039</code>, <code>mod_data_loader_server.R:1042</code>, <code>mod_data_loader_server.R:1044</code>, <code>mod_data_loader_server.R:1047</code>, <code>mod_data_loader_server.R:1055</code></td>
+<td><code>mod_data_loader_server.R:625</code></td>
+<td><code>mod_data_loader_server.R:1267</code>, <code>mod_data_loader_server.R:1270</code>, <code>mod_data_loader_server.R:1272</code>, <code>mod_data_loader_server.R:1275</code>, <code>mod_data_loader_server.R:1283</code></td>
 </tr>
 <tr>
 <td><code>rds_input</code></td>
+<td><code>modules/data</code></td>
 <td><code>fileInput</code></td>
-<td><code>mod_data_loader_ui.R:314</code></td>
-<td><code>mod_data_loader_server.R:968</code>, <code>mod_data_loader_server.R:969</code>, <code>mod_data_loader_server.R:973</code>, <code>mod_data_loader_server.R:988</code>, <code>mod_data_loader_server.R:999</code>, <code>mod_data_loader_server.R:1005</code></td>
+<td><code>mod_data_loader_ui.R:399</code></td>
+<td><code>mod_data_loader_server.R:1196</code>, <code>mod_data_loader_server.R:1197</code>, <code>mod_data_loader_server.R:1201</code>, <code>mod_data_loader_server.R:1216</code>, <code>mod_data_loader_server.R:1227</code>, <code>mod_data_loader_server.R:1233</code></td>
+</tr>
+<tr>
+<td><code>tab_counts</code></td>
+<td><code>modules/data</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_data_loader_ui.R:431</code></td>
+<td><code>mod_data_loader_server.R:1421</code></td>
+</tr>
+<tr>
+<td><code>tab_meta</code></td>
+<td><code>modules/data</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_data_loader_ui.R:437</code></td>
+<td><code>mod_data_loader_server.R:1423</code></td>
+</tr>
+<tr>
+<td><code>tab_side</code></td>
+<td><code>modules/data</code></td>
+<td><code>radioButtons</code></td>
+<td><code>mod_data_loader_ui.R:441</code></td>
+<td><code>mod_data_loader_server.R:1438</code></td>
+</tr>
+<tr>
+<td><code>tab_tax</code></td>
+<td><code>modules/data</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_data_loader_ui.R:434</code></td>
+<td><code>mod_data_loader_server.R:1422</code></td>
+</tr>
+<tr>
+<td><code>tables_build</code></td>
+<td><code>modules/data</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_data_loader_server.R:1474</code></td>
+<td><code>mod_data_loader_server.R:1479</code></td>
+</tr>
+<tr>
+<td><code>tables_clear</code></td>
+<td><code>modules/data</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_data_loader_server.R:1445</code></td>
+<td><code>mod_data_loader_server.R:1430</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="section-4">4. Shiny 输出<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>本选项卡有两个 Shiny 输出：<code>tables_state</code> 显示表格面板的状态，<code>tables_model</code> 是可下载的模板。其余内容在窗口中显示。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>标识符</th>
-<th>控件</th>
-<th>UI 来源</th>
-<th>服务器引用</th>
+<th>函数</th>
+<th>显示内容</th>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>build_rdata_choice_modal()</code></td>
+<td>选择 <code>.RData</code> 中的对象。</td>
+</tr>
+<tr>
+<td><code>build_dataset_load_modal()</code>, <code>build_project_load_modal()</code></td>
+<td>名称，以及添加或替换的选择。</td>
+</tr>
+<tr>
+<td><code>build_dataset_report_modal()</code>, <code>build_project_report_modal()</code></td>
+<td>加载后的报告。</td>
+</tr>
+<tr>
+<td><code>show_message_modal()</code></td>
+<td>错误或拒绝加载。</td>
+</tr>
+<tr>
+<td><code>showNotification()</code>, <code>app.R</code></td>
+<td>活动数据集不一致时的警告。</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="section-5">5. 验证与完整性保护<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>层</th>
+<th>检查对象</th>
 <th>函数</th>
 <th>作用</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>序列化文件</td>
-<td><code>readRDS()</code> / <code>load()</code></td>
-<td>读取对象；RData 在隔离环境中加载。</td>
+<td>读取</td>
+<td><code>read_serialized_input()</code></td>
+<td>读取 <code>.rds</code>；<code>.RData</code> 在单独的环境中读取。</td>
 </tr>
 <tr>
-<td>对象检测</td>
+<td>对象类型</td>
 <td><code>detect_supported_object_type()</code></td>
-<td>识别 phyloseq、datasets/ps_registry 项目或 phyloseq 列表。</td>
+<td>识别 <code>phyloseq</code> 对象、含 <code>datasets</code> 或 <code>ps_registry</code> 的列表，或 <code>phyloseq</code> 对象列表。</td>
 </tr>
 <tr>
-<td>样本标识符</td>
-<td><code>sanitize_sample_names()</code></td>
-<td>音译字符、替换不安全字符并解决重复名称。</td>
-</tr>
-<tr>
-<td>Metadata 空白</td>
-<td><code>replace_empty_metadata_with_na()</code></td>
-<td>把列转为字符并将空白单元格替换为 NA。</td>
-</tr>
-<tr>
-<td>Phyloseq 结构</td>
+<td>表格</td>
 <td><code>bcr_guard_ps()</code></td>
-<td>要求包含 OTU table，并检查样本和分类单元标识符。</td>
+<td>要求有丰度表，且各表的样本名称和分类单元名称一致。</td>
 </tr>
 <tr>
-<td>数据集名称</td>
-<td><code>bcr_clean_label()</code> / <code>bcr_make_unique_label()</code></td>
-<td>在注册表中创建安全且唯一的键。</td>
+<td>样本名称</td>
+<td><code>sanitize_sample_names()</code></td>
+<td>把空格、连字符和其他符号替换为 <code>_</code>，再为重复名称编号。</td>
+</tr>
+<tr>
+<td>空单元格</td>
+<td><code>bcr_blank_metadata_to_na()</code></td>
+<td>在文本列和因子列中替换为 <code>NA</code>，其他列的类型不变。</td>
+</tr>
+<tr>
+<td>计数</td>
+<td><code>bcr_count_profile()</code></td>
+<td>提示负值、非整数或总和相同的情况，不阻止加载。</td>
 </tr>
 </tbody>
 </table></div>
@@ -351,26 +470,32 @@
 <tr>
 <td><code>default_label_from_fileinput()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>42</td>
-<td>文件与序列化 层的内部辅助函数。</td>
+<td>39</td>
+<td>根据 R 对象名或文件名给出一个名称。</td>
 </tr>
 <tr>
 <td><code>reset_fileinput()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>84</td>
-<td>文件与序列化 层的内部辅助函数。</td>
+<td>98</td>
+<td>清空浏览器中的文件字段，以便再次选择同一文件。</td>
 </tr>
 <tr>
 <td><code>read_serialized_input()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>352</td>
-<td>在隔离环境中读取 RDS/RData，并列出可兼容对象。</td>
+<td>388</td>
+<td>读取文件并列出可用对象。</td>
 </tr>
 <tr>
-<td><code>build_rdata_choice_modal()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>552</td>
-<td>文件与序列化 层的内部辅助函数。</td>
+<td><code>bcr_count_profile()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>335</td>
+<td>根据数值判断表中是原始、标准化、已转换还是稀释抽样后的计数。</td>
+</tr>
+<tr>
+<td><code>bcr_count_profile_note()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>368</td>
+<td>报告中描述这些计数的语句。</td>
 </tr>
 </tbody>
 </table></div>
@@ -386,80 +511,146 @@
 </thead>
 <tbody>
 <tr>
-<td><code>mod_data_loader_server()</code></td>
+<td><code>untouched_report()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>1</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>tr()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>12</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>make_unique_label()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>40</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>mode_label()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>80</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>is_same_string()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>91</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>empty_change_df()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>160</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>summarize_report()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>324</td>
-<td>通用 层的内部辅助函数。</td>
+<td>333</td>
+<td>未经清理即加载的数据集的报告，并附原因。</td>
 </tr>
 <tr>
 <td><code>detect_supported_object_type()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>337</td>
-<td>将对象分类为 phyloseq 数据集、项目或不支持的内容。</td>
+<td>368</td>
+<td>返回 <code>dataset</code>、<code>project</code> 或 <code>unknown</code>。</td>
 </tr>
 <tr>
-<td><code>make_table_rows()</code></td>
+<td><code>autosave_consequence_text()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>478</td>
-<td>通用 层的内部辅助函数。</td>
+<td>505</td>
+<td>在窗口中说明自动保存何时会把导入内容写入磁盘。</td>
+</tr>
+<tr>
+<td><code>bcr_read_text_lines()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>12</td>
+<td>读取文本文件的各行并识别其编码。</td>
+</tr>
+<tr>
+<td><code>bcr_read_id_table()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>33</td>
+<td>读取第一列为标识符的表格，返回表格或说明拒绝原因的句子。</td>
+</tr>
+<tr>
+<td><code>bcr_some_ids()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>116</td>
+<td>写出列表中的前几个标识符，用于提示。</td>
+</tr>
+<tr>
+<td><code>bcr_split_taxonomy()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>127</td>
+<td>把写在同一列的分类拆分为各等级。</td>
+</tr>
+<tr>
+<td><code>bcr_type_metadata()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>159</td>
+<td>确定元数据各列的类型，<code>T</code> 和 <code>01</code> 仍为文本。</td>
+</tr>
+<tr>
+<td><code>bcr_almost_numeric()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>174</td>
+<td>指出被读作文本但至少一半的值为数字的列，例如含有一个“ND”的 pH。不进行转换。</td>
+</tr>
+<tr>
+<td><code>bcr_drop_totals()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>187</td>
+<td>去掉总计行或列：名称须为总计，且等于其余各项之和。</td>
+</tr>
+<tr>
+<td><code>bcr_guess_samples_side()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>205</td>
+<td>根据其他表格中的名称判断样本位于列还是行。</td>
+</tr>
+<tr>
+<td><code>bcr_assemble_tables()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>221</td>
+<td>把各表合成一个 <code>phyloseq</code> 对象，不从计数中去掉任何样本或分类单元，并列出各表之间的差异。</td>
+</tr>
+<tr>
+<td><code>bcr_example_tables_zip()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>389</td>
+<td>把该数据集写成三个 CSV 文件并打包为 ZIP。</td>
 </tr>
 <tr>
 <td><code>bcr_make_unique_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>35</td>
-<td>通用 层的内部辅助函数。</td>
+<td>30</td>
+<td>依次添加 <code>_2</code>、<code>_3</code>……，直到名称可用。</td>
 </tr>
 <tr>
-<td><code>sb_try()</code></td>
+<td><code>bcr_ps_metadata_df()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>11</td>
-<td>通用 层的内部辅助函数。</td>
+<td>27</td>
+<td>以 <code>data.frame</code> 形式返回元数据，并保留原来的列名。</td>
 </tr>
 <tr>
-<td><code>sb_ps_slots()</code></td>
+<td><code>bcr_metadata_df()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>17</td>
-<td>通用 层的内部辅助函数。</td>
+<td>33</td>
+<td>仅从元数据得到同样的结果。选取行之前使用，否则 phyloseq 会把“Soil type”改成“Soil.type”。</td>
+</tr>
+<tr>
+<td><code>bcr_sample_data()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>43</td>
+<td>为 phyloseq 对象准备元数据表，不改变列名。</td>
+</tr>
+<tr>
+<td><code>bcr_number_sample_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>49</td>
+<td>给名为 1、2、3 的样本加上“S”，否则 <code>phyloseq</code> 会在元数据中给它们改名。</td>
+</tr>
+<tr>
+<td><code>bcr_blank_metadata_to_na()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>67</td>
+<td>把文本列和因子列中的空单元格替换为 <code>NA</code>。</td>
+</tr>
+<tr>
+<td><code>bcr_free_metadata_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>86</td>
+<td>为与已有列同名的元数据另取名称：“Sample”变为“Sample (metadata)”。数据集不变。</td>
+</tr>
+<tr>
+<td><code>bcr_prune_samples()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>114</td>
+<td>移除样本并保留原来的列名。用来代替 <code>phyloseq::prune_samples()</code>，后者会把“Soil type”写成“Soil.type”。</td>
+</tr>
+<tr>
+<td><code>bcr_tax_coverage()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>271</td>
+<td>分类注释中有真实名称的单元格比例，包括总体和各等级。</td>
+</tr>
+<tr>
+<td><code>bcr_tax_coverage_note()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>303</td>
+<td>提示分类注释缺失、为空或填写不足 50% 的语句。OpenMetaBar 在导入运行结果时显示。</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-6-3">6.3. 状态 / 清理<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
+<h3 id="section-6-3">6.3. 界面 / 渲染<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -470,64 +661,15 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>clear_pending()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>26</td>
-<td>状态 / 清理 层的内部辅助函数。</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="section-6-4">6.4. 界面 / 渲染<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>标识符</th>
-<th>来源</th>
-<th>行号</th>
-<th>作用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>426</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>make_kpi_card()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>469</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>make_change_card()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>490</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>show_message_modal()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>527</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
 <tr>
 <td><code>sb_ps_require()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>84</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_guard_message()</code></td>
-<td><code>modules/_shared/_ps_guard.R</code></td>
-<td>142</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
+<td>201</td>
+<td>检查所需的表是否存在，以及名称是否对应。</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-6-5">6.5. 验证 / 格式化<a aria-label="Permalink" class="heading-anchor" href="#section-6-5">#</a></h3>
+<h3 id="section-6-4">6.4. 验证 / 格式化<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -539,44 +681,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>clean_label()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>39</td>
-<td>验证 / 格式化 层的内部辅助函数。</td>
-</tr>
-<tr>
 <td><code>sanitize_sample_names()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>97</td>
-<td>规范样本标识符并解决重复名称。</td>
-</tr>
-<tr>
-<td><code>replace_empty_metadata_with_na()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>140</td>
-<td>将 metadata 空白单元格转为字符后替换为 NA。</td>
+<td>109</td>
+<td>清理样本名称，并保留改动清单供报告使用。</td>
 </tr>
 <tr>
 <td><code>bcr_clean_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>25</td>
-<td>验证 / 格式化 层的内部辅助函数。</td>
+<td>11</td>
+<td>把字母、数字、<code>_</code> 和 <code>-</code> 以外的字符替换为 <code>_</code>；没有剩余字符时返回 <code>dataset</code>。</td>
 </tr>
 <tr>
 <td><code>sb_ps_check_ids()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>42</td>
-<td>验证 / 格式化 层的内部辅助函数。</td>
+<td>159</td>
+<td>比较各表之间的样本名称和分类单元名称，不考虑顺序。</td>
 </tr>
 <tr>
 <td><code>bcr_guard_ps()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>136</td>
-<td>插入前检查 phyloseq 类、OTU table 和标识符一致性。</td>
+<td>250</td>
+<td>数据集进入时以及活动数据集改变时进行的检查。</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-6-6">6.6. Phyloseq / 数据集<a aria-label="Permalink" class="heading-anchor" href="#section-6-6">#</a></h3>
+<h3 id="section-6-5">6.5. Phyloseq / 数据集<a aria-label="Permalink" class="heading-anchor" href="#section-6-5">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -591,55 +721,332 @@
 <td><code>prepare_named_phyloseq_list()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
 <td>51</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>extract_project_dataset_names()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>59</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>为没有名称的数据集命名为 <code>dataset_n</code>，并为重复名称编号；其他名称不变。</td>
 </tr>
 <tr>
 <td><code>mt_prepare_loaded_phyloseq()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>164</td>
-<td>清理并同步 OTU/metadata 标识符，同时生成修改报告。</td>
-</tr>
-<tr>
-<td><code>build_dataset_load_modal()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>580</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>build_dataset_report_modal()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>635</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>build_project_load_modal()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>739</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>build_project_report_modal()</code></td>
-<td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>778</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>154</td>
+<td>清理数据集并准备报告；元数据采用与丰度表相同的名称。</td>
 </tr>
 <tr>
 <td><code>load_pending_project()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>849</td>
-<td>清理项目中的 phyloseq，合并或替换注册表，并恢复活动数据集。</td>
+<td>1008</td>
+<td>加载项目：添加或替换数据集，更新父级，并确定活动数据集。</td>
 </tr>
 <tr>
 <td><code>clean_project_phyloseq_list()</code></td>
 <td><code>modules/data/mod_data_loader_server.R</code></td>
-<td>866</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>1027</td>
+<td>检查并清理项目中的每个数据集，同时列出被排除的数据集和被忽略的内容。</td>
+</tr>
+<tr>
+<td><code>bcr_example_dataset()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>336</td>
+<td>生成虚构的示例数据集，每次都相同。</td>
+</tr>
+<tr>
+<td><code>bcr_add_example_dataset()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>405</td>
+<td>把该数据集加入内存并设为当前数据集。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-6">6.6. 其他函数<a aria-label="Permalink" class="heading-anchor" href="#section-6-6">#</a></h3>
+<p>其余函数及其在代码中的位置。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>来源</th>
+<th>行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mod_data_loader_server()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>clear_pending()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>25</td>
+</tr>
+<tr>
+<td><code>clean_label()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>36</td>
+</tr>
+<tr>
+<td><code>make_unique_label()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>37</td>
+</tr>
+<tr>
+<td><code>extract_project_dataset_names()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>73</td>
+</tr>
+<tr>
+<td><code>mode_label()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>94</td>
+</tr>
+<tr>
+<td><code>is_same_string()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>103</td>
+</tr>
+<tr>
+<td><code>empty_change_df()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>150</td>
+</tr>
+<tr>
+<td><code>summarize_report()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>352</td>
+</tr>
+<tr>
+<td><code>what_to_do()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>384</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>460</td>
+</tr>
+<tr>
+<td><code>make_kpi_card()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>516</td>
+</tr>
+<tr>
+<td><code>quoted_id()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>527</td>
+</tr>
+<tr>
+<td><code>show_edge_blanks()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>531</td>
+</tr>
+<tr>
+<td><code>make_table_rows()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>537</td>
+</tr>
+<tr>
+<td><code>make_change_card()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>549</td>
+</tr>
+<tr>
+<td><code>show_message_modal()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>586</td>
+</tr>
+<tr>
+<td><code>build_rdata_choice_modal()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>615</td>
+</tr>
+<tr>
+<td><code>build_dataset_load_modal()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>643</td>
+</tr>
+<tr>
+<td><code>build_dataset_report_modal()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>704</td>
+</tr>
+<tr>
+<td><code>dataset_content()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>833</td>
+</tr>
+<tr>
+<td><code>row()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>834</td>
+</tr>
+<tr>
+<td><code>build_project_load_modal()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>857</td>
+</tr>
+<tr>
+<td><code>build_project_report_modal()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>895</td>
+</tr>
+<tr>
+<td><code>read_table_input()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>1418</td>
+</tr>
+<tr>
+<td><code>clear_tables()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>1424</td>
+</tr>
+<tr>
+<td><code>n()</code></td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+<td>1455</td>
+</tr>
+<tr>
+<td><code>width()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>45</td>
+</tr>
+<tr>
+<td><code>filled()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>93</td>
+</tr>
+<tr>
+<td><code>packed_by()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>128</td>
+</tr>
+<tr>
+<td><code>is_total()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>188</td>
+</tr>
+<tr>
+<td><code>one_side()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>189</td>
+</tr>
+<tr>
+<td><code>bcr_numbered_note()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>213</td>
+</tr>
+<tr>
+<td><code>put()</code></td>
+<td><code>modules/data/fct_dataset_from_tables.R</code></td>
+<td>393</td>
+</tr>
+<tr>
+<td><code>bcr_target_label()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>bcr_trim_dataset_names()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>46</td>
+</tr>
+<tr>
+<td><code>sb_try()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>bcr_ps_samples()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>bcr_ps_taxa()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>bcr_match_numbered_ids()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>57</td>
+</tr>
+<tr>
+<td><code>bcr_metadata_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>96</td>
+</tr>
+<tr>
+<td><code>bcr_restore_metadata_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>101</td>
+</tr>
+<tr>
+<td><code>bcr_tree_has_lengths()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>121</td>
+</tr>
+<tr>
+<td><code>bcr_phy_tree()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>128</td>
+</tr>
+<tr>
+<td><code>sb_ps_slots()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>134</td>
+</tr>
+<tr>
+<td><code>bcr_guard_message()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>255</td>
+</tr>
+<tr>
+<td><code>fmt()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>370</td>
+</tr>
+<tr>
+<td><code>bcr_tax_coverage_short()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>409</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">7. 使用的外部包与函数<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>该选项卡调用的软件包函数。R 基础函数（<code>sum</code>、<code>merge</code>、<code>data.frame</code> 等）不在此列出。</p>
+<p>本选项卡不对数据做标准化，也不做统计检验。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>包</th>
+<th>函数</th>
+<th>在 BarCodeR 中的用途</th>
+<th>主要来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对象与数据</td>
+<td><code>phyloseq</code></td>
+<td><code>phyloseq::otu_table()</code>, <code>phyloseq::taxa_are_rows()</code>, <code>phyloseq::sample_data()</code>, <code>phyloseq::sample_names()</code>, <code>phyloseq::tax_table()</code>, <code>phyloseq::taxa_names()</code>, <code>phyloseq::phy_tree()</code>, <code>phyloseq::refseq()</code>, <code>phyloseq::access()</code>, <code>phyloseq::nsamples()</code>, <code>phyloseq::ntaxa()</code></td>
+<td>读取各表，比较名称，并统计样本和分类单元。</td>
+<td><code>modules/data/mod_data_loader_server.R / modules/_shared/_ps_guard.R</code></td>
+</tr>
+<tr>
+<td>对象与数据</td>
+<td><code>methods</code></td>
+<td><code>methods::slot()</code></td>
+<td>把清理后的元数据和丰度表放回对象中。</td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
+</tr>
+<tr>
+<td>文件 / 系统</td>
+<td><code>tools</code></td>
+<td><code>tools::file_ext()</code>, <code>tools::file_path_sans_ext()</code></td>
+<td>给出文件扩展名和不带扩展名的文件名。</td>
+<td><code>modules/data/mod_data_loader_server.R</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -647,9 +1054,9 @@
   </main>
   <aside class="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <nav><a class="toc-l2" href="#section-1">1. 源文件</a><a class="toc-l2" href="#section-2">2. 架构与主要数据流</a><a class="toc-l3" href="#section-2-1">2.1. 反应式状态与内存</a><a class="toc-l3" href="#section-2-2">2.2. 可追溯链</a><a class="toc-l2" href="#section-3">3. Shiny 输入</a><a class="toc-l2" href="#section-4">4. Shiny 输出</a><a class="toc-l2" href="#section-5">5. 验证与完整性保护</a><a class="toc-l2" href="#section-6">6. 内部函数</a><a class="toc-l3" href="#section-6-1">6.1. 文件与序列化</a><a class="toc-l3" href="#section-6-2">6.2. 通用</a><a class="toc-l3" href="#section-6-3">6.3. 状态 / 清理</a><a class="toc-l3" href="#section-6-4">6.4. 界面 / 渲染</a><a class="toc-l3" href="#section-6-5">6.5. 验证 / 格式化</a><a class="toc-l3" href="#section-6-6">6.6. Phyloseq / 数据集</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. 源文件</a><a class="toc-l2" href="#section-2">2. 架构与主要数据流</a><a class="toc-l3" href="#section-2-1">2.1. 反应式状态与内存</a><a class="toc-l3" href="#section-2-2">2.2. 数据集名称与样本名称</a><a class="toc-l3" href="#section-2-3">2.3. 清理前后的检查</a><a class="toc-l3" href="#section-2-4">2.4. 保存</a><a class="toc-l2" href="#section-3">3. Shiny 输入</a><a class="toc-l2" href="#section-4">4. Shiny 输出</a><a class="toc-l2" href="#section-5">5. 验证与完整性保护</a><a class="toc-l2" href="#section-6">6. 内部函数</a><a class="toc-l3" href="#section-6-1">6.1. 文件与序列化</a><a class="toc-l3" href="#section-6-2">6.2. 通用</a><a class="toc-l3" href="#section-6-3">6.3. 界面 / 渲染</a><a class="toc-l3" href="#section-6-4">6.4. 验证 / 格式化</a><a class="toc-l3" href="#section-6-5">6.5. Phyloseq / 数据集</a><a class="toc-l3" href="#section-6-6">6.6. 其他函数</a><a class="toc-l2" href="#section-7">7. 使用的外部包与函数</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · 输入数据</span><span>文档版本 1.9.0</span></footer>
+<footer><span>BarCodeR · 数据导入</span><span>文档版本 1.11.0</span></footer>
 </body>
 </html>

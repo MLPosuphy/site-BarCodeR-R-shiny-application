@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Análisis — Guías metodológicas — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="es" data-kind="guide" data-module="analyse" data-no-result="No se encontró ningún resultado en esta página.">
-<a class="skip-link" href="#doc-content">Guías metodológicas</a>
+<a class="skip-link" href="#doc-content">Ir al contenido</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentación de BarCodeR</strong><small>Documentación integrada — funciona sin conexión</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentación de BarCodeR</strong><small>Documentación en línea</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>Volver a BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">Módulos</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">Primeros pasos</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -40,7 +43,7 @@
       <a class="module-link " href="../data-edition/guides-methodologiques.html">Edición de datos</a>
       
     
-      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtración</a>
+      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtrado</a>
       
     
       <a class="module-link " href="../exploration/guides-methodologiques.html">Exploración</a>
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>Versión de la documentación</span><strong>1.9.0</strong><span>Generada el 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">Tema de la app</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Parámetros</a>
+      
+    
+    <div class="version-block"><span>Versión de la documentación</span><strong>1.11.0</strong><span>Generada el 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,99 +75,1129 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>No se encontró ningún resultado en esta página.</div>
     <article class="doc-article"><h1 id="top">Análisis — Guía metodológica</h1>
-<h2 id="section-1">1. Función general y organización<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p>La pestaña <strong>Análisis</strong> reúne seis familias: abundancia diferencial, ordenaciones, comparación de matrices, redes de asociaciones, PERMANOVA/dispersiones y clustering. Cada herramienta responde a una pregunta distinta y el resultado depende del dataset, nivel taxonómico, filtración, transformación, distancia, modelo, covariables y diseño experimental.</p>
-<h2 id="section-2">2. Funcionamiento común<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<p>Los parámetros científicos requieren un nuevo cálculo; los ajustes visuales reutilizan normalmente el último resultado. Una figura antigua puede seguir visible después de cambiar parámetros. DAA, ordenación, comparación, redes y clustering poseen filtraciones locales independientes que no modifican <code>datasets()</code>. PERMANOVA usa sus propios filtros. Los cálculos pueden fallar por falta de muestras, réplicas, taxones, metadata, árbol, cuentas enteras, paquetes o por un modelo no estimable.</p>
-<h2 id="section-3">3. Análisis diferencial<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>Motores disponibles: ANCOM-BC2, LinDA, ALDEx2, corncob y MaAsLin 3. Sus efectos se expresan en escalas diferentes: log natural, log2, unidades CLR o logit. El modelo puede incluir factor principal, referencia, covariables y efectos aleatorios cuando el motor los admite. Cambiar la referencia cambia el signo. Una confusión completa no se corrige añadiendo una covariable. ALDEx2 y corncob no aceptan efectos aleatorios. Estas técnicas esperan principalmente conteos; proporciones, CLR y valores negativos pueden invalidarlas.</p>
-<h2 id="section-4">4. Consenso entre motores<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>El modo comparación aplica un filtro de prevalencia compartido. El consenso compara significación ajustada y dirección, nunca amplitud. La dispersión de corncob y la prevalencia de MaAsLin 3 son resultados separados y no votan en el consenso de abundancia. Utilizar una corrección múltiple coherente, normalmente Benjamini-Hochberg, y leer conjuntamente q-value, efecto, prevalencia, abundancia y concordancia.</p>
-<h2 id="section-5">5. Ordenaciones<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<p>PCA resume una matriz transformada euclidiana; PCoA representa distancias; NMDS conserva el orden de las distancias; CCA, RDA y dbRDA son métodos restringidos por metadata. PCA sobre conteos brutos suele estar dominada por profundidad y taxones abundantes. PCoA puede tener valores propios negativos. NMDS debe evaluarse con estrés, convergencia, goodness y Shepard. DCA puede orientar la elección entre respuesta lineal y unimodal.</p>
-<h2 id="section-6">6. Parámetros y diagnósticos de ordenación<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>Transformaciones: relativa, Hellinger, log1p, CLR y VST. CLR necesita pseudoconteo positivo y VST DESeq2. No todas las combinaciones son coherentes: CLR + Bray es problemática; Aitchison ya utiliza log-ratios; Jaccard se adapta a presencia-ausencia; UniFrac necesita árbol. La rarefacción pierde lecturas y puede retirar muestras. Elipses y vectores <code>envfit</code> ayudan a visualizar, pero no demuestran causalidad. Las ordenaciones guardadas pueden compararse por Procrustes.</p>
-<h2 id="section-7">7. Comparación de matrices<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>Compara datasets medidos sobre las mismas unidades. El emparejamiento mediante nombres o metadata es obligatorio; duplicados y claves ambiguas invalidan el análisis. Mantel correlaciona distancias; Procrustes/PROTEST alinea configuraciones; co-inercia identifica ejes comunes; MCOA construye un consenso con la intersección de muestras. También se ofrecen recubrimientos, PCoA A/B, alfa, PERMANOVA y Venn/UpSet.</p>
-<h2 id="section-8">8. Redes de asociaciones<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<p>Los nodos son taxones y las aristas asociaciones, no interacciones demostradas. La preparación puede agregar, filtrar, normalizar y transformar. Métodos: correlaciones CLR, proporcionalidad, SPIEC-EASI, SparCC, gCoda, CCLasso y mixOmics sPLS. Las aristas pueden filtrarse por peso, q-value y estabilidad bootstrap. Hubs y módulos son hipótesis y pueden reflejar abundancia, estructura de grupos o artefactos composicionales.</p>
-<h2 id="section-9">9. Comparación y redes multidominio<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p>Se pueden inferir redes por grupo y comparar aristas, signos, hubs y módulos. Grupos desequilibrados producen potencias diferentes. El modo multidominio combina marcadores emparejados y conserva sólo las muestras comunes. Las salidas incluyen red interactiva, matriz de dominios, Sankey, Chord, tablas y GraphML. Una arista entre dominios no prueba una interacción directa.</p>
-<h2 id="section-10">10. PERMANOVA y dispersión<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<p>PERMANOVA (<code>adonis2</code>) prueba diferencias de centroides; PERMDISP (<code>betadisper</code>) prueba diferencias de dispersión. Una PERMANOVA significativa junto con PERMDISP significativa está potencialmente confundida. Se admiten covariables, fórmula libre, bloques de permutación, pruebas secuenciales/marginales y pairwise. En secuencial importa el orden; los R² marginales no son necesariamente aditivos. <code>strata</code> es esencial para diseños pareados o repetidos.</p>
-<h2 id="section-11">11. Clustering<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>El clustering es no supervisado. Transformación y distancia definen la similitud. Se comparan métodos de enlace por correlación cofenética; Ward se excluye con distancias incompatibles. El número de clusters se evalúa con silhouette, Dunn, saltos de altura y tamaños. El mejor <code>k</code> estadístico no es automáticamente biológico. El escalado de heatmap por taxón oculta abundancias absolutas.</p>
-<h2 id="section-12">12. Transformaciones, distancias y tipo de datos<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<p>Conteos + Bray enfatiza abundancias absolutas; relativas + Bray, composición; presencia-ausencia + Jaccard, taxones compartidos; CLR/Euclidiana o Aitchison, log-ratios; UniFrac, filogenia. Los datos son composicionales. Rarefacción, ALDEx2, ANCOM-BC y varias redes esperan conteos. No tratar CLR como lecturas. El pseudoconteo permite logaritmos, no define el significado de los ceros.</p>
-<h2 id="section-13">13. Diseño experimental e interpretación<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<p>La estadística no reemplaza réplicas. Demasiadas covariables generan modelos inestables. La confusión completa impide separar efectos. Las interacciones requieren observaciones en todas las combinaciones. Miles de pruebas requieren q-values. Con 999 permutaciones, la p mínima es aproximadamente 0,001. Evaluar tamaño del efecto, R², estabilidad, prevalencia y plausibilidad biológica.</p>
-<h2 id="section-14">14. Historiales, exportaciones y reproducibilidad<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
-<p>Cada submódulo guarda snapshots sólo tras una acción explícita. Pueden contener parámetros, resultados, PNG, RDS, XLSX/TSV, logs y versiones. El botón Código R intenta reproducir el resultado y puede depender del RDS, versiones y semillas. Las figuras compatibles pueden pasar a MultiView. GraphML permite continuar redes en Cytoscape o Gephi.</p>
-<h2 id="section-15">15. Rendimiento y dependencias<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<p>Son costosos: varios motores en ASV, NMDS y muchas permutaciones, MCOA, redes con bootstrap, PERMANOVA pairwise y clustering masivo. Empezar con rangos agregados, filtrar raros y limitar motores, contrastes, permutaciones y taxones. Paquetes opcionales: ANCOMBC, ALDEx2, corncob, maaslin3, vegan, ade4, SpiecEasi, propr, gCoda, CCLasso, mixOmics, DESeq2 y openxlsx. La cancelación puede esperar al final de una unidad no interrumpible.</p>
-<h2 id="section-16">16. Resolución de problemas<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
+<h2 id="section-1">1. Para qué sirve la pestaña<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>Análisis</strong> reúne seis herramientas estadísticas. Ninguna modifica los datos guardados.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Síntoma</th>
-<th>Causa</th>
-<th>Acción</th>
+<th>Subpestaña</th>
+<th>Pregunta</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Figura antigua</td>
-<td>No se recalculó</td>
-<td>Relanzar</td>
+<td><strong>Análisis diferenciales</strong></td>
+<td>¿Qué taxones cambian entre dos condiciones?</td>
 </tr>
 <tr>
-<td>Motor omitido</td>
-<td>Paquete/datos/modelo incompatible</td>
-<td>Leer log</td>
+<td><strong>Ordenaciones</strong></td>
+<td>¿Qué muestras se parecen, y a lo largo de qué gradientes?</td>
 </tr>
 <tr>
-<td>CLR + Bray</td>
-<td>Geometría incoherente</td>
-<td>Usar Aitchison/Euclidiana</td>
+<td><strong>Comparación de matrices</strong></td>
+<td>¿Dos marcadores o dos protocolos dan la misma imagen de las muestras?</td>
 </tr>
 <tr>
-<td>UniFrac ausente</td>
-<td>Árbol faltante o no alineado</td>
-<td>Revisar hojas</td>
+<td><strong>Redes de asociación</strong></td>
+<td>¿Qué taxones varían juntos?</td>
 </tr>
 <tr>
-<td>Pocas muestras comunes</td>
-<td>Clave incorrecta</td>
-<td>Revisar duplicados</td>
+<td><strong>PERMANOVA / Dispersión</strong></td>
+<td>¿La composición difiere entre los grupos?</td>
 </tr>
 <tr>
-<td>Red densa/vacía</td>
-<td>Umbral o potencia</td>
-<td>Ajustar filtros</td>
-</tr>
-<tr>
-<td>PERMANOVA y PERMDISP significativas</td>
-<td>Confusión por dispersión</td>
-<td>Interpretar con prudencia</td>
-</tr>
-<tr>
-<td>Ward ausente</td>
-<td>Distancia incompatible</td>
-<td>Cambiar distancia o enlace</td>
+<td><strong>Agrupamiento</strong></td>
+<td>¿Qué grupos aparecen sin usar los metadatos?</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-17">17. Checklists y recorrido recomendado<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
-<p>Antes de DAA: confirmar conteos, grupo, referencia, réplicas, NA, covariables y efectos aleatorios. Antes de ordenación/PERMANOVA: elegir transformación-distancia, bloques y diagnósticos. Antes de comparación: validar claves y muestras comunes. Antes de red: limitar raros y medir estabilidad. Recorrido: Description → filtración persistente → ordenación → PERMDISP/PERMANOVA → diferencial → comparación multi-marcador → redes/clustering como hipótesis → guardar tablas, figuras, código y proyecto.</p>
-<h2 id="section-18">18. Límites y fuentes verificadas<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>Los estados son independientes, las figuras pueden estar desactualizadas, las escalas de motores no son comparables, PERMANOVA es sensible a dispersión, la comparación depende del emparejamiento, las redes no prueban causalidad y clustering depende de la preparación. Las fuentes se verificaron en <code>modules/analyse/</code> y sus subdirectorios <code>daa_ancombc</code>, <code>ordination</code>, <code>comparaison_matrices</code>, <code>reseaux_d_association</code>, <code>permanova_dispersion</code>, <code>clustering</code> y <code>_shared/fct_permanova.R</code>.</p>
+<p>Una figura no sustituye a una prueba. Dos grupos separados en una ordenación se comprueban con una PERMANOVA. Una PERMANOVA significativa se lee junto con la dispersión y el R².</p>
+<p>Para un primer conjunto de datos: una ordenación para detectar las muestras atípicas, luego una PERMANOVA con la dispersión y después un análisis diferencial. Las demás herramientas dependen de la pregunta.</p>
+<h2 id="section-2">2. Lo que tienen en común las seis herramientas<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<h3 id="elegir-y-filtrar-los-conjuntos-de-datos">Elegir y filtrar los conjuntos de datos<a aria-label="Permalink" class="heading-anchor" href="#elegir-y-filtrar-los-conjuntos-de-datos">#</a></h3>
+<p><strong>Contexto del análisis</strong> describe el conjunto de datos antes del cálculo: número de OTU, de lecturas y de muestras, filtros y ajustes principales. Cuando hay varios conjuntos seleccionados, <strong>Conjunto de datos detallado</strong> elige cuál se describe, sin efecto en el cálculo.</p>
+<p><strong>Filtrar los conjuntos de datos</strong> (<strong>Filtrar este conjunto</strong> en PERMANOVA) abre los cuatro bloques de la pestaña <strong>Filtrado</strong>. El filtro sirve solo para esta subpestaña y este conjunto. No se guarda con el proyecto. Para conservarlo o usarlo en varios análisis, filtrar en la pestaña <strong>Filtrado</strong>.</p>
+<p>Si el conjunto de datos se modifica en otra pestaña, el filtro local se retira y un mensaje lo indica.</p>
+<h3 id="calcular-y-luego-ajustar-la-figura">Calcular y luego ajustar la figura<a aria-label="Permalink" class="heading-anchor" href="#calcular-y-luego-ajustar-la-figura">#</a></h3>
+<p>Un cambio en <strong>Parámetros de cálculo</strong> exige un nuevo cálculo: hasta el siguiente lanzamiento, el resultado mostrado sigue siendo el anterior. Los ajustes de visualización cambian la figura de inmediato, sin cambiar las estadísticas.</p>
+<p>Antes de calcular, BarCodeR revisa los datos y los ajustes. <strong>Bloqueante</strong> señala un problema que hay que corregir. <strong>Atención</strong> señala una reserva: <strong>Lanzar de todos modos</strong> la acepta solo para este lanzamiento.</p>
+<h3 id="elegir-el-rango">Elegir el rango<a aria-label="Permalink" class="heading-anchor" href="#elegir-el-rango">#</a></h3>
+<p>En el rango de género, se suman las lecturas de los ASV de un mismo género. La prevalencia, las distancias y las pruebas se refieren entonces a los géneros. Un efecto medido en un ASV no se compara con un efecto medido en un género.</p>
+<p>Los ASV sin nombre en el rango elegido se conservan. Se agrupan bajo su último ancestro con nombre: los ASV de la familia Gemmataceae sin género forman <code>Gemmataceae_?</code>. Un ASV sin ningún nombre queda solo, con la forma <code>ASV123_?</code>.</p>
+<h3 id="tener-en-cuenta-las-muestras-relacionadas">Tener en cuenta las muestras relacionadas<a aria-label="Permalink" class="heading-anchor" href="#tener-en-cuenta-las-muestras-relacionadas">#</a></h3>
+<p>Tres sujetos seguidos en tres fechas dan nueve muestras, pero solo tres unidades independientes. Tratarlas como nueve réplicas da valores p demasiado pequeños. Cada herramienta tiene su solución:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Ajuste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Análisis diferenciales</td>
+<td><strong>Muestras vinculadas / agrupadas por (medidas repetidas, bloques…)</strong></td>
+</tr>
+<tr>
+<td>CCA, RDA, dbRDA</td>
+<td><strong>Bloques de permutación (strata, opcional)</strong></td>
+</tr>
+<tr>
+<td>PERMANOVA</td>
+<td><strong>Strata / bloques</strong></td>
+</tr>
+<tr>
+<td>Clustering, redes, comparación de matrices, PERMANOVA de la pestaña de ordenaciones</td>
+<td>Ninguno</td>
+</tr>
+</tbody>
+</table></div>
+<p>Varias extracciones del mismo suelo no son réplicas biológicas. Reunirlas antes del análisis en <strong>Edición de datos</strong>, o declararlas como relacionadas.</p>
+<h2 id="section-3">3. Análisis diferenciales<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>Esta herramienta busca los taxones cuya abundancia cambia entre los niveles de una variable, teniendo en cuenta las covariables elegidas.</p>
+<h3 id="ajustar-el-modelo">Ajustar el modelo<a aria-label="Permalink" class="heading-anchor" href="#ajustar-el-modelo">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Función</th>
+<th>Al inicio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Motor(es) de análisis diferencial</strong></td>
+<td>Un solo motor para un análisis sencillo. Varios para compararlos (sección 4).</td>
+<td>ANCOM-BC2</td>
+</tr>
+<tr>
+<td><strong>Nivel taxonómico</strong></td>
+<td>Las lecturas se suman en este rango antes de la prueba.</td>
+<td>ASV</td>
+</tr>
+<tr>
+<td><strong>Variable de interés (factor)</strong></td>
+<td>Variable cualitativa que se prueba.</td>
+<td>La primera disponible</td>
+</tr>
+<tr>
+<td><strong>Nivel de referencia (opcional)</strong></td>
+<td>Cada uno de los demás niveles se compara con este.</td>
+<td>El primer nivel de la variable</td>
+</tr>
+<tr>
+<td><strong>Covariables (opcional)</strong></td>
+<td>Variables cuyo efecto se retira de la comparación.</td>
+<td>Ninguna</td>
+</tr>
+<tr>
+<td><strong>Muestras vinculadas / agrupadas por (medidas repetidas, bloques…)</strong></td>
+<td>Variable que agrupa las muestras de un mismo sujeto, sitio o lote.</td>
+<td>Ninguna</td>
+</tr>
+<tr>
+<td><strong>Umbral de significación (alpha)</strong></td>
+<td>Límite del valor q.</td>
+<td>0,05</td>
+</tr>
+<tr>
+<td><strong>Corrección de pruebas múltiples (p_adj_method)</strong></td>
+<td>Corrección de los valores p.</td>
+<td>BH</td>
+</tr>
+<tr>
+<td><strong>Fijar el aleatorio (set.seed)</strong> y <strong>Semilla</strong></td>
+<td>El mismo resultado de un lanzamiento a otro.</td>
+<td>Activado, 123</td>
+</tr>
+</tbody>
+</table></div>
+<p>Una columna con un solo valor, o con un valor distinto en cada muestra, no se propone. Se cita debajo de la lista con el motivo.</p>
+<p>Un efecto positivo significa que el taxón es más abundante en el nivel comparado que en la referencia. Para comparar dos niveles cuando ninguno es la referencia, cambiar la referencia y volver a lanzar.</p>
+<p>Una covariable de texto también tiene una referencia: su primer nivel, en orden alfabético o en el orden fijado por el usuario. Esta elección no cambia el efecto medido para la variable de interés. Puede desplazar un poco los valores q de MaAsLin 3, que corrige también las pruebas de las covariables.</p>
+<p>Una covariable no separa dos variables confundidas. Si todos los controles vienen del sitio A y todos los tratados del sitio B, ningún motor puede distinguir el efecto del tratamiento del efecto del sitio.</p>
+<h3 id="muestras-relacionadas">Muestras relacionadas<a aria-label="Permalink" class="heading-anchor" href="#muestras-relacionadas">#</a></h3>
+<p>Elegir una variable en <strong>Muestras vinculadas / agrupadas por (medidas repetidas, bloques…)</strong> añade el efecto aleatorio <code>(1|variable)</code>. Para un diseño más complejo, escribir la fórmula en <strong>Fórmula de efectos aleatorios (lme4)</strong>, por ejemplo <code>(1|Sujeto) + (1|Placa)</code> para dos agrupaciones cruzadas o <code>(1|Sitio/Sujeto)</code> para sujetos dentro de sitios. Esta fórmula sustituye entonces a la lista.</p>
+<p>ANCOM-BC2, LinDA y MaAsLin 3 aceptan efectos aleatorios. ALDEx2 y corncob no los aceptan: BarCodeR los retira del lanzamiento y lo indica.</p>
+<h3 id="preparaci-n-de-los-datos">Preparación de los datos<a aria-label="Permalink" class="heading-anchor" href="#preparaci-n-de-los-datos">#</a></h3>
+<ol>
+<li>Se retiran las muestras sin valor para la variable de interés o una covariable. El <strong>Registro</strong> da su número.</li>
+<li>Las lecturas se suman en el rango elegido. Un ASV sin nombre en ese rango se agrupa con los demás ASV del mismo último ancestro con nombre (sección 2).</li>
+<li>Se aplica el filtro de prevalencia: el del motor, o el filtro compartido si hay varios motores marcados.</li>
+</ol>
+<p>El número de muestras probadas puede ser, por tanto, menor que el de <strong>Contexto del análisis</strong>. Una muestra sin valor para el efecto aleatorio también se retira antes de LinDA. ANCOM-BC2 y MaAsLin 3 la reciben y la tratan según sus propias reglas.</p>
+<h3 id="los-cinco-motores">Los cinco motores<a aria-label="Permalink" class="heading-anchor" href="#los-cinco-motores">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Motor</th>
+<th>Modelo</th>
+<th>Efecto mostrado</th>
+<th>Un valor de 1 significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ANCOM-BC2, <code>ANCOMBC::ancombc2()</code></td>
+<td>Lineal sobre los logaritmos, con corrección del sesgo de muestreo</td>
+<td>Logaritmo natural</td>
+<td>× 2,7</td>
+</tr>
+<tr>
+<td>LinDA, <code>MicrobiomeStat::linda()</code></td>
+<td>Lineal sobre los log-ratios, con corrección del sesgo</td>
+<td>log2</td>
+<td>× 2</td>
+</tr>
+<tr>
+<td>ALDEx2, <code>ALDEx2::aldex()</code></td>
+<td>Sorteos de Dirichlet y después CLR</td>
+<td>Diferencia de CLR, en log2</td>
+<td>× 2 respecto a la media geométrica de la muestra</td>
+</tr>
+<tr>
+<td>corncob, <code>corncob::differentialTest()</code></td>
+<td>Beta-binomial sobre los conteos</td>
+<td>Coeficiente logit</td>
+<td>No es un factor multiplicativo</td>
+</tr>
+<tr>
+<td>MaAsLin 3, <code>maaslin3::maaslin3()</code></td>
+<td>Lineal sobre las abundancias relativas transformadas</td>
+<td>log2</td>
+<td>× 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Estos efectos son relativos: no dan la variación del número absoluto de organismos. Sus valores no se comparan de un motor a otro.</p>
+<p>ALDEx2 y corncob exigen conteos enteros. Los otros tres calculan con cualquier tabla, pero su corrección supone conteos: el control previo al lanzamiento lo recuerda.</p>
+<h3 id="ajustes-propios-de-cada-motor">Ajustes propios de cada motor<a aria-label="Permalink" class="heading-anchor" href="#ajustes-propios-de-cada-motor">#</a></h3>
+<p><strong>ANCOM-BC2</strong></p>
+<ul>
+<li><strong>Umbral interno de prevalencia (prv_cut)</strong> (0,10) y luego <strong>Umbral interno de tamaño de biblioteca (lib_cut, reads)</strong> (0). La prevalencia se calcula con todas las muestras. El tamaño de la biblioteca se calcula después, con los taxones conservados.</li>
+<li><strong>Detección de ceros estructurales (struc_zero)</strong> (activada). Un taxón que nunca se observa en un nivel es un cero estructural. ANCOM-BC2 no calcula ningún efecto para él. Aparece en la tabla <strong>Ceros estructurales (ANCOM-BC2)</strong>, con sus lecturas y sus muestras positivas por nivel. Conviene leerla: estos taxones suelen ser los más diferentes. <strong>Detección ampliada de ceros estructurales (neg_lb)</strong> (desactivada) encuentra más.</li>
+<li><strong>Análisis de sensibilidad al pseudo-count (pseudo_sens)</strong> (activado). Es la etapa más larga. En la tabla, <strong>Sensibilidad al pseudo-count OK</strong> con «No» indica que la significación depende del valor añadido a los ceros. La figura y la comparación de los motores no lo tienen en cuenta.</li>
+<li>Otros ajustes: tolerancia 0,01, 20 iteraciones, pseudoconteo 0, <code>s0_perc</code> 0,05.</li>
+</ul>
+<p><strong>LinDA</strong></p>
+<ul>
+<li><strong>Umbral de prevalencia interno (prev.filter)</strong> (0,10) y <strong>Umbral de abundancia media interno (mean.abund.filter)</strong> (0).</li>
+<li><strong>Winsorización de valores extremos (is.winsor)</strong> (activada): en cada taxón, las proporciones por encima del cuantil 97 % se reducen a ese cuantil. <strong>Proporción winsorizada (outlier.pct)</strong> vale 0,03.</li>
+<li><strong>Elección adaptativa de la gestión de ceros (adaptive)</strong> (activada): si la profundidad depende de las variables del modelo (p ≤ 0,1), los ceros se sustituyen por un valor ligado a la profundidad de la muestra. Si no, se suma 0,5 a todos los valores. MicrobiomeStat 1.4 anuncia esta elección sin aplicarla: BarCodeR repite su prueba y aplica el método elegido. El <strong>Registro</strong> lo escribe después de <code>zero handling applied</code>. Si este ajuste está desactivado, decide <strong>Gestión de ceros (zero.handling)</strong>.</li>
+<li>El efecto de una covariable numérica se da por desviación estándar de esa covariable.</li>
+</ul>
+<p><strong>ALDEx2</strong></p>
+<ul>
+<li><strong>Instancias Monte-Carlo (mc.samples)</strong> (128) y <strong>Denominador del log-ratio (denom)</strong> (todos los taxones).</li>
+<li>Con dos niveles y sin covariable, el efecto es la mediana de las diferencias de CLR (<code>diff.btw</code>). Si no, es el coeficiente de <code>ALDEx2::aldex.glm()</code>. El título del eje y de la columna indica cuál de los dos se muestra.</li>
+<li>Con BH, el valor q es el de ALDEx2: corregido en cada sorteo y luego promediado. Con otro método, se recalcula a partir del valor p medio.</li>
+</ul>
+<p><strong>corncob</strong></p>
+<ul>
+<li><strong>Prueba estadística</strong>: Wald (al inicio) o razón de verosimilitudes.</li>
+<li><strong>Probar también la dispersión diferencial (variabilidad)</strong> (activado) busca los taxones cuya variabilidad, y no la media, cambia entre niveles. Los resultados tienen su propio cuadro.</li>
+<li>Con más de dos niveles, la prueba se refiere a la variable entera. El mismo valor p se repite en cada fila del taxón: dice que la variable influye, sin decir qué nivel difiere de la referencia.</li>
+<li>Un valor p ausente puede deberse a un taxón ausente en un nivel (con Wald) o a un ajuste que ha fallado.</li>
+</ul>
+<p><strong>MaAsLin 3</strong></p>
+<ul>
+<li><strong>Normalización (normalization)</strong> (TSS) y <strong>Transformación (transform)</strong> (log2).</li>
+<li><strong>Probar también la prevalencia diferencial (presencia/ausencia)</strong> (activado) compara la frecuencia con la que los taxones están presentes. Un taxón puede estar presente más a menudo sin ser más abundante donde está presente. Los resultados tienen su propio cuadro.</li>
+<li>La abundancia se prueba frente a un efecto nulo, como en los demás motores (<code>median_comparison_abundance = FALSE</code>). Por defecto, el paquete la compara con la mediana de todos los taxones, lo que puede cambiar la lista de taxones significativos.</li>
+</ul>
+<h3 id="correcci-n-de-los-valores-p">Corrección de los valores p<a aria-label="Permalink" class="heading-anchor" href="#correcci-n-de-los-valores-p">#</a></h3>
+<p>Cada motor corrige sus propias pruebas. ANCOM-BC2, LinDA y ALDEx2 corrigen cada contraste por separado: el número de contrastes no se tiene en cuenta. MaAsLin 3 corrige a la vez la abundancia y la prevalencia de todos los taxones y de todos los términos: añadir una covariable cambia, por tanto, sus valores q. La columna <code>q_value_type</code> de las exportaciones indica la corrección aplicada.</p>
+<h3 id="antes-del-c-lculo">Antes del cálculo<a aria-label="Permalink" class="heading-anchor" href="#antes-del-c-lculo">#</a></h3>
+<p>Un conjunto de datos bloqueado se omite y los demás se calculan. El control bloquea un conjunto de datos si falta la variable de interés o una covariable, si la variable solo tiene un nivel, o si ALDEx2 o corncob recibe algo que no sean conteos enteros.</p>
+<p>Avisa en estos casos:</p>
+<ul>
+<li>un nivel con menos de tres muestras;</li>
+<li>una covariable numérica guardada como texto, o con demasiados niveles para el número de muestras;</li>
+<li>una profundidad mediana inferior a 1 000 lecturas;</li>
+<li>muestras vacías o sin valor, que se retiran antes del cálculo.</li>
+</ul>
+<p>También anuncia cuántos taxones llegarán al motor.</p>
+<h3 id="leer-los-resultados">Leer los resultados<a aria-label="Permalink" class="heading-anchor" href="#leer-los-resultados">#</a></h3>
+<p><strong>Tipo de gráfico</strong> propone <strong>Manhattan multi-dataset (inline)</strong>, con todos los conjuntos de datos uno al lado del otro, y <strong>Volcano (un contraste)</strong>, para un conjunto. Un taxón se colorea si su valor q no supera <strong>Umbral visual (alpha, q-value)</strong> (0,05) y si su efecto alcanza el umbral del motor, en valor absoluto (1 al inicio, en la unidad del motor). Estos umbrales cambian la figura sin repetir el cálculo. <strong>Etiquetas principales</strong> muestra el nombre de los taxones significativos con los valores q más pequeños. <strong>Resaltado taxonómico (círculos)</strong> rodea los taxones elegidos.</p>
+<p>La tabla sigue el contraste elegido. Su botón <strong>Copiar</strong> copia solo la página visible: para todas las filas, usar <strong>Descargar TSV mostrado</strong> o <strong>Exportar tablas (.xlsx)</strong>.</p>
+<p>Para juzgar un taxón, leer juntos su valor q, su efecto, su prevalencia y su abundancia. No encontrar ningún taxón significativo es un resultado posible, sobre todo con pocas réplicas.</p>
+<h2 id="section-4">4. Comparar varios motores<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>Marcar al menos dos motores añade el cuadro <strong>Comparación de métodos (consenso)</strong>. Indica, para cada taxón y cada contraste, qué motores encuentran una diferencia y en qué sentido. Los tamaños del efecto no se comparan, ya que sus unidades son distintas.</p>
+<p><strong>Prevalencia mínima compartida (consenso)</strong> (0,10) sustituye entonces a los filtros internos de ANCOM-BC2 y LinDA. Así, los motores reciben los mismos taxones.</p>
+<h3 id="respuesta-de-cada-motor">Respuesta de cada motor<a aria-label="Permalink" class="heading-anchor" href="#respuesta-de-cada-motor">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Signo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>↑</code> o <code>↓</code></td>
+<td>valor q igual o inferior al umbral del cálculo, efecto positivo o negativo</td>
+</tr>
+<tr>
+<td><code>ns</code></td>
+<td>Taxón probado, no significativo</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Significativo, pero el motor no ha dado ningún efecto: sentido desconocido</td>
+</tr>
+<tr>
+<td><code>—</code></td>
+<td>Taxón no probado, o valor q ausente</td>
+</tr>
+<tr>
+<td><code>ZS</code></td>
+<td>Cero estructural de ANCOM-BC2</td>
+</tr>
+<tr>
+<td><strong>fuera del voto</strong></td>
+<td>corncob, cuando la variable tiene más de dos niveles en este conjunto</td>
+</tr>
+</tbody>
+</table></div>
+<p>No se aplica ningún umbral de efecto: un efecto muy débil pero significativo cuenta.</p>
+<h3 id="clases">Clases<a aria-label="Permalink" class="heading-anchor" href="#clases">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Clase de consenso</strong></th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No evaluable</strong></td>
+<td>Un motor no ha probado el taxón, o un sentido es desconocido. Esta clase tiene prioridad sobre las demás.</td>
+</tr>
+<tr>
+<td><strong>No significativo</strong></td>
+<td>Todos los motores lo han probado, ninguno lo encuentra significativo.</td>
+</tr>
+<tr>
+<td><strong>Específico del método</strong></td>
+<td>Un solo motor lo encuentra significativo.</td>
+</tr>
+<tr>
+<td><strong>Concordante</strong></td>
+<td>Al menos dos motores lo encuentran significativo, en el mismo sentido.</td>
+</tr>
+<tr>
+<td><strong>Discordante</strong></td>
+<td>Al menos dos motores lo encuentran significativo, en sentidos opuestos.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los ceros estructurales de ANCOM-BC2 se clasifican como <strong>No evaluable</strong>, aunque los demás motores los encuentren significativos. Su número se muestra junto al contador.</p>
+<p>El voto se hace por taxón y no por nombre. Dos géneros con el mismo nombre en dos familias quedan separados, y la tabla añade la familia: «Género_X (Familia_1)».</p>
+<p>Todos los motores leen los mismos datos. Un resultado <strong>Concordante</strong> depende, por tanto, menos de la elección del método, pero no sustituye a un segundo experimento. Un desacuerdo suele venir de los ceros, de una prevalencia baja o de la normalización.</p>
+<h3 id="resultados">Resultados<a aria-label="Permalink" class="heading-anchor" href="#resultados">#</a></h3>
+<ul>
+<li><strong>Contraste</strong> y <strong>Filtrar por nivel</strong> limitan la tabla y el archivo <strong>Descargar el consenso (.tsv)</strong>.</li>
+<li><strong>Solapamiento de métodos (UpSet)</strong> cuenta los taxones significativos comunes a los motores. No mira el sentido del efecto.</li>
+<li><strong>Exportar tablas (.xlsx)</strong> reúne en un libro la tabla completa de cada motor, el consenso de todos los contrastes, la dispersión, la prevalencia, los ajustes y el log.</li>
+<li><strong>Dispersión diferencial (corncob)</strong> y <strong>Prevalencia diferencial (MaAsLin 3)</strong> responden a otras preguntas y no participan en el voto.</li>
+</ul>
+<p>El consenso no se guarda en el historial ni está disponible en <strong>Código R</strong>. Exportar el libro para conservarlo.</p>
+<p>Si un motor falla o se retira por los efectos aleatorios, solo se muestran los motores que han terminado. Si solo queda uno, no hay consenso.</p>
+<h2 id="section-5">5. Ordenaciones<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>Una ordenación resume las diferencias entre muestras en unos pocos ejes. Dos puntos cercanos tienen comunidades parecidas, según la transformación y la distancia elegidas.</p>
+<h3 id="elegir-un-m-todo">Elegir un método<a aria-label="Permalink" class="heading-anchor" href="#elegir-un-m-todo">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Parte de</th>
+<th>Usar para</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ACP (PCA)</strong></td>
+<td>La tabla transformada</td>
+<td>Abundancias transformadas con CLR o Hellinger. Da también la contribución de los taxones.</td>
+<td><code>stats::prcomp()</code> o <code>irlba::prcomp_irlba()</code></td>
+</tr>
+<tr>
+<td><strong>PCoA</strong></td>
+<td>Una distancia</td>
+<td>Bray-Curtis, UniFrac u otra distancia ecológica</td>
+<td><code>ape::pcoa()</code></td>
+</tr>
+<tr>
+<td><strong>NMDS</strong></td>
+<td>El orden de las distancias</td>
+<td>Representar una distancia en dos o tres dimensiones</td>
+<td><code>vegan::metaMDS()</code></td>
+</tr>
+<tr>
+<td><strong>CCA</strong></td>
+<td>La tabla y los metadatos</td>
+<td>Taxones que tienen un óptimo a lo largo de un gradiente</td>
+<td><code>vegan::cca()</code></td>
+</tr>
+<tr>
+<td><strong>RDA / dbRDA</strong></td>
+<td>La tabla (RDA) o una distancia (dbRDA), y los metadatos</td>
+<td>Taxones que varían de forma más o menos lineal</td>
+<td><code>vegan::rda()</code>, <code>vegan::capscale()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>El ACP, la PCoA y la NMDS describen los datos sin usar los metadatos. La CCA, la RDA y la dbRDA muestran solo la parte explicada por las variables elegidas.</p>
+<h3 id="orden-del-c-lculo">Orden del cálculo<a aria-label="Permalink" class="heading-anchor" href="#orden-del-c-lculo">#</a></h3>
+<p>Filtro local, retirada de las muestras y los taxones vacíos, rarefacción si se elige, agrupación en el rango elegido, transformación, distancia, ordenación. Un filtro de prevalencia cuenta, por tanto, los ASV, aunque la ordenación se haga en el género. Se necesitan al menos tres muestras con lecturas.</p>
+<h3 id="acp">ACP<a aria-label="Permalink" class="heading-anchor" href="#acp">#</a></h3>
+<p>Los ajustes iniciales son la transformación <strong>CLR (composicional)</strong>, <strong>Centrar</strong> activado y <strong>Escalar (scale)</strong> desactivado. El escalado da el mismo peso a todos los taxones, incluidos los más raros.</p>
+<p>Una carga alta significa que el taxón contribuye al eje. No es una prueba. <strong>Mostrar las flechas de taxones</strong> dibuja los 10 taxones principales.</p>
+<h3 id="pcoa">PCoA<a aria-label="Permalink" class="heading-anchor" href="#pcoa">#</a></h3>
+<p>Algunas distancias, como Bray-Curtis, no se pueden representar exactamente en un espacio ordinario: la PCoA da entonces valores propios negativos. <strong>Corrección de valores propios negativos</strong> propone <strong>Cailliez</strong> (al inicio), <strong>Lingoes</strong> o <strong>Ninguna</strong>. La corrección cambia las coordenadas y los porcentajes. En un mismo conjunto, los dos primeros ejes representaban el 100,1 % sin corrección, el 84,6 % con Cailliez y el 78,8 % con Lingoes. Indicar la corrección usada junto con los porcentajes.</p>
+<p>Un total superior al 100 % sin corrección no es un error: los valores propios negativos reducen la suma.</p>
+<h3 id="nmds">NMDS<a aria-label="Permalink" class="heading-anchor" href="#nmds">#</a></h3>
+<p>La NMDS conserva el orden de las distancias, no sus valores. Sus ejes no tienen porcentaje. Leer primero dos indicadores:</p>
+<ul>
+<li><strong>El estrés</strong>, la diferencia entre el mapa y las distancias: bueno por debajo de 0,10, a vigilar de 0,10 a 0,20, malo a partir de 0,20. Aumenta con el número de muestras y disminuye cuando se añaden dimensiones (Clarke et al., 2014).</li>
+<li><strong>La convergencia</strong>: ¿se ha vuelto a encontrar la mejor solución desde otro punto de partida? Si no, aumentar <strong>trymax</strong> (50 al inicio) o cambiar la semilla, y comparar los mapas.</li>
+</ul>
+<p>El diagrama de Shepard compara las distancias originales con las del mapa. <strong>Bondad de las muestras</strong> localiza las muestras mal situadas. <strong>Calcular la curva de estrés según k</strong> ayuda a elegir el número de dimensiones (2 al inicio).</p>
+<h3 id="cca-rda-y-dbrda">CCA, RDA y dbRDA<a aria-label="Permalink" class="heading-anchor" href="#cca-rda-y-dbrda">#</a></h3>
+<p>Elegir al menos una variable en <strong>Variables de metadatos para la restricción</strong>. <strong>Covariables a eliminar (Condition / ordenación parcial)</strong> retira primero el efecto de otras variables, como el sitio o el lote. Una variable elegida en las dos listas sigue siendo una restricción.</p>
+<ul>
+<li><strong>CCA</strong>: acepta conteos, abundancias relativas o log1p.</li>
+<li><strong>RDA</strong>: elegir Hellinger o CLR. Al inicio no se aplica ninguna transformación, y la profundidad de secuenciación puede entonces dominar los ejes.</li>
+<li><strong>dbRDA</strong>: elegir <strong>dbRDA (capscale)</strong> y luego una distancia. Los valores propios negativos se descartan y se muestra su parte.</li>
+</ul>
+<p>Para elegir entre CCA y RDA, <strong>DCA: longitud del gradiente</strong> mide la longitud del primer eje: por debajo de 3, mejor una RDA; por encima de 4, mejor una CCA; entre los dos, comparar. Es una orientación, no una regla.</p>
+<p>Las pruebas (<code>vegan::anova.cca()</code>, 999 permutaciones) responden a dos preguntas:</p>
+<ul>
+<li><strong>Por término</strong>: ¿qué gana el modelo cuando esta variable se añade después de las anteriores? El orden de las variables influye.</li>
+<li><strong>Por eje</strong> (<strong>Significación por eje (anova by=axis)</strong>): ¿este eje explica más que el azar?</li>
+</ul>
+<p>En un diseño pareado, elegir el sujeto o el sitio en <strong>Bloques de permutación (strata, opcional)</strong>. Con pocas muestras se hacen todas las permutaciones posibles. Su número se muestra y limita el valor p: con 3 permutaciones, no baja de 0,25.</p>
+<p>Otras ayudas:</p>
+<ul>
+<li><strong>VIF</strong>: redundancia entre variables. Por debajo de 5, sin problema; de 5 a 10, a vigilar; por encima de 10, variables colineales. Una variable explicada por completo por otras es «no estimable».</li>
+<li><strong>Selección ascendente de variables (ordiR2step)</strong>: conserva las variables que mejoran el modelo. Las pruebas hechas después con esas mismas variables son demasiado favorables.</li>
+<li><strong>Partición de la variación</strong>: parte propia de las restricciones, parte propia de las covariables y parte común. Exige al menos una covariable.</li>
+</ul>
+<h2 id="section-6">6. Ordenaciones: transformaciones, pruebas y comparaciones<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<h3 id="transformaciones-y-distancias">Transformaciones y distancias<a aria-label="Permalink" class="heading-anchor" href="#transformaciones-y-distancias">#</a></h3>
+<p>Se proponen seis transformaciones: <strong>Ninguna</strong>, <strong>Abundancia relativa</strong>, <strong>Hellinger</strong> (raíz cuadrada de la abundancia relativa), <strong>log1p</strong>, <strong>CLR (composicional)</strong> y <strong>VST (DESeq2)</strong>. El CLR suma un pseudoconteo de 0,5 a todos los valores.</p>
+<p><strong>La transformación no se aplica a todas las distancias:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Distancia</th>
+<th>Calculada sobre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Euclidiana, Manhattan</td>
+<td>La tabla transformada</td>
+</tr>
+<tr>
+<td>Aitchison</td>
+<td>El CLR de los conteos, sea cual sea la transformación elegida</td>
+</tr>
+<tr>
+<td>Aitchison robusta (rCLR)</td>
+<td>Los conteos, sin pseudoconteo. Los ceros quedan en 0.</td>
+</tr>
+<tr>
+<td>Bray-Curtis, Canberra, Gower, Morisita-Horn</td>
+<td>Las abundancias relativas</td>
+</tr>
+<tr>
+<td>Jaccard</td>
+<td>La presencia o la ausencia</td>
+</tr>
+<tr>
+<td>Raup-Crick</td>
+<td>La presencia o la ausencia, con 999 simulaciones y la semilla 2026</td>
+</tr>
+<tr>
+<td>UniFrac ponderada o no</td>
+<td>Los conteos y el árbol con sus longitudes de ramas. Los taxones de la tabla y del árbol deben ser los mismos.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Jaccard y UniFrac no ponderado siguen siendo sensibles a la profundidad.</strong> Una muestra secuenciada a mayor profundidad muestra más taxones raros. Activar la rarefacción si las profundidades son muy desiguales. En las distancias sobre abundancias relativas, la profundidad cuenta mucho menos: una misma comunidad leída a 5 000 y luego a 50 000 lecturas da una distancia de Bray-Curtis cercana a 0,1.</p>
+<p>Bray-Curtis y Jaccard se calculan aquí como en PERMANOVA: el mapa y la prueba leen los mismos datos.</p>
+<h3 id="rarefacci-n">Rarefacción<a aria-label="Permalink" class="heading-anchor" href="#rarefacci-n">#</a></h3>
+<p><strong>Rarefacción a profundidad igual (submuestreo)</strong> está desactivado al inicio. La profundidad es la de la muestra más pequeña, o un tamaño fijo que retira las muestras con pocas lecturas. Un tamaño fijo que alcanzan menos de tres muestras se rechaza. El sorteo depende de la semilla: confirmar un resultado importante con otra semilla. Si la tabla no contiene conteos enteros, no se hace la rarefacción y aparece un aviso.</p>
+<h3 id="relaci-n-con-la-profundidad">Relación con la profundidad<a aria-label="Permalink" class="heading-anchor" href="#relaci-n-con-la-profundidad">#</a></h3>
+<p>Después del cálculo, BarCodeR compara cada eje con la profundidad de las muestras (correlación de Spearman, 999 permutaciones). Se avisa de un eje si la correlación alcanza 0,5 en valor absoluto con un valor p inferior a 0,05. En ese caso, repetir la ordenación con una rarefacción u otra distancia antes de interpretar el mapa.</p>
+<h3 id="a-adir-informaci-n-al-mapa">Añadir información al mapa<a aria-label="Permalink" class="heading-anchor" href="#a-adir-informaci-n-al-mapa">#</a></h3>
+<ul>
+<li><strong>Proyectar las variables (envfit)</strong>: flechas para las variables numéricas, centros para los grupos, con R² y valor p (<code>vegan::envfit()</code>). Las variables por encima del umbral de 0,05 aparecen atenuadas.</li>
+<li><strong>Proyectar los taxones (medias ponderadas)</strong>: sitúa cada taxón en el centro de las muestras donde es abundante (<code>vegan::wascores()</code>). Solo se usan los taxones presentes en al menos 3 muestras, y se muestran los 15 más alejados del centro.</li>
+<li><strong>Mostrar envolventes por grupo de color</strong>: elipse, envolvente convexa o segmentos hacia el centro. Una elipse no es una prueba.</li>
+<li><strong>Trayectorias: conectar puntos según (metadata)</strong>: une los puntos de cada grupo en el orden de una variable, por ejemplo el tiempo.</li>
+<li><strong>Facetas: un panel por nivel de (metadata)</strong>: un panel por nivel, con los mismos ejes.</li>
+<li><strong>Probar un grupo (adonis2 + betadisper)</strong>: PERMANOVA y dispersión con la distancia mostrada, con un solo factor, sin covariable ni bloque. Para un modelo completo, usar la herramienta PERMANOVA (sección 10).</li>
+</ul>
+<p>Las muestras sin valor para la variable de color aparecen en gris.</p>
+<h3 id="lanzar-y-guardar">Lanzar y guardar<a aria-label="Permalink" class="heading-anchor" href="#lanzar-y-guardar">#</a></h3>
+<p>El control previo al lanzamiento muestra los puntos que hay que corregir. Un problema grave bloquea el cálculo; un aviso deja la elección con <strong>Lanzar de todos modos</strong>. Después de cambiar un ajuste, <strong>Ajustes modificados desde este cálculo</strong> recuerda que el mapa corresponde a los ajustes anteriores. Una ordenación solo se conserva en el historial después de pulsar <strong>Guardar en el historial</strong>.</p>
+<h3 id="comparaciones">Comparaciones<a aria-label="Permalink" class="heading-anchor" href="#comparaciones">#</a></h3>
+<p>Esta pestaña compara ordenaciones guardadas en el historial. Se necesitan al menos tres muestras comunes.</p>
+<ul>
+<li><strong>Dos ordenaciones</strong>: el análisis de Procrustes gira, desplaza y escala un mapa para superponerlo al otro (<code>vegan::procrustes()</code>). La correlación va de 0 a 1. <code>vegan::protest()</code> prueba si el acuerdo es mejor que el azar. La tabla de residuos indica las muestras que más cambian de lugar.</li>
+<li><strong>Tres ordenaciones o más</strong>: un análisis de Procrustes generalizado (GPA) construye un mapa medio e indica los análisis y las muestras que se alejan de él.</li>
+<li><strong>Matriz de robustez</strong>: correlación entre todas las parejas. A partir de 0,90, los mapas son muy parecidos; de 0,75 a 0,90, parecidos; de 0,55 a 0,75, medianamente; por debajo, diferentes.</li>
+</ul>
+<p>Dejar <strong>Ponderación de ejes</strong> en <strong>Nativo</strong> con el modo <strong>Simétrico</strong>: con <strong>Estandarizada</strong>, los ejes se escalan dos veces y la correlación resulta difícil de leer.</p>
+<p>Dos mapas parecidos indican un resultado poco sensible a los ajustes. Eso no demuestra que los dos métodos sean adecuados.</p>
+<h2 id="section-7">7. Comparación de matrices<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>Esta herramienta compara dos o más conjuntos de datos medidos en las mismas muestras, por ejemplo 16S e ITS, o dos protocolos. Busca si las muestras cercanas en uno también lo están en el otro.</p>
+<h3 id="relacionar-las-muestras">Relacionar las muestras<a aria-label="Permalink" class="heading-anchor" href="#relacionar-las-muestras">#</a></h3>
+<p>Solo se usan las muestras presentes en todos los conjuntos comparados, con un mínimo de tres. <strong>Método de emparejamiento de muestras</strong> propone:</p>
+<ul>
+<li><strong>Limpieza de los nombres de muestra</strong> (al inicio): retira el patrón indicado en <strong>Regex global a eliminar en todos los conjuntos de datos</strong> y las extensiones FASTQ, y luego ignora las mayúsculas, las tildes y la puntuación. El patrón inicial corresponde a los nombres del proyecto BIOMIMALP: adaptarlo a otros proyectos.</li>
+<li><strong>Una columna de metadatos</strong>.</li>
+<li><strong>Varias columnas de metadatos</strong>, reunidas en una sola clave.</li>
+</ul>
+<p><strong>Comprobar el resultado antes de lanzar</strong> con <strong>Actualizar la vista previa</strong>. Una pareja equivocada falsea todos los análisis sin ningún mensaje de error. Dos muestras de un mismo conjunto con la misma clave bloquean el cálculo.</p>
+<h3 id="ajustes">Ajustes<a aria-label="Permalink" class="heading-anchor" href="#ajustes">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Opciones</th>
+<th>Al inicio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prevalencia mínima de los taxones</strong></td>
+<td>Proporción de muestras, calculada después de relacionarlas</td>
+<td>0,01</td>
+</tr>
+<tr>
+<td><strong>Métricas beta a calcular</strong></td>
+<td>Aitchison, Bray-Curtis, UniFrac ponderada o no</td>
+<td>Aitchison y Bray-Curtis</td>
+</tr>
+<tr>
+<td><strong>Distancia de las pruebas (PERMANOVA / dispersión)</strong></td>
+<td>Una de las mismas distancias</td>
+<td>Aitchison</td>
+</tr>
+<tr>
+<td><strong>Tratamiento de ceros (Aitchison)</strong></td>
+<td>Pseudoconteo, o CZM (<code>zCompositions::cmultRepl()</code>)</td>
+<td>Pseudoconteo de 0,5</td>
+</tr>
+<tr>
+<td><strong>Número de permutaciones</strong></td>
+<td>Al menos 99</td>
+<td>999</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bray-Curtis se calcula con las abundancias relativas. UniFrac exige en cada conjunto un árbol con longitudes de ramas. Si falta el árbol o sus longitudes, UniFrac se retira de las comparaciones, y el lanzamiento se bloquea si las pruebas la usan.</p>
+<h3 id="acuerdo-entre-dos-conjuntos">Acuerdo entre dos conjuntos<a aria-label="Permalink" class="heading-anchor" href="#acuerdo-entre-dos-conjuntos">#</a></h3>
+<ul>
+<li><strong>Mantel</strong> (<code>vegan::mantel()</code>, correlación de Spearman) compara las dos matrices de distancias.</li>
+<li><strong>Procrustes</strong> (<code>vegan::procrustes()</code>, <code>vegan::protest()</code>) superpone las dos PCoA, con 8 ejes como máximo. Cada flecha une las dos posiciones de una muestra: una flecha larga indica una muestra situada de otra manera.</li>
+<li><strong>Co-inercia</strong> (<code>ade4::coinertia()</code>) busca las variaciones comunes a las dos tablas, después del CLR. El coeficiente RV va de 0 (ningún acuerdo) a 1. No se prueba en la aplicación; el <strong>Código R</strong> contiene la prueba.</li>
+</ul>
+<p>BarCodeR resume el acuerdo en tres niveles:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Correlación de Mantel</th>
+<th>Valor p de Procrustes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Concordancia fuerte</strong></td>
+<td>Al menos 0,7</td>
+<td>0,05 o menos</td>
+</tr>
+<tr>
+<td><strong>Concordancia parcial</strong></td>
+<td>Al menos 0,4</td>
+<td>0,1 o menos</td>
+</tr>
+<tr>
+<td><strong>Concordancia débil</strong></td>
+<td>Otros casos</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Estos umbrales son convenciones. Un acuerdo fuerte no demuestra que las dos comunidades actúen una sobre otra: pueden responder al mismo medio. No comparar la diferencia de Procrustes (m²) entre dos estudios: depende del número de muestras.</p>
+<h3 id="tres-conjuntos-o-m-s">Tres conjuntos o más<a aria-label="Permalink" class="heading-anchor" href="#tres-conjuntos-o-m-s">#</a></h3>
+<ul>
+<li><strong>Resumen multiconjunto</strong> y <strong>Beta multiconjunto</strong> comparan todas las parejas. Sus valores p no se corrigen por el número de parejas.</li>
+<li><strong>Coinercia multiconjunto</strong> (<code>ade4::mcoa()</code>) calcula una posición común para cada muestra y luego la distancia de cada conjunto a esa posición. El análisis usa las muestras comunes a todos los conjuntos: comprobar que son suficientes.</li>
+</ul>
+<h3 id="efecto-de-una-variable-en-cada-conjunto">Efecto de una variable en cada conjunto<a aria-label="Permalink" class="heading-anchor" href="#efecto-de-una-variable-en-cada-conjunto">#</a></h3>
+<p><strong>PERMANOVA / Dispersión A/B</strong> prueba la misma variable en cada conjunto, con la misma distancia. La pestaña indica si las conclusiones son las mismas. Prueba una variable cada vez, sin covariable ni bloque. Un valor p bajo en un conjunto y no en el otro no demuestra que el efecto sea distinto.</p>
+<h3 id="otros-resultados">Otros resultados<a aria-label="Permalink" class="heading-anchor" href="#otros-resultados">#</a></h3>
+<ul>
+<li><strong>Diversidad alfa A/B</strong>: índices calculados después del filtro de prevalencia. Chao1, ACE y Fisher exigen conteos enteros y bajan cuando se retiran los taxones raros.</li>
+<li><strong>Solapamiento taxonómico</strong>: taxones comunes y propios de cada conjunto, en el rango elegido. Diagrama de Venn hasta 4 conjuntos, UpSet a partir de ahí. El rango ASV solo se propone si todos los conjuntos contienen sus secuencias.</li>
+</ul>
+<h2 id="section-8">8. Redes de asociación<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>Una red une taxones (los nodos) cuyas abundancias varían juntas (las aristas). Una arista no es una prueba de interacción: dos taxones pueden responder al mismo medio, al mismo hospedador o a la misma estación.</p>
+<h3 id="preparar-los-datos">Preparar los datos<a aria-label="Permalink" class="heading-anchor" href="#preparar-los-datos">#</a></h3>
+<p>BarCodeR aplica en este orden el rango elegido, los filtros, el límite del número de taxones, la normalización y la transformación.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Al inicio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Número máx. de taxones</strong> (los más abundantes)</td>
+<td>80</td>
+</tr>
+<tr>
+<td><strong>Prevalencia mínima</strong> (proporción de muestras)</td>
+<td>0,25</td>
+</tr>
+<tr>
+<td><strong>Abundancia relativa media mín.</strong></td>
+<td>0,001</td>
+</tr>
+<tr>
+<td><strong>Eliminar taxones no asignados / ambiguos</strong></td>
+<td>Desactivado</td>
+</tr>
+<tr>
+<td><strong>Normalización previa</strong></td>
+<td>Rarefacción a la mediana</td>
+</tr>
+<tr>
+<td><strong>Transformación para correlaciones</strong></td>
+<td>CLR, con un pseudoconteo de 0,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>La rarefacción a la mediana reduce las muestras más profundas y deja las demás como están: las profundidades no quedan iguales. <strong>Rarefacción al mínimo (submuestreo sin reemplazo)</strong> las iguala.</p>
+<p>Con <strong>TSS - proporciones por muestra</strong>, CLR y VST parten igualmente de los conteos: el pseudoconteo de 0,5 nunca se suma a proporciones.</p>
+<p>Se necesitan al menos cuatro muestras. Por debajo de 10, el resultado es sobre todo ruido. Por debajo de 20, BarCodeR lo presenta como exploratorio.</p>
+<h3 id="elegir-un-m-todo-2">Elegir un método<a aria-label="Permalink" class="heading-anchor" href="#elegir-un-m-todo-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Lo que mide una arista</th>
+<th>Selección de las aristas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CLR + Spearman</strong> (al inicio)</td>
+<td>Dos taxones varían en el mismo sentido o en sentido opuesto</td>
+<td>Umbral 0,55, valor q de 0,05 y bootstrap</td>
+</tr>
+<tr>
+<td><strong>CLR + Pearson</strong></td>
+<td>Relación lineal. Sensible a los valores extremos.</td>
+<td>Umbral 0,55, valor q de 0,05 y bootstrap</td>
+</tr>
+<tr>
+<td><strong>Proporcionalidad rho</strong> (<code>propr</code>)</td>
+<td>El cociente entre dos taxones se mantiene estable</td>
+<td>Umbral 0,55 y bootstrap</td>
+</tr>
+<tr>
+<td><strong>SparCC</strong></td>
+<td>Correlación adaptada a los datos composicionales</td>
+<td>Umbral 0,30 y bootstrap</td>
+</tr>
+<tr>
+<td><strong>CCLasso</strong></td>
+<td>Correlación adaptada a los datos composicionales, simplificada</td>
+<td>Umbral 0,30 y bootstrap</td>
+</tr>
+<tr>
+<td><strong>SPIEC-EASI</strong> (MB o glasso)</td>
+<td>Relación entre dos taxones teniendo en cuenta todos los demás</td>
+<td>Automática (StARS)</td>
+</tr>
+<tr>
+<td><strong>gCoda</strong></td>
+<td>Relación entre dos taxones teniendo en cuenta todos los demás</td>
+<td>Automática (EBIC)</td>
+</tr>
+<tr>
+<td><strong>mixOmics sPLS</strong></td>
+<td>Relación entre un taxón y un metadato numérico</td>
+<td>Umbral 0,30 y valor q</td>
+</tr>
+</tbody>
+</table></div>
+<p>SPIEC-EASI y gCoda descartan mejor las relaciones indirectas: si A y B dependen de C, una correlación une también A y B. Necesitan más muestras.</p>
+<p>La normalización y la transformación sirven solo para las dos correlaciones y para sPLS (transformación incluida). Los demás métodos parten de los conteos.</p>
+<p>Límites de cada método:</p>
+<ul>
+<li><strong>CLR + Spearman o Pearson</strong>: puede crear demasiadas relaciones negativas.</li>
+<li><strong>SparCC</strong>: sesgado con menos de 20 taxones. Muchas correlaciones llegan entonces a 1 o −1; se marcan en la tabla y no se deben interpretar.</li>
+<li><strong>gCoda</strong>: necesita menos taxones que muestras.</li>
+<li><strong>sPLS</strong>: los valores p se calculan después de seleccionar los taxones. Son, por tanto, demasiado favorables.</li>
+</ul>
+<h3 id="comprobar-la-estabilidad">Comprobar la estabilidad<a aria-label="Permalink" class="heading-anchor" href="#comprobar-la-estabilidad">#</a></h3>
+<p><strong>Bootstrap de las aristas (estabilidad de signo + umbral + q)</strong>, activado al inicio, repite el cálculo con 100 sorteos de muestras. Una arista se conserva si reaparece con el mismo signo en al menos el 70 % de los sorteos. Puede ser estable sin corresponder a una relación biológica. SPIEC-EASI, gCoda y sPLS no tienen esta opción.</p>
+<p>Una red vacía es un resultado posible: con estos umbrales, ninguna asociación es bastante fuerte.</p>
+<h3 id="leer-la-red">Leer la red<a aria-label="Permalink" class="heading-anchor" href="#leer-la-red">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grado</td>
+<td>Número de aristas del nodo</td>
+</tr>
+<tr>
+<td>Fuerza</td>
+<td>Suma de las asociaciones, sin su signo</td>
+</tr>
+<tr>
+<td>Betweenness</td>
+<td>El nodo está a menudo en el camino más corto entre otros dos</td>
+</tr>
+<tr>
+<td>Eigenvector</td>
+<td>El nodo está unido a nodos que a su vez están muy conectados</td>
+</tr>
+<tr>
+<td>Keystoneness</td>
+<td>Media del grado, de la betweenness y del eigenvector, llevados entre 0 y 1</td>
+</tr>
+<tr>
+<td>Hub</td>
+<td>Nodo situado en el cuarto superior para estas tres medidas</td>
+</tr>
+<tr>
+<td>Módulo</td>
+<td>Grupo de nodos más unidos entre sí que con los demás (Louvain)</td>
+</tr>
+<tr>
+<td>Modularidad</td>
+<td>Nitidez de los módulos, comparada con 50 redes al azar con los mismos grados</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un nodo central en la red no es necesariamente un taxón clave del ecosistema. Un módulo no es necesariamente un grupo funcional.</p>
+<p>Los filtros de visualización cambian la figura, sin repetir el cálculo. Con los mismos ajustes y la misma semilla, el resultado es idéntico.</p>
+<h2 id="section-9">9. Comparar redes y reunir varios marcadores<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<h3 id="comparaci-n-de-redes">Comparación de redes<a aria-label="Permalink" class="heading-anchor" href="#comparaci-n-de-redes">#</a></h3>
+<p>Elegir <strong>Conjunto de datos a estratificar</strong>, <strong>Variable de grupo</strong>, <strong>Grupo A</strong> y <strong>Grupo B</strong>. BarCodeR calcula una red por grupo, con los ajustes de la sección 8 y los mismos taxones en los dos grupos. Cada grupo debe tener al menos 10 muestras. Este mínimo se puede cambiar, pero una red necesita al menos cuatro.</p>
+<ul>
+<li><strong>La lista de aristas</strong> las clasifica en aristas comunes, comunes de signo opuesto, propias de A o propias de B. El índice de Jaccard da la parte de aristas comunes.</li>
+<li><strong>Las aristas diferenciales</strong> prueban si la correlación cambia entre A y B, para todas las parejas de taxones (prueba z de Fisher y permutaciones).</li>
+<li><strong>Las centralidades diferenciales</strong> prueban si cambia el lugar de un taxón en la red.</li>
+</ul>
+<p>Una arista presente en A y ausente en B no demuestra una diferencia: puede estar justo por encima del umbral en un grupo y justo por debajo en el otro. Usar la prueba. Si los tamaños son muy distintos, el grupo más grande suele tener más aristas solo por eso.</p>
+<p>Las dos pruebas existen solo para CLR + Spearman y CLR + Pearson. Las muestras se intercambian libremente entre los grupos: la prueba no sirve para muestras pareadas.</p>
+<p><strong>Aumentar Permutaciones de la prueba diferencial (0 = desactivado) antes de concluir.</strong> Con 200 permutaciones (al inicio), el valor p no baja de 0,005. Con 80 taxones, es decir 3 160 parejas, hacen falta entonces al menos 158 parejas en ese mínimo para que una sola pase el umbral de 0,10. Con 5 000 permutaciones, bastan 7. Reducir el número de taxones también ayuda. BarCodeR avisa antes del cálculo cuando hay demasiado pocas permutaciones. Contar alrededor de un minuto para 200 permutaciones y 25 veces más para 5 000.</p>
+<h3 id="multidominio">Multidominio<a aria-label="Permalink" class="heading-anchor" href="#multidominio">#</a></h3>
+<p>Este modo reúne varios marcadores medidos en las mismas muestras, como 16S e ITS. Usa SPIEC-EASI (MB al inicio, o glasso) con los conteos de cada marcador.</p>
+<p>Comprobar primero las parejas con <strong>Vista previa del emparejamiento</strong>. Al inicio, las muestras se relacionan por su nombre exacto; también se propone limpiar los nombres o usar columnas de metadatos. Se necesitan al menos cuatro muestras comunes con lecturas en todos los marcadores. El resultado es exploratorio por debajo de 20 y poco fiable por debajo de 10.</p>
+<p>Los filtros se aplican a cada marcador: prevalencia de 0,25, abundancia media de 0,001 y 60 taxones como máximo.</p>
+<p>Las aristas unen dos taxones del mismo marcador o de dos marcadores distintos. Un hub entre dominios está unido a todos los demás marcadores, con al menos dos aristas, y pertenece al cuarto de los nodos más unidos a los otros marcadores. Los nombres largos se sustituyen por <code>D1</code>, <code>D2</code>, con la correspondencia en la síntesis.</p>
+<p>La matriz, el Sankey y el diagrama de cuerdas resumen las relaciones entre marcadores. Una relación entre una bacteria y un hongo sigue siendo una asociación: puede venir del medio, del espacio, de la estación o de un tercer organismo.</p>
+<h2 id="section-10">10. PERMANOVA / Dispersión<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
+<p>Esta herramienta prueba si la composición de las comunidades difiere entre los niveles de una variable. Responde a dos preguntas a partir de la misma matriz de distancias:</p>
+<ul>
+<li><strong>PERMANOVA</strong> (<code>vegan::adonis2()</code>): ¿los grupos difieren por su posición?</li>
+<li><strong>PERMDISP</strong> (<code>vegan::betadisper()</code>, luego <code>vegan::permutest()</code>): ¿algunos grupos están más dispersos que otros alrededor de su centro?</li>
+</ul>
+<p>Leer las dos juntas. Un grupo más disperso puede bastar para que la PERMANOVA sea significativa, sobre todo si los tamaños son desiguales.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>PERMANOVA</th>
+<th>PERMDISP</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Significativa</td>
+<td>No significativa</td>
+<td>Los grupos difieren por su composición.</td>
+</tr>
+<tr>
+<td>Significativa</td>
+<td>Significativa</td>
+<td>La diferencia puede venir en parte de la dispersión. Mirar la PCoA.</td>
+</tr>
+<tr>
+<td>No significativa</td>
+<td>Significativa</td>
+<td>Los grupos difieren sobre todo por su variabilidad interna.</td>
+</tr>
+<tr>
+<td>No significativa</td>
+<td>No significativa</td>
+<td>No se detecta ninguna diferencia.</td>
+</tr>
+</tbody>
+</table></div>
+<p>El cuadro <strong>Veredicto</strong> da esta lectura con el umbral de 0,05.</p>
+<h3 id="ajustes-2">Ajustes<a aria-label="Permalink" class="heading-anchor" href="#ajustes-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Opciones</th>
+<th>Al inicio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Factor de grupo a probar</strong></td>
+<td>Una variable numérica se lee como grupos.</td>
+<td>La primera disponible</td>
+</tr>
+<tr>
+<td><strong>Distancia</strong></td>
+<td>Bray-Curtis, Jaccard, Aitchison, Canberra, Gower, UniFrac ponderada o no</td>
+<td>Bray-Curtis</td>
+</tr>
+<tr>
+<td><strong>Tipo de modelo</strong></td>
+<td><strong>Solo factor</strong>, <strong>Aditivo (+ covariables)</strong> o <strong>Fórmula libre</strong></td>
+<td><strong>Solo factor</strong></td>
+</tr>
+<tr>
+<td><strong>Strata / bloques</strong></td>
+<td>Las permutaciones se quedan dentro de cada bloque.</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td><strong>Descomposición de la varianza</strong></td>
+<td><strong>Secuencial (por término)</strong> o <strong>Marginal (por término ajustado)</strong></td>
+<td>Secuencial</td>
+</tr>
+<tr>
+<td><strong>Nivel taxonómico</strong></td>
+<td>Rango de los taxones antes de la distancia</td>
+<td>ASV</td>
+</tr>
+<tr>
+<td><strong>Permutaciones</strong></td>
+<td>Al menos 999, aunque se escriba un valor menor</td>
+<td>999</td>
+</tr>
+<tr>
+<td><strong>Semilla aleatoria</strong></td>
+<td>El mismo resultado de un lanzamiento a otro</td>
+<td>2026</td>
+</tr>
+<tr>
+<td><strong>Prevalencia mín (0-1)</strong></td>
+<td>Proporción de muestras, y no porcentaje</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bray-Curtis, Canberra y Gower se calculan con las abundancias relativas. Jaccard se calcula en presencia/ausencia. Aitchison suma 0,5 a todos los valores antes del CLR. UniFrac exige un árbol con longitudes de ramas. Si el árbol no tiene raíz, esta se elige al azar con la semilla.</p>
+<h3 id="covariables-y-bloques">Covariables y bloques<a aria-label="Permalink" class="heading-anchor" href="#covariables-y-bloques">#</a></h3>
+<p>Con covariables añadidas en <strong>Aditivo (+ covariables)</strong>, la descomposición pasa a ser marginal: el efecto de cada término se corrige por los demás. Los R² ya no se suman.</p>
+<p>En una fórmula libre, como <code>~ Tratamiento * Sitio</code>, se mantiene la descomposición elegida. En la secuencial, un término solo se corrige por los términos escritos antes: poner la variable estudiada al final, o elegir <strong>Marginal (por término ajustado)</strong>. Si la variable estudiada no está en la fórmula, el veredicto indica que no se ha probado.</p>
+<p>Una fórmula acepta los operadores habituales y funciones comunes, como <code>log()</code>, <code>sqrt()</code>, <code>scale()</code>, <code>poly()</code>, <code>factor()</code> o <code>I()</code>. Cualquier otra función se rechaza antes del cálculo, con un mensaje.</p>
+<p>Para muestras pareadas o repetidas, elegir el sujeto en <strong>Strata / bloques</strong>. La variable probada debe variar dentro de los bloques; si no, el lanzamiento se bloquea. PERMDISP no usa estos bloques.</p>
+<h3 id="resultados-2">Resultados<a aria-label="Permalink" class="heading-anchor" href="#resultados-2">#</a></h3>
+<p>El <strong>R²</strong> es la parte de la variación de las distancias asociada a un término: 0,08 significa 8 %. Un valor p bajo con un R² muy bajo indica una diferencia detectable pero pequeña. El R² y el valor p dependen de la distancia elegida.</p>
+<p><strong>Comparar las modalidades dos a dos</strong> prueba cada pareja de grupos, con la misma distancia y los mismos bloques, y corrige los valores p (BH al inicio). Estas pruebas se refieren solo a la variable, sin las covariables.</p>
+<p><strong>Ordenación espejo (PCoA)</strong> muestra la misma matriz de distancias. Una elipse no es una prueba.</p>
+<h3 id="pocas-muestras">Pocas muestras<a aria-label="Permalink" class="heading-anchor" href="#pocas-muestras">#</a></h3>
+<ul>
+<li>Con pocas muestras, el número de permutaciones distintas es limitado. Con tres muestras frente a tres, el valor p más pequeño posible es 0,1. El control previo al lanzamiento muestra un aviso si este límite es de 0,01 o más.</li>
+<li>Con dos muestras en un grupo, el valor p de PERMDISP es demasiado pequeño. Si ningún grupo tiene tres muestras, la dispersión no se prueba.</li>
+<li>Una muestra sin valor para una variable del modelo se retira.</li>
+</ul>
+<p>El lanzamiento también se bloquea si quedan menos de tres muestras o menos de dos grupos, si una muestra no tiene ninguna lectura, o si el modelo tiene demasiados términos para el número de muestras.</p>
+<h2 id="section-11">11. Agrupamiento<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
+<p>El clustering agrupa las muestras o los taxones que se parecen, sin usar los metadatos. Siempre produce grupos, incluso cuando los datos no contienen grupos claros.</p>
+<h3 id="dos-an-lisis">Dos análisis<a aria-label="Permalink" class="heading-anchor" href="#dos-an-lisis">#</a></h3>
+<ul>
+<li><strong>1. Agrupamiento de las muestras</strong>: ¿qué muestras se parecen? La distancia se calcula con los ASV, sea cual sea el rango elegido más abajo. <strong>Aglomerar primero las muestras al rango elegido (análisis distinto)</strong> la calcula en el rango elegido. En un conjunto 16S de referencia, una cuarta parte de las muestras cambiaba entonces de vecino más cercano.</li>
+<li><strong>2. Agrupamiento taxonómico</strong>: ¿qué taxones tienen perfiles parecidos de una muestra a otra? Los ASV se agrupan en el rango elegido. Al inicio se conservan los 50 taxones más abundantes (<strong>Criterio de selección de taxones</strong>: abundancia total o varianza; 0 conserva todos los taxones).</li>
+</ul>
+<p>Los dos están marcados al inicio. El rango y la selección de taxones sirven también para el heatmap.</p>
+<h3 id="ajustes-comunes">Ajustes comunes<a aria-label="Permalink" class="heading-anchor" href="#ajustes-comunes">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Opciones</th>
+<th>Al inicio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transformación de los datos</strong></td>
+<td>Abundancia bruta, relativa, Hellinger, presencia/ausencia, log1p, CLR</td>
+<td>Relativa</td>
+</tr>
+<tr>
+<td><strong>Distancia</strong></td>
+<td>Euclidiana, Bray-Curtis, Jaccard, Manhattan, Canberra, Aitchison</td>
+<td>Bray-Curtis</td>
+</tr>
+<tr>
+<td><strong>Prevalencia mínima de los taxones</strong></td>
+<td>Proporción de muestras</td>
+<td>0,01</td>
+</tr>
+<tr>
+<td><strong>Pseudoconteo (CLR / Aitchison)</strong></td>
+<td>Se suma a todos los valores antes del logaritmo</td>
+<td>0,5</td>
+</tr>
+<tr>
+<td><strong>Escalado del mapa de calor</strong></td>
+<td>Ninguna, por taxón, por muestra</td>
+<td>Por taxón</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aitchison parte siempre de los conteos, esté <strong>Transformación de los datos</strong> en <strong>Abundancia bruta</strong> o en <strong>Abundancia relativa</strong>. La transformación elegida solo cambia entonces el mapa de calor y los perfiles.</p>
+<p>Combinaciones rechazadas: Aitchison después de CLR, Hellinger, log1p o presencia/ausencia; Bray-Curtis o Jaccard después de CLR. Combinaciones con aviso: Bray-Curtis o Jaccard después de Hellinger o log1p; presencia/ausencia con una distancia distinta de Jaccard. Jaccard se calcula siempre en presencia/ausencia.</p>
+<p>Con abundancias brutas y una distancia distinta de Aitchison, las muestras se agrupan sobre todo por su profundidad. El control previo al lanzamiento lo indica cuando las profundidades son muy desiguales.</p>
+<h3 id="elegir-el-enlace">Elegir el enlace<a aria-label="Permalink" class="heading-anchor" href="#elegir-el-enlace">#</a></h3>
+<p>BarCodeR construye un árbol por cada método de enlace de <code>stats::hclust()</code>: single, complete, average, mcquitty, median y centroid, además de ward.D y ward.D2 con las distancias euclidiana y Aitchison. Single tiende a formar cadenas, complete grupos compactos, average algo intermedio. Para el método de Ward, preferir ward.D2: ward.D espera distancias al cuadrado.</p>
+<p>La <strong>correlación cofenética</strong> mide la fidelidad del árbol a las distancias. Se muestra primero el método con la correlación más alta, pero se puede elegir otro. BarCodeR la clasifica como <strong>Muy buena</strong> a partir de 0,85, <strong>Buena</strong> a partir de 0,75, <strong>Aceptable</strong> a partir de 0,60, <strong>Bajo</strong> por debajo. Un valor alto significa que el árbol resume bien las distancias. No dice que los grupos existan.</p>
+<h3 id="elegir-el-n-mero-de-grupos">Elegir el número de grupos<a aria-label="Permalink" class="heading-anchor" href="#elegir-el-n-mero-de-grupos">#</a></h3>
+<p>El árbol se corta en <code>k</code> grupos (3 al inicio). Cambiar <strong>k mostrado</strong> no repite el cálculo. La pestaña <strong>Diagnóstico</strong> compara los valores de 2 a <strong>k máx. para el diagnóstico</strong> (8):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Silueta media</td>
+<td>Cerca de 1: grupos bien separados. Cerca de 0: muestras en el límite de dos grupos. Negativa: muestras más cercanas a otro grupo.</td>
+</tr>
+<tr>
+<td>Índice de Dunn</td>
+<td>Menor distancia entre grupos, dividida por el mayor diámetro de un grupo. Cuanto más alto, mejor. Unas pocas muestras extremas bastan para cambiarlo.</td>
+</tr>
+<tr>
+<td>Salto de altura</td>
+<td>Una gran diferencia entre dos fusiones sugiere un corte.</td>
+</tr>
+<tr>
+<td>Tamaño de los grupos</td>
+<td>Un grupo con una sola muestra suele ser una muestra atípica.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Estas medidas pueden contradecirse. Si los grupos cambian mucho con la distancia o el enlace, su estructura es poco robusta.</p>
+<h3 id="figuras">Figuras<a aria-label="Permalink" class="heading-anchor" href="#figuras">#</a></h3>
+<ul>
+<li>Los dendrogramas de las muestras y de los taxones. <strong>Variable de metadatos a proyectar / resumir</strong> colorea el nombre de las muestras y describe cada grupo según ese metadato.</li>
+<li>El heatmap, ordenado por los dos árboles al inicio. El escalado por taxón hace resaltar las variaciones de cada taxón y oculta las diferencias de abundancia entre taxones.</li>
+<li><strong>Composición de los clústeres</strong>: los taxones principales de cada grupo.</li>
+</ul>
+<p>Los taxones agrupados tienen perfiles parecidos. Eso no demuestra que interactúen.</p>
+<h3 id="runs-guardados">Runs guardados<a aria-label="Permalink" class="heading-anchor" href="#runs-guardados">#</a></h3>
+<p>Cada clustering terminado se guarda en el proyecto y sigue disponible en <strong>Historial</strong>. Un run contiene las matrices, las distancias y los árboles: muestra los datos tal como eran en el momento del cálculo. <strong>Eliminar esta ejecución</strong> lo borra después de confirmar, sin tocar las figuras ya guardadas.</p>
+<p>Un cálculo exige al menos dos muestras y dos taxones después del filtrado. Una muestra sin lecturas se retira.</p>
+<h2 id="section-12">12. Elegir una transformación, una distancia y un diseño<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
+<h3 id="la-distancia-define-la-pregunta">La distancia define la pregunta<a aria-label="Permalink" class="heading-anchor" href="#la-distancia-define-la-pregunta">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Elección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Difieren las abundancias relativas?</td>
+<td>Bray-Curtis</td>
+</tr>
+<tr>
+<td>¿Están presentes los mismos taxones?</td>
+<td>Jaccard en presencia/ausencia</td>
+</tr>
+<tr>
+<td>¿Difieren los cocientes entre taxones?</td>
+<td>Aitchison (CLR y luego distancia euclidiana)</td>
+</tr>
+<tr>
+<td>¿Las diferencias afectan a linajes lejanos?</td>
+<td>UniFrac, ponderada o no</td>
+</tr>
+</tbody>
+</table></div>
+<p>El mismo nombre no siempre designa el mismo cálculo:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Bray-Curtis</th>
+<th>Jaccard</th>
+<th>Aitchison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordenaciones</td>
+<td>Abundancias relativas</td>
+<td>Presencia/ausencia</td>
+<td>CLR de los conteos</td>
+</tr>
+<tr>
+<td>PERMANOVA</td>
+<td>Abundancias relativas</td>
+<td>Presencia/ausencia</td>
+<td>CLR de los conteos</td>
+</tr>
+<tr>
+<td>Comparación de matrices</td>
+<td>Abundancias relativas</td>
+<td>No se propone</td>
+<td>CLR de los conteos</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>Transformación elegida (relativa al inicio)</td>
+<td>Presencia/ausencia</td>
+<td>CLR de los conteos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las figuras guardadas antes de diciembre de 2026 conservan el cálculo anterior: conteos brutos para Bray-Curtis y Jaccard en las ordenaciones, transformación elegida para Aitchison en el clustering. Su <strong>Código R</strong> lo reproduce. Volver a lanzar el análisis para compararlas con una figura reciente.</p>
+<h3 id="profundidad-proporciones-y-ceros">Profundidad, proporciones y ceros<a aria-label="Permalink" class="heading-anchor" href="#profundidad-proporciones-y-ceros">#</a></h3>
+<p>La profundidad de secuenciación no mide la cantidad de microorganismos. Cuando aumenta la parte de un taxón, la de los demás baja, aunque su cantidad no haya cambiado. Los métodos basados en cocientes (CLR, Aitchison, ANCOM-BC2, SparCC, SPIEC-EASI) limitan este efecto.</p>
+<p>Un cero puede significar que el taxón está ausente, que es demasiado raro para detectarlo o que un filtro lo ha retirado. El CLR no puede usar un cero: hay que añadir un pseudoconteo, adecuado para conteos y no para proporciones.</p>
+<p>Los análisis diferenciales, la rarefacción, la VST y varios métodos de red necesitan conteos enteros. No darles una tabla ya transformada.</p>
+<h3 id="el-dise-o-experimental">El diseño experimental<a aria-label="Permalink" class="heading-anchor" href="#el-dise-o-experimental">#</a></h3>
+<ul>
+<li><strong>Réplicas</strong>: una sola muestra por condición no permite ninguna prueba.</li>
+<li><strong>Variables confundidas</strong>: si todos los controles vienen de un sitio y todos los tratados de otro, ningún cálculo separa los dos efectos.</li>
+<li><strong>Interacción</strong>: <code>Tratamiento * Sitio</code> prueba si el efecto del tratamiento cambia según el sitio. Cada combinación debe contener varias muestras.</li>
+<li><strong>Pruebas múltiples</strong>: leer el valor q cuando se prueban varios taxones, parejas o contrastes. Probar varias distancias y quedarse con la más favorable también es una forma de prueba múltiple.</li>
+<li><strong>Permutaciones</strong>: con 999 permutaciones, el valor p más pequeño posible es 0,001.</li>
+<li><strong>Tamaño del efecto</strong>: un valor p bajo no dice si el efecto es importante. Dar también el R², el log2 fold-change o la correlación.</li>
+</ul>
+<h2 id="section-13">13. Guardar y exportar<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Lo que se conserva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Análisis diferenciales, ordenaciones, PERMANOVA</td>
+<td>Las figuras guardadas con un clic</td>
+</tr>
+<tr>
+<td>Comparación de matrices</td>
+<td>El cálculo, después de pulsar <strong>Guardar esta comparación</strong>; las figuras, con un clic</td>
+</tr>
+<tr>
+<td>Redes</td>
+<td>Los 25 últimos cálculos, automáticamente; las figuras, con un clic</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>Cada cálculo terminado, automáticamente; las figuras, con un clic</td>
+</tr>
+</tbody>
+</table></div>
+<p>Una figura guardada conserva los ajustes y los datos de ese momento. Modificar después el análisis no la cambia. También está disponible en <strong>MultiView</strong>.</p>
+<p><strong>Código R</strong> da un script en inglés que rehace la figura a partir de los valores guardados. Al final, unas líneas en comentario repiten el cálculo desde el objeto phyloseq, con los ajustes de la ejecución.</p>
+<p>Para un artículo, anotar el conjunto de datos y sus filtros, el rango, la transformación, la distancia o el modelo, la corrección de los valores p, el número de permutaciones, la semilla y las versiones de los paquetes. El archivo <strong>Informe de diagnóstico</strong> de la pestaña <strong>Registro</strong> contiene las versiones. Guardarlo después del cálculo: el log está vacío en el siguiente arranque.</p>
+<p>Dos cálculos con los mismos datos, los mismos ajustes y la misma semilla dan el mismo resultado. Repetir un análisis importante con otra semilla muestra si la conclusión depende del sorteo.</p>
+<h2 id="section-14">14. Problemas frecuentes<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Qué comprobar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La figura no corresponde a los ajustes mostrados</td>
+<td>El cálculo no se ha vuelto a lanzar desde el último cambio.</td>
+</tr>
+<tr>
+<td>Una variable no se propone</td>
+<td>Tiene un solo valor, o un valor distinto en cada muestra. El motivo está escrito debajo de la lista.</td>
+</tr>
+<tr>
+<td>Una fórmula escrita a mano falla con un nombre de columna que contiene un espacio o un guion</td>
+<td>Escribir ese nombre entre acentos graves, o cambiar el nombre de la columna en <strong>Edición de datos</strong>, por ejemplo <code>Tipo_suelo</code>. Las listas de la pestaña aceptan estos nombres.</td>
+</tr>
+<tr>
+<td>La ordenación sigue la profundidad</td>
+<td>Rarefactar, o elegir otra distancia (sección 6).</td>
+</tr>
+<tr>
+<td>El estrés de la NMDS es alto</td>
+<td>Aumentar <strong>trymax</strong> o el número de dimensiones. Retirar los taxones muy raros.</td>
+</tr>
+<tr>
+<td>La CCA o la RDA falla</td>
+<td>Valores ausentes, variables redundantes, o demasiadas variables para el número de muestras.</td>
+</tr>
+<tr>
+<td>La PERMANOVA y la dispersión son significativas</td>
+<td>La diferencia puede venir de la dispersión. Mirar la PCoA y el tamaño de los grupos.</td>
+</tr>
+<tr>
+<td>Ningún taxón es significativo</td>
+<td>El resultado puede ser correcto. Comprobar el número de muestras, el modelo y el filtro. No relajar los umbrales para obtener taxones.</td>
+</tr>
+<tr>
+<td>Los motores diferenciales se contradicen</td>
+<td>Comparar el sentido del efecto y los taxones probados, no el valor de los coeficientes (sección 4).</td>
+</tr>
+<tr>
+<td>La red es muy densa</td>
+<td>Aumentar el umbral de asociación o reducir el número de taxones.</td>
+</tr>
+<tr>
+<td>La red está vacía</td>
+<td>Pocas muestras, filtros estrictos o asociaciones débiles.</td>
+</tr>
+<tr>
+<td>Los grupos del clustering cambian con el método</td>
+<td>Los grupos no son claros.</td>
+</tr>
+<tr>
+<td>Un cálculo se detiene sin mensaje de error</td>
+<td>A menudo falta memoria. Elegir un rango más alto o un filtro de prevalencia más estricto.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los cálculos más largos son ANCOM-BC2 con efectos aleatorios, SparCC con bootstrap, la comparación de redes y las redes de más de 100 taxones. El número de parejas crece rápido: 4 950 para 100 taxones, 124 750 para 500. El primer cálculo largo de una sesión tarda unos 15 segundos más. <strong>Cancelar el análisis</strong> detiene el cálculo sin borrar el resultado anterior.</p>
 </article>
   </main>
   <aside class="toc" aria-label="En esta página">
     <div class="toc-title">En esta página</div>
-    <nav><a class="toc-l2" href="#section-1">1. Función general y organización</a><a class="toc-l2" href="#section-2">2. Funcionamiento común</a><a class="toc-l2" href="#section-3">3. Análisis diferencial</a><a class="toc-l2" href="#section-4">4. Consenso entre motores</a><a class="toc-l2" href="#section-5">5. Ordenaciones</a><a class="toc-l2" href="#section-6">6. Parámetros y diagnósticos de ordenación</a><a class="toc-l2" href="#section-7">7. Comparación de matrices</a><a class="toc-l2" href="#section-8">8. Redes de asociaciones</a><a class="toc-l2" href="#section-9">9. Comparación y redes multidominio</a><a class="toc-l2" href="#section-10">10. PERMANOVA y dispersión</a><a class="toc-l2" href="#section-11">11. Clustering</a><a class="toc-l2" href="#section-12">12. Transformaciones, distancias y tipo de datos</a><a class="toc-l2" href="#section-13">13. Diseño experimental e interpretación</a><a class="toc-l2" href="#section-14">14. Historiales, exportaciones y reproducibilidad</a><a class="toc-l2" href="#section-15">15. Rendimiento y dependencias</a><a class="toc-l2" href="#section-16">16. Resolución de problemas</a><a class="toc-l2" href="#section-17">17. Checklists y recorrido recomendado</a><a class="toc-l2" href="#section-18">18. Límites y fuentes verificadas</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. Para qué sirve la pestaña</a><a class="toc-l2" href="#section-2">2. Lo que tienen en común las seis herramientas</a><a class="toc-l3" href="#elegir-y-filtrar-los-conjuntos-de-datos">Elegir y filtrar los conjuntos de datos</a><a class="toc-l3" href="#calcular-y-luego-ajustar-la-figura">Calcular y luego ajustar la figura</a><a class="toc-l3" href="#elegir-el-rango">Elegir el rango</a><a class="toc-l3" href="#tener-en-cuenta-las-muestras-relacionadas">Tener en cuenta las muestras relacionadas</a><a class="toc-l2" href="#section-3">3. Análisis diferenciales</a><a class="toc-l3" href="#ajustar-el-modelo">Ajustar el modelo</a><a class="toc-l3" href="#muestras-relacionadas">Muestras relacionadas</a><a class="toc-l3" href="#preparaci-n-de-los-datos">Preparación de los datos</a><a class="toc-l3" href="#los-cinco-motores">Los cinco motores</a><a class="toc-l3" href="#ajustes-propios-de-cada-motor">Ajustes propios de cada motor</a><a class="toc-l3" href="#correcci-n-de-los-valores-p">Corrección de los valores p</a><a class="toc-l3" href="#antes-del-c-lculo">Antes del cálculo</a><a class="toc-l3" href="#leer-los-resultados">Leer los resultados</a><a class="toc-l2" href="#section-4">4. Comparar varios motores</a><a class="toc-l3" href="#respuesta-de-cada-motor">Respuesta de cada motor</a><a class="toc-l3" href="#clases">Clases</a><a class="toc-l3" href="#resultados">Resultados</a><a class="toc-l2" href="#section-5">5. Ordenaciones</a><a class="toc-l3" href="#elegir-un-m-todo">Elegir un método</a><a class="toc-l3" href="#orden-del-c-lculo">Orden del cálculo</a><a class="toc-l3" href="#acp">ACP</a><a class="toc-l3" href="#pcoa">PCoA</a><a class="toc-l3" href="#nmds">NMDS</a><a class="toc-l3" href="#cca-rda-y-dbrda">CCA, RDA y dbRDA</a><a class="toc-l2" href="#section-6">6. Ordenaciones: transformaciones, pruebas y comparaciones</a><a class="toc-l3" href="#transformaciones-y-distancias">Transformaciones y distancias</a><a class="toc-l3" href="#rarefacci-n">Rarefacción</a><a class="toc-l3" href="#relaci-n-con-la-profundidad">Relación con la profundidad</a><a class="toc-l3" href="#a-adir-informaci-n-al-mapa">Añadir información al mapa</a><a class="toc-l3" href="#lanzar-y-guardar">Lanzar y guardar</a><a class="toc-l3" href="#comparaciones">Comparaciones</a><a class="toc-l2" href="#section-7">7. Comparación de matrices</a><a class="toc-l3" href="#relacionar-las-muestras">Relacionar las muestras</a><a class="toc-l3" href="#ajustes">Ajustes</a><a class="toc-l3" href="#acuerdo-entre-dos-conjuntos">Acuerdo entre dos conjuntos</a><a class="toc-l3" href="#tres-conjuntos-o-m-s">Tres conjuntos o más</a><a class="toc-l3" href="#efecto-de-una-variable-en-cada-conjunto">Efecto de una variable en cada conjunto</a><a class="toc-l3" href="#otros-resultados">Otros resultados</a><a class="toc-l2" href="#section-8">8. Redes de asociación</a><a class="toc-l3" href="#preparar-los-datos">Preparar los datos</a><a class="toc-l3" href="#elegir-un-m-todo-2">Elegir un método</a><a class="toc-l3" href="#comprobar-la-estabilidad">Comprobar la estabilidad</a><a class="toc-l3" href="#leer-la-red">Leer la red</a><a class="toc-l2" href="#section-9">9. Comparar redes y reunir varios marcadores</a><a class="toc-l3" href="#comparaci-n-de-redes">Comparación de redes</a><a class="toc-l3" href="#multidominio">Multidominio</a><a class="toc-l2" href="#section-10">10. PERMANOVA / Dispersión</a><a class="toc-l3" href="#ajustes-2">Ajustes</a><a class="toc-l3" href="#covariables-y-bloques">Covariables y bloques</a><a class="toc-l3" href="#resultados-2">Resultados</a><a class="toc-l3" href="#pocas-muestras">Pocas muestras</a><a class="toc-l2" href="#section-11">11. Agrupamiento</a><a class="toc-l3" href="#dos-an-lisis">Dos análisis</a><a class="toc-l3" href="#ajustes-comunes">Ajustes comunes</a><a class="toc-l3" href="#elegir-el-enlace">Elegir el enlace</a><a class="toc-l3" href="#elegir-el-n-mero-de-grupos">Elegir el número de grupos</a><a class="toc-l3" href="#figuras">Figuras</a><a class="toc-l3" href="#runs-guardados">Runs guardados</a><a class="toc-l2" href="#section-12">12. Elegir una transformación, una distancia y un diseño</a><a class="toc-l3" href="#la-distancia-define-la-pregunta">La distancia define la pregunta</a><a class="toc-l3" href="#profundidad-proporciones-y-ceros">Profundidad, proporciones y ceros</a><a class="toc-l3" href="#el-dise-o-experimental">El diseño experimental</a><a class="toc-l2" href="#section-13">13. Guardar y exportar</a><a class="toc-l2" href="#section-14">14. Problemas frecuentes</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · Análisis</span><span>Versión de la documentación 1.9.0</span></footer>
+<footer><span>BarCodeR · Análisis</span><span>Versión de la documentación 1.11.0</span></footer>
 </body>
 </html>

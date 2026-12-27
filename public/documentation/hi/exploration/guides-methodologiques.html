@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>एक्सप्लोरेशन — पद्धति संबंधी मार्गदर्शिकाएँ — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <title>अन्वेषण — पद्धति संबंधी मार्गदर्शिकाएँ — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="hi" data-kind="guide" data-module="exploration" data-no-result="इस पृष्ठ पर कोई परिणाम नहीं मिला।">
-<a class="skip-link" href="#doc-content">पद्धति संबंधी मार्गदर्शिकाएँ</a>
+<a class="skip-link" href="#doc-content">मुख्य सामग्री पर जाएँ</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>एम्बेडेड दस्तावेज़ — ऑफ़लाइन कार्य करता है</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>ऑनलाइन दस्तावेज़</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>BarCodeR पर वापस जाएँ</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">मॉड्यूल</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">पहले कदम</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -43,7 +46,7 @@
       <a class="module-link " href="../filtration/guides-methodologiques.html">फ़िल्ट्रेशन</a>
       
     
-      <a class="module-link active" href="../exploration/guides-methodologiques.html">एक्सप्लोरेशन</a>
+      <a class="module-link active" href="../exploration/guides-methodologiques.html">अन्वेषण</a>
       
       <nav class="level-nav">
         <a class="active" href="guides-methodologiques.html">पद्धति संबंधी मार्गदर्शिकाएँ</a>
@@ -57,145 +60,618 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.9.0</strong><span>निर्माण तिथि 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">ऐप थीम</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">पैरामीटर</a>
+      
+    
+    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.11.0</strong><span>निर्माण तिथि 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
-      <div class="breadcrumbs"><a href="guides-methodologiques.html">एक्सप्लोरेशन</a><span>›</span><span>पद्धति संबंधी मार्गदर्शिकाएँ</span></div>
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">अन्वेषण</a><span>›</span><span>पद्धति संबंधी मार्गदर्शिकाएँ</span></div>
       <div class="search-wrap"><input id="doc-search" type="search" placeholder="इस पृष्ठ में खोजें…" autocomplete="off"><kbd>/</kbd></div>
     </div>
     <div id="search-empty" class="search-empty" hidden>इस पृष्ठ पर कोई परिणाम नहीं मिला।</div>
-    <article class="doc-article"><h1 id="top">एक्सप्लोरेशन — पद्धति मार्गदर्शिका</h1>
-<h2 id="section-1">1. उद्देश्य और संरचना<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p><strong>Exploration</strong> project के <code>phyloseq</code> objects को visualize, summarize और compare करता है। इसमें Barplot, Alpha diversity, Venn/UpSet, Heat Tree, Phylogenetic tree और Taxonomic assignment quality शामिल हैं। कुछ outputs descriptive हैं; targeted taxon tests, Alpha statistics, ANCOM-BC और Faith PD comparisons inferential हैं।</p>
-<h2 id="section-2">2. सामान्य workflow<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<p>अधिकांश tools scientific calculation और visual rendering को अलग रखते हैं। Dataset, group, rank, index, local filter या statistical method बदलने पर recalculation चाहिए; colors, dimensions, labels और layout आमतौर पर पिछले calculation को reuse करते हैं।</p>
-<p>Scientific setting बदलने के बाद पुरानी figure दिखाई दे सकती है। Recalculation, figure regeneration और save status अवश्य देखें। कई local selectors active dataset को follow करते हैं, लेकिन local choice हमेशा <code>active_ds()</code> नहीं बदलता।</p>
-<h2 id="section-3">3. Local filtering<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>Barplot, Alpha, Venn, Heat Tree और Taxonomic Quality अपने temporary local filters रख सकते हैं:</p>
-<pre tabindex="0"><code class="language-text">registry dataset → local staged filter → exploration result
-</code></pre>
-<p>यह global registry को overwrite नहीं करता, दूसरे tools में स्वतः लागू नहीं होता और persistent phyloseq नहीं बनाता। Result बचाने के लिए वही criteria Filtration में लागू करें, नया dataset save करें और project save करें।</p>
-<h2 id="section-4">4. Barplot<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>Barplot sample या metadata group के अनुसार taxonomic composition दिखाता है। OTU table आवश्यक है; ranks के लिए taxonomy और grouping के लिए metadata चाहिए। Aggregation <code>tax_glom(..., NArm = FALSE)</code> से होती है, इसलिए unassigned taxa रखे जाते हैं।</p>
-<p>Group mode में पहले reads pool होते हैं, फिर proportions calculate होते हैं। यह individual proportions का mean नहीं, depth-weighted pool है। Top N displayed data से बनता है और बाकी <strong>Other</strong> में जाते हैं। Threshold Top N के बाद लागू होता है; removed rows स्वतः Other में नहीं जातीं। 100%-stacked view remaining segments को visually renormalize करता है।</p>
-<p>Selected taxon के लिए Student, Welch, Wilcoxon, ANOVA/Tukey, Welch ANOVA या Kruskal-Wallis data conditions के अनुसार चुना जा सकता है। Covariates भी जोड़ी जा सकती हैं। यह targeted test है, global compositional differential analysis नहीं।</p>
-<h2 id="section-5">5. Alpha diversity<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<p>Indices में Observed, Shannon, Simpson, InvSimpson, Chao1, ACE, Fisher और Pielou शामिल हैं। <code>Observed ≤ 1</code> पर Pielou missing होता है। Non-integer data को round नहीं किया जाता; Chao1, ACE और Fisher count-like data न होने पर missing रहते हैं।</p>
-<p>Optional rarefaction <code>rarefy_even_depth()</code> और seed <code>2026</code> उपयोग करता है। Target zero होने पर हर dataset अपना positive minimum उपयोग करता है, common global depth नहीं। Rarefaction reads और samples हटा सकता है। Good coverage और rarefaction diagnostics integer counts मांगते हैं।</p>
-<p>Statistics tab एक variable पर automatic parametric/non-parametric tests और कई variables पर <code>Y ~ V1 + V2</code> या <code>Y ~ V1 * V2</code> models चला सकता है। Residual diagnostics, R², Breusch-Pagan और <code>emmeans</code> उपलब्ध हो सकते हैं। Sparse interactions unstable हो सकती हैं।</p>
-<h2 id="section-6">6. Venn और UpSet<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>यह presence/absence compare करता है। Element local filtering के बाद एक बार उपस्थित होने पर present माना जाता है। Inter-dataset mode में datasets sets हैं; intra-dataset mode में metadata levels sets हैं।</p>
-<p>Elements taxonomic labels या exact RefSeq strings हो सकते हैं। Sequence mode alignment या similarity clustering नहीं करता। Regex ambiguous labels हटाती है; normalization prefixes, spaces, underscores और case harmonize करती है, पर distinct labels merge भी कर सकती है।</p>
-<p>Venn अधिकतम सात sets तक है; उससे अधिक पर UpSet स्वतः उपयोग होता है। Intersection shared presence दिखाता है, समान abundance नहीं।</p>
-<h2 id="section-7">7. Heat Tree<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>Modes: simple, descriptive differential और multiple-comparison matrix। Simple metrics sum, mean, occurrence, contributing ASVs, median, variance, relative abundance, log abundance, dominance और frequency हो सकते हैं।</p>
-<p>Fast differential mode group medians का log2 ratio है और descriptive है—कोई p-value या multiple correction नहीं।</p>
-<p>ANCOM-BC compositional inferential analysis देता है, जिसमें covariates, prevalence, library threshold, p-adjustment, alpha, structural zeros, convergence, pseudo-count और sensitivity settings हो सकती हैं। Test alpha बदलने पर recomputation चाहिए; q/logFC display thresholds केवल visual filters हैं।</p>
-<p>हर rank और contrast पर ANCOM-BC अलग चलता है। <code>k</code> groups पर <code>k(k-1)/2</code> contrasts होते हैं; ranks × contrasts बहुत महँगा हो सकता है, खासकर ASV level पर।</p>
-<h2 id="section-8">8. Phylogenetic tree<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<p>पहले से <code>phy_tree</code> होना चाहिए; tool sequences से tree नहीं बनाता। यह rank aggregation, prevalence, total abundance, Top N और label cleaning उपयोग करता है। कम से कम तीन taxa रहने चाहिए।</p>
-<p>Leaf metrics और tree diagnostics tips, nodes, branch lengths, rooting, ultrametricity, binary status, total length और height दिखाते हैं।</p>
-<p>Faith PD <code>picante</code> उपलब्ध होने पर calculate होता है। यह display prevalence/abundance/Top-N filters से पहले calculate होता है, इसलिए वे Faith table नहीं बदलते। Partial tree कुछ taxa ignore कर सकता है; missing taxa और read coverage report होते हैं। Two groups के लिए Wilcoxon और तीन या अधिक के लिए Kruskal-Wallis उपयोग होता है।</p>
-<p>Rendering engines <code>ggtree</code>, <code>phyloseq</code> और <code>ape</code> हैं; पूर्ण interactivity मुख्यतः <code>ggtree</code> में है।</p>
-<h2 id="section-9">9. Taxonomic assignment quality<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p>यह हर rank पर assigned taxa percentage, assigned reads percentage और strict continuous assignment depth calculate करता है। बहुत से unknown ASVs कुछ ही reads represent कर सकते हैं।</p>
-<p>Unassigned patterns में NA, empty, unknown, unclassified, uncultured, environmental, metagenome, empty rank prefixes और <code>sp.</code> शामिल हैं। Strict depth पहली missing rank पर रुकता है; नीचे की rank उसे repair नहीं करती।</p>
-<p>Contaminant patterns केवल calculation से taxa exclude करते हैं, dataset नहीं बदलते, लेकिन denominator बदलता है। Defaults marker के अनुसार बदलने चाहिए। Results rank, cumulative depth या दोनों में, percentages या counts के रूप में दिखते हैं।</p>
-<h2 id="section-10">10. Descriptive और inferential outputs<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<p>Main Barplot, Venn, simple Heat Tree, phylogenetic display और assignment quality मुख्यतः descriptive हैं। Targeted Barplot tests, Alpha statistics, ANCOM-BC और Faith comparisons inferential हैं। Visual difference significance नहीं; significance causality नहीं।</p>
-<h2 id="section-11">11. Histories और reproducibility<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>हर tool का project history folder अलग है: <code>barplot/</code>, <code>alpha_div/</code>, <code>venn_diag/</code>, <code>heat_tree/</code>, <code>phylo_tree/figures/</code>, <code>tax_quality/</code>। Visible result स्वतः save नहीं होता। Snapshot में PNG, RDS, metadata, parameters, calculated data, logs और XLSX हो सकते हैं।</p>
-<p>Recent snapshots reproducible R code दे सकते हैं, जो snapshot RDS, package versions और dependencies पर निर्भर हो सकता है। Publication से पहले code review करें। History current project से जुड़ी है और internal trash नहीं है।</p>
-<h2 id="section-12">12. Scientific comparability<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<p>Marker, region, technology, denoising/clustering, ASV/OTU definition, taxonomy database, ranks, samples, abundance type, filtering, normalization और depth compare करने से पहले match करें।</p>
-<p>Rarefaction, Chao1, ACE, Fisher, Good coverage, ANCOM-BC और read/prevalence summaries count-like data मानते हैं। CLR/log data में presence और totals का अर्थ बदलता है। Taxonomic aggregation analysis unit बदलता है; group size pooled results और rare taxa detection को प्रभावित करता है।</p>
-<h2 id="section-13">13. Performance और dependencies<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<p>Cost samples, taxa, datasets, indices, sets, ranks, contrasts और tree tips के साथ बढ़ता है। Multi-rank ANCOM-BC और large interactive trees विशेष रूप से महँगे हैं।</p>
-<p>Packages में <code>phyloseq</code>, <code>vegan</code>, <code>metacoder</code>, <code>ANCOMBC</code>, <code>ComplexUpset</code>, <code>ape</code>, <code>ggtree</code>, <code>picante</code>, <code>plotly</code>, <code>emmeans</code>, <code>lmtest</code> और <code>openxlsx</code> हो सकते हैं। Missing package output disable या fallback कर सकता है; logs देखें।</p>
-<p>Filtering, rank aggregation, groups/ranks/contrasts सीमित करना और heavy interactivity कम करना performance सुधारता है।</p>
-<h2 id="section-14">14. सामान्य समस्याएँ<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
+    <article class="doc-article"><h1 id="top">अन्वेषण — पद्धति मार्गदर्शिका</h1>
+<h2 id="section-1">1. यह टैब किस काम का है<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>अन्वेषण</strong> में छह उपकरण हैं, जिनसे एक या कई डेटासेट देखे जाते हैं। इनमें से कोई भी सहेजे गए डेटा को नहीं बदलता।</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>लक्षण</th>
-<th>मुख्य कारण</th>
+<th>उप-टैब</th>
+<th>सवाल</th>
+<th>सांख्यिकीय परीक्षण</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Figure current settings से नहीं मिलती</td>
-<td>Recompute करें</td>
+<td><strong>बारप्लॉट</strong></td>
+<td>हर नमूना या हर समूह किन टैक्सॉन से बना है?</td>
+<td>चुने हुए एक टैक्सॉन पर</td>
 </tr>
 <tr>
-<td>Local filter दूसरे tool में नहीं है</td>
-<td>Independent local states</td>
+<td><strong>अल्फा-विविधता</strong></td>
+<td>हर नमूने में कितनी विविधता है?</td>
+<td>हाँ</td>
 </tr>
 <tr>
-<td>Grouped Barplot average नहीं है</td>
-<td>Reads pooled हैं</td>
+<td><strong>वेन आरेख</strong></td>
+<td>कौन-से टैक्सॉन कई समुच्चयों में मौजूद हैं?</td>
+<td>नहीं</td>
 </tr>
 <tr>
-<td>Chao1/ACE/Fisher missing</td>
-<td>Non-integer data</td>
+<td><strong>Heat Tree</strong></td>
+<td>रीड, या अंतर, वर्गीकरण में कहाँ हैं?</td>
+<td>वैकल्पिक, ANCOM-BC2 के साथ</td>
 </tr>
 <tr>
-<td>Venn UpSet बन गया</td>
-<td>सात से अधिक sets</td>
+<td><strong>फाइलोजेनेटिक वृक्ष</strong></td>
+<td>टैक्सॉन वृक्ष में कहाँ आते हैं?</td>
+<td>फ़ेथ की विविधता पर</td>
 </tr>
 <tr>
-<td>ANCOM-BC बहुत धीमा</td>
-<td>बहुत ranks/contrasts/ASVs</td>
-</tr>
-<tr>
-<td>q threshold बिना recompute nodes बदलता है</td>
-<td>Visual filter</td>
-</tr>
-<tr>
-<td>Top N बदलने पर Faith नहीं बदलता</td>
-<td>Faith display filters से पहले calculate होता है</td>
-</tr>
-<tr>
-<td>Contaminants हटाने पर rate बढ़ता है</td>
-<td>Denominator बदला</td>
-</tr>
-<tr>
-<td>History empty</td>
-<td>Wrong project या result save नहीं हुआ</td>
+<td><strong>टैक्सोनॉमिक निर्धारण की गुणवत्ता</strong></td>
+<td>टैक्सॉन और रीड को किस रैंक तक नाम मिला है?</td>
+<td>नहीं</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-15">15. Checklists<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<p>Exploration से पहले project, datasets, count/transformation status, tables, ranks, metadata types, groups और local filters जाँचें।</p>
-<p>Statistics से पहले replicates, missing values, depth, assumptions, covariates, interactions, multiple correction और effect size जाँचें।</p>
-<p>ANCOM-BC से पहले suitable counts, group/reference, higher ranks, limited contrasts और test alpha बनाम display q स्पष्ट करें।</p>
-<p>Save से पहले calculation और rendering current हों, title/colors/dimensions/logs जाँचें, history save करें और tables export करें।</p>
-<h2 id="section-16">16. मुख्य सीमाएँ<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
-<p>Independent local states, stale plots, pooled grouped compositions, non-integer richness limitations, per-dataset zero-depth rarefaction, first-occurrence Venn logic, label merging, descriptive median Heat Tree, costly ANCOM-BC, Faith on partial trees, regex-dependent quality और project-dependent snapshots।</p>
-<h2 id="section-17">17. Recommended workflow<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
+<p>चुना हुआ रैंक सवाल बदल देता है। ASV पर दिखने वाला अंतर वंश के स्तर पर गायब हो सकता है, यदि उस वंश के ASV उलटी दिशाओं में बदलते हों। इसके विपरीत, एक ही दिशा में बदलने वाले कई ASV एक साथ जोड़ने पर बेहतर दिखते हैं।</p>
+<p>दो डेटासेट की तुलना से पहले देख लें कि उनका मार्कर, क्षेत्र, अनुक्रमों का प्रसंस्करण और वर्गीकरण का डेटाबेस एक ही है। वरना अंतर तरीके से आ सकता है।</p>
+<h2 id="section-2">2. छहों उपकरणों में क्या समान है<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<h3 id="heading">डेटासेट चुनना<a aria-label="Permalink" class="heading-anchor" href="#heading">#</a></h3>
+<p>सूचियाँ सक्रिय डेटासेट से शुरू होती हैं। सक्रिय डेटासेट कहीं और बदले और <strong>उपयोग किए गए डेटासेट</strong> में शामिल हो, तो <strong>बारप्लॉट</strong>, <strong>Heat Tree</strong>, <strong>फाइलोजेनेटिक वृक्ष</strong> और <strong>टैक्सोनॉमिक निर्धारण की गुणवत्ता</strong> भी उसी पर चले जाते हैं। यहाँ डेटासेट चुनने से सक्रिय डेटासेट नहीं बदलता।</p>
+<p><strong>विश्लेषण का संदर्भ</strong> गणना से पहले डेटासेट का वर्णन करता है: OTU, रीड और नमूनों की संख्या, फ़िल्टर से पहले के मान, और मुख्य सेटिंग। कई डेटासेट का विश्लेषण हो तो <strong>विस्तृत dataset</strong> से वह डेटासेट चुना जाता है जिसका वर्णन दिखे। गणना पर इसका असर नहीं पड़ता।</p>
+<h3 id="heading-2">पहले गणना, फिर चित्र की सेटिंग<a aria-label="Permalink" class="heading-anchor" href="#heading-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>खंड</th>
+<th>बदलाव का असर</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>गणना पैरामीटर</strong> (नारंगी)</td>
+<td>स्क्रीन पर पिछली गणना का नतीजा बना रहता है। शुरू करने वाला बटन झपकता है: दोबारा गणना के लिए उस पर क्लिक करें।</td>
+</tr>
+<tr>
+<td><strong>दृश्य प्रस्तुति</strong> (हरा)</td>
+<td>चित्र नई गणना के बिना बदल जाता है।</td>
+</tr>
+</tbody>
+</table></div>
+<p>खोलने पर पहला खंड खुला और दूसरा सिमटा रहता है। गणना पूरी होने पर नतीजे वाला खंड खुलता है और पृष्ठ वहीं पहुँच जाता है।</p>
+<h3 id="heading-3">गणना से पहले की जाँच<a aria-label="Permalink" class="heading-anchor" href="#heading-3">#</a></h3>
+<p>हर बार शुरू करने पर पहले डेटा और सेटिंग दोबारा पढ़े जाते हैं। कोई दिक्कत न हो तो गणना शुरू हो जाती है। वरना <strong>प्रारंभ से पहले जाँच</strong> विंडो मिली हुई बातें दिखाती है:</p>
+<ul>
+<li><strong>अवरोधक</strong>: गणना विफल होती या खाली रहती। सुधारें, फिर शुरू करें।</li>
+<li><strong>ध्यान दें</strong>: गणना हो सकती है, पर एक सावधानी के साथ। <strong>फिर भी चलाएँ</strong> इसे केवल इसी बार के लिए स्वीकार करता है।</li>
+</ul>
+<p><strong>लॉग</strong> टैब में ये बातें और चरणों का ब्योरा रहता है। इसका पाठ अंग्रेज़ी में है। ऐप बंद करने पर यह मिट जाता है। समस्या बताने के लिए <strong>निदान रिपोर्ट</strong> की फ़ाइल साथ भेजें, जिसमें लॉग के साथ R और पैकेजों के संस्करण भी होते हैं।</p>
+<h2 id="section-3">3. केवल एक उपकरण के लिए फ़िल्टर करना<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p><strong>डेटासेट फ़िल्टर करें</strong> (<strong>बारप्लॉट</strong> में <strong>इस डेटासेट को फ़िल्टर करें</strong>) <strong>फ़िल्ट्रेशन</strong> टैब के चारों खंड खोलता है। <strong>फ़िल्टरन लागू करें</strong> के बाद फ़िल्टर इस उप-टैब की अगली गणना पर, और केवल इसी डेटासेट पर, लागू होता है। <strong>इस डेटासेट को रीसेट करें</strong> उसे हटा देता है।</p>
+<p>इसलिए दो उपकरण एक ही डेटासेट से अलग-अलग डेटा दिखा सकते हैं। <strong>विश्लेषण का संदर्भ</strong> दोनों स्रोत अलग दिखाता है:</p>
+<ul>
+<li><strong>पूर्ववर्ती फ़िल्टरिंग</strong>: डेटासेट <strong>फ़िल्ट्रेशन</strong> टैब से आया है;</li>
+<li><strong>इस tab में फ़िल्टरिंग</strong>: फ़िल्टर यहीं लगाया गया है।</li>
+</ul>
+<p>डेटासेट किसी दूसरे टैब में बदला जाए तो यहाँ का फ़िल्टर हट जाता है और एक संदेश यह बताता है। ज़रूरत हो तो उसे फिर लगाएँ।</p>
+<p>यहाँ का फ़िल्टर परियोजना के साथ नहीं सहेजा जाता। उसे रखने के लिए <strong>फ़िल्ट्रेशन</strong> में वही फ़िल्टर लगाएँ और नतीजा नए नाम से सहेजें।</p>
+<h2 id="section-4">4. बारप्लॉट<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>बारप्लॉट दिखाता है कि किसी नमूने या समूह के रीड में हर टैक्सॉन का हिस्सा कितना है।</p>
+<h3 id="heading-4">डेटासेट से चित्र तक<a aria-label="Permalink" class="heading-anchor" href="#heading-4">#</a></h3>
 <ol>
-<li>Description में datasets inspect करें।</li>
-<li>Raw counts या transformed values तय करें।</li>
-<li>Groups और replicates जाँचें।</li>
-<li>Local filters केवल exploratory trials के लिए उपयोग करें।</li>
-<li>Simple descriptive plot से शुरू करें।</li>
-<li>Appropriate rank चुनें और displayed elements सीमित रखें।</li>
-<li>Scientific changes के बाद recompute करें।</li>
-<li>Valid design के बाद statistics चलाएँ।</li>
-<li>Logs और diagnostics पढ़ें।</li>
-<li>Figures, parameters और tables save करें।</li>
-<li>Reproducible R code review करें।</li>
-<li>Persistent filters Filtration में लागू कर project save करें।</li>
+<li><code>phyloseq::tax_glom(NArm = FALSE)</code> से ASV चुने हुए रैंक पर जोड़े जाते हैं। जिन टैक्सॉन का इस रैंक पर नाम नहीं है, वे बने रहते हैं। <strong>कोई नहीं (ASV/OTU)</strong> चुनने पर हर ASV अलग रहता है।</li>
+<li>जिन नामों से कुछ पता नहीं चलता, वे <strong>अज्ञात</strong> में जोड़ दिए जाते हैं।</li>
+<li>रीड नमूने या समूह के अनुसार जोड़े जाते हैं, फिर पट्टी के कुल से भाग दिए जाते हैं।</li>
+<li>Top N उन टैक्सॉन को रखता है जिनके हिस्सों का योग चुनी हुई पट्टियों में सबसे अधिक है: शुरू में 10, 3 से 300 तक। बाकी <strong>अन्य</strong> बनते हैं।</li>
+<li>प्रचुरता की सीमा (शुरू में 0 %, अधिकतम 10 %) हर पट्टी पर अलग लागू होती है। सीमा से नीचे का टैक्सॉन उस पट्टी में <strong>अन्य</strong> में चला जाता है, इसलिए वह कुछ पट्टियों में न दिखे, ऐसा हो सकता है।</li>
 </ol>
-<h2 id="section-18">18. सत्यापित आंतरिक स्रोत<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>यह guide <code>modules/exploration/</code> के main modules, <code>_dirty_tracking.R</code>, <code>_active_dataset_sync.R</code> तथा <code>barplot</code>, <code>alpha</code>, <code>venn</code>, <code>heattree</code>, <code>phylotree</code> और <code>tax_quality</code> code पर आधारित है, और architecture notes 30–35 से cross-check किया गया है।</p>
+<p>हर पट्टी का योग हमेशा 100 % होता है। Top N रैंक, फ़िल्टर और चुनी हुई पट्टियों के साथ बदलता है।</p>
+<p><strong>"अज्ञात" के अंतर्गत समूहित मान :</strong> में शुरू में अनुपस्थित (<code>__NA__</code>) और खाली (<code>__EMPTY__</code>) मान, <code>?</code>, <code>Unassigned</code>, <code>Unknown</code> और <code>unidentified</code> रहते हैं, अक्षर बड़े हों या छोटे। रैंक का उपसर्ग (<code>g__</code>, <code>D_5__</code>) पहचान में रुकावट नहीं बनता। जिन नामों में <code>uncultured</code> या <code>metagenome</code> हो, वे अलग रहते हैं, जब तक <code>__PATTERN_UNCULTURED__</code> या <code>__PATTERN_METAGENOME__</code> न जोड़ा जाए। दूसरे शब्द भी लिखे जा सकते हैं। सूची खाली हो तो कुछ नहीं जोड़ा जाता।</p>
+<p>एक ही नाम पर अलग वंशावली वाले दो टैक्सॉन अलग रहते हैं। नाम के साथ उनका ऊपरी वर्ग जोड़ा जाता है: <code>uncultured (FamU1)</code>।</p>
+<h3 id="heading-5">पट्टियाँ और समूह<a aria-label="Permalink" class="heading-anchor" href="#heading-5">#</a></h3>
+<p>समूह न हो तो हर पट्टी एक नमूना है। <strong>इसके अनुसार समूहित करें :</strong> के साथ पट्टी चर का एक स्तर है, और हिस्से निकालने से पहले उसके नमूनों के रीड जोड़े जाते हैं। तब 10 000 रीड वाले नमूने का वज़न 1 000 रीड वाले नमूने से दस गुना होता है।</p>
+<p>हर नमूने को बराबर वज़न देने के लिए <strong>प्रति नमूना अनुपातों का औसत</strong> चुनें। जिस नमूने में चर का मान नहीं है, वह किसी पट्टी में नहीं आता।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>चित्र का प्रकार</th>
+<th>क्या बनता है</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>स्टैक्ड 100 %</strong>, <strong>स्टैक्ड 100 % क्षैतिज</strong></td>
+<td>हर पट्टी में टैक्सॉन के हिस्से</td>
+</tr>
+<tr>
+<td><strong>कच्चा स्टैक्ड (reads)</strong></td>
+<td>जोड़े गए रीड। ऊँचाई कुल गहराई बताती है, प्रति नमूना औसत नहीं।</td>
+</tr>
+<tr>
+<td><strong>नमूने के अनुसार समूहित</strong></td>
+<td>वही हिस्से, टैक्सॉन अगल-बगल</td>
+</tr>
+<tr>
+<td><strong>टैक्सॉन के अनुसार समूहित</strong></td>
+<td>वही हिस्से, हर टैक्सॉन के लिए नमूने या समूह अगल-बगल</td>
+</tr>
+<tr>
+<td><strong>प्रति नमूना अनुपातों का औसत</strong></td>
+<td>समूह के नमूनों के हिस्सों का औसत, 0 रीड वाले नमूने छोड़कर। Top N और सीमा औसत पर लागू होते हैं। समूह न हो तो चित्र <strong>स्टैक्ड 100 %</strong> जैसा ही होता है।</td>
+</tr>
+<tr>
+<td><strong>प्रति टैक्सॉन एक बार (औसत)</strong>, <strong>प्रति टैक्सॉन लॉलीपॉप (औसत)</strong></td>
+<td>सभी पट्टियों पर टैक्सॉन का औसत हिस्सा, उन पट्टियों समेत जहाँ वह नहीं है। हिस्से सीमा लगने से पहले के हैं।</td>
+</tr>
+</tbody>
+</table></div>
+<p>हिस्से से मात्रा का पता नहीं चलता: 50 % का मतलब 1 000 में से 500 रीड भी हो सकता है और 100 000 में से 50 000 भी। कोई हिस्सा इसलिए भी घट सकता है कि दूसरा टैक्सॉन बढ़ गया।</p>
+<p>जाँच कई बातें बताती है, जैसे Top N का रैंक के एक तिहाई से कम टैक्सॉन को समेटना, 60 से अधिक पट्टियाँ, केवल एक नमूने वाला समूह, और संख्यात्मक चर, जो हर मान के लिए एक पट्टी बनाता है।</p>
+<h3 id="heading-6">चयनित टैक्सन का विस्तृत विश्लेषण<a aria-label="Permalink" class="heading-anchor" href="#heading-6">#</a></h3>
+<p>यह खंड चित्र के एक टैक्सॉन की तुलना समूहों के बीच करता है। इसमें हर नमूने में टैक्सॉन का हिस्सा लिया जाता है, सीमा लगने से पहले का, पट्टियों की ऊँचाई नहीं। बिना रीड वाले नमूने छोड़े और गिने जाते हैं। <strong>इसके अनुसार समूहित करें :</strong> न हो तो केवल वर्णनात्मक आँकड़े मिलते हैं। <strong>अन्य</strong> और Top N से बाहर के टैक्सॉन का परीक्षण नहीं हो सकता।</p>
+<p><strong>स्वतंत्र नमूने</strong>: परीक्षण अनुभाग 5 की तरह चुना जाता है। दो से कम नमूनों वाला समूह छोड़ दिया जाता है।</p>
+<p><strong>युग्मित/दोहराए माप</strong> के लिए ऐसा चर चाहिए जो विषय की पहचान करे। केवल एक स्थिति में देखे गए विषय छोड़ दिए जाते हैं। एक ही स्थिति में एक विषय के दो नमूने हों तो विश्लेषण रुक जाता है। BarCodeR युग्मित परीक्षण की जगह कभी स्वतंत्र परीक्षण नहीं लगाता।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>युग्मित योजना</th>
+<th>परीक्षण</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 स्थितियाँ, सहचर नहीं</td>
+<td>अंतर सामान्य वितरण के अनुरूप हों (शापिरो-विल्क, 5 %) या 30 से अधिक जोड़े हों तो युग्मित t, वरना चिह्नित रैंक वाला विल्कॉक्सन</td>
+</tr>
+<tr>
+<td>3 या अधिक स्थितियाँ, पूरे विषय, सहचर नहीं, अवशिष्ट सामान्य नहीं</td>
+<td>फ़्रीडमैन, फिर होल्म सुधार के साथ युग्मित विल्कॉक्सन परीक्षण</td>
+</tr>
+<tr>
+<td>बाकी मामले</td>
+<td>विषय के यादृच्छिक प्रभाव वाला मिश्रित मॉडल <code>nlme::lme()</code>, फिर होल्म सुधार के साथ <code>emmeans</code> तुलनाएँ</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>समायोजन सहचर :</strong> रैखिक मॉडल में, या मिश्रित मॉडल में, चर जोड़ता है। अवशिष्ट सामान्य न हों तो मॉडल रैंकों पर दोबारा बनता है। पाठ के रूप में रखी संख्याओं का कॉलम कारक माना जाता है: उसे <strong>डेटा संपादन</strong> में बदलें। जो सहचर स्थिर हो, या हर नमूने में अलग हो, उसे छोड़ा और बताया जाता है।</p>
+<p>युग्मित योजना और सहचर दोनों हों तो समूह का कुल p-मान और जोड़ों की तुलनाएँ, सब इन सहचरों के लिए समायोजित होते हैं।</p>
+<p>अंतर <code>A - B</code> पहले समूह का हिस्सा घटा दूसरे समूह का हिस्सा है। विल्कॉक्सन परीक्षणों में, युग्मित हों या नहीं, यह होजेस-लेहमैन विस्थापन है, अपने अंतराल के साथ, औसतों का अंतर नहीं। रैंकों पर बने मॉडल में अंतर रैंकों में होता है।</p>
+<p><strong>ASV समृद्धि</strong> और <strong>टैक्सन के ASVs का Shannon (प्रचुरता)</strong> टैक्सॉन के ASV का वर्णन करते हैं, चुनी हुई पट्टियों के रीड जोड़कर। ये किसी नमूने की विविधता के माप नहीं हैं।</p>
+<p>चित्र में अलग दिखने के कारण कोई टैक्सॉन चुना जाए तो उसका p-मान ज़रूरत से ज़्यादा आशावादी होता है, और कई टैक्सॉन पर परीक्षण दोहराने का सुधार नहीं होता। कौन-से टैक्सॉन अलग हैं, यह खोजने के लिए <strong>विश्लेषण</strong> में <strong>विभेदक विश्लेषण</strong> का इस्तेमाल करें।</p>
+<h3 id="heading-7">निर्यात<a aria-label="Permalink" class="heading-anchor" href="#heading-7">#</a></h3>
+<p><strong>डेटा निर्यात करें (.xlsx)</strong> में हिस्से, रीड, वर्गीकरण, सेटिंग और चित्र के मान मिलते हैं। <strong>लॉन्ग फ़ॉर्मेट</strong> शीट बताती है कि कोई मान <strong>अन्य</strong> में Top N के कारण है या सीमा के कारण।</p>
+<h2 id="section-5">5. अल्फा-विविधता<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>अल्फा-विविधता हर नमूने के लिए एक मान देती है। इससे यह पता नहीं चलता कि दो नमूनों में वही टैक्सॉन हैं या नहीं: इस सवाल के लिए <strong>विश्लेषण</strong> में <strong>Ordinations</strong> का इस्तेमाल करें।</p>
+<h3 id="heading-8">सूचकांक चुनना<a aria-label="Permalink" class="heading-anchor" href="#heading-8">#</a></h3>
+<p>सूचकांक <code>phyloseq::estimate_richness()</code> से निकलते हैं, सिवाय पिएलू के, जो इन्हीं से निकाला जाता है। शुरू में शैनन चुना रहता है।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सूचकांक</th>
+<th>क्या मापता है</th>
+<th>ध्यान दें</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>प्रेक्षित समृद्धि</strong></td>
+<td>देखे गए टैक्सॉन की संख्या</td>
+<td>रीड की संख्या के साथ बढ़ता है</td>
+</tr>
+<tr>
+<td>Chao1, ACE</td>
+<td>अनुमानित समृद्धि, न देखे गए टैक्सॉन समेत</td>
+<td>दुर्लभ टैक्सॉन पर आधारित। पूर्णांक गणनाएँ चाहिए।</td>
+</tr>
+<tr>
+<td>Shannon</td>
+<td>समृद्धि और समानता एक साथ</td>
+<td>समृद्धि की तुलना में रीड की संख्या पर कम निर्भर</td>
+</tr>
+<tr>
+<td>Simpson</td>
+<td>दो रीड के अलग-अलग टैक्सॉन से आने की संभावना, <code>1 - sum(p²)</code></td>
+<td>अधिकतर प्रचुर टैक्सॉन पर निर्भर</td>
+</tr>
+<tr>
+<td>InvSimpson</td>
+<td><code>1 / sum(p²)</code></td>
+<td>वही जानकारी, समतुल्य टैक्सॉन की संख्या के रूप में</td>
+</tr>
+<tr>
+<td>Fisher</td>
+<td>लघुगणकीय श्रेणी का प्राचल</td>
+<td>यही वितरण मानकर चलता है। पूर्णांक गणनाएँ चाहिए।</td>
+</tr>
+<tr>
+<td>Pielou</td>
+<td>समानता: शैनन / log(देखी गई समृद्धि)</td>
+<td>केवल एक टैक्सॉन हो तो परिभाषित नहीं</td>
+</tr>
+</tbody>
+</table></div>
+<p>तालिका में दशमलव हों तो Chao1, ACE और Fisher खाली रहते हैं। BarCodeR गणनाओं को पूर्णांक में नहीं बदलता। केवल एक बार देखा गया कोई टैक्सॉन न हो तो Chao1 और ACE चेतावनी के साथ निकाले जाते हैं: तब उनका अनुमान कम भरोसेमंद होता है।</p>
+<p>बिना रीड वाले नमूने का कोई सूचकांक नहीं होता। वह चित्र में नहीं आता और परीक्षणों में शामिल नहीं होता।</p>
+<h3 id="heading-9">गहराई का ध्यान रखना<a aria-label="Permalink" class="heading-anchor" href="#heading-9">#</a></h3>
+<p>अधिक अनुक्रमित नमूने में अधिक दुर्लभ टैक्सॉन दिखते हैं। रीड की सबसे बड़ी संख्या सबसे छोटी से तीन गुना से अधिक हो तो BarCodeR चेतावनी देता है।</p>
+<p><strong>समान गहराई पर रेयरफाई करें</strong> हर नमूने से बराबर संख्या में रीड निकालता है, बिना वापस रखे, <code>phyloseq::rarefy_even_depth()</code> और सीड 2026 के साथ। लक्ष्य गहराई से नीचे के नमूने हट जाते हैं, और वे टैक्सॉन भी जो इस चयन में छूट जाते हैं। तालिका में पूर्णांक होने चाहिए। गहराई बराबर हो जाती है, पर कुछ रीड छोड़ दिए जाते हैं और चयन से यादृच्छिकता जुड़ती है।</p>
+<p>लक्ष्य 0 हो तो हर डेटासेट का सबसे छोटा कुल लिया जाता है। कई डेटासेट की तुलना के लिए एक ही लक्ष्य लिखें।</p>
+<p><strong>गहराई निदान दिखाएँ (रेयरफैक्शन वक्र और Good कवरेज)</strong> फ़ैसला करने में मदद करता है:</p>
+<ul>
+<li>वक्र 12 गहराइयों पर समृद्धि दिखाता है। वह सपाट होने लगे तो और अनुक्रमण से कम ही नए टैक्सॉन मिलेंगे;</li>
+<li>गुड का कवरेज <code>1 - F1 / N</code> है, जहाँ F1 केवल एक बार देखे गए टैक्सॉन की संख्या है और N रीड की संख्या। सारांश 0.95 से नीचे के नमूने गिनता है। 1 के पास का मान यह साबित नहीं करता कि पूरी विविधता देख ली गई।</li>
+</ul>
+<h3 id="heading-10">चित्र की गणना<a aria-label="Permalink" class="heading-anchor" href="#heading-10">#</a></h3>
+<p>डेटासेट एक के बाद एक गिने जाते हैं। किसी एक को रेयरफाई न किया जा सके तो वह छोड़ दिया जाता है और बाकी चलते रहते हैं। <strong>विश्लेषण रद्द करें</strong> दो डेटासेट के बीच गणना रोकता है और पिछला नतीजा बनाए रखता है। गणना के दौरान बदली गई सेटिंग अगली गणना से लागू होती है।</p>
+<p><strong>इसके अनुसार समूहित करें :</strong> में वे चर मिलते हैं जो दिखाए गए सभी डेटासेट में मौजूद हैं। बिना मान वाले नमूने <code>(NA)</code> स्तर बनाते हैं, जो शुरू में चुना नहीं रहता। इसे चुनने पर वे चित्र में दिखते हैं, पर परीक्षण उन्हें कभी नहीं लेते।</p>
+<p><strong>सारांश बारप्लॉट</strong> औसत दिखाता है, त्रुटि पट्टी के बिना। बिखराव देखने के लिए बॉक्स या बिंदुओं वाला प्रकार चुनें।</p>
+<h3 id="heading-11">आँकड़े<a aria-label="Permalink" class="heading-anchor" href="#heading-11">#</a></h3>
+<p>परीक्षण पिछले चित्र के मान लेते हैं, रेयरफाई और यहाँ के फ़िल्टर समेत। केवल उसी के सूचकांक मिलते हैं। चित्र की दोबारा गणना से परीक्षणों के नतीजे मिट जाते हैं।</p>
+<p><strong>डेटासेट</strong> चर के साथ डेटासेट मिलाकर आपस में तुलना किए जाते हैं। वरना हर डेटासेट का परीक्षण अलग होता है। सभी चर समूह की तरह काम करते हैं: संख्यात्मक चर हर मान के लिए एक समूह बनाता है।</p>
+<p>3 से कम नमूनों वाला समूह हटा दिया जाता है। <strong>प्रति श्रेणी न्यूनतम नमूने :</strong> यह संख्या बदलता है, कम से कम 2 तक। <strong>स्वचालित बहिष्करण</strong> बताता है कि क्या हटा और क्यों।</p>
+<p>एक ही चर हो तो परीक्षण दो बातों पर निर्भर करता है: हर समूह की सामान्यता (शापिरो-विल्क, या 5 000 से अधिक मान हों तो एंडरसन-डार्लिंग) और विचरणों की समानता (दो समूहों में फ़िशर, अधिक में बार्टलेट)। सीमा 5 % है।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>समूह</th>
+<th>सामान्यता</th>
+<th>विचरण</th>
+<th>परीक्षण</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>अनुरूप</td>
+<td>बराबर</td>
+<td>स्टूडेंट t</td>
+</tr>
+<tr>
+<td>2</td>
+<td>अनुरूप</td>
+<td>अलग</td>
+<td>वेल्च t</td>
+</tr>
+<tr>
+<td>2</td>
+<td>अनुरूप नहीं, हर समूह में 30 से अधिक नमूने</td>
+<td></td>
+<td>वेल्च t</td>
+</tr>
+<tr>
+<td>2</td>
+<td>बाकी मामले</td>
+<td></td>
+<td>विल्कॉक्सन-मान-व्हिटनी</td>
+</tr>
+<tr>
+<td>3 या अधिक</td>
+<td>अनुरूप</td>
+<td>बराबर</td>
+<td>ANOVA, फिर टुकी</td>
+</tr>
+<tr>
+<td>3 या अधिक</td>
+<td>अनुरूप</td>
+<td>अलग</td>
+<td>वेल्च ANOVA, फिर जोड़ों में वेल्च t (होल्म)</td>
+</tr>
+<tr>
+<td>3 या अधिक</td>
+<td>अनुरूप नहीं</td>
+<td></td>
+<td>क्रुस्कल-वालिस, फिर जोड़ों में विल्कॉक्सन (होल्म)</td>
+</tr>
+</tbody>
+</table></div>
+<p>चुनाव का कारण नतीजे के साथ लिखा रहता है। नमूने कम हों तो शापिरो-विल्क सामान्यता से विचलन ठीक से नहीं पकड़ता। बहुत हों तो वह मामूली विचलन पर भी प्रतिक्रिया करता है।</p>
+<p>अंतर <code>A - B</code> पहले समूह का मान घटा दूसरे समूह का मान है। विल्कॉक्सन में यह होजेस-लेहमैन विस्थापन है, माध्यिकाओं का अंतर नहीं।</p>
+<p><strong>ये सभी परीक्षण मानकर चलते हैं कि नमूने स्वतंत्र हैं।</strong> एक ही विषयों पर दोहराए गए मापों के लिए मान निर्यात करें और ऐप के बाहर युग्मित परीक्षण या मिश्रित मॉडल का इस्तेमाल करें।</p>
+<h3 id="heading-12">कई चरों का परीक्षण<a aria-label="Permalink" class="heading-anchor" href="#heading-12">#</a></h3>
+<p>कई चर मिलकर रैखिक मॉडल <code>Alpha ~ V1 + V2</code> बनाते हैं। उसके अवशिष्ट सामान्य वितरण के अनुरूप न हों तो मॉडल मानों के रैंकों पर दोबारा बनता है। तब अंतर रैंकों में होते हैं।</p>
+<p><strong>चरों के बीच अंतःक्रियाएँ शामिल करें (बहुचर मोड)</strong> से मॉडल <code>Alpha ~ V1 * V2</code> बनता है। प्रभावों का परीक्षण प्रकार II से होता है, जैसे <code>car::Anova()</code> में: हर चर का बिना अन्योन्यक्रिया वाले मॉडल में, और अन्योन्यक्रिया का पूरे मॉडल में, <code>drop1(test = "F")</code> से। किसी संयोजन में कोई नमूना न हो, या हर संयोजन में केवल एक हो, तो अन्योन्यक्रिया छोड़ दी जाती है।</p>
+<p>अन्योन्यक्रिया सार्थक हो तो पहले उसे पढ़ें। किसी चर का प्रभाव और <code>emmeans</code> तुलनाएँ (होल्म सुधार के साथ) दूसरे चर के स्तरों पर औसत हैं, और उलटे प्रभावों को छिपा सकती हैं।</p>
+<p><strong>मॉडल निदान</strong> में R², स्वतंत्रता की कोटियाँ, अवशिष्टों की सामान्यता और उनके विचरण पर ब्रूश-पेगन परीक्षण (<code>lmtest::bptest()</code>) मिलते हैं।</p>
+<h3 id="heading-13">निर्यात<a aria-label="Permalink" class="heading-anchor" href="#heading-13">#</a></h3>
+<p><strong>परिणाम (.csv)</strong> में दिखाई गई तालिकाएँ एक के नीचे एक रहती हैं। <code>Table</code> कॉलम बताता है कि कौन-सी तालिका है। कॉलमों के नाम तकनीकी हैं और स्क्रीन की भाषा के साथ नहीं बदलते।</p>
+<h2 id="section-6">6. वेन आरेख<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>यह आरेख कई समुच्चयों में मौजूद टैक्सॉन या अनुक्रम गिनता है। समुच्चय के किसी एक नमूने में एक रीड भी हो तो तत्व मौजूद माना जाता है। उसकी प्रचुरता नहीं देखी जाती।</p>
+<h3 id="heading-14">समुच्चय चुनना<a aria-label="Permalink" class="heading-anchor" href="#heading-14">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>तुलना प्रकार :</strong></th>
+<th>एक समुच्चय है</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>अंतर-डेटासेट</strong></td>
+<td>एक डेटासेट</td>
+</tr>
+<tr>
+<td><strong>अंतः-डेटासेट (मेटाडेटा)</strong></td>
+<td>एक ही डेटासेट में किसी चर का एक स्तर</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="heading-15">क्या तुलना करनी है<a aria-label="Permalink" class="heading-anchor" href="#heading-15">#</a></h3>
+<p><strong>टैक्सोनॉमी</strong> एक रैंक पर नामों की तुलना करता है। एक ही नाम वाले ASV के रीड हर नमूने में जोड़े जाते हैं, फिर मौजूदगी गिनी जाती है।</p>
+<p><strong>अनुक्रम (refseq)</strong> हूबहू संदर्भ अनुक्रमों की तुलना करता है। एक क्षार का फ़र्क भी दो तत्व बना देता है। न संरेखण होता है, न समानता की कोई सीमा।</p>
+<p><code>Species</code> रैंक पर कुछ तालिकाओं में केवल जाति का विशेषण होता है, जैसे <code>dada2::addSpecies()</code> के बाद <code>alba</code>। BarCodeR इसे वंश के साथ पढ़ता है, ताकि <code>Alpha alba</code> और <code>Beta alba</code> एक न माने जाएँ। जिस विशेषण का वंश पता न हो, उसे छोड़कर जाँच में गिना जाता है। यह नहीं देखा जाता कि ऐसी जाति सचमुच है या नहीं।</p>
+<h3 id="heading-16">नामों की सफ़ाई<a aria-label="Permalink" class="heading-anchor" href="#heading-16">#</a></h3>
+<p><strong>बहिष्कृत करने हेतु regex पैटर्न (अस्पष्ट टैक्सा) :</strong> शुरू में <code>?</code>, <code>NA</code>, <code>unclassified</code>, <code>uncultured</code>, <code>unknown</code>, <code>unidentified</code>, <code>unassigned</code>, <code>undetermined</code>, <code>sp.</code>, <code>metagenome</code>, <code>environmental sample</code> जैसे नाम और <code>g__</code> जैसे खाली रैंक हटाता है। हर पैटर्न पहले पूरे नाम में खोजा जाता है, फिर रैंक के उपसर्ग के बिना। कोई पैटर्न सूची से हटाया जाए तो उससे छूटने वाले नाम असली टैक्सॉन की तरह तुलना में आते हैं। सभी समुच्चयों में होने के कारण वे आरेख के बीच में दिखते हैं।</p>
+<p><strong>तुलना से पहले स्ट्रिंग सामान्यीकृत करें (g__/s__ उपसर्ग, _/रिक्तियाँ, केस)</strong> नामों को एक ही ढंग से लिखता है: <code>D_5__Gamma</code>, <code>g__Gamma</code> और <code>Gamma</code> तीनों <code>gamma</code> बन जाते हैं। अनुक्रमों में बड़े-छोटे अक्षर, रिक्त स्थान, बिंदु और छोटी रेखाएँ नहीं गिनी जातीं। देख लें कि इससे दो अलग श्रेणियाँ एक न हो जाएँ।</p>
+<h3 id="heading-17">आरेख पढ़ना<a aria-label="Permalink" class="heading-anchor" href="#heading-17">#</a></h3>
+<p>हर क्षेत्र, या हर पट्टी, ठीक उसी संयोजन में मौजूद तत्व गिनती है: "A और B" में वे तत्व नहीं आते जो C में भी हैं।</p>
+<p>वेन आरेख 7 समुच्चय तक लेता है। उससे अधिक हों तो UpSet बनता है। 5 से आगे UpSet पढ़ना आसान है। शुरू में वह कम से कम 1 तत्व वाले प्रतिच्छेद दिखाता है, अधिकतम 40: इसलिए कोई प्रतिच्छेद चित्र से छूट सकता है।</p>
+<p>UpSet में हर तत्व के रीड, सभी समुच्चयों में जोड़कर, और उसका प्रचलन भी दिखाया जा सकता है, यानी नमूनों का वह सबसे बड़ा हिस्सा जिसमें वह मौजूद है।</p>
+<p>"अनोखा" तत्व हमेशा केवल अपने समूह का नहीं होता। वह दूसरों में इसलिए भी न दिखे कि उनमें नमूने या रीड कम हैं, या किसी फ़िल्टर ने उसे हटा दिया। समूह में जितने अधिक नमूने हों, दुर्लभ टैक्सॉन मिलने की संभावना उतनी अधिक होती है। <strong>डेटासेट फ़िल्टर करें</strong> से बहुत दुर्लभ टैक्सॉन हटाने पर यह असर घटता है।</p>
+<p>जाँच इन मामलों में चेतावनी देती है: किसी समुच्चय के 30 % से अधिक तत्व केवल एक रीड पर टिके हों, किसी समुच्चय में दूसरे से कम से कम 3 गुना तत्व हों, या पैटर्न किसी समुच्चय का आधे से अधिक हटा दें। कोई समुच्चय खाली हो तो गणना रुक जाती है: खाली वृत्त से गलत अर्थ निकलता कि "कुछ भी साझा नहीं है"।</p>
+<p><strong>प्रतिच्छेदन निर्यात करें (.xlsx)</strong> हर संयोजन के तत्वों की सूची देता है, हर समुच्चय में उनके रीड और नमूनों की संख्या के साथ। निर्यात और सहेजा गया चित्र स्क्रीन पर दिख रहे चित्र के प्रकार के अनुसार होते हैं।</p>
+<h2 id="section-7">7. Heat Tree<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>Heat Tree वर्गीकरण का पदानुक्रम बनाता है: हर गाँठ एक टैक्सॉन है, जो ऊपर के रैंक से जुड़ी है। गाँठों का आकार और रंग <code>metacoder</code> से निकाला गया मान दिखाते हैं।</p>
+<p><strong>Heat Tree प्रकार :</strong> में तीन चित्र हैं: एक डेटासेट (<strong>सरल Heat Tree</strong>), दो समूह (<strong>विभेदक Heat Tree (2 समूह)</strong>), या कई समूहों के सभी जोड़े (<strong>मैट्रिक्स Heat Tree (बहु तुलनाएँ)</strong>)।</p>
+<h3 id="heading-18">वर्गीकरण तैयार करना<a aria-label="Permalink" class="heading-anchor" href="#heading-18">#</a></h3>
+<p><strong>टैक्सा को इस स्तर पर समूहित करें :</strong> <code>phyloseq::tax_glom(NArm = FALSE)</code> से ASV को चुने हुए रैंक पर जोड़ता है। जिस ASV का इस रैंक पर नाम नहीं है, वह अपने आखिरी नाम वाले रैंक में गिना जाता रहता है। जिस ASV का कोई नाम नहीं है, वह हट जाता है।</p>
+<p><strong>हटाने हेतु टैक्सोनॉमिक पैटर्न :</strong> <code>unclassified</code>, <code>unidentified</code>, <code>unknown</code>, <code>uncultured</code>, <code>environmental</code> या <code>metagenome</code> जैसे नाम मिटाता है। यह सफ़ाई और जोड़ना ANCOM-BC2 पर लागू नहीं होते, जो मूल नामों के साथ हर रैंक का परीक्षण करता है।</p>
+<p>अलग-अलग कुलों में एक ही नाम वाले दो टैक्सॉन दो गाँठें बने रहते हैं।</p>
+<h3 id="heat-tree">सरल Heat Tree<a aria-label="Permalink" class="heading-anchor" href="#heat-tree">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Heat Tree पर निरूपित करने हेतु मीट्रिक :</strong></th>
+<th>हर गाँठ का मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>प्रचुरताओं का योग</strong></td>
+<td>कुल रीड</td>
+</tr>
+<tr>
+<td><strong>औसत प्रचुरता</strong>, <strong>माध्यिका प्रचुरता</strong>, <strong>प्रचुरताओं का प्रसरण</strong></td>
+<td>हर नमूने के रीड पर</td>
+</tr>
+<tr>
+<td><strong>घटना (नमूनों की संख्या)</strong>, <strong>सापेक्ष आवृत्ति (%)</strong></td>
+<td>उन नमूनों की संख्या या प्रतिशत जिनमें टैक्सॉन मौजूद है</td>
+</tr>
+<tr>
+<td><strong>योगदान करने वाले प्रारंभिक ASVs की संख्या</strong></td>
+<td>जोड़ने से पहले ASV की संख्या</td>
+</tr>
+<tr>
+<td><strong>औसत सापेक्ष प्रचुरता</strong></td>
+<td>हर नमूने के अनुपातों का औसत</td>
+</tr>
+<tr>
+<td><strong>लॉग-प्रचुरता (log10(total+1))</strong></td>
+<td><code>log10(total + 1)</code></td>
+</tr>
+<tr>
+<td><strong>प्रभुता (अधिकतम/योग)</strong></td>
+<td>कुल में सबसे बड़े नमूने का हिस्सा</td>
+</tr>
+</tbody>
+</table></div>
+<p>औसत, माध्यिका, विचरण और औसत सापेक्ष प्रचुरता उन नमूनों पर निकलते हैं जिनमें टैक्सॉन मौजूद है (शुरुआती विकल्प), या सभी नमूनों पर। प्रचुरता 0, 0, 0, 20 और 30 हो तो माध्यिका पहले मामले में 25 है और दूसरे में 0। इसलिए सभी नमूने लेने पर अधिकतर दुर्लभ टैक्सॉन की माध्यिका शून्य होती है।</p>
+<p><strong>आकार और रंग के लिए log10 पैमाना</strong> जड़ से दूर की गाँठें देखने में मदद करता है, क्योंकि सारे रीड जड़ में होते हैं। निर्यात किए गए मान नहीं बदलते।</p>
+<h3 id="heading-19">मॉडल के बिना दो समूहों की तुलना<a aria-label="Permalink" class="heading-anchor" href="#heading-19">#</a></h3>
+<p><strong>त्वरित वर्णनात्मक: माध्यिकाओं का log2 अनुपात</strong> <code>metacoder::compare_groups()</code> से माध्यिका अनुपातों की तुलना करता है। +1 का मतलब पहले समूह में दोगुना, -1 का मतलब आधा। दूसरा समूह संदर्भ है।</p>
+<p>केवल एक समूह में माध्यिका शून्य हो तो अनुपात अनंत हो जाता है। तब गाँठ सबसे गहरा रंग लेती है और उस पर काला घेरा बनता है। फिर भी वह टैक्सॉन उस समूह के कुछ नमूनों में मौजूद हो सकता है।</p>
+<p><strong>न्यूनतम आयाम सीमा |log2 अनुपात| :</strong> छोटे अंतर छिपाता है, केवल दो समूहों की तुलना में। यह सांख्यिकीय सीमा नहीं है। निर्यात में विल्कॉक्सन के p-मान हैं, मूल और BH से सुधारे हुए, केवल जानकारी के लिए: वे संघटन के पक्षपात का ध्यान नहीं रखते, और हर गाँठ में उसके नीचे की गाँठों के रीड भी होते हैं। निष्कर्ष निकालने के लिए ANCOM-BC2 का इस्तेमाल करें।</p>
+<h3 id="ancom-bc2">ANCOM-BC2 से तुलना<a aria-label="Permalink" class="heading-anchor" href="#ancom-bc2">#</a></h3>
+<p><strong>ANCOM-BC2: सांख्यिकीय विभेदक विश्लेषण</strong> <code>ANCOMBC::ancombc2()</code> को हर चुने हुए रैंक और समूहों के हर जोड़े के लिए एक बार चलाता है। 5 समूह और 7 रैंक हों तो 70 गणनाएँ होती हैं। ASV रैंक शुरू में चुना नहीं रहता, क्योंकि उसमें सबसे अधिक समय लगता है। हर जोड़े की गणना केवल उसी के नमूनों पर होती है, मैट्रिक्स में भी।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th style="text-align:right">शुरुआती मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>न्यूनतम प्रचलन</strong></td>
+<td style="text-align:right">0.10</td>
+</tr>
+<tr>
+<td><strong>न्यूनतम लाइब्रेरी आकार</strong></td>
+<td style="text-align:right">1 000 रीड</td>
+</tr>
+<tr>
+<td><strong>p-मान सुधार</strong>, हर रैंक पर</td>
+<td style="text-align:right">BH</td>
+</tr>
+<tr>
+<td>अल्फा</td>
+<td style="text-align:right">0.05</td>
+</tr>
+<tr>
+<td><strong>संरचनात्मक शून्य</strong> और <strong>ऋणात्मक निम्न सीमा</strong></td>
+<td style="text-align:right">चालू</td>
+</tr>
+<tr>
+<td><strong>स्यूडो-काउंट संवेदनशीलता विश्लेषण</strong></td>
+<td style="text-align:right">चालू</td>
+</tr>
+<tr>
+<td><strong>स्यूडो-काउंट</strong></td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>मॉडल में सहचर और यादृच्छिक प्रभाव जोड़े जा सकते हैं, जैसे <code>(1|site)</code>।</p>
+<p>रंग <code>lfc</code> दिखाता है, प्राकृतिक लघुगणक में: +1 का मतलब 2.7 गुना है, 2 गुना नहीं। टैक्सॉन पहले समूह में अधिक प्रचुर हो तो यह धनात्मक होता है। गाँठ तब रंगती है जब उसका q-मान <strong>दिखाने के लिए q सीमा, नई गणना के बिना। परीक्षण के alpha से ऊपर परिणाम केवल अन्वेषणात्मक है</strong> (0.05) से नीचे हो और <code>|lfc|</code> <strong>दृश्य |lfc| सीमा (प्राकृतिक लघुगणक): कोई पुनर्गणना नहीं</strong> (1) तक पहुँचे। इसलिए प्रभाव छोटा हो तो सार्थक टैक्सॉन भी स्लेटी रह सकता है। संवेदनशीलता विश्लेषण का नतीजा तालिकाओं में है, चित्र में नहीं।</p>
+<p>संरचनात्मक शून्य वह टैक्सॉन है जिसे दो में से एक समूह में अनुपस्थित माना गया। उसका न <code>lfc</code> होता है, न q-मान: वह सबसे गहरे रंग में, घेरे के साथ बनता है।</p>
+<p>जाँच इन मामलों में चेतावनी देती है: 50 से कम टैक्सॉन वाले रैंक, जहाँ <code>ANCOMBC</code> पक्षपात के अनुमान को कमज़ोर मानता है, 3 से कम नमूनों वाले समूह, और 12 या अधिक गणनाएँ। रीड की सीमा आधे नमूने छोड़ दे तो गणना रुक जाती है।</p>
+<p>एक पैनल हर गणना की प्रगति दिखाता है। एक विफल हो तो अगली चलती रहती हैं। <strong>विश्लेषण रद्द करें</strong> चल रही गणना रोक देता है। गणना अलग प्रक्रिया में न चल रही हो तो वह उसके पूरा होने का इंतज़ार करता है।</p>
+<h3 id="heading-20">चित्र पढ़ना<a aria-label="Permalink" class="heading-anchor" href="#heading-20">#</a></h3>
+<p>चित्र के नीचे की कुंजी हर रंग का समूह बताती है। मैट्रिक्स में हर खाना अपनी पंक्ति के समूह की तुलना अपने स्तंभ के समूह से करता है, और नाम केवल कुंजी-वृक्ष पर होते हैं।</p>
+<p>शुरू में केवल 10 % गाँठों पर नाम होते हैं: सरल वृक्ष में सबसे ऊँचे माप वाली, कुंजी-वृक्ष में सबसे प्रचुर। दो समूहों की तुलना में नाम उभारी गई गाँठों के साथ चलते हैं। एक ही शाखा में लगातार रंगी गाँठें एक ही टैक्सॉन से आ सकती हैं, क्योंकि हर रैंक में नीचे के रैंकों के रीड शामिल होते हैं।</p>
+<h2 id="section-8">8. फाइलोजेनेटिक वृक्ष<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>यह उपकरण डेटासेट का वृक्ष बनाता है और फ़ेथ की जातिवृत्तीय विविधता निकालता है। डेटासेट में वृक्ष (<code>phy_tree</code>) पहले से होना चाहिए: BarCodeR अनुक्रमों से वृक्ष नहीं बनाता। वृक्ष Data Edition में आयात किया जाता है।</p>
+<h3 id="heading-21">बनाया गया वृक्ष<a aria-label="Permalink" class="heading-anchor" href="#heading-21">#</a></h3>
+<p>चित्र इन चरणों से बनता है:</p>
+<ol>
+<li>जो टैक्सॉन वृक्ष में नहीं हैं, वे हटा दिए जाते हैं।</li>
+<li>खाली नाम, या <strong>अनिर्दिष्ट माने जाने वाले एनोटेशन:</strong> से पहचाना गया नाम, <code>unclassified</code> और उसके बाद आखिरी ज्ञात रैंक बन जाता है।</li>
+<li><strong>टैक्सा को इस स्तर पर समूहित करें :</strong> ASV को चुने हुए रैंक पर जोड़ता है। शुरू में कुछ नहीं जोड़ा जाता।</li>
+<li>प्रचलन, कुल प्रचुरता और टैक्सॉन की संख्या के फ़िल्टर लगते हैं। शुरू में सभी 0 पर हैं, यानी काम नहीं करते।</li>
+</ol>
+<p>सबसे प्रचुर N टैक्सॉन उनमें से चुने जाते हैं जिन्हें बाकी दो फ़िल्टर ने रखा है। वृक्ष बनाने के लिए कम से कम 3 टैक्सॉन चाहिए।</p>
+<p>बिंदुओं का आकार और रंग टैक्सॉन के किसी मान के अनुसार हो सकता है: रीड का योग, औसत, माध्यिका या विचरण, औसत सापेक्ष प्रचुरता, प्रचलन, लघुगणकीय प्रचुरता या प्रभुता। Heat Tree की तरह, औसत, माध्यिका, विचरण और सापेक्ष प्रचुरता शुरू में केवल उन नमूनों पर निकलते हैं जिनमें टैक्सॉन मौजूद है।</p>
+<p><strong>प्रमुख समूह (मेटाडेटा)</strong> हर टैक्सॉन को उस समूह का रंग देता है जिसमें उसकी औसत सापेक्ष प्रचुरता सबसे अधिक है। यह कोई परीक्षण नहीं है।</p>
+<h3 id="heading-22">फ़ेथ की विविधता<a aria-label="Permalink" class="heading-anchor" href="#heading-22">#</a></h3>
+<p>फ़ेथ PD उन शाखाओं की लंबाई का योग है जो किसी नमूने में मौजूद टैक्सॉन को जोड़ती हैं। यह <code>picante::pd()</code> से वृक्ष में मौजूद ASV पर निकलती है, <strong>डेटासेट फ़िल्टर करें</strong> के बाद। चित्र के रैंक और फ़िल्टर से यह नहीं बदलती।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>स्थिति</th>
+<th>फ़ेथ PD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>जड़ वाला वृक्ष</td>
+<td>जड़ तक निकाली जाती है</td>
+</tr>
+<tr>
+<td>बिना जड़ का वृक्ष</td>
+<td>जड़ के बिना निकाली जाती है; एक ही टैक्सॉन वाले नमूने में <code>NA</code></td>
+</tr>
+<tr>
+<td>बिना रीड वाला नमूना</td>
+<td><code>NA</code></td>
+</tr>
+<tr>
+<td>शाखाओं की लंबाई के बिना वृक्ष</td>
+<td>नहीं निकाली जाती</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>NA</code> वाले नमूने ग्राफ़ और परीक्षण से बाहर रहते हैं, और उनकी संख्या दिखाई जाती है। जड़ वाले वृक्ष के मानों की तुलना बिना जड़ वाले वृक्ष के मानों से न करें।</p>
+<p>समूह का चर चुना हो तो BarCodeR 2 समूहों के लिए विल्कॉक्सन परीक्षण और अधिक के लिए क्रुस्कल-वालिस परीक्षण करता है। इसमें न जोड़ों की तुलना है, न सहचर, न युग्मित योजना। समूह स्वतंत्र होने चाहिए।</p>
+<p>अधिक रीड वाले नमूने में आम तौर पर अधिक टैक्सॉन होते हैं, इसलिए PD भी ऊँची होती है। गहराई में 5 गुना से अधिक फ़र्क हो तो जाँच चेतावनी देती है। पहले Filtration में रेयरफाई करने से यह असर घटता है।</p>
+<h3 id="heading-23">वृक्ष जिसमें सभी टैक्सॉन नहीं हैं<a aria-label="Permalink" class="heading-anchor" href="#heading-23">#</a></h3>
+<p>वृक्ष अधूरा हो तो पूरा विश्लेषण उसमें मौजूद टैक्सॉन पर होता है। <strong>वृक्ष कवरेज</strong> हटाए गए टैक्सॉन की संख्या और बचे हुए रीड का हिस्सा बताता है। यह हिस्सा समूहों में अलग हो तो PD का अंतर इसी से आ सकता है।</p>
+<h3 id="heading-24">वृक्ष बनाना<a aria-label="Permalink" class="heading-anchor" href="#heading-24">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>रेंडरिंग इंजन</strong></th>
+<th>विशेषताएँ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ggtree (अनुशंसित, समृद्ध)</strong></td>
+<td>सबसे पूरा, और अकेला जो इंटरैक्टिव है</td>
+</tr>
+<tr>
+<td><strong>phyloseq::plot_tree (प्रचुरताएँ)</strong></td>
+<td>टैक्सॉन जिस नमूने में मौजूद है, उसके लिए एक बिंदु, आकार प्रचुरता के अनुसार; माप के अनुसार रंग नहीं</td>
+</tr>
+<tr>
+<td><strong>ape (तेज़, क्लासिक)</strong></td>
+<td>तेज़; न कुंजी, न शाखाओं का क्रम</td>
+</tr>
+</tbody>
+</table></div>
+<p>200 से अधिक टैक्सॉन हों तो नाम छिप जाते हैं। 400 से अधिक हों तो चित्र इंटरैक्टिव नहीं रहता। किसी रैंक पर जोड़ने या सबसे प्रचुर टैक्सॉन रखने से वृक्ष पढ़ना आसान होता है।</p>
+<p><code>ggtree</code> में बहुत लंबे नाम 6 पॉइंट तक छोटे किए जाते हैं, फिर चित्र में कट जाते हैं। तालिकाओं में पूरे नाम रहते हैं।</p>
+<p><strong>निदान</strong> बताता है कि वृक्ष में जड़ है या नहीं, वह अल्ट्रामीट्रिक और द्विशाखी है या नहीं, और शाखाओं की लंबाई का वितरण दिखाता है। ये बातें वृक्ष का आकार बताती हैं। इनसे यह पता नहीं चलता कि संरेखण या वृक्ष सही है।</p>
+<h2 id="section-9">9. टैक्सोनॉमिक निर्धारण की गुणवत्ता<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<p>यह उपकरण हर रैंक पर उन टैक्सॉन और रीड का हिस्सा मापता है जिनका नाम है। नाम सही है या नहीं, यह इससे पता नहीं चलता।</p>
+<h3 id="heading-25">दोनों प्रतिशत पढ़ना<a aria-label="Permalink" class="heading-anchor" href="#heading-25">#</a></h3>
+<p>हर रैंक पर:</p>
+<ul>
+<li><strong>निर्दिष्ट टैक्सा (%)</strong>: नाम वाले टैक्सॉन, टैक्सॉन की कुल संख्या में से;</li>
+<li><strong>निर्दिष्ट रीड (%)</strong>: नाम वाले टैक्सॉन के रीड, कुल रीड में से।</li>
+</ul>
+<p>दोनों में बहुत फ़र्क हो सकता है। बिना नाम के कई दुर्लभ ASV पहले को घटाते हैं, दूसरे को नहीं बदलते।</p>
+<p><strong>संचयी गहराई</strong> हर टैक्सॉन के लिए ऊपर से बिना रुकावट के आखिरी नाम वाला रैंक देता है। जिस टैक्सॉन का नाम संघ तक है, वर्ग नहीं है, पर कुल है, वह संघ पर रुकता है। केवल चुने हुए रैंक गिने जाते हैं: बीच का कोई रैंक छोड़ने से गहराई असल से बेहतर दिख सकती है, और जाँच इसकी चेतावनी देती है।</p>
+<h3 id="heading-26">किसे बिना नाम का माना जाता है<a aria-label="Permalink" class="heading-anchor" href="#heading-26">#</a></h3>
+<p>खाली खाना और ऐसा नाम जिसका कोई अर्थ नहीं (<code>?</code>, <code>unidentified</code>, <code>g__</code>, <code>s__uncultured</code>, <code>metagenome</code>…) हमेशा बिना नाम के माने जाते हैं। <strong>अनिर्दिष्ट माने जाने वाले regex पैटर्न :</strong> सूची और मामले जोड़ती है: <code>uncultured</code> या <code>unidentified</code> से शुरू होने वाला नाम, <code>environmental sample</code>, <code>root</code>, <code>cellular organisms</code>, PR2 का <code>_X</code> प्रत्यय, या <code>sp.</code> लिखी जाति। पैटर्न जोड़ने के लिए उसे लिखें, फिर Enter दबाएँ।</p>
+<p><strong>पैटर्न</strong> दृश्य दिखाता है कि टैक्सॉन बिना नाम के क्यों हैं। हर खाना एक ही बार गिना जाता है, सूची के उस पहले पैटर्न में जो उसे पहचानता है। चित्र के नीचे की तालिका सभी मेल गिनती है, तब भी जब कई पैटर्न एक ही खाने को पहचानें।</p>
+<h3 id="heading-27">संदूषक अलग करना<a aria-label="Permalink" class="heading-anchor" href="#heading-27">#</a></h3>
+<p><strong>इन टैक्सा को गणना से बाहर करें</strong> शुरू से चालू है। यह 16S में आम माइटोकॉन्ड्रिया और क्लोरोप्लास्ट को गणना से हटाता है, डेटासेट बदले बिना। <code>Eukaryota</code>, <code>Archaea</code> और <code>Bacteria_unclassified</code> सूची में हैं, पर चुने हुए नहीं। यूकैरियोटिक मार्कर (ITS, 18S, 28S) हो तो <code>Eukaryota</code> न चुनें: सब कुछ हट जाता और गणना रुक जाती।</p>
+<p>प्रतिशत बचे हुए पर निकलते हैं। 100 में से 70 टैक्सॉन के नाम हों, तो बिना नाम के 20 टैक्सॉन हटाने पर दर 70 % से 87.5 % हो जाती है, जबकि नामकरण नहीं बदला। चित्र के ऊपर का खाना हटाए गए टैक्सॉन और रीड बताता है।</p>
+<h3 id="heading-28">कई डेटासेट की तुलना<a aria-label="Permalink" class="heading-anchor" href="#heading-28">#</a></h3>
+<p><strong>सभी चयनित डेटासेट की तुलना करें</strong> उन्हें एक ही चित्र में रखता है। चुने हुए रैंक हर डेटासेट में होने चाहिए, वरना गणना रुक जाती है। तुलना तभी सार्थक है जब वर्गीकरण का डेटाबेस, रैंक और पैटर्न एक ही हों।</p>
+<h2 id="section-10">10. सहेजे गए चित्र और निर्यात<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
+<p>चित्र <strong>इतिहास</strong> में तभी आता है जब उसे इसके बटन से सहेजा जाए। तब वह परियोजना में अपने डेटा, सेटिंग, डेटासेट के स्रोत, फ़िल्टर और पैकेजों के संस्करणों के साथ रखा जाता है। इसके बाद वह नहीं बदलता, डेटासेट बदले तब भी। नई सेटिंग लगाने के लिए दोबारा गणना करें, फिर दूसरा चित्र सहेजें।</p>
+<p>इतिहास का हर चित्र डाउनलोड किया, दोबारा बनाया या हटाया जा सकता है। <strong>हटाएँ</strong> पुष्टि के बाद उसकी फ़ाइलें मिटा देता है, जो वापस नहीं आतीं। कुछ भी अपने आप नहीं मिटता। एक ही उपकरण में 100 से अधिक चित्र हों तो एक संदेश दिखता है।</p>
+<p><strong>R कोड</strong> अंग्रेज़ी में एक स्क्रिप्ट देता है, जो सहेजे गए मानों से चित्र फिर बनाती है। Heat Tree और वृक्ष के लिए वह चित्र की <code>.rds</code> फ़ाइल पढ़ती है, जिसे स्क्रिप्ट के साथ रखना चाहिए। पैकेजों के दूसरे संस्करणों से नतीजा बदल सकता है।</p>
+<p><code>.xlsx</code> निर्यात में नतीजों की तालिकाएँ और सेटिंग होती हैं। उनमें पूरे नाम और बिना पूर्णांकन के मान रहते हैं।</p>
+<h2 id="section-11">11. समस्या होने पर<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>क्या दिखता है</th>
+<th>कारण और समाधान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>चित्र सेटिंग से मेल नहीं खाता</td>
+<td>कोई नारंगी सेटिंग बदली है: गणना दोबारा चलाएँ</td>
+</tr>
+<tr>
+<td>कोई नमूना नहीं दिखता</td>
+<td>वह रेयरफाई की गहराई से नीचे है, फ़िल्टर के बाद उसमें रीड नहीं है, या समूह के चर में उसका मान नहीं है</td>
+</tr>
+<tr>
+<td>कोई चर सूची में नहीं है</td>
+<td>वह तुलना के सभी डेटासेट में होना चाहिए</td>
+</tr>
+<tr>
+<td>Chao1, ACE या Fisher खाली है</td>
+<td>इन सूचकांकों को पूर्णांक गणनाएँ चाहिए</td>
+</tr>
+<tr>
+<td>वेन आरेख UpSet बन जाता है</td>
+<td>7 से अधिक समुच्चय हैं</td>
+</tr>
+<tr>
+<td><strong>अनुक्रम (refseq)</strong> सूची में नहीं है</td>
+<td>किसी एक डेटासेट में संदर्भ अनुक्रम नहीं हैं</td>
+</tr>
+<tr>
+<td>ANCOM-BC2 में बहुत समय लगता है</td>
+<td>कम रैंक चुनें या कम समूहों की तुलना करें</td>
+</tr>
+<tr>
+<td>सार्थक टैक्सॉन Heat Tree में स्लेटी रहता है</td>
+<td>उसका प्रभाव दृश्य सीमा से नीचे है</td>
+</tr>
+<tr>
+<td>फ़ेथ PD खाली है</td>
+<td>वृक्ष में शाखाओं की लंबाई नहीं है, या नमूने में रीड नहीं है</td>
+</tr>
+<tr>
+<td>वृक्ष के नाम गायब हो गए</td>
+<td>200 से अधिक टैक्सॉन हैं</td>
+</tr>
+<tr>
+<td>कम टैक्सॉन को नाम मिला है, पर बहुत-से रीड को मिला है</td>
+<td>बिना नाम वाले टैक्सॉन दुर्लभ हैं</td>
+</tr>
+</tbody>
+</table></div>
+<p>समस्या बनी रहे तो सूचना के साथ <strong>निदान रिपोर्ट</strong> भेजें।</p>
 </article>
   </main>
   <aside class="toc" aria-label="इस पृष्ठ पर">
     <div class="toc-title">इस पृष्ठ पर</div>
-    <nav><a class="toc-l2" href="#section-1">1. उद्देश्य और संरचना</a><a class="toc-l2" href="#section-2">2. सामान्य workflow</a><a class="toc-l2" href="#section-3">3. Local filtering</a><a class="toc-l2" href="#section-4">4. Barplot</a><a class="toc-l2" href="#section-5">5. Alpha diversity</a><a class="toc-l2" href="#section-6">6. Venn और UpSet</a><a class="toc-l2" href="#section-7">7. Heat Tree</a><a class="toc-l2" href="#section-8">8. Phylogenetic tree</a><a class="toc-l2" href="#section-9">9. Taxonomic assignment quality</a><a class="toc-l2" href="#section-10">10. Descriptive और inferential outputs</a><a class="toc-l2" href="#section-11">11. Histories और reproducibility</a><a class="toc-l2" href="#section-12">12. Scientific comparability</a><a class="toc-l2" href="#section-13">13. Performance और dependencies</a><a class="toc-l2" href="#section-14">14. सामान्य समस्याएँ</a><a class="toc-l2" href="#section-15">15. Checklists</a><a class="toc-l2" href="#section-16">16. मुख्य सीमाएँ</a><a class="toc-l2" href="#section-17">17. Recommended workflow</a><a class="toc-l2" href="#section-18">18. सत्यापित आंतरिक स्रोत</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. यह टैब किस काम का है</a><a class="toc-l2" href="#section-2">2. छहों उपकरणों में क्या समान है</a><a class="toc-l3" href="#heading">डेटासेट चुनना</a><a class="toc-l3" href="#heading-2">पहले गणना, फिर चित्र की सेटिंग</a><a class="toc-l3" href="#heading-3">गणना से पहले की जाँच</a><a class="toc-l2" href="#section-3">3. केवल एक उपकरण के लिए फ़िल्टर करना</a><a class="toc-l2" href="#section-4">4. बारप्लॉट</a><a class="toc-l3" href="#heading-4">डेटासेट से चित्र तक</a><a class="toc-l3" href="#heading-5">पट्टियाँ और समूह</a><a class="toc-l3" href="#heading-6">चयनित टैक्सन का विस्तृत विश्लेषण</a><a class="toc-l3" href="#heading-7">निर्यात</a><a class="toc-l2" href="#section-5">5. अल्फा-विविधता</a><a class="toc-l3" href="#heading-8">सूचकांक चुनना</a><a class="toc-l3" href="#heading-9">गहराई का ध्यान रखना</a><a class="toc-l3" href="#heading-10">चित्र की गणना</a><a class="toc-l3" href="#heading-11">आँकड़े</a><a class="toc-l3" href="#heading-12">कई चरों का परीक्षण</a><a class="toc-l3" href="#heading-13">निर्यात</a><a class="toc-l2" href="#section-6">6. वेन आरेख</a><a class="toc-l3" href="#heading-14">समुच्चय चुनना</a><a class="toc-l3" href="#heading-15">क्या तुलना करनी है</a><a class="toc-l3" href="#heading-16">नामों की सफ़ाई</a><a class="toc-l3" href="#heading-17">आरेख पढ़ना</a><a class="toc-l2" href="#section-7">7. Heat Tree</a><a class="toc-l3" href="#heading-18">वर्गीकरण तैयार करना</a><a class="toc-l3" href="#heat-tree">सरल Heat Tree</a><a class="toc-l3" href="#heading-19">मॉडल के बिना दो समूहों की तुलना</a><a class="toc-l3" href="#ancom-bc2">ANCOM-BC2 से तुलना</a><a class="toc-l3" href="#heading-20">चित्र पढ़ना</a><a class="toc-l2" href="#section-8">8. फाइलोजेनेटिक वृक्ष</a><a class="toc-l3" href="#heading-21">बनाया गया वृक्ष</a><a class="toc-l3" href="#heading-22">फ़ेथ की विविधता</a><a class="toc-l3" href="#heading-23">वृक्ष जिसमें सभी टैक्सॉन नहीं हैं</a><a class="toc-l3" href="#heading-24">वृक्ष बनाना</a><a class="toc-l2" href="#section-9">9. टैक्सोनॉमिक निर्धारण की गुणवत्ता</a><a class="toc-l3" href="#heading-25">दोनों प्रतिशत पढ़ना</a><a class="toc-l3" href="#heading-26">किसे बिना नाम का माना जाता है</a><a class="toc-l3" href="#heading-27">संदूषक अलग करना</a><a class="toc-l3" href="#heading-28">कई डेटासेट की तुलना</a><a class="toc-l2" href="#section-10">10. सहेजे गए चित्र और निर्यात</a><a class="toc-l2" href="#section-11">11. समस्या होने पर</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · एक्सप्लोरेशन</span><span>दस्तावेज़ संस्करण 1.9.0</span></footer>
+<footer><span>BarCodeR · अन्वेषण</span><span>दस्तावेज़ संस्करण 1.11.0</span></footer>
 </body>
 </html>

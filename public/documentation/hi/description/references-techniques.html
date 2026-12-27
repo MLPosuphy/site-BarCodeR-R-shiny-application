@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>विवरण — तकनीकी संदर्भ — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="hi" data-kind="reference" data-module="description" data-no-result="इस पृष्ठ पर कोई परिणाम नहीं मिला।">
-<a class="skip-link" href="#doc-content">तकनीकी संदर्भ</a>
+<a class="skip-link" href="#doc-content">मुख्य सामग्री पर जाएँ</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>एम्बेडेड दस्तावेज़ — ऑफ़लाइन कार्य करता है</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>ऑनलाइन दस्तावेज़</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>BarCodeR पर वापस जाएँ</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">मॉड्यूल</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">पहले कदम</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -48,7 +51,7 @@
       <a class="module-link " href="../filtration/guides-methodologiques.html">फ़िल्ट्रेशन</a>
       
     
-      <a class="module-link " href="../exploration/guides-methodologiques.html">एक्सप्लोरेशन</a>
+      <a class="module-link " href="../exploration/guides-methodologiques.html">अन्वेषण</a>
       
     
       <a class="module-link " href="../analyse/guides-methodologiques.html">विश्लेषण</a>
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.9.0</strong><span>निर्माण तिथि 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">ऐप थीम</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">पैरामीटर</a>
+      
+    
+    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.11.0</strong><span>निर्माण तिथि 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,1065 +75,1334 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>इस पृष्ठ पर कोई परिणाम नहीं मिला।</div>
     <article class="doc-article"><h1 id="top">विवरण — तकनीकी संदर्भ</h1>
-<p>इस BarCodeR संस्करण में मौजूद वास्तविक कोड से बनाया गया तकनीकी इन्वेंटरी।</p>
-<blockquote>
-<p><strong>यह पृष्ठ documentation-src/build_docs.py द्वारा दोबारा बनाया जाता है। Function names, identifiers और line numbers वर्तमान source code से आते हैं।</strong></p>
-</blockquote>
+<p>यह पृष्ठ विवरण टैब का कोड बताता है: फ़ाइलें, इनपुट, आउटपुट, गणनाएँ और फ़ंक्शन। टैब का इस्तेमाल मार्गदर्शिका में बताया गया है।</p>
 <h2 id="section-1">1. स्रोत फ़ाइलें<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>भूमिका</th>
-<th>Path</th>
+<th>पथ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Interface Shiny</td>
+<td>टैब का इंटरफ़ेस</td>
 <td><code>modules/description/mod_description_ui.R</code></td>
 </tr>
 <tr>
-<td>Metrics, plots, tables and comparison logic</td>
+<td>गणनाएँ, चित्र, तालिकाएँ और अलर्ट</td>
 <td><code>modules/description/mod_description_server.R</code></td>
 </tr>
 <tr>
-<td>Global active-dataset synchronization</td>
+<td>बिना असली नाम वाले वर्गीकरण लेबल</td>
+<td><code>modules/_shared/_tax_placeholders.R</code></td>
+</tr>
+<tr>
+<td>चयन सूची और सक्रिय डेटासेट का संबंध</td>
 <td><code>modules/_shared/_active_dataset_sync.R</code></td>
 </tr>
 <tr>
-<td>Persistent UI state</td>
+<td>परियोजना के साथ सहेजी सेटिंग</td>
 <td><code>modules/_shared/_ui_state.R</code></td>
 </tr>
 <tr>
-<td>Application integration</td>
-<td><code>app.R</code></td>
-</tr>
-<tr>
-<td>Documentation source</td>
+<td>दस्तावेज़ का स्रोत</td>
 <td><code>documentation-src/hi/description/</code></td>
 </tr>
 <tr>
-<td>Generated documentation</td>
+<td>बना हुआ दस्तावेज़</td>
 <td><code>www/documentation/hi/description/</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="section-2">2. आर्किटेक्चर और मुख्य डेटा प्रवाह<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<pre tabindex="0"><code class="language-text">datasets() + active_ds()
-  → selected_dataset_single
-  → phyloseq extraction and temporary OTU orientation
-  → sample / ASV / sequence / completeness metrics
-  → Plotly and DT outputs
-  → optional vegan::rarefy() computation
+<p>सब कुछ <code>datasets()</code> और <code>active_ds()</code> से दोबारा निकाला जाता है। यह टैब किसी phyloseq ऑब्जेक्ट में नहीं लिखता; वह केवल सक्रिय डेटासेट का नाम बदलता है।</p>
+<pre tabindex="0"><code class="language-text">selected_dataset_single
+  → selected_single_label()
+  → current_ps()
+  → get_sample_metrics(), get_asv_metrics(), get_seq_df()
+  → figures, sample card, outliers, tables
+
+datasets()
+  → compute_dataset_stats()          one dataset at a time
+  → dataset_stats()
+  → header, alerts                   selected dataset
+  → global_summary_df()              all datasets
+  → scale_01() → heatmap, dotplot
+
+run_rarefaction
+  → rarefaction_raw()                vegan::rarefy()
+  → rarefaction_sample_curves()  or  rarefaction_group_curves()
+  → rarefaction_plot
 </code></pre>
-<pre tabindex="0"><code class="language-text">all in-memory datasets
-  → compute_dataset_stats()
-  → selected comparison subset
-  → normalized heatmap / dotplot / baseline delta
-  → filtration-log comparison
-</code></pre>
-<h3 id="section-2-1">2.1. Reactive state और memory<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
+<h3 id="section-2-1">2.1. रिएक्टिव अवस्था और स्मृति<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
+<th>पहचानकर्ता</th>
 <th>भूमिका</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>selected_dataset_single</code></td>
-<td>Inspect किया गया dataset, active_ds() से synchronized।</td>
+<td><code>selected_single_label()</code></td>
+<td>दिखाया गया डेटासेट: चयन सूची का चुनाव, नहीं तो सक्रिय डेटासेट, नहीं तो पहला।</td>
 </tr>
 <tr>
-<td><code>sample_group_var</code></td>
-<td>Descriptive grouping के लिए इस्तेमाल sample_data column।</td>
+<td><code>dataset_stats()</code></td>
+<td>मेमोरी के सभी डेटासेट के संकेतक।</td>
 </tr>
 <tr>
-<td><code>rarefaction_result</code></td>
-<td>अंतिम vegan::rarefy() calculation का cached result।</td>
+<td><code>current_sample_metrics()</code></td>
+<td>हर नमूने की एक पंक्ति: रीड, समृद्धि, प्रभुता, शून्य, स्थिति और मेटाडेटा।</td>
 </tr>
 <tr>
-<td><code>selected_sample_id</code></td>
-<td>Detail card में दिखाया गया sample।</td>
+<td><code>current_grouped_sample_metrics()</code></td>
+<td>वही तालिका, हर नमूने का समूह <code>.Group</code> में।</td>
 </tr>
 <tr>
-<td><code>selected_datasets_compare</code></td>
-<td>Project comparison plots में शामिल datasets।</td>
+<td><code>current_outlier_insights()</code></td>
+<td>हर नमूने के चिह्नित माप, संकेतों की संख्या और स्कोर।</td>
 </tr>
 <tr>
-<td><code>project_baseline_dataset</code></td>
-<td>Relative differences के लिए reference dataset।</td>
+<td><code>rarefaction_raw()</code></td>
+<td>पिछले क्लिक पर निकाले गए वक्र, रखी गई गणनाएँ और छोड़े गए नमूने। डेटासेट बदलने से यह नहीं मिटता।</td>
+</tr>
+<tr>
+<td><code>selected_compare_labels()</code></td>
+<td>तुलना वाले डेटासेट। खाली चयन का अर्थ सभी डेटासेट है।</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-2">2.2. Traceability chains<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
-<pre tabindex="0"><code class="language-text">selected dataset
-  → active_ds() synchronization
-  → compute_dataset_stats() + sample/asv metrics
-  → diagnostic cards and interactive plots
-  → tables / CSV exports
-</code></pre>
-<pre tabindex="0"><code class="language-text">Calculate curves
-  → positive-count and ≥50-read checks
-  → vegan::rarefy() on up to ~80 depths
-  → cached rarefaction_result
-  → individual or pooled-group rendering
-</code></pre>
-<h2 id="section-3">3. Shiny inputs<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<h3 id="section-2-2">2.2. अलर्ट के स्थिरांक<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Widget</th>
-<th>UI Source</th>
-<th>Server references</th>
+<th>स्थिरांक</th>
+<th>मान</th>
+<th>अर्थ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>download_logs_table</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_description_ui.R:932</code></td>
-<td></td>
+<td><code>DESC_LOW_DEPTH_FRACTION</code></td>
+<td>0.10</td>
+<td>माध्यिका गहराई का वह हिस्सा जिससे नीचे नमूना कम गहरा कहा जाता है।</td>
 </tr>
 <tr>
-<td><code>download_meta_table</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_description_ui.R:917</code></td>
-<td></td>
+<td><code>DESC_DEPTH_RATIO_MAX</code></td>
+<td>10</td>
+<td>सबसे बड़ी और सबसे छोटी गहराई का वह अनुपात जिससे गहराई असमान कही जाती है।</td>
 </tr>
 <tr>
-<td><code>download_otu_table</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_description_ui.R:899</code></td>
-<td></td>
+<td><code>DESC_DEPTH_CV_MAX</code></td>
+<td>100</td>
+<td>विचरण गुणांक, % में, इसी असर के साथ।</td>
 </tr>
 <tr>
-<td><code>download_tax_table</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_description_ui.R:908</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>jump_to_logs</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_description_ui.R:692</code></td>
-<td><code>mod_description_server.R:1084</code></td>
-</tr>
-<tr>
-<td><code>project_baseline_dataset</code></td>
-<td><code>selectInput</code></td>
-<td><code>mod_description_ui.R:983</code></td>
-<td><code>mod_description_server.R:1016</code>, <code>mod_description_server.R:1020</code>, <code>mod_description_server.R:2597</code></td>
-</tr>
-<tr>
-<td><code>project_focus_metric</code></td>
-<td><code>selectInput</code></td>
-<td><code>mod_description_ui.R:987</code></td>
-<td><code>mod_description_server.R:1079</code>, <code>mod_description_server.R:2522</code>, <code>mod_description_server.R:2599</code></td>
-</tr>
-<tr>
-<td><code>rarefaction_curve_mode</code></td>
-<td><code>selectInput</code></td>
-<td><code>mod_description_ui.R:817</code></td>
-<td><code>mod_description_server.R:1063</code>, <code>mod_description_server.R:1820</code></td>
-</tr>
-<tr>
-<td><code>rarefaction_display_mode</code></td>
-<td><code>selectInput</code></td>
-<td><code>mod_description_ui.R:824</code></td>
-<td><code>mod_description_server.R:1071</code>, <code>mod_description_server.R:1757</code></td>
-</tr>
-<tr>
-<td><code>rarefaction_max_samples</code></td>
-<td><code>numericInput</code></td>
-<td><code>mod_description_ui.R:825</code></td>
-<td><code>mod_description_server.R:1758</code></td>
-</tr>
-<tr>
-<td><code>rarefaction_show_legend</code></td>
-<td><code>checkboxInput</code></td>
-<td><code>mod_description_ui.R:818</code></td>
-<td><code>mod_description_server.R:1821</code></td>
-</tr>
-<tr>
-<td><code>run_rarefaction</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_description_ui.R:816</code></td>
-<td><code>mod_description_server.R:1683</code></td>
-</tr>
-<tr>
-<td><code>sample_group_var</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_description_server.R:922</code>, <code>mod_description_server.R:1039</code>, <code>mod_description_server.R:1734</code>, <code>mod_description_server.R:1932</code>, <code>mod_description_server.R:2130</code></td>
-</tr>
-<tr>
-<td><code>selected_dataset_single</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_description_server.R:796</code></td>
-</tr>
-<tr>
-<td><code>selected_datasets_compare</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_description_server.R:807</code>, <code>mod_description_server.R:1009</code>, <code>mod_description_server.R:1013</code></td>
+<td><code>DESC_SPARSITY_HIGH</code>, <code>DESC_SPARSITY_VERY_HIGH</code></td>
+<td>85, 95</td>
+<td>विरलता, % में, जिसे अधिक और बहुत अधिक कहा जाता है।</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-4">4. Shiny outputs<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<h3 id="section-2-3">2.3. रेयरफैक्शन<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<p><code>rarefaction_raw()</code> हर नमूने को अधिकतम 80 गहराइयों पर आँकता है, जो 1 रीड से उसके अपने कुल तक फैली होती हैं। <code>rarefaction_group_curves()</code> हर समूह के कुल के साथ यही करता है।</p>
+<p>समूह के लिए नमूनों की गणनाएँ <code>vegan::rarefy()</code> से पहले जोड़ी जाती हैं।</p>
+<h3 id="section-2-4">2.4. मेटाडेटा में आरक्षित नाम<a aria-label="Permalink" class="heading-anchor" href="#section-2-4">#</a></h3>
+<p><code>get_sample_metrics()</code> <code>merge()</code> से मेटाडेटा को अपने कॉलमों के साथ जोड़ता है। <code>Reads</code>, <code>Richness</code>, <code>Flag</code> या ऐसे किसी और कॉलम के नाम वाला मेटाडेटा हो, तो दोनों का नाम <code>.x</code> और <code>.y</code> हो जाता है: संकेतक फिर नहीं मिलता और उसे इस्तेमाल करने वाले चित्र नहीं बनते।</p>
+<h2 id="section-3">3. Shiny इनपुट<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Widget</th>
-<th>UI Source</th>
-<th>Server references</th>
+<th>पहचानकर्ता</th>
+<th>Shiny नामस्थान</th>
+<th>विजेट</th>
+<th>UI स्रोत</th>
+<th>सर्वर संदर्भ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jump_to_logs</code></td>
+<td><code>modules/description</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_description_ui.R:778</code></td>
+<td><code>mod_description_server.R:1291</code></td>
+</tr>
+<tr>
+<td><code>project_baseline_dataset</code></td>
+<td><code>modules/description</code></td>
+<td><code>selectInput</code></td>
+<td><code>mod_description_ui.R:1078</code></td>
+<td><code>mod_description_server.R:1216</code>, <code>mod_description_server.R:1220</code>, <code>mod_description_server.R:1233</code>, <code>mod_description_server.R:3031</code></td>
+</tr>
+<tr>
+<td><code>project_focus_metric</code></td>
+<td><code>modules/description</code></td>
+<td><code>selectInput</code></td>
+<td><code>mod_description_ui.R:1082</code></td>
+<td><code>mod_description_server.R:1286</code>, <code>mod_description_server.R:2942</code>, <code>mod_description_server.R:3033</code></td>
+</tr>
+<tr>
+<td><code>rarefaction_curve_mode</code></td>
+<td><code>modules/description</code></td>
+<td><code>selectInput</code></td>
+<td><code>mod_description_ui.R:909</code></td>
+<td><code>mod_description_server.R:1270</code>, <code>mod_description_server.R:2158</code></td>
+</tr>
+<tr>
+<td><code>rarefaction_display_mode</code></td>
+<td><code>modules/description</code></td>
+<td><code>selectInput</code></td>
+<td><code>mod_description_ui.R:916</code></td>
+<td><code>mod_description_server.R:1278</code>, <code>mod_description_server.R:2098</code></td>
+</tr>
+<tr>
+<td><code>rarefaction_max_samples</code></td>
+<td><code>modules/description</code></td>
+<td><code>numericInput</code></td>
+<td><code>mod_description_ui.R:917</code></td>
+<td><code>mod_description_server.R:2099</code></td>
+</tr>
+<tr>
+<td><code>rarefaction_show_legend</code></td>
+<td><code>modules/description</code></td>
+<td><code>checkboxInput</code></td>
+<td><code>mod_description_ui.R:910</code></td>
+<td><code>mod_description_server.R:2159</code></td>
+</tr>
+<tr>
+<td><code>run_rarefaction</code></td>
+<td><code>modules/description</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_description_ui.R:908</code></td>
+<td><code>mod_description_server.R:1999</code></td>
+</tr>
+<tr>
+<td><code>sample_group_var</code></td>
+<td><code>modules/description</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_description_ui.R:768</code></td>
+<td><code>mod_description_server.R:1086</code>, <code>mod_description_server.R:1246</code>, <code>mod_description_server.R:2075</code>, <code>mod_description_server.R:2280</code>, <code>mod_description_server.R:2514</code></td>
+</tr>
+<tr>
+<td><code>selected_dataset_single</code></td>
+<td><code>modules/description</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_description_ui.R:758</code></td>
+<td><code>mod_description_server.R:960</code>, <code>mod_description_server.R:1201</code>, <code>mod_description_server.R:1225</code></td>
+</tr>
+<tr>
+<td><code>selected_datasets_compare</code></td>
+<td><code>modules/description</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_description_ui.R:1068</code></td>
+<td><code>mod_description_server.R:971</code>, <code>mod_description_server.R:1209</code>, <code>mod_description_server.R:1213</code>, <code>mod_description_server.R:1229</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-4">4. Shiny आउटपुट<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>पहचानकर्ता</th>
+<th>Shiny नामस्थान</th>
+<th>विजेट</th>
+<th>UI स्रोत</th>
+<th>सर्वर संदर्भ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>clicked_sample_card</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:756</code></td>
-<td><code>mod_description_server.R:1324</code></td>
+<td><code>mod_description_ui.R:842</code></td>
+<td><code>mod_description_server.R:1615</code></td>
 </tr>
 <tr>
 <td><code>dataset_diagnostic_grid</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:733</code></td>
-<td><code>mod_description_server.R:1222</code></td>
+<td><code>mod_description_ui.R:819</code></td>
+<td><code>mod_description_server.R:1533</code></td>
 </tr>
 <tr>
 <td><code>dataset_header</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:697</code></td>
-<td><code>mod_description_server.R:1104</code></td>
+<td><code>mod_description_ui.R:783</code></td>
+<td><code>mod_description_server.R:1326</code></td>
 </tr>
 <tr>
 <td><code>dataset_hero_metrics</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:698</code></td>
-<td><code>mod_description_server.R:1138</code></td>
+<td><code>mod_description_ui.R:784</code></td>
+<td><code>mod_description_server.R:1367</code></td>
 </tr>
 <tr>
 <td><code>dataset_key_message</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:699</code></td>
-<td><code>mod_description_server.R:1151</code></td>
+<td><code>mod_description_ui.R:785</code></td>
+<td><code>mod_description_server.R:1380</code></td>
 </tr>
 <tr>
 <td><code>dataset_quick_cards</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:731</code></td>
-<td><code>mod_description_server.R:1161</code></td>
+<td><code>mod_description_ui.R:817</code></td>
+<td><code>mod_description_server.R:1390</code></td>
 </tr>
 <tr>
 <td><code>download_logs_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>downloadButton</code></td>
-<td><code>mod_description_ui.R:932</code></td>
-<td><code>mod_description_server.R:2441</code></td>
+<td><code>mod_description_ui.R:1027</code></td>
+<td><code>mod_description_server.R:2863</code></td>
 </tr>
 <tr>
 <td><code>download_meta_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>downloadButton</code></td>
-<td><code>mod_description_ui.R:917</code></td>
-<td><code>mod_description_server.R:2433</code></td>
+<td><code>mod_description_ui.R:1012</code></td>
+<td><code>mod_description_server.R:2844</code></td>
 </tr>
 <tr>
 <td><code>download_otu_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>downloadButton</code></td>
-<td><code>mod_description_ui.R:899</code></td>
-<td><code>mod_description_server.R:2417</code></td>
+<td><code>mod_description_ui.R:994</code></td>
+<td><code>mod_description_server.R:2828</code></td>
 </tr>
 <tr>
 <td><code>download_tax_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>downloadButton</code></td>
-<td><code>mod_description_ui.R:908</code></td>
-<td><code>mod_description_server.R:2425</code></td>
+<td><code>mod_description_ui.R:1003</code></td>
+<td><code>mod_description_server.R:2836</code></td>
 </tr>
 <tr>
 <td><code>log_removed_samples</code></td>
+<td><code>modules/description</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_description_server.R:2382</code></td>
-<td><code>mod_description_server.R:2401</code></td>
+<td><code>mod_description_server.R:2795</code></td>
+<td><code>mod_description_server.R:2814</code></td>
 </tr>
 <tr>
 <td><code>log_removed_taxa</code></td>
+<td><code>modules/description</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_description_server.R:2376</code></td>
-<td><code>mod_description_server.R:2389</code></td>
+<td><code>mod_description_server.R:2789</code></td>
+<td><code>mod_description_server.R:2802</code></td>
 </tr>
 <tr>
 <td><code>log_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:934</code></td>
-<td><code>mod_description_server.R:2354</code></td>
+<td><code>mod_description_ui.R:1029</code></td>
+<td><code>mod_description_server.R:2767</code></td>
 </tr>
 <tr>
 <td><code>meta_missingness_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_description_ui.R:926</code></td>
-<td><code>mod_description_server.R:2345</code></td>
+<td><code>mod_description_ui.R:1021</code></td>
+<td><code>mod_description_server.R:2758</code></td>
 </tr>
 <tr>
 <td><code>meta_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_description_ui.R:919</code></td>
-<td><code>mod_description_server.R:2328</code></td>
+<td><code>mod_description_ui.R:1014</code></td>
+<td><code>mod_description_server.R:2741</code></td>
 </tr>
 <tr>
 <td><code>meta_table_overview</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:915</code></td>
-<td><code>mod_description_server.R:2299</code></td>
+<td><code>mod_description_ui.R:1010</code></td>
+<td><code>mod_description_server.R:2712</code></td>
 </tr>
 <tr>
 <td><code>openmetabar_provenance</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:715</code></td>
-<td><code>mod_description_server.R:823</code></td>
+<td><code>mod_description_ui.R:801</code></td>
+<td><code>mod_description_server.R:985</code></td>
 </tr>
 <tr>
 <td><code>otu_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_description_ui.R:901</code></td>
-<td><code>mod_description_server.R:2312</code></td>
+<td><code>mod_description_ui.R:996</code></td>
+<td><code>mod_description_server.R:2725</code></td>
 </tr>
 <tr>
 <td><code>otu_table_overview</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:897</code></td>
-<td><code>mod_description_server.R:2272</code></td>
+<td><code>mod_description_ui.R:992</code></td>
+<td><code>mod_description_server.R:2679</code></td>
 </tr>
 <tr>
 <td><code>outlier_group_cards</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:854</code></td>
-<td><code>mod_description_server.R:2125</code></td>
+<td><code>mod_description_ui.R:947</code></td>
+<td><code>mod_description_server.R:2509</code></td>
 </tr>
 <tr>
 <td><code>outlier_signal_cards</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:849</code></td>
-<td><code>mod_description_server.R:2038</code></td>
+<td><code>mod_description_ui.R:942</code></td>
+<td><code>mod_description_server.R:2419</code></td>
 </tr>
 <tr>
 <td><code>outlier_spotlight_card</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:850</code></td>
-<td><code>mod_description_server.R:2078</code></td>
+<td><code>mod_description_ui.R:943</code></td>
+<td><code>mod_description_server.R:2463</code></td>
 </tr>
 <tr>
 <td><code>outlier_story_card</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:844</code></td>
-<td><code>mod_description_server.R:1924</code></td>
+<td><code>mod_description_ui.R:937</code></td>
+<td><code>mod_description_server.R:2262</code></td>
 </tr>
 <tr>
 <td><code>outlier_summary_cards</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:846</code></td>
-<td><code>mod_description_server.R:2019</code></td>
+<td><code>mod_description_ui.R:939</code></td>
+<td><code>mod_description_server.R:2397</code></td>
 </tr>
 <tr>
 <td><code>project_baseline_delta</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:2594</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:1095</code></td>
+<td><code>mod_description_server.R:3028</code></td>
 </tr>
 <tr>
 <td><code>project_filtration_plot</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:2626</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:1096</code></td>
+<td><code>mod_description_server.R:3060</code></td>
 </tr>
 <tr>
 <td><code>project_metric_dotplot</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:2573</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:1094</code></td>
+<td><code>mod_description_server.R:3007</code></td>
 </tr>
 <tr>
 <td><code>project_metric_heatmap</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:2546</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:1093</code></td>
+<td><code>mod_description_server.R:2980</code></td>
 </tr>
 <tr>
 <td><code>project_overview_cards</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:954</code></td>
-<td><code>mod_description_server.R:2507</code></td>
+<td><code>mod_description_ui.R:1049</code></td>
+<td><code>mod_description_server.R:2927</code></td>
 </tr>
 <tr>
 <td><code>project_plot_memory</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:2666</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:1101</code></td>
+<td><code>mod_description_server.R:3101</code></td>
 </tr>
 <tr>
 <td><code>project_plot_reads</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:2658</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:1099</code></td>
+<td><code>mod_description_server.R:3093</code></td>
 </tr>
 <tr>
 <td><code>project_plot_richness</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:2662</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:1100</code></td>
+<td><code>mod_description_server.R:3097</code></td>
 </tr>
 <tr>
 <td><code>project_plot_samples</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:2650</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:1097</code></td>
+<td><code>mod_description_server.R:3085</code></td>
 </tr>
 <tr>
 <td><code>project_plot_taxa</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:2654</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:1098</code></td>
+<td><code>mod_description_server.R:3089</code></td>
 </tr>
 <tr>
 <td><code>project_story_card</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:956</code></td>
-<td><code>mod_description_server.R:2519</code></td>
+<td><code>mod_description_ui.R:1051</code></td>
+<td><code>mod_description_server.R:2939</code></td>
 </tr>
 <tr>
 <td><code>project_summary_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_description_ui.R:958</code></td>
-<td><code>mod_description_server.R:2538</code></td>
+<td><code>mod_description_ui.R:1053</code></td>
+<td><code>mod_description_server.R:2958</code></td>
+</tr>
+<tr>
+<td><code>rarefaction_exclusion_note</code></td>
+<td><code>modules/description</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_description_ui.R:922</code></td>
+<td><code>mod_description_server.R:2051</code></td>
 </tr>
 <tr>
 <td><code>rarefaction_plot</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1816</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:921</code></td>
+<td><code>mod_description_server.R:2154</code></td>
 </tr>
 <tr>
 <td><code>sample_metric_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_description_ui.R:870</code></td>
-<td><code>mod_description_server.R:2216</code></td>
+<td><code>mod_description_ui.R:963</code></td>
+<td><code>mod_description_server.R:2622</code></td>
 </tr>
 <tr>
 <td><code>sample_outlier_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_description_ui.R:861</code></td>
-<td><code>mod_description_server.R:2185</code></td>
+<td><code>mod_description_ui.R:954</code></td>
+<td><code>mod_description_server.R:2591</code></td>
 </tr>
 <tr>
 <td><code>selected_cum_asvs_plot</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1496</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:852</code></td>
+<td><code>mod_description_server.R:1803</code></td>
 </tr>
 <tr>
 <td><code>selected_cum_reads_plot</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1469</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:851</code></td>
+<td><code>mod_description_server.R:1776</code></td>
 </tr>
 <tr>
 <td><code>selected_evenness_proxy_plot</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1605</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:875</code></td>
+<td><code>mod_description_server.R:1920</code></td>
 </tr>
 <tr>
 <td><code>selected_gc_hist</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1644</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:883</code></td>
+<td><code>mod_description_server.R:1960</code></td>
 </tr>
 <tr>
 <td><code>selected_reads_cumulative_group_plot</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1553</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:864</code></td>
+<td><code>mod_description_server.R:1868</code></td>
 </tr>
 <tr>
 <td><code>selected_reads_group_plot</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1549</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:861</code></td>
+<td><code>mod_description_server.R:1864</code></td>
 </tr>
 <tr>
 <td><code>selected_reads_hist</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1523</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:860</code></td>
+<td><code>mod_description_server.R:1830</code></td>
 </tr>
 <tr>
 <td><code>selected_reads_richness_scatter</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1372</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:841</code></td>
+<td><code>mod_description_server.R:1678</code></td>
 </tr>
 <tr>
 <td><code>selected_richness_group_plot</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1601</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:872</code></td>
+<td><code>mod_description_server.R:1916</code></td>
 </tr>
 <tr>
 <td><code>selected_richness_hist</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1586</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:871</code></td>
+<td><code>mod_description_server.R:1901</code></td>
 </tr>
 <tr>
 <td><code>selected_seq_len_hist</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1629</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:882</code></td>
+<td><code>mod_description_server.R:1945</code></td>
 </tr>
 <tr>
 <td><code>selected_seq_scatter</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1659</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:886</code></td>
+<td><code>mod_description_server.R:1975</code></td>
 </tr>
 <tr>
 <td><code>selected_top_asvs_bar</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1443</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:847</code></td>
+<td><code>mod_description_server.R:1750</code></td>
 </tr>
 <tr>
 <td><code>selected_top_samples_bar</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_description_server.R:1411</code></td>
+<td><code>modules/description</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_description_ui.R:846</code></td>
+<td><code>mod_description_server.R:1718</code></td>
 </tr>
 <tr>
 <td><code>tables_overview</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:886</code></td>
-<td><code>mod_description_server.R:2255</code></td>
+<td><code>mod_description_ui.R:981</code></td>
+<td><code>mod_description_server.R:2662</code></td>
 </tr>
 <tr>
 <td><code>tax_missingness_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_description_ui.R:925</code></td>
-<td><code>mod_description_server.R:2336</code></td>
+<td><code>mod_description_ui.R:1020</code></td>
+<td><code>mod_description_server.R:2749</code></td>
 </tr>
 <tr>
 <td><code>tax_table</code></td>
+<td><code>modules/description</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_description_ui.R:910</code></td>
-<td><code>mod_description_server.R:2320</code></td>
+<td><code>mod_description_ui.R:1005</code></td>
+<td><code>mod_description_server.R:2733</code></td>
 </tr>
 <tr>
 <td><code>tax_table_overview</code></td>
+<td><code>modules/description</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_description_ui.R:906</code></td>
-<td><code>mod_description_server.R:2286</code></td>
+<td><code>mod_description_ui.R:1001</code></td>
+<td><code>mod_description_server.R:2699</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-5">5. Validation और integrity guard<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<h2 id="section-5">5. सत्यापन और अखंडता सुरक्षा<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Control</th>
-<th>Function</th>
-<th>Effect</th>
+<th>किसकी जाँच</th>
+<th>फ़ंक्शन</th>
+<th>असर</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>OTU orientation</td>
+<td>OTU तालिका की दिशा</td>
 <td><code>get_otu_taxa_rows()</code></td>
-<td>केवल calculation matrix transpose होती है; phyloseq object नहीं बदलता।</td>
+<td>टैक्सॉन कॉलमों में हों तो पलटी हुई प्रति। ऑब्जेक्ट वैसा ही रहता है।</td>
 </tr>
 <tr>
-<td>Grouping</td>
+<td>रीड और अनुपस्थित गणनाएँ</td>
+<td><code>get_sample_metrics()</code></td>
+<td>रिक्त या अपूर्ण नमूने चतुर्थकों और गहराई की जाँच से बाहर।</td>
+</tr>
+<tr>
+<td>ऑब्जेक्ट की संगति</td>
+<td><code>count_table_health()</code></td>
+<td>OTU तालिका और वर्गीकरण के टैक्सॉन की तुलना, फिर <code>validObject()</code>। केवल अलर्ट।</td>
+</tr>
+<tr>
+<td>Tukey का नियम</td>
+<td><code>iqr_rule_state()</code></td>
+<td>4 से कम मान या शून्य IQR पर नियम निष्क्रिय।</td>
+</tr>
+<tr>
+<td>रेयरफैक्शन</td>
+<td><code>rarefaction_raw()</code></td>
+<td>कम से कम 2 नमूने, 50 या अधिक रीड, कोई अनुपस्थित गणना नहीं।</td>
+</tr>
+<tr>
+<td>विफल गणना</td>
+<td><code>failed_dataset_stats()</code></td>
+<td>इस डेटासेट के संकेतक खाली और कारण दिखता है। बाकी का वर्णन बना रहता है।</td>
+</tr>
+<tr>
+<td>लॉग का निर्यात</td>
+<td><code>download_logs_table</code></td>
+<td>फ़िल्ट्रेशन लॉग न हो तो बटन निष्क्रिय।</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-6">6. आंतरिक फ़ंक्शन<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<h3 id="section-6-1">6.1. सामान्य<a aria-label="Permalink" class="heading-anchor" href="#section-6-1">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
+<th>पंक्ति</th>
+<th>भूमिका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iqr_rule_state()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>112</td>
+<td>बताता है कि नियम लागू है या नहीं: <code>ok</code>, 4 से कम मान पर <code>few</code>, शून्य IQR पर <code>zero</code>।</td>
+</tr>
+<tr>
+<td><code>iqr_outlier_flag()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>119</td>
+<td>Q1 − 1.5 × IQR से नीचे या Q3 + 1.5 × IQR से ऊपर के मान चिह्नित करता है।</td>
+</tr>
+<tr>
+<td><code>iqr_distance_score()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>131</td>
+<td>चिह्नित मान की सीमा से दूरी, IQR की इकाई में।</td>
+</tr>
+<tr>
+<td><code>scale_01()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>158</td>
+<td>मीट्रिक को 0 और 1 के बीच लाता है। सभी मान बराबर हों तो 0.5 देता है।</td>
+</tr>
+<tr>
+<td><code>get_otu_taxa_rows()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>447</td>
+<td>OTU तालिका को मैट्रिक्स के रूप में देता है, टैक्सॉन पंक्तियों में।</td>
+</tr>
+<tr>
+<td><code>get_sample_metadata()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>457</td>
+<td><code>SampleID</code> कॉलम के साथ मेटाडेटा। इस नाम का मौजूदा कॉलम <code>SampleID_meta</code> हो जाता है।</td>
+</tr>
+<tr>
+<td><code>get_seq_df()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>483</td>
+<td>हर संदर्भ अनुक्रम की लंबाई और GC, A, C, G और T क्षारकों पर।</td>
+</tr>
+<tr>
+<td><code>get_asv_metrics()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>505</td>
+<td>हर टैक्सॉन के कुल रीड और प्रचलन, सबसे प्रचुर से सबसे कम प्रचुर तक।</td>
+</tr>
+<tr>
+<td><code>get_sample_metrics()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>532</td>
+<td>हर नमूने के रीड, समृद्धि, प्रभुता, शून्य का हिस्सा और स्थिति, उसके मेटाडेटा सहित।</td>
+</tr>
+<tr>
 <td><code>get_group_var_choices()</code></td>
-<td>2–15 non-missing levels वाली non-temporal variables रखता है।</td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>584</td>
+<td>समूहन के लिए दिए गए चर: 2 से 15 मान, तारीखें छोड़कर।</td>
 </tr>
 <tr>
-<td>Outliers</td>
-<td><code>iqr_outlier_flag()</code> / <code>iqr_distance_score()</code></td>
-<td>Reads, richness और dominance पर global 1.5-IQR detection।</td>
+<td><code>get_grouped_sample_df()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>596</td>
+<td>हर नमूने का समूह जोड़ता है। खाली मान <code>NA</code> समूह बनता है।</td>
 </tr>
 <tr>
-<td>Rarefaction</td>
-<td><code>vegan::rarefy()</code></td>
-<td>Compatible counts आवश्यक हैं; 50 reads से कम samples बाहर होते हैं।</td>
+<td><code>get_log_export_df()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>627</td>
+<td><code>filtration_log</code> के अनुसार हटाए गए टैक्सॉन और नमूने एक तालिका में लाता है।</td>
 </tr>
 <tr>
-<td>Tables</td>
-<td><code>get_table_*_df()</code></td>
-<td>Display/export के लिए ASV/SampleID जोड़ता और names सुरक्षित करता है।</td>
+<td><code>get_tax_missingness_df()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>661</td>
+<td>हर रैंक में भरे और अनुपस्थित खानों का हिस्सा। बिना असली नाम का लेबल अनुपस्थित माना जाता है।</td>
 </tr>
 <tr>
-<td>Project view</td>
+<td><code>get_meta_missingness_df()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>686</td>
+<td>हर मेटाडेटा का प्रकार, अनुपस्थित मानों का हिस्सा और मानों की संख्या।</td>
+</tr>
+<tr>
+<td><code>count_table_health()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>730</td>
+<td>रिक्त, अपूर्ण या कम गहरे नमूने, बिना रीड के टैक्सॉन, गहराई के अंतर और ऑब्जेक्ट की संगति।</td>
+</tr>
+<tr>
+<td><code>group_violin_plot()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>1845</td>
+<td>हर समूह में कम से कम 5 नमूने हों तो वायलिन, नहीं तो बॉक्स।</td>
+</tr>
+<tr>
+<td><code>bcr_bind_active_picker()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>128</td>
+<td>चयन सूची सक्रिय डेटासेट के साथ चलती है और उसे बदलती भी है।</td>
+</tr>
+<tr>
+<td><code>bcr_restore_module_inputs()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>377</td>
+<td>किसी टैब के साधारण फ़ील्ड एक साथ बहाल करता है।</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-2">6.2. इंटरफ़ेस / रेंडरिंग<a aria-label="Permalink" class="heading-anchor" href="#section-6-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
+<th>पंक्ति</th>
+<th>भूमिका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bcr_write_ui_state()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>465</td>
+<td>सेटिंग्स को फ़ाइल की सेटिंग्स में जोड़ता है। इसलिए जो टैब अभी नहीं खुला, उसकी सेटिंग्स बनी रहती हैं।</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-3">6.3. Phyloseq / डेटासेट<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
+<th>पंक्ति</th>
+<th>भूमिका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
 <td><code>compute_dataset_stats()</code></td>
-<td>Datasets के dimensions जोड़ता है, deduplicate नहीं करता।</td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>770</td>
+<td>एक डेटासेट के सभी संकेतक।</td>
+</tr>
+<tr>
+<td><code>failed_dataset_stats()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>863</td>
+<td>किसी डेटासेट की गणना विफल होने पर खाली संकेतक और त्रुटि संदेश।</td>
+</tr>
+<tr>
+<td><code>dataset_health_alerts()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>1454</td>
+<td><code>count_table_health()</code> की जाँचों को लाल, नारंगी या तटस्थ अलर्ट में बदलता है।</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-6">6. आंतरिक functions<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<h3 id="section-6-1">6.1. Configuration<a aria-label="Permalink" class="heading-anchor" href="#section-6-1">#</a></h3>
+<h3 id="section-6-4">6.4. अन्य फ़ंक्शन<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
+<p>बाकी फ़ंक्शन और कोड में उनका स्थान।</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Source</th>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
 <th>पंक्ति</th>
-<th>भूमिका</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>bcr_read_ui_params()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>60</td>
-<td>Configuration layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bcr_capture_params()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>96</td>
-<td>Configuration layer का internal helper।</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="section-6-2">6.2. Files और serialization<a aria-label="Permalink" class="heading-anchor" href="#section-6-2">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Identifier</th>
-<th>Source</th>
-<th>पंक्ति</th>
-<th>भूमिका</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>bcr_ui_state_path()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>26</td>
-<td>Files और serialization layer का internal helper।</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="section-6-3">6.3. General<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Identifier</th>
-<th>Source</th>
-<th>पंक्ति</th>
-<th>भूमिका</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>mod_description_server()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>3</td>
-<td>General layer का internal helper।</td>
+<td>4</td>
 </tr>
 <tr>
 <td><code>tr()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>24</td>
-<td>General layer का internal helper।</td>
+<td>21</td>
 </tr>
 <tr>
 <td><code>tr_tokens()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
+<td>30</td>
+</tr>
+<tr>
+<td><code>tr_count()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
 <td>34</td>
-<td>General layer का internal helper।</td>
+</tr>
+<tr>
+<td><code>axis_label()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>40</td>
 </tr>
 <tr>
 <td><code>tr_signal()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>36</td>
-<td>General layer का internal helper।</td>
+<td>47</td>
 </tr>
 <tr>
-<td><code>first_non_na()</code></td>
+<td><code>fix_split_legend_names()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>65</td>
-<td>General layer का internal helper।</td>
+<td>60</td>
 </tr>
-<tr>
-<td><code>stat_or_na()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>72</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>iqr_outlier_flag()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>86</td>
-<td>Atypical values चिन्हित करने के लिए Tukey की 1.5-IQR rule लागू करता है।</td>
-</tr>
-<tr>
-<td><code>iqr_distance_score()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>98</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>scale_01()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>125</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>alert_item()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>205</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>desc_plot()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>300</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>empty_plot()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>359</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>dt_opts()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>388</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>datatable_modern()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>401</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>get_otu_taxa_rows()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>413</td>
-<td>OTU table निकालकर taxa को अस्थायी रूप से rows में रखता है।</td>
-</tr>
-<tr>
-<td><code>get_sample_metadata()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>423</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>get_seq_df()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>449</td>
-<td>Reference sequences की length और GC composition निकालता है।</td>
-</tr>
-<tr>
-<td><code>get_asv_metrics()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>471</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>get_sample_metrics()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>494</td>
-<td>हर sample के reads, observed richness, dominance और zero proportion की गणना करता है।</td>
-</tr>
-<tr>
-<td><code>get_group_var_choices()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>530</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>get_grouped_sample_df()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>542</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>get_table_otu_df()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>555</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>get_table_tax_df()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>561</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>get_table_meta_df()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>569</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>get_log_export_df()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>573</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>get_tax_missingness_df()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>607</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>get_meta_missingness_df()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>633</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>kv_block()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>835</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>refresh_group_var_picker()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>1036</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>group_violin_plot()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>1538</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bar_compare_plot()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>2641</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bcr_bind_active_picker()</code></td>
-<td><code>modules/_shared/_active_dataset_sync.R</code></td>
-<td>30</td>
-<td>Description picker को global active dataset से synchronize करता है।</td>
-</tr>
-<tr>
-<td><code>bcr_follow_active_picker()</code></td>
-<td><code>modules/_shared/_active_dataset_sync.R</code></td>
-<td>51</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bcr_is_nav_input()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>34</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bcr_capture_nav()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>40</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bcr_is_param_input()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>89</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>.bcr_session_token()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>132</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bcr_restore_param()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>165</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bcr_restore_module_inputs()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>233</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bcr_apply_nav()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>310</td>
-<td>General layer का internal helper।</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="section-6-4">6.4. UI / rendering<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Identifier</th>
-<th>Source</th>
-<th>पंक्ति</th>
-<th>भूमिका</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>build_outlier_reason()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>113</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>build_group_palette()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>141</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>status_pill()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>149</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>metric_card()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>155</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>mini_card()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>164</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>outlier_stat_card()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>173</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>quick_card()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>189</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>panel_card()</code></td>
-<td><code>modules/description/mod_description_server.R</code></td>
-<td>197</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bcr_read_ui_state()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>51</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bcr_ui_state_prime()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>140</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bcr_write_ui_state()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>286</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="section-6-5">6.5. Validation / formatting<a aria-label="Permalink" class="heading-anchor" href="#section-6-5">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Identifier</th>
-<th>Source</th>
-<th>पंक्ति</th>
-<th>भूमिका</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td><code>fmt_number()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>50</td>
-<td>Validation / formatting layer का internal helper।</td>
+<td>79</td>
 </tr>
 <tr>
 <td><code>fmt_pct()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>60</td>
-<td>Validation / formatting layer का internal helper।</td>
+<td>84</td>
+</tr>
+<tr>
+<td><code>fmt_pct_dash()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>90</td>
+</tr>
+<tr>
+<td><code>first_non_na()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>94</td>
+</tr>
+<tr>
+<td><code>stat_or_na()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>101</td>
+</tr>
+<tr>
+<td><code>build_outlier_reason()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>146</td>
 </tr>
 <tr>
 <td><code>sanitize_display_names()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>132</td>
-<td>Validation / formatting layer का internal helper।</td>
+<td>165</td>
+</tr>
+<tr>
+<td><code>build_group_palette()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>174</td>
+</tr>
+<tr>
+<td><code>status_pill()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>182</td>
+</tr>
+<tr>
+<td><code>metric_card()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>188</td>
+</tr>
+<tr>
+<td><code>mini_card()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>197</td>
+</tr>
+<tr>
+<td><code>outlier_stat_card()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>206</td>
+</tr>
+<tr>
+<td><code>quick_card()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>222</td>
+</tr>
+<tr>
+<td><code>panel_card()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>230</td>
+</tr>
+<tr>
+<td><code>alert_item()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>239</td>
+</tr>
+<tr>
+<td><code>plot_palette()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>256</td>
 </tr>
 <tr>
 <td><code>normalize_plot_title()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>219</td>
-<td>Validation / formatting layer का internal helper।</td>
+<td>258</td>
 </tr>
 <tr>
 <td><code>normalize_plot_axis()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>254</td>
-<td>Validation / formatting layer का internal helper।</td>
+<td>276</td>
 </tr>
 <tr>
 <td><code>normalize_plot_legend()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>283</td>
-<td>Validation / formatting layer का internal helper।</td>
+<td>305</td>
 </tr>
 <tr>
-<td><code>fmt_val()</code></td>
+<td><code>desc_plot()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>830</td>
-<td>Validation / formatting layer का internal helper।</td>
+<td>322</td>
 </tr>
-</tbody>
-</table></div>
-<h3 id="section-6-6">6.6. Phyloseq / datasets<a aria-label="Permalink" class="heading-anchor" href="#section-6-6">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
 <tr>
-<th>Identifier</th>
-<th>Source</th>
-<th>पंक्ति</th>
-<th>भूमिका</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>compute_dataset_stats()</code></td>
+<td><code>empty_plot()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>657</td>
-<td>Dataset dimensions, sparsity, completeness और global metrics को aggregate करता है।</td>
+<td>384</td>
+</tr>
+<tr>
+<td><code>dt_opts()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>416</td>
+</tr>
+<tr>
+<td><code>datatable_modern()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>435</td>
+</tr>
+<tr>
+<td><code>flag_eligible()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>559</td>
+</tr>
+<tr>
+<td><code>get_table_otu_df()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>609</td>
+</tr>
+<tr>
+<td><code>get_table_tax_df()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>615</td>
+</tr>
+<tr>
+<td><code>get_table_meta_df()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>623</td>
+</tr>
+<tr>
+<td><code>has()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>864</td>
 </tr>
 <tr>
 <td><code>build_dataset_story()</code></td>
 <td><code>modules/description/mod_description_server.R</code></td>
-<td>744</td>
-<td>Phyloseq / datasets layer का internal helper।</td>
+<td>889</td>
+</tr>
+<tr>
+<td><code>fmt_val()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>994</td>
+</tr>
+<tr>
+<td><code>kv_block()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>999</td>
+</tr>
+<tr>
+<td><code>score_eligible()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>1101</td>
+</tr>
+<tr>
+<td><code>iqr_inactive_note()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>1127</td>
+</tr>
+<tr>
+<td><code>refresh_group_var_picker()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>1243</td>
+</tr>
+<tr>
+<td><code>add()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>1457</td>
+</tr>
+<tr>
+<td><code>name_list()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>1460</td>
+</tr>
+<tr>
+<td><code>metric_value()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>2407</td>
+</tr>
+<tr>
+<td><code>metric_note()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>2408</td>
+</tr>
+<tr>
+<td><code>bar_compare_plot()</code></td>
+<td><code>modules/description/mod_description_server.R</code></td>
+<td>3075</td>
+</tr>
+<tr>
+<td><code>.bcr_selector_key()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>bcr_sync_selector()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>as_chr()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>53</td>
+</tr>
+<tr>
+<td><code>same_selection()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>bcr_filter_window_target()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>207</td>
+</tr>
+<tr>
+<td><code>bcr_follow_active_picker()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>216</td>
+</tr>
+<tr>
+<td><code>bcr_default_dataset()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>234</td>
+</tr>
+<tr>
+<td><code>bcr_keep_or_default()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>246</td>
+</tr>
+<tr>
+<td><code>bcr_ui_state_path()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>bcr_is_nav_input()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>bcr_capture_nav()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>21</td>
+</tr>
+<tr>
+<td><code>bcr_read_ui_state()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td><code>bcr_read_ui_params()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>bcr_is_param_input()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>63</td>
+</tr>
+<tr>
+<td><code>bcr_capture_params()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>70</td>
+</tr>
+<tr>
+<td><code>.bcr_session_token()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>118</td>
+</tr>
+<tr>
+<td><code>.bcr_restore_ended()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>148</td>
+</tr>
+<tr>
+<td><code>bcr_restore_signal()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>155</td>
+</tr>
+<tr>
+<td><code>.bcr_mark_restoring()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>160</td>
+</tr>
+<tr>
+<td><code>.bcr_hold_left()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>182</td>
+</tr>
+<tr>
+<td><code>bcr_pending_restore_ids()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>194</td>
+</tr>
+<tr>
+<td><code>bcr_restore_next_expiry()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>211</td>
+</tr>
+<tr>
+<td><code>bcr_ui_state_prime()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>222</td>
+</tr>
+<tr>
+<td><code>bcr_restore_param()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>258</td>
+</tr>
+<tr>
+<td><code>.bcr_restore_landed()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>313</td>
+</tr>
+<tr>
+<td><code>bcr_offer_param()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>330</td>
+</tr>
+<tr>
+<td><code>bcr_saved_param()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>349</td>
+</tr>
+<tr>
+<td><code>bcr_saved_param_names()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>358</td>
+</tr>
+<tr>
+<td><code>bcr_apply_nav()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>486</td>
+</tr>
+<tr>
+<td><code>bcr_redraw_memory()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>507</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">7. उपयोग किए गए बाहरी पैकेज और फ़ंक्शन<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>इस टैब में इस्तेमाल होने वाले पैकेज फ़ंक्शन। बेस R फ़ंक्शन (<code>sum</code>, <code>merge</code>, <code>data.frame</code> आदि) यहाँ नहीं दिए गए हैं।</p>
+<p>दिखाए गए मान टैब में ही निकाले जाते हैं, रेयरफैक्शन (<code>vegan</code>) और क्षारकों की गिनती (<code>Biostrings</code>) को छोड़कर।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>श्रेणी</th>
+<th>पैकेज</th>
+<th>फ़ंक्शन</th>
+<th>BarCodeR में उपयोग</th>
+<th>मुख्य स्रोत</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>वैज्ञानिक / सांख्यिकीय गणना</td>
+<td><code>vegan</code></td>
+<td><code>vegan::rarefy()</code></td>
+<td>हर गहराई पर अपेक्षित टैक्सॉन की संख्या, एक नमूने या जोड़े गए समूह के लिए।</td>
+<td><code>modules/description/mod_description_server.R</code></td>
+</tr>
+<tr>
+<td>वैज्ञानिक / सांख्यिकीय गणना</td>
+<td><code>Biostrings</code></td>
+<td><code>Biostrings::width()</code>, <code>Biostrings::letterFrequency()</code></td>
+<td>अनुक्रमों की लंबाई और A, C, G, T क्षारकों की संख्या।</td>
+<td><code>modules/description/mod_description_server.R</code></td>
+</tr>
+<tr>
+<td>ऑब्जेक्ट और डेटा</td>
+<td><code>phyloseq</code></td>
+<td><code>phyloseq::otu_table()</code>, <code>phyloseq::taxa_are_rows()</code>, <code>phyloseq::sample_data()</code>, <code>phyloseq::tax_table()</code>, <code>phyloseq::refseq()</code></td>
+<td>डेटासेट की तालिकाएँ और अनुक्रम पढ़ता है।</td>
+<td><code>modules/description/mod_description_server.R</code></td>
+</tr>
+<tr>
+<td>ऑब्जेक्ट और डेटा</td>
+<td><code>methods</code></td>
+<td><code>methods::validObject()</code></td>
+<td>phyloseq की तय की हुई संगति जाँच।</td>
+<td><code>modules/description/mod_description_server.R</code></td>
+</tr>
+<tr>
+<td>वैज्ञानिक / सांख्यिकीय गणना</td>
+<td><code>stats</code></td>
+<td><code>stats::quantile()</code>, <code>stats::median()</code>, <code>stats::sd()</code>, <code>stats::aggregate()</code></td>
+<td>Tukey के नियम के चतुर्थक, माध्यिकाएँ, मानक विचलन और हर समूह के आउटलायर की संख्या।</td>
+<td><code>modules/description/mod_description_server.R</code></td>
+</tr>
+<tr>
+<td>विज़ुअलाइज़ेशन / इंटरफ़ेस</td>
+<td><code>plotly</code></td>
+<td><code>plotly::plot_ly()</code>, <code>plotly::add_trace()</code>, <code>plotly::layout()</code>, <code>plotly::event_data()</code>, <code>plotly::event_register()</code>, <code>plotly::renderPlotly()</code></td>
+<td>इंटरैक्टिव चित्र और कार्ड का नमूना चुनने वाला क्लिक।</td>
+<td><code>modules/description/mod_description_server.R</code></td>
+</tr>
+<tr>
+<td>विज़ुअलाइज़ेशन / इंटरफ़ेस</td>
+<td><code>DT</code></td>
+<td><code>DT::datatable()</code>, <code>DT::renderDT()</code>, <code>DT::formatStyle()</code>, <code>DT::styleEqual()</code></td>
+<td>टैब की तालिकाएँ।</td>
+<td><code>modules/description/mod_description_server.R</code></td>
+</tr>
+<tr>
+<td>विज़ुअलाइज़ेशन / इंटरफ़ेस</td>
+<td><code>scales</code></td>
+<td><code>scales::hue_pal()</code></td>
+<td>समूहों के रंग।</td>
+<td><code>modules/description/mod_description_server.R</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1132,9 +1410,9 @@
   </main>
   <aside class="toc" aria-label="इस पृष्ठ पर">
     <div class="toc-title">इस पृष्ठ पर</div>
-    <nav><a class="toc-l2" href="#section-1">1. स्रोत फ़ाइलें</a><a class="toc-l2" href="#section-2">2. आर्किटेक्चर और मुख्य डेटा प्रवाह</a><a class="toc-l3" href="#section-2-1">2.1. Reactive state और memory</a><a class="toc-l3" href="#section-2-2">2.2. Traceability chains</a><a class="toc-l2" href="#section-3">3. Shiny inputs</a><a class="toc-l2" href="#section-4">4. Shiny outputs</a><a class="toc-l2" href="#section-5">5. Validation और integrity guard</a><a class="toc-l2" href="#section-6">6. आंतरिक functions</a><a class="toc-l3" href="#section-6-1">6.1. Configuration</a><a class="toc-l3" href="#section-6-2">6.2. Files और serialization</a><a class="toc-l3" href="#section-6-3">6.3. General</a><a class="toc-l3" href="#section-6-4">6.4. UI / rendering</a><a class="toc-l3" href="#section-6-5">6.5. Validation / formatting</a><a class="toc-l3" href="#section-6-6">6.6. Phyloseq / datasets</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. स्रोत फ़ाइलें</a><a class="toc-l2" href="#section-2">2. आर्किटेक्चर और मुख्य डेटा प्रवाह</a><a class="toc-l3" href="#section-2-1">2.1. रिएक्टिव अवस्था और स्मृति</a><a class="toc-l3" href="#section-2-2">2.2. अलर्ट के स्थिरांक</a><a class="toc-l3" href="#section-2-3">2.3. रेयरफैक्शन</a><a class="toc-l3" href="#section-2-4">2.4. मेटाडेटा में आरक्षित नाम</a><a class="toc-l2" href="#section-3">3. Shiny इनपुट</a><a class="toc-l2" href="#section-4">4. Shiny आउटपुट</a><a class="toc-l2" href="#section-5">5. सत्यापन और अखंडता सुरक्षा</a><a class="toc-l2" href="#section-6">6. आंतरिक फ़ंक्शन</a><a class="toc-l3" href="#section-6-1">6.1. सामान्य</a><a class="toc-l3" href="#section-6-2">6.2. इंटरफ़ेस / रेंडरिंग</a><a class="toc-l3" href="#section-6-3">6.3. Phyloseq / डेटासेट</a><a class="toc-l3" href="#section-6-4">6.4. अन्य फ़ंक्शन</a><a class="toc-l2" href="#section-7">7. उपयोग किए गए बाहरी पैकेज और फ़ंक्शन</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · विवरण</span><span>दस्तावेज़ संस्करण 1.9.0</span></footer>
+<footer><span>BarCodeR · विवरण</span><span>दस्तावेज़ संस्करण 1.11.0</span></footer>
 </body>
 </html>

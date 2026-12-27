@@ -23,18 +23,30 @@ ORIGINAL_BACK_HANDLER = """  const back=document.getElementById('back-to-app');
   }
 """
 
-EMBEDDED_BACK_HANDLER = """  const back=document.getElementById('back-to-app');
-  const embedded=window.self!==window.top;
-  if(embedded){
-    root.classList.add('embedded-documentation');
-    if(back)back.remove();
-  }else if(back){
+# On the website there is no application window to go back to: the button opens
+# the home page of the site in the language of the document.
+WEBSITE_BACK_HANDLER = """  const back=document.getElementById('back-to-app');
+  if(back){
     back.addEventListener('click',()=>{
-      window.close();
-      setTimeout(()=>history.back(),80);
+      const code=document.body.dataset.lang||'en';
+      location.href=code==='en'?'/':'/'+code;
     });
   }
 """
+
+# The application describes its bundled copy as available offline.
+WEBSITE_TAGLINES = {
+    "Documentation embarquée, consultable hors connexion": "Documentation en ligne",
+    "Embedded documentation, available offline": "Online documentation",
+    "Documentación integrada, disponible sin conexión": "Documentación en línea",
+    "内置文档，可离线使用": "在线文档",
+    "एम्बेडेड दस्तावेज़, ऑफ़लाइन उपलब्ध": "ऑनलाइन दस्तावेज़",
+}
+
+# The application ships the Analysis reference twice, under two names. The website
+# keeps one address, so that search engines do not index the same page twice.
+DUPLICATE_PAGE = "references-techniques-analyse.html"
+CANONICAL_PAGE = "references-techniques.html"
 
 
 def parse_args() -> argparse.Namespace:
@@ -57,21 +69,40 @@ def validate_source(source: Path) -> None:
         )
 
 
-def patch_embedded_navigation(target: Path) -> None:
+def replace_once(content: str, old: str, new: str, where: str) -> str:
+    if content.count(old) != 1:
+        raise SystemExit(f"Unable to adapt {where}: expected text not found once: {old[:60]!r}")
+    return content.replace(old, new)
+
+
+def write_text(path: Path, content: str) -> None:
+    path.write_text(content, encoding="utf-8", newline="\n")
+
+
+def adapt_for_website(target: Path) -> None:
     script_path = target / "assets/documentation.js"
-    content = script_path.read_text(encoding="utf-8")
+    script = script_path.read_text(encoding="utf-8")
+    script = replace_once(script, ORIGINAL_BACK_HANDLER, WEBSITE_BACK_HANDLER, "documentation.js")
+    write_text(script_path, script.replace(DUPLICATE_PAGE, CANONICAL_PAGE))
 
-    if EMBEDDED_BACK_HANDLER in content:
-        return
-    if ORIGINAL_BACK_HANDLER not in content:
-        raise SystemExit(
-            "Unable to patch assets/documentation.js: expected navigation block not found."
-        )
+    for duplicate in target.glob(f"*/*/{DUPLICATE_PAGE}"):
+        if duplicate.read_bytes() != (duplicate.parent / CANONICAL_PAGE).read_bytes():
+            raise SystemExit(f"{duplicate} differs from {CANONICAL_PAGE}: review it before publishing.")
+        duplicate.unlink()
 
-    script_path.write_text(
-        content.replace(ORIGINAL_BACK_HANDLER, EMBEDDED_BACK_HANDLER, 1),
-        encoding="utf-8",
-    )
+    for page in target.rglob("*.html"):
+        content = page.read_text(encoding="utf-8")
+        if page != target / "index.html":
+            taglines = [text for text in WEBSITE_TAGLINES if f"<small>{text}</small>" in content]
+            if len(taglines) != 1:
+                raise SystemExit(f"Unable to adapt {page}: unknown tagline.")
+            content = replace_once(
+                content,
+                f"<small>{taglines[0]}</small>",
+                f"<small>{WEBSITE_TAGLINES[taglines[0]]}</small>",
+                str(page),
+            )
+        write_text(page, content.replace(DUPLICATE_PAGE, CANONICAL_PAGE))
 
 
 def main() -> None:
@@ -85,7 +116,7 @@ def main() -> None:
     if target.exists():
         shutil.rmtree(target)
     shutil.copytree(source, target)
-    patch_embedded_navigation(target)
+    adapt_for_website(target)
 
     manifest = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
     print(f"Documentation synchronized: {source} -> {target}")

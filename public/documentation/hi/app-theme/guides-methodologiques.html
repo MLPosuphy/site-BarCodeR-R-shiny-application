@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ऐप थीम — पद्धति संबंधी मार्गदर्शिकाएँ — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="hi" data-kind="guide" data-module="app-theme" data-no-result="इस पृष्ठ पर कोई परिणाम नहीं मिला।">
+<a class="skip-link" href="#doc-content">मुख्य सामग्री पर जाएँ</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>ऑनलाइन दस्तावेज़</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>BarCodeR पर वापस जाएँ</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="hi" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" >English</option><option value="es" >Español</option><option value="zh" >中文</option><option value="hi" selected>हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">मॉड्यूल</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">पहले कदम</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">इनपुट डेटा</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">डेटासेट</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">विवरण</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">डेटा संपादन</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">फ़िल्ट्रेशन</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">अन्वेषण</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">विश्लेषण</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      
+    
+      <a class="module-link active" href="../app-theme/guides-methodologiques.html">ऐप थीम</a>
+      
+      <nav class="level-nav">
+        <a class="active" href="guides-methodologiques.html">पद्धति संबंधी मार्गदर्शिकाएँ</a>
+        <a class="" href="references-techniques.html">तकनीकी संदर्भ</a>
+      </nav>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">पैरामीटर</a>
+      
+    
+    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.11.0</strong><span>निर्माण तिथि 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">ऐप थीम</a><span>›</span><span>पद्धति संबंधी मार्गदर्शिकाएँ</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="इस पृष्ठ में खोजें…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>इस पृष्ठ पर कोई परिणाम नहीं मिला।</div>
+    <article class="doc-article"><h1 id="top">ऐप थीम — कार्यपद्धति मार्गदर्शिका</h1>
+<h2 id="section-1">1. थीम चुनना<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>ऐप थीम</strong> इंटरफ़ेस के रंग बदलता है: ऊपरी पट्टी, मेनू, पृष्ठभूमि, फ़ील्ड, टैब, लिंक और बटन। किसी छोटे चित्र पर क्लिक करते ही थीम लागू हो जाती है। कोई विश्लेषण दोबारा नहीं चलता। चित्र में डेटा के रंग (समूह, टैक्सा, पैमाने) उसी टैब में तय होते हैं जहाँ चित्र बनता है।</p>
+<p>गैलरी में 30 थीम हैं, 5-5 के 6 परिवारों में: न्यूट्रल और ग्रे, नीले, हरे, गर्म रंग, गुलाबी और लाल, बैंगनी। हर छोटा चित्र अपनी थीम के रंगों से बना है। मौजूदा थीम का नाम गैलरी के ऊपर लिखा रहता है। जब लोड हुए रंग गैलरी की किसी थीम से मेल नहीं खाते, तब <strong>कोई समान प्रीसेट नहीं</strong> दिखता है।</p>
+<p>रंग एक-एक करके नहीं बदले जा सकते, और थीम बनाई, आयात या निर्यात नहीं की जा सकती।</p>
+<h2 id="section-2">2. पूर्वावलोकन<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>दाईं ओर का स्तंभ थीम के रंगों में एक छोटा इंटरफ़ेस दिखाता है। सामान्य स्थिति में बटनों की पृष्ठभूमि बॉक्स जैसी ही रहती है और उनका रंग माउस ले जाने पर ही दिखता है। यह जानबूझकर किया गया है, ताकि स्क्रीन बोझिल न लगे। बड़ी तालिका या लंबे फ़ॉर्म को उसके अपने टैब में देखकर परखना बेहतर है।</p>
+<h2 id="section-3">3. पठनीयता<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>यह पैनल इंटरफ़ेस की 13 जगहों पर पाठ और उसकी पृष्ठभूमि के बीच WCAG कंट्रास्ट निकालता है: पृष्ठभूमि और बॉक्स का पाठ, लिंक, शीर्षक, मेनू, ऊपरी पट्टी, सक्रिय टैब और छह स्थिति-रंगों वाले बॉक्स शीर्षक।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>स्तर</th>
+<th>कंट्रास्ट</th>
+<th>पढ़ने में</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AAA</strong></td>
+<td>7 या अधिक</td>
+<td>आरामदायक, लंबे समय तक भी</td>
+</tr>
+<tr>
+<td><strong>AA</strong></td>
+<td>4.5 से 7</td>
+<td>सामान्य पाठ के लिए न्यूनतम</td>
+</tr>
+<tr>
+<td><strong>विफल</strong></td>
+<td>4.5 से कम</td>
+<td>कठिन</td>
+</tr>
+</tbody>
+</table></div>
+<p>एक संदेश बताता है कि कितने जोड़े AA सीमा से नीचे हैं। थीम फिर भी इस्तेमाल की जा सकती है। रंगीन शीर्षकों पर BarCodeR हल्का या गहरा पाठ चुनता है, जिसका कंट्रास्ट अधिक हो। पाठ का आकार और कीबोर्ड से नेविगेशन इसमें नहीं परखे जाते।</p>
+<h2 id="section-4">4. स्टार्टअप पर थीम<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>चुनी गई थीम कंप्यूटर पर सभी परियोजनाओं के लिए सहेजी जाती है और अगली बार शुरू करने पर लौट आती है। हमेशा एक ही थीम से खोलने के लिए <strong>पैरामीटर</strong> के <strong>प्रारंभ पर</strong> भाग में <strong>हमेशा एक निश्चित थीम से प्रारंभ करें</strong> चुनें। गैलरी में चुनी गई अंतिम थीम याद रहती है और <strong>अंतिम उपयोग की गई थीम पर लौटें</strong> चुनने पर लौट आती है। कोई थीम सहेजी न हो तो BarCodeR <strong>आसमानी नीला</strong> में खुलता है।</p>
+<p>अगर सहेजना विफल हो, तो एक संदेश दिखता है। थीम बंद करने तक बनी रहती है, पर अगली बार नहीं लौटेगी।</p>
+<p>ब्राउज़र भी मिले हुए अंतिम रंग रखता है, ताकि लोड होते समय डिफ़ॉल्ट थीम न दिखे। अगर वे प्रारंभिक थीम से अलग हों, तो स्क्रीन का रंग एक बार बदलता है। दो खुली विंडो दोबारा लोड होने तक अलग-अलग थीम रख सकती हैं।</p>
+<p>डिस्क से पढ़े गए रंग जाँचे जाते हैं। गलत मान की जगह एक वैकल्पिक रंग लिया जाता है।</p>
+<h2 id="section-5">5. समस्या होने पर<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>समस्या</th>
+<th>कारण</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>शुरू करने पर दूसरी थीम आती है</td>
+<td><strong>पैरामीटर</strong> में <strong>हमेशा एक निश्चित थीम से प्रारंभ करें</strong> चुना हुआ है।</td>
+</tr>
+<tr>
+<td>चुनी गई थीम वापस नहीं आई</td>
+<td>वह सहेजी नहीं जा सकी। देखें कि होम फ़ोल्डर के <code>.BarCodeR_theme</code> फ़ोल्डर में लिखने की अनुमति है।</td>
+</tr>
+<tr>
+<td>चित्र के रंग नहीं बदलते</td>
+<td>वे चित्र के अपने टैब में तय होते हैं।</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="इस पृष्ठ पर">
+    <div class="toc-title">इस पृष्ठ पर</div>
+    <nav><a class="toc-l2" href="#section-1">1. थीम चुनना</a><a class="toc-l2" href="#section-2">2. पूर्वावलोकन</a><a class="toc-l2" href="#section-3">3. पठनीयता</a><a class="toc-l2" href="#section-4">4. स्टार्टअप पर थीम</a><a class="toc-l2" href="#section-5">5. समस्या होने पर</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · ऐप थीम</span><span>दस्तावेज़ संस्करण 1.11.0</span></footer>
+</body>
+</html>

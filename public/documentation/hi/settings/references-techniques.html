@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>पैरामीटर — तकनीकी संदर्भ — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="hi" data-kind="reference" data-module="settings" data-no-result="इस पृष्ठ पर कोई परिणाम नहीं मिला।">
+<a class="skip-link" href="#doc-content">मुख्य सामग्री पर जाएँ</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>ऑनलाइन दस्तावेज़</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>BarCodeR पर वापस जाएँ</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="hi" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" >English</option><option value="es" >Español</option><option value="zh" >中文</option><option value="hi" selected>हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">मॉड्यूल</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">पहले कदम</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">इनपुट डेटा</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">डेटासेट</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">विवरण</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">डेटा संपादन</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">फ़िल्ट्रेशन</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">अन्वेषण</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">विश्लेषण</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      
+    
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">ऐप थीम</a>
+      
+    
+      <a class="module-link active" href="../settings/guides-methodologiques.html">पैरामीटर</a>
+      
+      <nav class="level-nav">
+        <a class="" href="guides-methodologiques.html">पद्धति संबंधी मार्गदर्शिकाएँ</a>
+        <a class="active" href="references-techniques.html">तकनीकी संदर्भ</a>
+      </nav>
+      
+    
+    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.11.0</strong><span>निर्माण तिथि 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">पैरामीटर</a><span>›</span><span>तकनीकी संदर्भ</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="इस पृष्ठ में खोजें…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>इस पृष्ठ पर कोई परिणाम नहीं मिला।</div>
+    <article class="doc-article"><h1 id="top">पैरामीटर — तकनीकी संदर्भ</h1>
+<p>यह पृष्ठ पैरामीटर टैब के कोड का विवरण देता है: फ़ाइलें, इनपुट, आउटपुट, फ़ंक्शन और सहेजा गया डेटा। टैब का उपयोग मार्गदर्शिका में बताया गया है।</p>
+<h2 id="section-1">1. स्रोत फ़ाइलें<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>भूमिका</th>
+<th>पथ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>पैरामीटर टैब का इंटरफ़ेस</td>
+<td><code>modules/settings/mod_settings_ui.R</code></td>
+</tr>
+<tr>
+<td>सर्वर, सेटिंग्स सहेजना और सफ़ाई के काम</td>
+<td><code>modules/settings/mod_settings_server.R</code></td>
+</tr>
+<tr>
+<td>सेटिंग्स की सूची और उन्हें पढ़ने वाले फ़ंक्शन</td>
+<td><code>modules/_shared/_app_settings.R</code></td>
+</tr>
+<tr>
+<td>संग्रहण का आकार, इतिहास की सीमा और पुरानी आँकड़ा फ़ाइलें</td>
+<td><code>modules/_shared/_storage_maintenance.R</code></td>
+</tr>
+<tr>
+<td>हर परियोजना के इंटरफ़ेस की अवस्था सहेजना और वापस लाना</td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+</tr>
+<tr>
+<td>ऑटोसेव का टाइमर, शुरुआत में पुनर्स्थापना और ऐप से जोड़</td>
+<td><code>app.R</code></td>
+</tr>
+<tr>
+<td>शुरुआत में थीम का चुनाव पढ़ना</td>
+<td><code>modules/theme/mod_theme_server.R</code></td>
+</tr>
+<tr>
+<td>स्थानीय उपयोग गणना और होम के आँकड़े</td>
+<td><code>modules/_shared/_usage_stats.R</code>, <code>www/bcr_usage_ping.js</code></td>
+</tr>
+<tr>
+<td>दस्तावेज़ का स्रोत</td>
+<td><code>documentation-src/hi/settings/</code></td>
+</tr>
+<tr>
+<td>निर्मित दस्तावेज़</td>
+<td><code>www/documentation/hi/settings/</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">2. संरचना और मुख्य प्रवाह<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>यह टैब वैश्विक सेटिंग्स सहेजता है और सफ़ाई के काम शुरू करता है। हर सेटिंग वहीं पढ़ी जाती है जहाँ उसकी ज़रूरत है: ऑटोसेव और पुनर्स्थापना के लिए <code>app.R</code>, dpi के लिए निर्यात फ़ंक्शन, बीज के लिए विश्लेषण के इंटरफ़ेस, प्रारंभिक थीम के लिए App Theme और अपने स्विच के लिए उपयोग की गणना।</p>
+<pre tabindex="0"><code class="language-text">पैरामीटर टैब के इनपुट
+      ↓
+persist_setting(key)
+      ↓
+bcr_write_app_settings()
+      ↓
+save/app_settings.rds
+      ↓
+bcr_refresh_runtime_settings()
+      ↓
+सेटिंग का उपयोग करने वाला कोड
+</code></pre>
+<h3 id="section-2-1">2.1. सहेजे गए फ़ील्ड<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
+<p>सेटिंग्स <code>save/app_settings.rds</code> (<code>BCR_APP_SETTINGS_PATH</code>) में रहती हैं। <code>bcr_read_app_settings()</code> छूटे हुए फ़ील्ड <code>bcr_default_app_settings()</code> से भरता है, इसलिए पुरानी फ़ाइल भी पढ़ी जा सकती है।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>फ़ील्ड</th>
+<th>प्रकार</th>
+<th style="text-align:right">डिफ़ॉल्ट</th>
+<th>कहाँ उपयोग होता है</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autosave_enabled</code></td>
+<td>हाँ/नहीं</td>
+<td style="text-align:right"><code>TRUE</code></td>
+<td><code>app.R</code> का ऑटोसेव टाइमर</td>
+</tr>
+<tr>
+<td><code>autosave_interval_min</code></td>
+<td>संख्या</td>
+<td style="text-align:right"><code>10</code></td>
+<td><code>app.R</code> का ऑटोसेव टाइमर</td>
+</tr>
+<tr>
+<td><code>restore_nav_enabled</code></td>
+<td>हाँ/नहीं</td>
+<td style="text-align:right"><code>TRUE</code></td>
+<td><code>app.R</code> और <code>_ui_state.R</code>: अवस्था सहेजना और वापस लाना</td>
+</tr>
+<tr>
+<td><code>default_lang</code></td>
+<td>भाषा कोड</td>
+<td style="text-align:right"><code>fr</code></td>
+<td><code>app.R</code>: शुरुआत में भाषा तय करना</td>
+</tr>
+<tr>
+<td><code>theme_startup_mode</code></td>
+<td><code>last</code> या <code>preset</code></td>
+<td style="text-align:right"><code>last</code></td>
+<td><code>startup_theme()</code></td>
+</tr>
+<tr>
+<td><code>theme_startup_preset</code></td>
+<td>थीम का पहचानकर्ता</td>
+<td style="text-align:right"><code>sky</code></td>
+<td><code>startup_theme()</code></td>
+</tr>
+<tr>
+<td><code>usage_counter_enabled</code></td>
+<td>हाँ/नहीं</td>
+<td style="text-align:right"><code>TRUE</code></td>
+<td>स्थानीय उपयोग गणना (<code>bcr_usage_ping()</code>)</td>
+</tr>
+<tr>
+<td><code>export_dpi</code></td>
+<td>पूर्णांक</td>
+<td style="text-align:right"><code>150</code></td>
+<td><code>bcr_export_dpi()</code>, <code>bcr_png_args()</code>, <code>bcr_webshot_zoom()</code></td>
+</tr>
+<tr>
+<td><code>default_seed</code></td>
+<td>पूर्णांक ≥ 1</td>
+<td style="text-align:right"><code>2026</code></td>
+<td><code>bcr_default_seed()</code></td>
+</tr>
+<tr>
+<td><code>history_max_snapshots</code></td>
+<td>पूर्णांक ≥ 0</td>
+<td style="text-align:right"><code>0</code></td>
+<td><code>bcr_history_max_snapshots()</code>, हाथ से चलाई गई सफ़ाई</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>bcr_write_app_settings()</code> पूरी सूची दोबारा लिखता है और फिर <code>bcr_refresh_runtime_settings()</code> को बुलाता है। पूरी R प्रक्रिया का साझा कैश <code>.bcr_settings_cache</code> हर निर्यात पर फ़ाइल दोबारा पढ़ने से बचाता है।</p>
+<h3 id="section-2-2">2.2. प्राथमिकताएँ लोड करना और लिखना<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<p>नियंत्रण पहले डिफ़ॉल्ट मानों के साथ बनते हैं, फिर <code>session$onFlushed()</code> उनमें <code>save/app_settings.rds</code> के मान रखता है। <code>persisted_settings()</code> केवल सहेजे गए मान देता है। <code>settings_loaded</code> बहाली से पहले लिखने से रोकता है।</p>
+<p>हर <code>observeEvent(..., ignoreInit = TRUE)</code> अपनी सेटिंग के लिए <code>persist_setting(key)</code> को बुलाता है (<code>local()</code> और <code>force()</code> लूप में सही पहचानकर्ता बनाए रखते हैं)। मॉड्यूल फ़ाइल दोबारा पढ़ता है, केवल वही सेटिंग बदलता है और पूरी फ़ाइल एक ही बार में बदल देता है। विफल लेखन पर चेतावनी दिखाई जाती है और नियंत्रण का पिछला मान लौटाया जाता है; गणना के नीचे का वाक्य प्रभावी मान दिखाता रहता है। पुराने बीज 0 को 2026 में सामान्यीकृत किया जाता है।</p>
+<h3 id="section-2-3">2.3. सेटिंग कब लागू होती है<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>कब और कहाँ पढ़ी जाती है</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ऑटोसेव</td>
+<td><code>app.R</code> में <code>autosave_settings()</code> के बदलते ही टाइमर नए अंतराल से फिर शुरू होता है</td>
+</tr>
+<tr>
+<td>पुनर्स्थापना</td>
+<td>सत्र की शुरुआत में, <code>bcr_ui_state_prime()</code> से पहले, <code>bcr_read_app_settings()$restore_nav_enabled</code> पढ़ा जाता है</td>
+</tr>
+<tr>
+<td>प्रारंभिक भाषा</td>
+<td>इंटरफ़ेस बनने से पहले <code>barcoder_app_settings_boot$default_lang</code> पढ़ा जाता है</td>
+</tr>
+<tr>
+<td>प्रारंभिक थीम</td>
+<td>इंटरफ़ेस पहली बार दिखने के बाद <code>startup_theme()</code> सहेजा गया चुनाव पढ़ता है</td>
+</tr>
+<tr>
+<td>बीज</td>
+<td>बीज का हर <code>numericInput</code> बनते समय <code>bcr_default_seed()</code> को बुलाता है</td>
+</tr>
+<tr>
+<td>dpi</td>
+<td>अगले निर्यात से लागू</td>
+</tr>
+<tr>
+<td>इतिहास की सीमा</td>
+<td><code>history_max_snapshots</code> अपने आप कुछ नहीं मिटाता। <code>apply_retention</code> बटन पहले केवल गिनती दिखाता है</td>
+</tr>
+<tr>
+<td>उपयोग गणना</td>
+<td><code>bcr_usage_ping()</code> हर क्रिया पर यह सेटिंग दोबारा पढ़ता है। <code>save/usage_stats.rds</code> परियोजनाओं के बाहर रहती है</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-4">2.4. ऑटोसेव प्रवाह<a aria-label="Permalink" class="heading-anchor" href="#section-2-4">#</a></h3>
+<p><code>app.R</code>, <code>mod_settings_server()</code> के सहेजे गए मान <code>_app_settings.R</code> के <code>bcr_start_autosave_timer()</code> को देता है। केवल <code>autosave_enabled</code> और <code>autosave_interval_min</code>, <code>timer_config</code> बदलते हैं; दूसरी प्राथमिकता उलटी गिनती फिर से शुरू नहीं करती। ऑटोसेव चालू करने या अंतराल बदलने से तत्काल सहेजे बिना <code>due_at</code> तय होता है। उस समय <code>session_dirty()</code> सही हो तो <code>persist_current_project()</code> चलता है। सफल होने पर <code>session_dirty(FALSE)</code> और <code>autosave_last()</code> अपडेट होते हैं।</p>
+<p><code>autosave_next_at()</code> शीर्ष पट्टी के लिए वही समय-सीमा प्रकाशित करता है। टाइमर <code>due_at</code> से पहले कुछ नहीं सहेजता। ऑटोसेव विफल हो तो कोई संदेश नहीं आता; हाथ से सहेजने पर विफलता दिखाई जाती है।</p>
+<h3 id="section-2-5">2.5. इंटरफ़ेस की पुनर्स्थापना<a aria-label="Permalink" class="heading-anchor" href="#section-2-5">#</a></h3>
+<pre tabindex="0"><code class="language-text">bcr_read_app_settings()
+      ↓ restore_nav_enabled
+bcr_read_ui_state()
+      ↓
+bcr_ui_state_prime(session)
+      ↓
+bcr_apply_nav() + bcr_restore_param()
+      ↓
+नियंत्रण तुरंत बनते हैं, या टैब के पहली बार खुलने पर
+</code></pre>
+<p><code>bcr_write_ui_state()</code> यह अवस्था परियोजना के फ़ोल्डर में लिखता है, सेटिंग्स की फ़ाइल में नहीं। पुनर्स्थापना चालू हो तो टैब बदलते ही खुला टैब दर्ज होता है। परियोजना सहेजते समय <code>persist_current_project()</code> खुला टैब और सेटिंग्स दोनों दर्ज करता है।</p>
+<h3 id="section-2-6">2.6. निर्यात का विभेदन<a aria-label="Permalink" class="heading-anchor" href="#section-2-6">#</a></h3>
+<p><code>BCR_EXPORT_REFERENCE_DPI = 150L</code> संदर्भ विभेदन है।</p>
+<pre tabindex="0"><code class="language-text">export_dpi
+   ↓
+bcr_export_scale() = export_dpi / 150
+   ↓
+bcr_png_args(width, height, base_res)
+   ↓
+width × scale ; height × scale ; res × scale
+</code></pre>
+<p>ब्राउज़र से होने वाले निर्यात <code>BCR_WEBSHOT_BASE_DPI = 96L</code> और <code>bcr_webshot_zoom() = export_dpi / 96</code> का उपयोग करते हैं। छोटे चित्र इन फ़ंक्शनों से नहीं बनने चाहिए।</p>
+<h3 id="section-2-7">2.7. संग्रहण रखरखाव प्रवाह<a aria-label="Permalink" class="heading-anchor" href="#section-2-7">#</a></h3>
+<p><code>bcr_storage_overview()</code> <code>save/projects</code> और <code>save/session</code> मापता है, और पुराने संस्करण की फ़ाइलें बची हों तो <code>save/telemetry</code> भी। दोनों सफ़ाइयों में पहला क्लिक कुछ नहीं मिटाता: वह फ़ाइलों के पथ, आकार और बदलने का समय दर्ज करता है (<code>bcr_storage_file_signature()</code>)। पुष्टि के बाद <code>bcr_delete_approved_files()</code> को केवल यही फ़ाइलें मिलती हैं: नई फ़ाइलें बनी रहती हैं। स्वीकृत फ़ाइल बदलने पर हटाना रद्द होता है; आंशिक विफलता बताई जाती है।</p>
+<p><code>bcr_prune_history_dir()</code> हर चित्र की फ़ाइलें एक साथ रखता है और नाम में लिखी तारीख के आधार पर सबसे नए चित्र बचाता है। पसंदीदा नहीं गिने जाते। केवल <code>BCR_FIGURE_GALLERIES</code> के फ़ोल्डर शामिल हैं; नया इतिहास वहाँ जोड़ना होता है। पुरानी आँकड़ा फ़ाइलों की सफ़ाई पूरे <code>save/telemetry</code> पर होती है।</p>
+<h3 id="section-2-8">2.8. कई सत्र एक साथ<a aria-label="Permalink" class="heading-anchor" href="#section-2-8">#</a></h3>
+<p><code>save/app_settings.rds</code> और <code>.bcr_settings_cache</code> पूरी R प्रक्रिया के लिए एक ही हैं। सेटिंग्स परियोजना या उपयोगकर्ता के अनुसार अलग नहीं होतीं। टैब के इनपुट, <code>autosave_last()</code>, <code>autosave_next_at()</code> और ऑटोसेव का टाइमर हर Shiny सत्र के अपने होते हैं।</p>
+<p>जब कई सत्र एक ही प्रक्रिया साझा करते हैं, तो एक में बदली गई सेटिंग बाकी सभी के फ़ंक्शनों पर तुरंत लागू होती है, पर वहाँ पहले से दिख रहे फ़ील्ड नहीं बदलते। हर उपयोगकर्ता की अलग सेटिंग्स के लिए अलग इंस्टॉलेशन चाहिए।</p>
+<h2 id="section-3">3. Shiny इनपुट<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>पहचानकर्ता</th>
+<th>विजेट</th>
+<th>UI स्रोत</th>
+<th>सर्वर में उपयोग</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autosave_enabled</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_settings_ui.R:125</code></td>
+<td>सहेजा जाता है; <code>app.R</code> को लौटाया जाता है</td>
+</tr>
+<tr>
+<td><code>autosave_interval_min</code></td>
+<td><code>settings_picker()</code> से बना <code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:49</code></td>
+<td>सहेजा जाता है; टाइमर का अंतराल</td>
+</tr>
+<tr>
+<td><code>restore_nav_enabled</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_settings_ui.R:150</code></td>
+<td>सहेजा जाता है; पुनर्स्थापना चालू या बंद</td>
+</tr>
+<tr>
+<td><code>default_lang</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:165</code></td>
+<td>सहेजा जाता है; अगली शुरुआत से लागू</td>
+</tr>
+<tr>
+<td><code>theme_startup_mode</code></td>
+<td><code>radioButtons</code></td>
+<td><code>mod_settings_ui.R:50</code></td>
+<td>सहेजा जाता है; प्रारंभिक थीम का नियम</td>
+</tr>
+<tr>
+<td><code>theme_startup_preset</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:54</code></td>
+<td>सहेजा जाता है; <code>preset</code> चुनने पर लागू थीम</td>
+</tr>
+<tr>
+<td><code>default_seed</code></td>
+<td><code>numericInput</code></td>
+<td><code>mod_settings_ui.R:205</code></td>
+<td>सहेजा जाता है; नए बीज फ़ील्ड का डिफ़ॉल्ट मान</td>
+</tr>
+<tr>
+<td><code>export_dpi</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:55</code></td>
+<td>सहेजा जाता है; निर्यात फ़ंक्शन</td>
+</tr>
+<tr>
+<td><code>history_max_snapshots</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_settings_ui.R:56</code></td>
+<td>सहेजा जाता है; सफ़ाई की सीमा</td>
+</tr>
+<tr>
+<td><code>apply_retention</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_settings_ui.R:261</code></td>
+<td>पहले गिनती, फिर पुष्टि की विंडो</td>
+</tr>
+<tr>
+<td><code>purge_former_statistics</code></td>
+<td>गतिशील <code>actionButton</code></td>
+<td><code>mod_settings_server.R:316</code></td>
+<td>फ़ाइलें बची हों तो दिखता है; पहले गिनती, फिर पुष्टि की विंडो</td>
+</tr>
+<tr>
+<td><code>refresh_storage</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_settings_ui.R:263</code></td>
+<td><code>storage_refresh()</code> का मान बढ़ाता है</td>
+</tr>
+<tr>
+<td><code>usage_counter_enabled</code></td>
+<td><code>prettySwitch</code></td>
+<td><code>mod_settings_ui.R:276</code></td>
+<td>सहेजा जाता है; उपयोग की गणना हर क्रिया पर इसे पढ़ती है</td>
+</tr>
+<tr>
+<td><code>reset_usage</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_settings_ui.R:283</code></td>
+<td>पुष्टि की विंडो</td>
+</tr>
+<tr>
+<td><code>confirm_retention</code></td>
+<td>गतिशील <code>actionButton</code></td>
+<td><code>mod_settings_server.R:265</code></td>
+<td>इतिहास की सफ़ाई चलाता है</td>
+</tr>
+<tr>
+<td><code>confirm_purge_former_statistics</code></td>
+<td>गतिशील <code>actionButton</code></td>
+<td><code>mod_settings_server.R:333</code></td>
+<td>दिखाई गई पुरानी फ़ाइलें मिटाता है</td>
+</tr>
+<tr>
+<td><code>confirm_reset_usage</code></td>
+<td>गतिशील <code>actionButton</code></td>
+<td><code>mod_settings_server.R:159</code></td>
+<td><code>save/usage_stats.rds</code> और मेमोरी के मान मिटाता है</td>
+</tr>
+</tbody>
+</table></div>
+<p>इनमें से दस इनपुट <code>save/app_settings.rds</code> में सहेजे जाते हैं: तालिका 2.1 के फ़ील्ड। बटन नहीं सहेजे जाते।</p>
+<h2 id="section-4">4. Shiny आउटपुट और लौटाया गया मान<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>पहचानकर्ता</th>
+<th>प्रकार</th>
+<th>भूमिका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>output$autosave_status</code></td>
+<td><code>renderUI</code></td>
+<td>पिछले सफल ऑटोसेव का समय दिखाता है (<code>vals$autosave_last()</code>), या बताता है कि अब तक कोई नहीं हुआ</td>
+</tr>
+<tr>
+<td><code>output$storage_usage</code></td>
+<td><code>renderUI</code></td>
+<td>परियोजनाओं और सत्र के आकार की तालिका और कुल योग</td>
+</tr>
+<tr>
+<td><code>output$usage_counter_status</code></td>
+<td><code>renderUI</code></td>
+<td>गणना चालू है या बंद, यह दिखाता है</td>
+</tr>
+<tr>
+<td><code>output$former_statistics</code></td>
+<td><code>renderUI</code></td>
+<td>पुरानी फ़ाइलें बची हों तो मिटाने का बटन दिखाता है</td>
+</tr>
+<tr>
+<td>मॉड्यूल का लौटाया गया मान</td>
+<td><code>reactive(persisted_settings())</code></td>
+<td>वर्तमान सेटिंग्स <code>app.R</code> को देता है, मुख्यतः ऑटोसेव के टाइमर के लिए</td>
+</tr>
+</tbody>
+</table></div>
+<p>यह मॉड्यूल डाउनलोड के लिए कोई फ़ाइल नहीं बनाता और किसी डेटासेट को नहीं बदलता।</p>
+<h2 id="section-5">5. फ़ंक्शन, स्थिरांक और अवस्थाएँ<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<h3 id="section-5-1">5.1. इंटरफ़ेस और सर्वर<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>फ़ंक्शन / अवस्था</th>
+<th>फ़ाइल : पंक्ति</th>
+<th>भूमिका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mod_settings_ui()</code></td>
+<td><code>modules/settings/mod_settings_ui.R:60</code></td>
+<td>सेटिंग्स के सात खंड बनाता है।</td>
+</tr>
+<tr>
+<td><code>settings_picker()</code></td>
+<td><code>modules/settings/mod_settings_ui.R:70</code></td>
+<td><code>container = "body"</code> के साथ <code>pickerInput</code> बनाता है, ताकि सूची बॉक्स के किनारे पर न कटे।</td>
+</tr>
+<tr>
+<td><code>settings_box()</code></td>
+<td><code>modules/settings/mod_settings_ui.R:85</code></td>
+<td>सातों पैनलों को एक जैसा रूप देता है।</td>
+</tr>
+<tr>
+<td><code>mod_settings_server()</code></td>
+<td><code>modules/settings/mod_settings_server.R:8</code></td>
+<td>सेटिंग्स वापस लाता है, सहेजता है और लौटाता है। स्थिति के वाक्य और सफ़ाई के काम भी यहीं हैं।</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/settings/mod_settings_server.R:13</code></td>
+<td>वर्तमान भाषा में सर्वर का पाठ देता है।</td>
+</tr>
+<tr>
+<td><code>settings_loaded()</code></td>
+<td><code>mod_settings_server.R:32</code></td>
+<td>सहेजे गए मान वापस आने से पहले लिखने से रोकने वाला ताला।</td>
+</tr>
+<tr>
+<td><code>persisted_settings()</code></td>
+<td><code>modules/settings/mod_settings_server.R:31</code></td>
+<td>सहेजी गई सेटिंग्स रखता है, जो शुरू में और हर लेखन के बाद पढ़ी जाती हैं।</td>
+</tr>
+<tr>
+<td><code>persist_setting(key)</code></td>
+<td><code>modules/settings/mod_settings_server.R:57</code></td>
+<td><code>settings_loaded()</code> सही होने पर सेटिंग लिखता है।</td>
+</tr>
+<tr>
+<td><code>storage_refresh()</code></td>
+<td><code>mod_settings_server.R:176</code></td>
+<td>संग्रहण का पैनल दोबारा बनवाने वाला गिनती-मान।</td>
+</tr>
+<tr>
+<td><code>area_label()</code></td>
+<td><code>modules/settings/mod_settings_server.R:179</code></td>
+<td>संग्रहण की तालिका की तीन श्रेणियों के नाम का अनुवाद करता है।</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-2">5.2. सेटिंग्स और उन्हें पढ़ने वाले फ़ंक्शन<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>फ़ंक्शन / स्थिरांक</th>
+<th>फ़ाइल : पंक्ति</th>
+<th>भूमिका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BCR_APP_SETTINGS_PATH</code></td>
+<td><code>_app_settings.R:9</code></td>
+<td>सापेक्ष पथ <code>save/app_settings.rds</code>।</td>
+</tr>
+<tr>
+<td><code>BCR_EXPORT_REFERENCE_DPI</code></td>
+<td><code>_app_settings.R:21</code></td>
+<td>संदर्भ विभेदन <code>150L</code>।</td>
+</tr>
+<tr>
+<td><code>bcr_default_app_settings()</code></td>
+<td><code>_app_settings.R:23</code></td>
+<td>दस सेटिंग्स के डिफ़ॉल्ट मान लौटाता है।</td>
+</tr>
+<tr>
+<td><code>bcr_read_app_settings()</code></td>
+<td><code>_app_settings.R:60</code></td>
+<td>RDS पढ़ता है और छूटे फ़ील्ड डिफ़ॉल्ट मानों से भरता है।</td>
+</tr>
+<tr>
+<td><code>bcr_write_app_settings()</code></td>
+<td><code>_app_settings.R:110</code></td>
+<td>सूची सहेजता है और कैश अपडेट करता है।</td>
+</tr>
+<tr>
+<td><code>.bcr_settings_cache</code></td>
+<td><code>_app_settings.R:124</code></td>
+<td>सेटिंग्स की ताज़ा सूची रखने वाला environment, पूरी R प्रक्रिया के लिए एक।</td>
+</tr>
+<tr>
+<td><code>bcr_runtime_settings()</code></td>
+<td><code>_app_settings.R:126</code></td>
+<td>कैश पढ़ता है। कैश खाली हो तो डिस्क से भरता है।</td>
+</tr>
+<tr>
+<td><code>bcr_refresh_runtime_settings()</code></td>
+<td><code>_app_settings.R:133</code></td>
+<td>डिफ़ॉल्ट मानों से पूरी की गई सूची कैश में रखता है।</td>
+</tr>
+<tr>
+<td><code>bcr_export_dpi()</code></td>
+<td><code>_app_settings.R:145</code></td>
+<td>dpi को 72 से 600 के बीच जाँचता है। इसके बाहर हो तो 150 लौटाता है।</td>
+</tr>
+<tr>
+<td><code>bcr_export_scale()</code></td>
+<td><code>_app_settings.R:150</code></td>
+<td><code>dpi / 150</code> निकालता है।</td>
+</tr>
+<tr>
+<td><code>bcr_png_args()</code></td>
+<td><code>_app_settings.R:164</code></td>
+<td><code>grDevices::png()</code> के लिए चौड़ाई, ऊँचाई और विभेदन को गुणा करता है।</td>
+</tr>
+<tr>
+<td><code>BCR_WEBSHOT_BASE_DPI</code></td>
+<td><code>_app_settings.R:178</code></td>
+<td>ब्राउज़र का संदर्भ विभेदन <code>96L</code>।</td>
+</tr>
+<tr>
+<td><code>bcr_webshot_zoom()</code></td>
+<td><code>_app_settings.R:180</code></td>
+<td>webshot का ज़ूम <code>dpi / 96</code> निकालता है।</td>
+</tr>
+<tr>
+<td><code>bcr_default_seed()</code></td>
+<td><code>_app_settings.R:185</code></td>
+<td>जाँचा हुआ बीज लौटाता है, या मॉड्यूल का दिया वैकल्पिक मान।</td>
+</tr>
+<tr>
+<td><code>bcr_history_max_snapshots()</code></td>
+<td><code>_app_settings.R:191</code></td>
+<td>इतिहास की सीमा लौटाता है। अमान्य या ऋणात्मक मान 0 माना जाता है।</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-3">5.3. संग्रहण की सफ़ाई<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>फ़ंक्शन / स्थिरांक</th>
+<th>फ़ाइल : पंक्ति</th>
+<th>भूमिका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BCR_FIGURE_GALLERIES</code></td>
+<td><code>_storage_maintenance.R:11</code></td>
+<td>उन चित्र फ़ोल्डरों की सूची जिन्हें सीमा साफ़ कर सकती है, और उनके फ़ाइल नामों का आरंभ।</td>
+</tr>
+<tr>
+<td><code>bcr_format_bytes()</code></td>
+<td><code>_storage_maintenance.R:63</code></td>
+<td>बाइट की संख्या को B से TB तक की इकाई में लिखता है।</td>
+</tr>
+<tr>
+<td><code>bcr_dir_usage()</code></td>
+<td><code>_storage_maintenance.R:76</code></td>
+<td>फ़ोल्डर और उसके उप-फ़ोल्डरों का आकार और फ़ाइलों की संख्या निकालता है।</td>
+</tr>
+<tr>
+<td><code>bcr_storage_overview()</code></td>
+<td><code>_storage_maintenance.R:90</code></td>
+<td><code>projects</code> और <code>session</code> का आकार निकालता है, और फ़ाइलें बची हों तो <code>telemetry</code> का भी।</td>
+</tr>
+<tr>
+<td><code>bcr_prune_history_dir()</code></td>
+<td><code>_storage_maintenance.R:128</code></td>
+<td>किसी फ़ोल्डर में सीमा से अधिक चित्र खोजता या मिटाता है।</td>
+</tr>
+<tr>
+<td><code>bcr_delete_approved_files()</code></td>
+<td><code>_storage_maintenance.R:233</code></td>
+<td>बताई गई फ़ाइलें मिटाता है, जब तक उनमें से कोई इस बीच बदली न हो।</td>
+</tr>
+<tr>
+<td><code>bcr_prune_all_histories()</code></td>
+<td><code>_storage_maintenance.R:163</code></td>
+<td>सभी परियोजनाओं पर सीमा लागू करता है। डिफ़ॉल्ट <code>dry_run = TRUE</code> में कुछ नहीं मिटता।</td>
+</tr>
+<tr>
+<td><code>bcr_former_statistics_dir()</code></td>
+<td><code>_storage_maintenance.R:249</code></td>
+<td>पुरानी आँकड़ा फ़ाइलों का फ़ोल्डर।</td>
+</tr>
+<tr>
+<td><code>bcr_former_statistics_files()</code></td>
+<td><code>_storage_maintenance.R:251</code></td>
+<td>उसमें बची फ़ाइलों की सूची देता है।</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-4">5.4. परियोजना की अवस्था वापस लाना<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>फ़ंक्शन</th>
+<th>फ़ाइल : पंक्ति</th>
+<th>भूमिका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bcr_capture_nav()</code></td>
+<td><code>_ui_state.R:21</code></td>
+<td>खुले टैब बताने वाले इनपुट दर्ज करता है।</td>
+</tr>
+<tr>
+<td><code>bcr_read_ui_state()</code></td>
+<td><code>_ui_state.R:32</code></td>
+<td>परियोजना में सहेजे गए टैब और सेटिंग्स पढ़ता है।</td>
+</tr>
+<tr>
+<td><code>bcr_capture_params()</code></td>
+<td><code>_ui_state.R:70</code></td>
+<td>सहेजी जा सकने वाली सेटिंग्स दर्ज करता है।</td>
+</tr>
+<tr>
+<td><code>bcr_ui_state_prime()</code></td>
+<td><code>_ui_state.R:222</code></td>
+<td>सत्र की शुरुआत में सहेजी गई अवस्था एक बार पढ़ता है, या पुनर्स्थापना बंद करता है।</td>
+</tr>
+<tr>
+<td><code>bcr_restore_param()</code></td>
+<td><code>_ui_state.R:258</code></td>
+<td>सहेजा गया मान मॉड्यूल को देता है, यदि वह अब भी विकल्पों में हो।</td>
+</tr>
+<tr>
+<td><code>bcr_write_ui_state()</code></td>
+<td><code>_ui_state.R:465</code></td>
+<td>टैब और सेटिंग्स को पुरानी अवस्था में मिलाकर परियोजना में लिखता है।</td>
+</tr>
+<tr>
+<td><code>bcr_apply_nav()</code></td>
+<td><code>_ui_state.R:486</code></td>
+<td>सहेजे गए टैब दोबारा खोलता है।</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5-5">5.5. <code>app.R</code> में जोड़<a aria-label="Permalink" class="heading-anchor" href="#section-5-5">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>तत्व</th>
+<th>संदर्भ</th>
+<th>भूमिका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>barcoder_app_settings_boot</code></td>
+<td><code>app.R:156</code></td>
+<td>भाषा तय होने से पहले सेटिंग्स पढ़ता है।</td>
+</tr>
+<tr>
+<td><code>restore_ui_enabled</code></td>
+<td><code>app.R:1718</code></td>
+<td>सत्र की शुरुआत में पढ़ा गया पुनर्स्थापना का चुनाव।</td>
+</tr>
+<tr>
+<td><code>persist_current_project()</code></td>
+<td><code>app.R:1775</code></td>
+<td>परियोजना का रजिस्टर और इंटरफ़ेस की अवस्था सहेजता है।</td>
+</tr>
+<tr>
+<td><code>autosave_last()</code></td>
+<td><code>app.R:2176</code></td>
+<td>सत्र के पिछले सफल ऑटोसेव का समय।</td>
+</tr>
+<tr>
+<td><code>autosave_next_at()</code></td>
+<td><code>app.R:2179</code></td>
+<td>अगले ऑटोसेव का समय, उलटी गिनती के लिए।</td>
+</tr>
+<tr>
+<td><code>autosave_settings</code></td>
+<td><code>app.R:2181</code></td>
+<td><code>mod_settings_server()</code> का लौटाया गया reactive मान।</td>
+</tr>
+<tr>
+<td>ऑटोसेव का observer</td>
+<td><code>app.R:2185</code></td>
+<td>टाइमर फिर शुरू करता है और <code>session_dirty()</code> सही होने पर ही सहेजता है।</td>
+</tr>
+<tr>
+<td><code>input$tabs</code> का observer</td>
+<td><code>app.R:2192</code></td>
+<td>पुनर्स्थापना चालू हो तो टैब बदलते ही खुला टैब सहेजता है।</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-6">6. उपयोग किए गए बाहरी पैकेज और फ़ंक्शन<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>इस टैब में इस्तेमाल होने वाले पैकेज फ़ंक्शन। बेस R फ़ंक्शन (<code>sum</code>, <code>merge</code>, <code>data.frame</code> आदि) यहाँ नहीं दिए गए हैं।</p>
+<p>यह टैब कोई वैज्ञानिक विश्लेषण नहीं करता। ये पैकेज नियंत्रण दिखाने, सेटिंग्स मिलाने और संग्रहण की सफ़ाई के काम आते हैं।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>श्रेणी</th>
+<th>पैकेज</th>
+<th>फ़ंक्शन</th>
+<th>BarCodeR में उपयोग</th>
+<th>मुख्य स्रोत</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>विज़ुअलाइज़ेशन / इंटरफ़ेस</td>
+<td><code>shinyWidgets</code></td>
+<td><code>shinyWidgets::pickerInput()</code>, <code>shinyWidgets::pickerOptions()</code>, <code>shinyWidgets::prettySwitch()</code>, <code>shinyWidgets::updatePickerInput()</code>, <code>shinyWidgets::updatePrettySwitch()</code></td>
+<td>सेटिंग्स की चयन सूचियाँ और स्विच बनाता है और उनमें सहेजे गए मान रखता है।</td>
+<td><code>modules/settings/mod_settings_ui.R / mod_settings_server.R</code></td>
+</tr>
+<tr>
+<td>फ़ाइल / सिस्टम</td>
+<td><code>tools</code></td>
+<td><code>tools::file_path_sans_ext()</code></td>
+<td>इतिहास की सीमा लागू करने से पहले एक ही चित्र की फ़ाइलें पहचानने के लिए एक्सटेंशन हटाता है।</td>
+<td><code>modules/_shared/_storage_maintenance.R</code></td>
+</tr>
+<tr>
+<td>ऑब्जेक्ट और डेटा</td>
+<td><code>utils</code></td>
+<td><code>utils::modifyList()</code></td>
+<td>सेटिंग्स को डिफ़ॉल्ट मानों से मिलाता है, और सहेजते समय इंटरफ़ेस की अवस्था को भी।</td>
+<td><code>modules/_shared/_ui_state.R / modules/_shared/_app_settings.R</code></td>
+</tr>
+<tr>
+<td>विज़ुअलाइज़ेशन / इंटरफ़ेस</td>
+<td><code>bs4Dash</code></td>
+<td><code>bs4Dash::box()</code>, <code>bs4Dash::updateTabItems()</code></td>
+<td>पैरामीटर टैब के पैनल बनाता है और पिछला खुला टैब वापस लाने में काम आता है।</td>
+<td><code>modules/settings/mod_settings_ui.R / modules/_shared/_ui_state.R</code></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="इस पृष्ठ पर">
+    <div class="toc-title">इस पृष्ठ पर</div>
+    <nav><a class="toc-l2" href="#section-1">1. स्रोत फ़ाइलें</a><a class="toc-l2" href="#section-2">2. संरचना और मुख्य प्रवाह</a><a class="toc-l3" href="#section-2-1">2.1. सहेजे गए फ़ील्ड</a><a class="toc-l3" href="#section-2-2">2.2. प्राथमिकताएँ लोड करना और लिखना</a><a class="toc-l3" href="#section-2-3">2.3. सेटिंग कब लागू होती है</a><a class="toc-l3" href="#section-2-4">2.4. ऑटोसेव प्रवाह</a><a class="toc-l3" href="#section-2-5">2.5. इंटरफ़ेस की पुनर्स्थापना</a><a class="toc-l3" href="#section-2-6">2.6. निर्यात का विभेदन</a><a class="toc-l3" href="#section-2-7">2.7. संग्रहण रखरखाव प्रवाह</a><a class="toc-l3" href="#section-2-8">2.8. कई सत्र एक साथ</a><a class="toc-l2" href="#section-3">3. Shiny इनपुट</a><a class="toc-l2" href="#section-4">4. Shiny आउटपुट और लौटाया गया मान</a><a class="toc-l2" href="#section-5">5. फ़ंक्शन, स्थिरांक और अवस्थाएँ</a><a class="toc-l3" href="#section-5-1">5.1. इंटरफ़ेस और सर्वर</a><a class="toc-l3" href="#section-5-2">5.2. सेटिंग्स और उन्हें पढ़ने वाले फ़ंक्शन</a><a class="toc-l3" href="#section-5-3">5.3. संग्रहण की सफ़ाई</a><a class="toc-l3" href="#section-5-4">5.4. परियोजना की अवस्था वापस लाना</a><a class="toc-l3" href="#section-5-5">5.5. app.R में जोड़</a><a class="toc-l2" href="#section-6">6. उपयोग किए गए बाहरी पैकेज और फ़ंक्शन</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · पैरामीटर</span><span>दस्तावेज़ संस्करण 1.11.0</span></footer>
+</body>
+</html>

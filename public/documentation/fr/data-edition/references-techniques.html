@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Data Edition — Références techniques — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="fr" data-kind="reference" data-module="data-edition" data-no-result="Aucun résultat trouvé dans cette page.">
-<a class="skip-link" href="#doc-content">Références techniques</a>
+<a class="skip-link" href="#doc-content">Aller au contenu</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentation BarCodeR</strong><small>Documentation embarquée — fonctionne hors connexion</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentation BarCodeR</strong><small>Documentation en ligne</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>Retour à BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">Premiers pas</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>Version de la documentation</span><strong>1.9.0</strong><span>Générée le 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Paramètres</a>
+      
+    
+    <div class="version-block"><span>Version de la documentation</span><strong>1.11.0</strong><span>Générée le 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,79 +75,77 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>Aucun résultat trouvé dans cette page.</div>
     <article class="doc-article"><h1 id="top">Data Edition — Références techniques</h1>
-<p>Inventaire technique généré à partir du code réellement embarqué dans cette version de BarCodeR.</p>
-<blockquote>
-<p><strong>Cette page est régénérée par documentation-src/build_docs.py. Les noms de fonctions, identifiants et lignes proviennent du code source actuel.</strong></p>
-</blockquote>
+<p>Cette page décrit le code de l’onglet Data Edition : fichiers, entrées, sorties, contrôles et fonctions. L’utilisation de l’onglet est décrite dans le guide.</p>
 <h2 id="section-1">1. Fichiers sources<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Rôle</th>
-<th>Path</th>
+<th>Chemin</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Main interface</td>
+<td>Interface de l’onglet</td>
 <td><code>modules/dataedition/mod_dataedition_main_ui.R</code></td>
 </tr>
 <tr>
-<td>Main server and edit log</td>
+<td>Dataset à éditer, log et enregistrement sous un nom</td>
 <td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
 </tr>
 <tr>
-<td>Metadata editor</td>
+<td>Éditeur des métadonnées</td>
 <td><code>modules/dataedition/edit_metadata/</code></td>
 </tr>
 <tr>
-<td>OTU editor</td>
+<td>Éditeur de l’OTU table</td>
 <td><code>modules/dataedition/edit_otu/</code></td>
 </tr>
 <tr>
-<td>Taxonomy editor</td>
+<td>Éditeur de la taxonomie</td>
 <td><code>modules/dataedition/edit_taxonomy/</code></td>
 </tr>
 <tr>
-<td>Full component import/export/deletion</td>
+<td>Import, export et suppression de tables</td>
 <td><code>modules/dataedition/input_tables/</code></td>
 </tr>
 <tr>
-<td>Active-dataset synchronization</td>
-<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>Lecture des fichiers à fusionner et des décimales à virgule</td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
 </tr>
 <tr>
-<td>Dataset naming</td>
+<td>Règles des noms de datasets</td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
 </tr>
 <tr>
-<td>Application integration</td>
-<td><code>app.R</code></td>
+<td>Lien entre le sélecteur et le dataset actif</td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
 </tr>
 <tr>
-<td>Documentation source</td>
+<td>Source de la documentation</td>
 <td><code>documentation-src/fr/data-edition/</code></td>
 </tr>
 <tr>
-<td>Generated documentation</td>
+<td>Documentation générée</td>
 <td><code>www/documentation/fr/data-edition/</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="section-2">2. Architecture et flux principaux<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<pre tabindex="0"><code class="language-text">datasets() + active_ds()
-  → selected_dataset
-  → metadata / OTU / taxonomy local editor state
-  → immediate apply to the phyloseq object
-  → datasets() replacement
-  → edit_log append
-  → explicit project save in Datasets
-</code></pre>
-<pre tabindex="0"><code class="language-text">full component import
-  → fileInput selection
-  → identifier and coverage checks
-  → slot replacement
-  → local editors must be refreshed
+<p>Chaque action remplace une table de l’objet phyloseq dans <code>datasets()</code>, puis ajoute une entrée à son attribut <code>edit_log</code>. Le projet n’est pas écrit sur le disque ici.</p>
+<pre tabindex="0"><code class="language-text">cell, column, merge, undo, reset
+  → apply_meta()  |  apply_otu()  |  apply_tax()
+  → apply_otu() only: taxonomy, metadata, sequences and tree put in line
+  → datasets()
+  → log_append() → attr(ps, "edit_log")
+
+file chosen in the import panel
+  → do_import()                      names checked, missing names added or file refused
+  → datasets() → log_append()
+  → the editor of that table reloads
+
+duplicate_before_edit, save_to_registry
+  → copy in datasets() → active_ds() → log_append()
 </code></pre>
 <h3 id="section-2-1">2.1. État réactif et mémoire<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
 <div class="table-wrap"><table>
@@ -150,361 +157,546 @@
 </thead>
 <tbody>
 <tr>
-<td><code>selected_dataset</code></td>
-<td>Dataset édité et synchronisé avec active_ds().</td>
+<td><code>selected_dataset()</code></td>
+<td>Dataset édité : le choix du sélecteur, sinon le dataset actif.</td>
 </tr>
 <tr>
-<td><code>edit_log</code></td>
-<td>Attribut du phyloseq contenant la trace descriptive des opérations.</td>
+<td><code>meta_data()</code>, <code>otu_data()</code>, <code>tax_data()</code></td>
+<td>Table affichée par chaque éditeur.</td>
 </tr>
 <tr>
-<td><code>initial_data</code> / <code>previous_data</code></td>
-<td>États locaux utilisés par Réinitialiser et Annuler dans chaque sous-module.</td>
+<td><code>meta_prev()</code>, <code>otu_prev()</code>, <code>tax_prev()</code></td>
+<td>État d’avant la dernière action, pour l’annulation. Un seul niveau est gardé.</td>
 </tr>
 <tr>
-<td><code>tax_edit_info_seen</code></td>
-<td>Indique si l'avertissement préalable à l'édition taxonomique a été affiché.</td>
+<td><code>meta_initial()</code>, <code>otu_initial()</code>, <code>tax_initial()</code></td>
+<td>État au chargement de la table, pour la réinitialisation.</td>
 </tr>
 <tr>
-<td><code>replacement_preview</code></td>
-<td>Inventaire des cellules taxonomiques correspondant aux motifs de remplacement.</td>
+<td><code>meta_source()</code>, <code>otu_source()</code>, <code>tax_source()</code></td>
+<td>Dernière table lue dans le dataset. La comparer avec l’actuelle montre une modification faite ailleurs.</td>
 </tr>
 <tr>
-<td><code>pending_save_label</code></td>
-<td>Nom nettoyé en attente de confirmation avant écrasement d'un autre dataset.</td>
+<td><code>taxa_are_rows_state()</code></td>
+<td>Sens de l’OTU table.</td>
+</tr>
+<tr>
+<td><code>removed_parts()</code>, <code>taxa_to_initial()</code></td>
+<td>Ce que portaient les taxons et les échantillons supprimés, et leurs noms au chargement.</td>
+</tr>
+<tr>
+<td><code>tax_edit_confirmed()</code></td>
+<td>Fenêtre de la première modification taxonomique déjà montrée. Remis à <code>FALSE</code> à chaque choix de dataset.</td>
+</tr>
+<tr>
+<td><code>attr(ps, "edit_log")</code></td>
+<td>Liste des actions : date, table, action, détail, dimensions et avertissements.</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-2">2.2. Chaînes de traçabilité<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
-<pre tabindex="0"><code class="language-text">cell / structure action
-  → capture previous local state
-  → rebuild sample_data / otu_table / tax_table
-  → update datasets()[selected_dataset]
-  → append edit_log
-  → mark project unsaved
-</code></pre>
-<pre tabindex="0"><code class="language-text">Save under another name
-  → edited source already changed
-  → copy current edited state to a new registry key
-  → new key becomes active
-  → project still requires explicit disk save
-</code></pre>
+<h3 id="section-2-2">2.2. Tables remises en accord avec l’OTU table<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Fonction</th>
+<th>Règle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tax_table</code></td>
+<td><code>apply_otu()</code></td>
+<td>Lignes gardées et rangées dans l’ordre des taxons. Un taxon inconnu reçoit <code>NA</code>.</td>
+</tr>
+<tr>
+<td><code>sam_data</code></td>
+<td><code>align_sample_data_to_samples()</code></td>
+<td>Ligne vide pour un nouvel échantillon, ligne retirée pour un échantillon absent.</td>
+</tr>
+<tr>
+<td><code>refseq</code></td>
+<td><code>align_refseq_to_taxa()</code></td>
+<td>Séquences rangées dans l’ordre des taxons. Supprimées s’il en manque une. Des séquences sans nom prennent les noms des taxons si leur nombre est le même.</td>
+</tr>
+<tr>
+<td><code>phy_tree</code></td>
+<td><code>align_tree_to_taxa()</code></td>
+<td>Feuilles en trop retirées par <code>ape::drop.tip()</code>. Arbre supprimé s’il manque un taxon.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-3">2.3. Fusion et import complet<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Fusion, dans un éditeur</th>
+<th>Import, <code>do_import()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lecture</td>
+<td><code>utils::count.fields()</code>, <code>utils::read.csv(fill = FALSE)</code></td>
+<td><code>utils::read.csv(row.names = 1)</code></td>
+</tr>
+<tr>
+<td>Séparateur</td>
+<td><code>bcr_detect_delimiter()</code> au choix du fichier</td>
+<td><code>bcr_detect_delimiter()</code></td>
+</tr>
+<tr>
+<td>Décimale à virgule</td>
+<td>Convertie dans les métadonnées et l’OTU table</td>
+<td>Convertie dans les métadonnées et l’OTU table</td>
+</tr>
+<tr>
+<td>Case vide d’un comptage</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Nom inconnu du dataset</td>
+<td>Ignoré et listé</td>
+<td>Fichier refusé</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dans les deux cas, <code>bcr_clean_counts()</code> contrôle les comptages. À l’import, une case vide d’une colonne de texte devient <code>NA</code>, et un facteur déjà présent garde l’ordre de ses niveaux. Un FASTA avec un nom en double est refusé.</p>
+<h3 id="section-2-4">2.4. Table sans colonne<a aria-label="Permalink" class="heading-anchor" href="#section-2-4">#</a></h3>
+<p><code>phyloseq::sample_data()</code>, <code>phyloseq::otu_table()</code> et <code>phyloseq::tax_table()</code> s’arrêtent sur une table sans colonne. Les trois éditeurs refusent donc de supprimer la dernière. Sans OTU table, <code>phyloseq::sample_names()</code> échoue aussi : <code>bcr_ps_samples()</code> et <code>bcr_ps_taxa()</code> lisent les noms dans les tables qui restent.</p>
 <h2 id="section-3">3. Entrées Shiny<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Identifiant</th>
+<th>Espace Shiny</th>
 <th>Widget</th>
-<th>UI Source</th>
+<th>Source UI</th>
 <th>Références serveur</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>add_col_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_ui.R:155</code></td>
-<td><code>mod_edit_metadata_server.R:450</code>, <code>mod_edit_otu_server.R:545</code>, <code>mod_edit_taxonomy_server.R:580</code></td>
-</tr>
-<tr>
-<td><code>apply_asv_rename_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_otu_ui.R:185</code></td>
-<td><code>mod_edit_otu_server.R:889</code></td>
-</tr>
-<tr>
-<td><code>apply_csv_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_ui.R:244</code></td>
-<td><code>mod_edit_metadata_server.R:800</code></td>
-</tr>
-<tr>
-<td><code>apply_csv_otu_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_otu_ui.R:241</code></td>
-<td><code>mod_edit_otu_server.R:807</code></td>
-</tr>
-<tr>
-<td><code>apply_csv_tax_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_taxonomy_ui.R:290</code></td>
-<td><code>mod_edit_taxonomy_server.R:814</code></td>
-</tr>
-<tr>
-<td><code>apply_remove</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:610</code></td>
-</tr>
-<tr>
-<td><code>apply_replace_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_taxonomy_ui.R:239</code></td>
-<td><code>mod_edit_taxonomy_server.R:1004</code></td>
-</tr>
-<tr>
-<td><code>asv_in_cols</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_otu_server.R:864</code>, <code>mod_edit_otu_server.R:899</code></td>
-</tr>
-<tr>
-<td><code>confirm_apply_replace_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_taxonomy_server.R:956</code></td>
-<td><code>mod_edit_taxonomy_server.R:963</code></td>
-</tr>
-<tr>
-<td><code>confirm_del_suggest_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_server.R:600</code></td>
-<td><code>mod_edit_metadata_server.R:653</code>, <code>mod_edit_otu_server.R:727</code>, <code>mod_edit_taxonomy_server.R:764</code></td>
-</tr>
-<tr>
 <td><code>confirm_overwrite_registry</code></td>
+<td><code>modules/dataedition</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_dataedition_main_server.R:355</code></td>
-<td><code>mod_dataedition_main_server.R:374</code></td>
+<td><code>mod_dataedition_main_server.R:394</code></td>
+<td><code>mod_dataedition_main_server.R:414</code></td>
 </tr>
 <tr>
-<td><code>confirm_remove</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:673</code></td>
-</tr>
-<tr>
-<td><code>csv_row_names</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_metadata_server.R:808</code></td>
-</tr>
-<tr>
-<td><code>csv_sep</code></td>
-<td><code>selectInput</code></td>
-<td><code>mod_edit_metadata_ui.R:220</code></td>
-<td><code>mod_edit_metadata_server.R:773</code>, <code>mod_edit_metadata_server.R:807</code>, <code>mod_edit_metadata_server.R:865</code></td>
-</tr>
-<tr>
-<td><code>del_col</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_edit_metadata_ui.R:159</code></td>
-<td><code>mod_edit_metadata_server.R:544</code>, <code>mod_edit_otu_server.R:631</code>, <code>mod_edit_taxonomy_server.R:666</code></td>
-</tr>
-<tr>
-<td><code>del_col_btn</code></td>
+<td><code>duplicate_before_edit</code></td>
+<td><code>modules/dataedition</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_ui.R:160</code></td>
-<td><code>mod_edit_metadata_server.R:540</code>, <code>mod_edit_otu_server.R:627</code>, <code>mod_edit_taxonomy_server.R:661</code></td>
-</tr>
-<tr>
-<td><code>empty_patterns</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_taxonomy_server.R:880</code>, <code>mod_edit_taxonomy_server.R:969</code></td>
-</tr>
-<tr>
-<td><code>export_meta_csv</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:215</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>export_otu</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:219</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>export_refseq_fasta</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:232</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>export_tax</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:223</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>export_tree_nwk</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:236</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>import_meta_file</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:563</code></td>
-</tr>
-<tr>
-<td><code>import_otu_file</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:564</code></td>
-</tr>
-<tr>
-<td><code>import_refseq_file</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:566</code></td>
-</tr>
-<tr>
-<td><code>import_tax_file</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:565</code></td>
-</tr>
-<tr>
-<td><code>import_tree_file</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:567</code></td>
-</tr>
-<tr>
-<td><code>meta_file</code></td>
-<td><code>fileInput</code></td>
-<td><code>mod_edit_metadata_ui.R:212</code></td>
-<td><code>mod_edit_metadata_server.R:765</code>, <code>mod_edit_metadata_server.R:766</code>, <code>mod_edit_metadata_server.R:802</code></td>
-</tr>
-<tr>
-<td><code>meta_table_editable_cell_edit</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_metadata_server.R:379</code>, <code>mod_edit_metadata_server.R:380</code></td>
-</tr>
-<tr>
-<td><code>new_col</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_edit_metadata_ui.R:154</code></td>
-<td><code>mod_edit_metadata_server.R:454</code>, <code>mod_edit_otu_server.R:549</code>, <code>mod_edit_taxonomy_server.R:585</code></td>
-</tr>
-<tr>
-<td><code>otu_csv_row_names</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_otu_server.R:816</code></td>
-</tr>
-<tr>
-<td><code>otu_csv_sep</code></td>
-<td><code>selectInput</code></td>
-<td><code>mod_edit_otu_ui.R:217</code></td>
-<td><code>mod_edit_otu_server.R:784</code>, <code>mod_edit_otu_server.R:815</code>, <code>mod_edit_otu_server.R:883</code></td>
-</tr>
-<tr>
-<td><code>otu_file</code></td>
-<td><code>fileInput</code></td>
-<td><code>mod_edit_otu_ui.R:213</code></td>
-<td><code>mod_edit_otu_server.R:777</code>, <code>mod_edit_otu_server.R:778</code>, <code>mod_edit_otu_server.R:809</code></td>
-</tr>
-<tr>
-<td><code>otu_table_editable_cell_edit</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_otu_server.R:506</code>, <code>mod_edit_otu_server.R:507</code></td>
-</tr>
-<tr>
-<td><code>preview_replace_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_taxonomy_ui.R:233</code></td>
-<td><code>mod_edit_taxonomy_server.R:877</code>, <code>mod_edit_taxonomy_server.R:1005</code></td>
-</tr>
-<tr>
-<td><code>rename_asv_prefix</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_edit_otu_ui.R:180</code></td>
-<td><code>mod_edit_otu_server.R:891</code></td>
-</tr>
-<tr>
-<td><code>rename_col_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_ui.R:198</code></td>
-<td><code>mod_edit_metadata_server.R:296</code></td>
-</tr>
-<tr>
-<td><code>rename_new_col</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_edit_metadata_ui.R:189</code></td>
-<td><code>mod_edit_metadata_server.R:300</code></td>
-</tr>
-<tr>
-<td><code>rename_old_col</code></td>
-<td><code>selectInput</code></td>
-<td><code>mod_edit_metadata_ui.R:180</code></td>
-<td><code>mod_edit_metadata_server.R:238</code>, <code>mod_edit_metadata_server.R:299</code></td>
-</tr>
-<tr>
-<td><code>replace_value</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_edit_taxonomy_ui.R:224</code></td>
-<td><code>mod_edit_taxonomy_server.R:881</code>, <code>mod_edit_taxonomy_server.R:970</code></td>
-</tr>
-<tr>
-<td><code>reset_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_ui.R:170</code></td>
-<td><code>mod_edit_metadata_server.R:689</code>, <code>mod_edit_otu_server.R:763</code>, <code>mod_edit_taxonomy_server.R:800</code></td>
+<td><code>mod_dataedition_main_ui.R:157</code></td>
+<td><code>mod_dataedition_main_server.R:317</code></td>
 </tr>
 <tr>
 <td><code>save_label</code></td>
+<td><code>modules/dataedition</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_dataedition_main_ui.R:156</code></td>
-<td><code>mod_dataedition_main_server.R:276</code>, <code>mod_dataedition_main_server.R:300</code></td>
+<td><code>mod_dataedition_main_ui.R:148</code></td>
+<td><code>mod_dataedition_main_server.R:301</code>, <code>mod_dataedition_main_server.R:323</code>, <code>mod_dataedition_main_server.R:350</code></td>
 </tr>
 <tr>
 <td><code>save_to_registry</code></td>
+<td><code>modules/dataedition</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_dataedition_main_ui.R:165</code></td>
-<td><code>mod_dataedition_main_server.R:294</code></td>
+<td><code>mod_dataedition_main_ui.R:158</code></td>
+<td><code>mod_dataedition_main_server.R:340</code></td>
 </tr>
 <tr>
 <td><code>selected_dataset</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_main_server.R:218</code>, <code>mod_dataedition_main_server.R:232</code></td>
+<td><code>modules/dataedition</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_dataedition_main_ui.R:31</code></td>
+<td><code>mod_dataedition_main_server.R:239</code>, <code>mod_dataedition_main_server.R:250</code>, <code>mod_dataedition_main_server.R:256</code></td>
 </tr>
 <tr>
-<td><code>sort_by_asv</code></td>
-<td><code>checkboxInput</code></td>
-<td><code>mod_edit_otu_ui.R:252</code></td>
-<td><code>mod_edit_otu_server.R:474</code>, <code>mod_edit_otu_server.R:514</code>, <code>mod_edit_taxonomy_server.R:515</code>, <code>mod_edit_taxonomy_server.R:552</code></td>
+<td><code>add_col_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_metadata_ui.R:157</code></td>
+<td><code>mod_edit_metadata_server.R:553</code></td>
 </tr>
 <tr>
-<td><code>tables_to_remove</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:619</code></td>
+<td><code>apply_csv_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_metadata_ui.R:239</code></td>
+<td><code>mod_edit_metadata_server.R:885</code></td>
 </tr>
 <tr>
-<td><code>tax_csv_row_names</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_taxonomy_server.R:825</code></td>
+<td><code>confirm_del_suggest_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_metadata_server.R:712</code>, <code>mod_edit_metadata_server.R:736</code></td>
+<td><code>mod_edit_metadata_server.R:789</code></td>
 </tr>
 <tr>
-<td><code>tax_csv_sep</code></td>
+<td><code>csv_sep</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_edit_taxonomy_ui.R:266</code></td>
-<td><code>mod_edit_taxonomy_server.R:824</code>, <code>mod_edit_taxonomy_server.R:1102</code></td>
+<td><code>mod_edit_metadata_ui.R:222</code></td>
+<td><code>mod_edit_metadata_server.R:863</code>, <code>mod_edit_metadata_server.R:892</code>, <code>mod_edit_metadata_server.R:948</code></td>
 </tr>
 <tr>
-<td><code>tax_file</code></td>
+<td><code>del_col</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_metadata_ui.R:161</code></td>
+<td><code>mod_edit_metadata_server.R:647</code></td>
+</tr>
+<tr>
+<td><code>del_col_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_metadata_ui.R:162</code></td>
+<td><code>mod_edit_metadata_server.R:643</code></td>
+</tr>
+<tr>
+<td><code>meta_file</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
 <td><code>fileInput</code></td>
-<td><code>mod_edit_taxonomy_ui.R:258</code></td>
-<td><code>mod_edit_taxonomy_server.R:818</code></td>
+<td><code>mod_edit_metadata_ui.R:214</code></td>
+<td><code>mod_edit_metadata_server.R:855</code>, <code>mod_edit_metadata_server.R:856</code>, <code>mod_edit_metadata_server.R:887</code></td>
 </tr>
 <tr>
-<td><code>tax_table_editable_cell_edit</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>meta_table_editable_cell_edit</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
 <td></td>
-<td><code>mod_edit_taxonomy_server.R:545</code>, <code>mod_edit_taxonomy_server.R:548</code></td>
+<td><code>mod_edit_metadata_server.R:446</code>, <code>mod_edit_metadata_server.R:447</code></td>
+</tr>
+<tr>
+<td><code>new_col</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_metadata_ui.R:156</code></td>
+<td><code>mod_edit_metadata_server.R:557</code></td>
+</tr>
+<tr>
+<td><code>rename_col_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_metadata_ui.R:200</code></td>
+<td><code>mod_edit_metadata_server.R:362</code></td>
+</tr>
+<tr>
+<td><code>rename_new_col</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_metadata_ui.R:191</code></td>
+<td><code>mod_edit_metadata_server.R:366</code></td>
+</tr>
+<tr>
+<td><code>rename_old_col</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>selectInput</code></td>
+<td><code>mod_edit_metadata_ui.R:182</code></td>
+<td><code>mod_edit_metadata_server.R:308</code>, <code>mod_edit_metadata_server.R:365</code></td>
+</tr>
+<tr>
+<td><code>reset_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_metadata_ui.R:172</code></td>
+<td><code>mod_edit_metadata_server.R:835</code></td>
 </tr>
 <tr>
 <td><code>undo_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_ui.R:165</code></td>
-<td><code>mod_edit_metadata_server.R:679</code>, <code>mod_edit_otu_server.R:753</code>, <code>mod_edit_taxonomy_server.R:789</code></td>
+<td><code>mod_edit_metadata_ui.R:167</code></td>
+<td><code>mod_edit_metadata_server.R:825</code></td>
+</tr>
+<tr>
+<td><code>add_col_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_ui.R:157</code></td>
+<td><code>mod_edit_otu_server.R:861</code></td>
+</tr>
+<tr>
+<td><code>apply_asv_rename_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_ui.R:187</code></td>
+<td><code>mod_edit_otu_server.R:1356</code></td>
+</tr>
+<tr>
+<td><code>apply_csv_otu_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_ui.R:236</code></td>
+<td><code>mod_edit_otu_server.R:1180</code></td>
+</tr>
+<tr>
+<td><code>asv_in_cols</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>switchInput</code></td>
+<td><code>mod_edit_otu_ui.R:196</code></td>
+<td><code>mod_edit_otu_server.R:1263</code>, <code>mod_edit_otu_server.R:1365</code></td>
+</tr>
+<tr>
+<td><code>confirm_asv_rename</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_server.R:1404</code></td>
+<td><code>mod_edit_otu_server.R:1409</code></td>
+</tr>
+<tr>
+<td><code>confirm_del_suggest_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_server.R:1015</code>, <code>mod_edit_otu_server.R:1030</code></td>
+<td><code>mod_edit_otu_server.R:1082</code></td>
+</tr>
+<tr>
+<td><code>del_col</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_otu_ui.R:161</code></td>
+<td><code>mod_edit_otu_server.R:956</code></td>
+</tr>
+<tr>
+<td><code>del_col_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_ui.R:162</code></td>
+<td><code>mod_edit_otu_server.R:952</code></td>
+</tr>
+<tr>
+<td><code>new_col</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_otu_ui.R:156</code></td>
+<td><code>mod_edit_otu_server.R:869</code></td>
+</tr>
+<tr>
+<td><code>otu_csv_sep</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>selectInput</code></td>
+<td><code>mod_edit_otu_ui.R:219</code></td>
+<td><code>mod_edit_otu_server.R:1157</code>, <code>mod_edit_otu_server.R:1192</code>, <code>mod_edit_otu_server.R:1283</code></td>
+</tr>
+<tr>
+<td><code>otu_file</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_edit_otu_ui.R:215</code></td>
+<td><code>mod_edit_otu_server.R:1150</code>, <code>mod_edit_otu_server.R:1151</code>, <code>mod_edit_otu_server.R:1186</code></td>
+</tr>
+<tr>
+<td><code>otu_table_editable_cell_edit</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
+<td></td>
+<td><code>mod_edit_otu_server.R:786</code>, <code>mod_edit_otu_server.R:787</code></td>
+</tr>
+<tr>
+<td><code>rename_asv_prefix</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_otu_ui.R:182</code></td>
+<td><code>mod_edit_otu_server.R:1359</code></td>
+</tr>
+<tr>
+<td><code>reset_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_ui.R:172</code></td>
+<td><code>mod_edit_otu_server.R:1133</code></td>
+</tr>
+<tr>
+<td><code>sort_by_asv</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>checkboxInput</code></td>
+<td><code>mod_edit_otu_ui.R:247</code></td>
+<td><code>mod_edit_otu_server.R:756</code>, <code>mod_edit_otu_server.R:794</code></td>
+</tr>
+<tr>
+<td><code>undo_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_ui.R:167</code></td>
+<td><code>mod_edit_otu_server.R:1120</code></td>
+</tr>
+<tr>
+<td><code>add_col_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:179</code></td>
+<td><code>mod_edit_taxonomy_server.R:637</code></td>
+</tr>
+<tr>
+<td><code>apply_csv_tax_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:284</code></td>
+<td><code>mod_edit_taxonomy_server.R:933</code></td>
+</tr>
+<tr>
+<td><code>apply_replace_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:240</code></td>
+<td><code>mod_edit_taxonomy_server.R:1131</code></td>
+</tr>
+<tr>
+<td><code>confirm_apply_replace_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_server.R:1082</code></td>
+<td><code>mod_edit_taxonomy_server.R:1089</code></td>
+</tr>
+<tr>
+<td><code>confirm_del_suggest_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_server.R:776</code>, <code>mod_edit_taxonomy_server.R:791</code></td>
+<td><code>mod_edit_taxonomy_server.R:845</code></td>
+</tr>
+<tr>
+<td><code>del_col</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:183</code></td>
+<td><code>mod_edit_taxonomy_server.R:723</code></td>
+</tr>
+<tr>
+<td><code>del_col_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:184</code></td>
+<td><code>mod_edit_taxonomy_server.R:718</code></td>
+</tr>
+<tr>
+<td><code>empty_patterns</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>selectizeInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:204</code></td>
+<td><code>mod_edit_taxonomy_server.R:998</code>, <code>mod_edit_taxonomy_server.R:1095</code></td>
+</tr>
+<tr>
+<td><code>new_col</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:178</code></td>
+<td><code>mod_edit_taxonomy_server.R:642</code></td>
+</tr>
+<tr>
+<td><code>preview_replace_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:234</code></td>
+<td><code>mod_edit_taxonomy_server.R:1048</code></td>
+</tr>
+<tr>
+<td><code>replace_value</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:225</code></td>
+<td><code>mod_edit_taxonomy_server.R:999</code>, <code>mod_edit_taxonomy_server.R:1096</code></td>
+</tr>
+<tr>
+<td><code>reset_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:194</code></td>
+<td><code>mod_edit_taxonomy_server.R:892</code></td>
+</tr>
+<tr>
+<td><code>sort_by_asv</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>checkboxInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:295</code></td>
+<td><code>mod_edit_taxonomy_server.R:576</code>, <code>mod_edit_taxonomy_server.R:611</code></td>
+</tr>
+<tr>
+<td><code>tax_csv_sep</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>selectInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:267</code></td>
+<td><code>mod_edit_taxonomy_server.R:917</code>, <code>mod_edit_taxonomy_server.R:943</code>, <code>mod_edit_taxonomy_server.R:1250</code></td>
+</tr>
+<tr>
+<td><code>tax_file</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:259</code></td>
+<td><code>mod_edit_taxonomy_server.R:912</code>, <code>mod_edit_taxonomy_server.R:913</code>, <code>mod_edit_taxonomy_server.R:937</code></td>
+</tr>
+<tr>
+<td><code>tax_table_editable_cell_edit</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
+<td></td>
+<td><code>mod_edit_taxonomy_server.R:604</code>, <code>mod_edit_taxonomy_server.R:607</code></td>
+</tr>
+<tr>
+<td><code>undo_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:189</code></td>
+<td><code>mod_edit_taxonomy_server.R:881</code></td>
+</tr>
+<tr>
+<td><code>apply_remove</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:246</code></td>
+<td><code>mod_dataedition_input_tables_server.R:687</code></td>
+</tr>
+<tr>
+<td><code>confirm_remove</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_dataedition_input_tables_server.R:762</code></td>
+<td><code>mod_dataedition_input_tables_server.R:772</code></td>
+</tr>
+<tr>
+<td><code>import_meta_file</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:140</code></td>
+<td><code>mod_dataedition_input_tables_server.R:642</code></td>
+</tr>
+<tr>
+<td><code>import_otu_file</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:152</code></td>
+<td><code>mod_dataedition_input_tables_server.R:643</code></td>
+</tr>
+<tr>
+<td><code>import_refseq_file</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:176</code></td>
+<td><code>mod_dataedition_input_tables_server.R:645</code></td>
+</tr>
+<tr>
+<td><code>import_tax_file</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:164</code></td>
+<td><code>mod_dataedition_input_tables_server.R:644</code></td>
+</tr>
+<tr>
+<td><code>import_tree_file</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:191</code></td>
+<td><code>mod_dataedition_input_tables_server.R:646</code></td>
+</tr>
+<tr>
+<td><code>tables_to_remove</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>checkboxGroupButtons</code></td>
+<td><code>mod_dataedition_input_tables_server.R:677</code></td>
+<td><code>mod_dataedition_input_tables_server.R:696</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -513,131 +705,159 @@
 <thead>
 <tr>
 <th>Identifiant</th>
+<th>Espace Shiny</th>
 <th>Widget</th>
-<th>UI Source</th>
+<th>Source UI</th>
 <th>Références serveur</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>add_feedback</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:552</code></td>
-</tr>
-<tr>
-<td><code>asv_axis_info</code></td>
-<td><code>uiOutput</code></td>
-<td><code>mod_edit_otu_ui.R:203</code></td>
-<td><code>mod_edit_otu_server.R:863</code></td>
-</tr>
-<tr>
-<td><code>export_meta_csv</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:215</code></td>
-<td><code>mod_dataedition_input_tables_server.R:116</code></td>
-</tr>
-<tr>
-<td><code>export_otu</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:219</code></td>
-<td><code>mod_dataedition_input_tables_server.R:162</code></td>
-</tr>
-<tr>
-<td><code>export_refseq_fasta</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:232</code></td>
-<td><code>mod_dataedition_input_tables_server.R:243</code></td>
-</tr>
-<tr>
-<td><code>export_tax</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:223</code></td>
-<td><code>mod_dataedition_input_tables_server.R:202</code></td>
-</tr>
-<tr>
-<td><code>export_tree_nwk</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:236</code></td>
-<td><code>mod_dataedition_input_tables_server.R:272</code></td>
-</tr>
-<tr>
 <td><code>full_history_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_dataedition_main_server.R:253</code></td>
+<td><code>modules/dataedition</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_dataedition_main_ui.R:128</code></td>
+<td><code>mod_dataedition_main_server.R:276</code></td>
 </tr>
 <tr>
 <td><code>global_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_dataedition_main_server.R:263</code></td>
-</tr>
-<tr>
-<td><code>meta_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_edit_metadata_server.R:871</code></td>
-</tr>
-<tr>
-<td><code>meta_table_editable</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_edit_metadata_ui.R:257</code></td>
-<td><code>mod_edit_metadata_server.R:357</code></td>
-</tr>
-<tr>
-<td><code>otu_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_edit_otu_server.R:870</code></td>
-</tr>
-<tr>
-<td><code>otu_table_editable</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_edit_otu_ui.R:261</code></td>
-<td><code>mod_edit_otu_server.R:468</code></td>
-</tr>
-<tr>
-<td><code>remove_feedback</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:782</code></td>
-</tr>
-<tr>
-<td><code>replace_preview_ui</code></td>
-<td><code>uiOutput</code></td>
-<td><code>mod_edit_taxonomy_ui.R:249</code></td>
-<td><code>mod_edit_taxonomy_server.R:1009</code></td>
+<td><code>modules/dataedition</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_dataedition_main_ui.R:124</code></td>
+<td><code>mod_dataedition_main_server.R:286</code></td>
 </tr>
 <tr>
 <td><code>save_label_warning</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_dataedition_main_server.R:273</code></td>
+<td><code>modules/dataedition</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_dataedition_main_ui.R:155</code></td>
+<td><code>mod_dataedition_main_server.R:298</code></td>
 </tr>
 <tr>
 <td><code>summary_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_dataedition_main_server.R:243</code></td>
+<td><code>modules/dataedition</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_dataedition_main_ui.R:132</code></td>
+<td><code>mod_dataedition_main_server.R:266</code></td>
+</tr>
+<tr>
+<td><code>meta_log</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_edit_metadata_ui.R:257</code></td>
+<td><code>mod_edit_metadata_server.R:954</code></td>
+</tr>
+<tr>
+<td><code>meta_table_editable</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_edit_metadata_ui.R:252</code></td>
+<td><code>mod_edit_metadata_server.R:423</code></td>
+</tr>
+<tr>
+<td><code>asv_axis_info</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_edit_otu_ui.R:205</code></td>
+<td><code>mod_edit_otu_server.R:1262</code></td>
+</tr>
+<tr>
+<td><code>otu_log</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_edit_otu_ui.R:262</code></td>
+<td><code>mod_edit_otu_server.R:1270</code></td>
+</tr>
+<tr>
+<td><code>otu_table_editable</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_edit_otu_ui.R:257</code></td>
+<td><code>mod_edit_otu_server.R:749</code></td>
+</tr>
+<tr>
+<td><code>replace_preview_ui</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:250</code></td>
+<td><code>mod_edit_taxonomy_server.R:1165</code></td>
 </tr>
 <tr>
 <td><code>tax_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_edit_taxonomy_server.R:1107</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:309</code></td>
+<td><code>mod_edit_taxonomy_server.R:1255</code></td>
 </tr>
 <tr>
 <td><code>tax_table_editable</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_edit_taxonomy_ui.R:310</code></td>
-<td><code>mod_edit_taxonomy_server.R:512</code></td>
+<td><code>mod_edit_taxonomy_ui.R:304</code></td>
+<td><code>mod_edit_taxonomy_server.R:573</code></td>
+</tr>
+<tr>
+<td><code>add_feedback</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:202</code></td>
+<td><code>mod_dataedition_input_tables_server.R:631</code></td>
+</tr>
+<tr>
+<td><code>export_meta_csv</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:212</code></td>
+<td><code>mod_dataedition_input_tables_server.R:135</code></td>
+</tr>
+<tr>
+<td><code>export_missing_note</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:237</code></td>
+<td><code>mod_dataedition_input_tables_server.R:126</code></td>
+</tr>
+<tr>
+<td><code>export_otu</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:216</code></td>
+<td><code>mod_dataedition_input_tables_server.R:182</code></td>
+</tr>
+<tr>
+<td><code>export_refseq_fasta</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:229</code></td>
+<td><code>mod_dataedition_input_tables_server.R:266</code></td>
+</tr>
+<tr>
+<td><code>export_tax</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:220</code></td>
+<td><code>mod_dataedition_input_tables_server.R:224</code></td>
+</tr>
+<tr>
+<td><code>export_tree_nwk</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:233</code></td>
+<td><code>mod_dataedition_input_tables_server.R:295</code></td>
+</tr>
+<tr>
+<td><code>remove_feedback</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:252</code></td>
+<td><code>mod_dataedition_input_tables_server.R:880</code></td>
 </tr>
 <tr>
 <td><code>ui_remove_tables</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:247</code></td>
-<td><code>mod_dataedition_input_tables_server.R:593</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:244</code></td>
+<td><code>mod_dataedition_input_tables_server.R:670</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -645,46 +865,46 @@
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Contrôle</th>
+<th>Élément contrôlé</th>
 <th>Fonction</th>
 <th>Effet</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Synchronisation active</td>
-<td><code>bcr_bind_active_picker()</code></td>
-<td>Relie le sélecteur Data Edition au dataset actif global.</td>
+<td>Nom d’une colonne</td>
+<td><code>check_colname_compatibility()</code></td>
+<td>Refuse un nom qui ne suit pas <code>^[A-Za-z][A-Za-z0-9_]*$</code> et propose un nom compatible.</td>
 </tr>
 <tr>
-<td>Application immédiate</td>
-<td>fonctions <code>apply_*()</code></td>
-<td>Réécrit le composant phyloseq et datasets() dès chaque action.</td>
+<td>Comptage saisi</td>
+<td><code>bcr_parse_decimal()</code></td>
+<td>Refuse un texte et un nombre négatif. Une case vidée donne 0.</td>
 </tr>
 <tr>
-<td>Historique</td>
-<td><code>add_edit_log()</code></td>
-<td>Ajoute une trace descriptive, sans snapshot complet de l'ancien objet.</td>
+<td>Texte dans une colonne numérique</td>
+<td><code>apply_meta()</code></td>
+<td>Accepté. Toute la colonne devient du texte et un avertissement est noté.</td>
 </tr>
 <tr>
-<td>OTU numérique</td>
-<td>conversion matrix/numeric</td>
-<td>Les valeurs non convertibles deviennent NA avec avertissement.</td>
+<td>Fichier à fusionner</td>
+<td><code>bcr_read_merge_table()</code></td>
+<td>Refuse des lignes inégales, moins de deux colonnes, un nom vide ou en double.</td>
 </tr>
 <tr>
-<td>RefSeq / arbre</td>
-<td>réalignement après OTU</td>
-<td>Réordonne ou supprime le composant lorsqu'il ne couvre plus tous les taxons.</td>
+<td>Séquences et arbre importés</td>
+<td><code>do_import()</code></td>
+<td>Refusés s’il manque un taxon du dataset.</td>
 </tr>
 <tr>
-<td>Import complet</td>
-<td>handlers fileInput</td>
-<td>Remplace le slot sélectionné dès le choix du fichier, sans prévisualisation générale.</td>
+<td>Sens de l’OTU table au renommage</td>
+<td><code>confirm_asv_rename</code></td>
+<td>Confirmation demandée si l’interrupteur contredit le sens enregistré.</td>
 </tr>
 <tr>
-<td>Enregistrement</td>
-<td><code>save_to_registry</code></td>
-<td>Copie ou écrase une entrée du registre ; ne persiste pas le projet sur disque.</td>
+<td>Nom déjà utilisé par un autre dataset</td>
+<td><code>confirm_overwrite_registry</code></td>
+<td>Confirmation avant le remplacement. Refus pour une copie faite avant l’édition.</td>
 </tr>
 </tbody>
 </table></div>
@@ -701,310 +921,154 @@
 </thead>
 <tbody>
 <tr>
-<td><code>mod_dataedition_main_server()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>3</td>
-<td>Fonction interne de la couche Général.</td>
+<td><code>bcr_coerce_decimal_comma()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>18</td>
+<td>Convertit en nombres les colonnes dont toutes les valeurs sont écrites avec une virgule décimale.</td>
 </tr>
 <tr>
-<td><code>tr()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>13</td>
-<td>Fonction interne de la couche Général.</td>
+<td><code>bcr_read_thousands()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>36</td>
+<td>Lit « 1 234 », « 1,234 » ou « 1.234 » comme un millier dans un tableau de comptages. Si une seule case montre une vraie décimale, rien n’est changé.</td>
 </tr>
 <tr>
-<td><code>make_code_chip_list()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td><code>bcr_thousands_note()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
 <td>57</td>
-<td>Fonction interne de la couche Général.</td>
+<td>Phrase qui dit combien de cases ont été lues comme des milliers, avec un exemple.</td>
+</tr>
+<tr>
+<td><code>bcr_detect_delimiter()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>96</td>
+<td>Choisit entre virgule, point-virgule et tabulation d’après le nombre de champs et leur régularité sur 30 lignes. Le texte entre guillemets est ignoré.</td>
+</tr>
+<tr>
+<td><code>bcr_read_merge_table()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>153</td>
+<td>Lit un fichier à fusionner, contrôle sa première colonne et rend la table ou la cause du refus. Le caractère <code>#</code> est gardé.</td>
+</tr>
+<tr>
+<td><code>bcr_merge_ignored_ids()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>183</td>
+<td>Liste les noms du fichier absents de la table.</td>
 </tr>
 <tr>
 <td><code>log_append()</code></td>
 <td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>163</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>mod_edit_metadata_server()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>1</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>tr()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>9</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>make_issue_list()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>56</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>make_code_chip_list()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>62</td>
-<td>Fonction interne de la couche Général.</td>
+<td>187</td>
+<td>Ajoute une entrée à l’attribut <code>edit_log</code> du dataset.</td>
 </tr>
 <tr>
 <td><code>detect_meta_empty_issues()</code></td>
 <td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>126</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>is_numeric_like()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>152</td>
-<td>Fonction interne de la couche Général.</td>
+<td>201</td>
+<td>Compte les cases vides et en donne cinq exemples.</td>
 </tr>
 <tr>
 <td><code>apply_meta()</code></td>
 <td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>160</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>detect_delimiter()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>702</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>strip_quoted()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>714</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>mode_value()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>719</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>score_one()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>724</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>sep_label()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>758</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>mod_edit_otu_server()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>1</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>tr()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>8</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>make_issue_list()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>56</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>make_code_chip_list()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>62</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>get_refseq_aligned()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>84</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>detect_delimiter()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>151</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>strip_quoted()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>161</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>mode_value()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>166</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>score_one()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>171</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>sep_label()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>191</td>
-<td>Fonction interne de la couche Général.</td>
+<td>235</td>
+<td>Remplace les métadonnées du dataset, dans l’ordre des échantillons, et note l’action.</td>
 </tr>
 <tr>
 <td><code>detect_otu_issues()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>198</td>
-<td>Fonction interne de la couche Général.</td>
+<td>203</td>
+<td>Compte les cases vides et les valeurs qui ne sont pas des nombres.</td>
+</tr>
+<tr>
+<td><code>align_sample_data_to_samples()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>313</td>
+<td>Une ligne de métadonnées par échantillon de l’OTU table, dans le même ordre.</td>
 </tr>
 <tr>
 <td><code>align_refseq_to_taxa()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>290</td>
-<td>Fonction interne de la couche Général.</td>
+<td>354</td>
+<td>Range les séquences dans l’ordre des taxons, ou les supprime s’il en manque une.</td>
 </tr>
 <tr>
 <td><code>align_tree_to_taxa()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>319</td>
-<td>Fonction interne de la couche Général.</td>
+<td>383</td>
+<td>Retire les feuilles en trop, ou supprime l’arbre s’il manque un taxon.</td>
+</tr>
+<tr>
+<td><code>merge_levels()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>415</td>
+<td>Remet à sa place un niveau de facteur perdu, sans changer l’ordre des autres.</td>
+</tr>
+<tr>
+<td><code>restore_removed_parts()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>430</td>
+<td>Rend à un taxon ou à un échantillon rétabli tout ce qu’il avait. L’ancien arbre n’est repris que si, réduit aux taxons actuels, il est identique à l’arbre actuel.</td>
+</tr>
+<tr>
+<td><code>bank_removed_parts()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>542</td>
+<td>Garde la taxonomie, la séquence, l’arbre ou les métadonnées de ce qui est supprimé, pour la réinitialisation.</td>
 </tr>
 <tr>
 <td><code>apply_otu()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>350</td>
-<td>Fonction interne de la couche Général.</td>
+<td>599</td>
+<td>Convertit la table en nombres, remplace celle du dataset, met les autres tables en accord et note l’action.</td>
 </tr>
 <tr>
-<td><code>asv_order_natural()</code></td>
+<td><code>run_asv_rename()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>460</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>mod_edit_taxonomy_server()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>3</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>tr()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>11</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>make_issue_list()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>61</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>make_code_chip_list()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>67</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>make_report_table()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>88</td>
-<td>Fonction interne de la couche Général.</td>
+<td>1290</td>
+<td>Construit les nouveaux noms : numéro final gardé si tous sont différents, sinon numérotation dans l’ordre de la table.</td>
 </tr>
 <tr>
 <td><code>detect_tax_issues()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>162</td>
-<td>Fonction interne de la couche Général.</td>
+<td>202</td>
+<td>Compte les cases vides de la taxonomie.</td>
 </tr>
 <tr>
 <td><code>ensure_tax_edit_confirmed()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>176</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>rename_rows()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>393</td>
-<td>Fonction interne de la couche Général.</td>
+<td>217</td>
+<td>Montre une fenêtre d’information à la première modification. La modification est appliquée dans tous les cas.</td>
 </tr>
 <tr>
 <td><code>apply_tax()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>451</td>
-<td>Fonction interne de la couche Général.</td>
+<td>515</td>
+<td>Remplace la taxonomie du dataset et note l’action.</td>
 </tr>
 <tr>
-<td><code>extract_asv_num()</code></td>
+<td><code>compute_replace_or_warn()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>497</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>order_asv_natural()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>502</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>mod_dataedition_input_tables_server()</code></td>
-<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>3</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>tr()</code></td>
-<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>10</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>tr_tokens()</code></td>
-<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>15</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>make_code_chip_list()</code></td>
-<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>67</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>detect.sep()</code></td>
-<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>100</td>
-<td>Fonction interne de la couche Général.</td>
+<td>994</td>
+<td>Contrôle les motifs et la valeur de remplacement, puis fait le comptage commun aux deux boutons.</td>
 </tr>
 <tr>
 <td><code>do_import()</code></td>
 <td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>305</td>
-<td>Fonction interne de la couche Général.</td>
+<td>326</td>
+<td>Lit le fichier, contrôle les noms, complète ou refuse, puis remplace la table du dataset.</td>
 </tr>
 <tr>
 <td><code>bcr_bind_active_picker()</code></td>
 <td><code>modules/_shared/_active_dataset_sync.R</code></td>
-<td>30</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>bcr_follow_active_picker()</code></td>
-<td><code>modules/_shared/_active_dataset_sync.R</code></td>
-<td>51</td>
-<td>Fonction interne de la couche Général.</td>
+<td>128</td>
+<td>Le sélecteur suit le dataset actif et le change.</td>
 </tr>
 <tr>
 <td><code>bcr_make_unique_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>35</td>
-<td>Fonction interne de la couche Général.</td>
+<td>30</td>
+<td>Ajoute <code>_2</code>, <code>_3</code>… jusqu’à trouver un nom libre.</td>
 </tr>
 </tbody>
 </table></div>
@@ -1020,94 +1084,10 @@
 </thead>
 <tbody>
 <tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>28</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>50</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>build_log_line()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>68</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>build_full_history_html()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>111</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>build_summary_html()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>122</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>24</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>74</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>24</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>74</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>29</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>79</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
 <td><code>compute_replace_preview()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>215</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>build_replace_modal_body()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>293</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>35</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>75</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
+<td>251</td>
+<td>Cherche les motifs dans tous les rangs, sans tenir compte des majuscules ni des espaces autour, et compte les cellules par motif et par rang.</td>
 </tr>
 </tbody>
 </table></div>
@@ -1123,70 +1103,492 @@
 </thead>
 <tbody>
 <tr>
-<td><code>fmt_dim()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>75</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
+<td><code>bcr_parse_decimal()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>7</td>
+<td>Lit un nombre écrit avec un point ou une virgule. Rend <code>NA</code> pour tout autre texte.</td>
+</tr>
+<tr>
+<td><code>bcr_clean_counts()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>67</td>
+<td>Contrôle les comptages d’un fichier : lit <code>7,2</code>, met les cases vides à 0, relève les textes et les nombres négatifs.</td>
 </tr>
 <tr>
 <td><code>sanitize_metadata()</code></td>
 <td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>83</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
+<td>121</td>
+<td>Prépare les métadonnées pour l’éditeur. Les facteurs gardent leurs niveaux ; une colonne de listes devient du texte séparé par des virgules.</td>
 </tr>
 <tr>
 <td><code>check_colname_compatibility()</code></td>
 <td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>247</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
-</tr>
-<tr>
-<td><code>make_safe_name()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>271</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
+<td>315</td>
+<td>Contrôle le nom d’une colonne ajoutée ou renommée.</td>
 </tr>
 <tr>
 <td><code>check_colname_compatibility()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>107</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
-</tr>
-<tr>
-<td><code>make_safe_name()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>128</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
+<td>152</td>
+<td>Contrôle le nom d’une colonne ajoutée ou renommée.</td>
 </tr>
 <tr>
 <td><code>sanitize_metadata()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>108</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
+<td>148</td>
+<td>Prépare la taxonomie pour l’éditeur, en texte.</td>
 </tr>
 <tr>
 <td><code>check_colname_compatibility()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>119</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
-</tr>
-<tr>
-<td><code>make_safe_name()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>140</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
+<td>159</td>
+<td>Contrôle le nom d’une colonne ajoutée ou renommée.</td>
 </tr>
 <tr>
 <td><code>log_safe()</code></td>
 <td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>83</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
+<td>84</td>
+<td>Appelle <code>log_append()</code>. Un échec du log n’arrête ni l’import ni l’export.</td>
 </tr>
 <tr>
 <td><code>bcr_clean_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>25</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
+<td>11</td>
+<td>Remplace par <code>_</code> tout caractère autre qu’une lettre, un chiffre, <code>_</code> ou <code>-</code>. Donne <code>dataset</code> s’il ne reste rien.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-4">6.4. Autres fonctions<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
+<p>Le reste des fonctions, avec leur emplacement dans le code.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifiant</th>
+<th>Source</th>
+<th>Ligne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode_value()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>111</td>
+</tr>
+<tr>
+<td><code>score_one()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>116</td>
+</tr>
+<tr>
+<td><code>mod_dataedition_main_server()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>35</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>57</td>
+</tr>
+<tr>
+<td><code>make_code_chip_list()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>64</td>
+</tr>
+<tr>
+<td><code>build_log_line()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>75</td>
+</tr>
+<tr>
+<td><code>fmt_dim()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>82</td>
+</tr>
+<tr>
+<td><code>build_full_history_html()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>118</td>
+</tr>
+<tr>
+<td><code>log_table_labels()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>130</td>
+</tr>
+<tr>
+<td><code>build_summary_html()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>141</td>
+</tr>
+<tr>
+<td><code>mod_edit_metadata_server()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>30</td>
+</tr>
+<tr>
+<td><code>make_issue_list()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>62</td>
+</tr>
+<tr>
+<td><code>make_code_chip_list()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>68</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>80</td>
+</tr>
+<tr>
+<td><code>render_meta_log()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>91</td>
+</tr>
+<tr>
+<td><code>same_table()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>135</td>
+</tr>
+<tr>
+<td><code>is_numeric_like()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>227</td>
+</tr>
+<tr>
+<td><code>make_safe_name()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>339</td>
+</tr>
+<tr>
+<td><code>sep_label()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>848</td>
+</tr>
+<tr>
+<td><code>mod_edit_otu_server()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>44</td>
+</tr>
+<tr>
+<td><code>make_issue_list()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>76</td>
+</tr>
+<tr>
+<td><code>make_code_chip_list()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>82</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>94</td>
+</tr>
+<tr>
+<td><code>render_otu_log()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>105</td>
+</tr>
+<tr>
+<td><code>get_refseq_aligned()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>129</td>
+</tr>
+<tr>
+<td><code>make_safe_name()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>173</td>
+</tr>
+<tr>
+<td><code>sep_label()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>196</td>
+</tr>
+<tr>
+<td><code>otu_taxa_of()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>255</td>
+</tr>
+<tr>
+<td><code>otu_parts_of()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>258</td>
+</tr>
+<tr>
+<td><code>fmt_ids()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>411</td>
+</tr>
+<tr>
+<td><code>to_init()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>557</td>
+</tr>
+<tr>
+<td><code>asv_order_natural()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>741</td>
+</tr>
+<tr>
+<td><code>mod_edit_taxonomy_server()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td><code>make_issue_list()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>64</td>
+</tr>
+<tr>
+<td><code>make_code_chip_list()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>70</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>82</td>
+</tr>
+<tr>
+<td><code>make_report_table()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>91</td>
+</tr>
+<tr>
+<td><code>render_tax_log()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>110</td>
+</tr>
+<tr>
+<td><code>make_safe_name()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>180</td>
+</tr>
+<tr>
+<td><code>build_replace_modal_body()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>329</td>
+</tr>
+<tr>
+<td><code>same_table()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>401</td>
+</tr>
+<tr>
+<td><code>rename_rows()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>464</td>
+</tr>
+<tr>
+<td><code>extract_asv_num()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>559</td>
+</tr>
+<tr>
+<td><code>order_asv_natural()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>563</td>
+</tr>
+<tr>
+<td><code>sep_label()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>905</td>
+</tr>
+<tr>
+<td><code>replacement_value()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>988</td>
+</tr>
+<tr>
+<td><code>replacement_label()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>989</td>
+</tr>
+<tr>
+<td><code>pattern_label()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>990</td>
+</tr>
+<tr>
+<td><code>mod_dataedition_input_tables_server()</code></td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>tr_tokens()</code></td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+<td>36</td>
+</tr>
+<tr>
+<td><code>make_code_chip_list()</code></td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+<td>68</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+<td>76</td>
+</tr>
+<tr>
+<td><code>detect.sep()</code></td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+<td>103</td>
+</tr>
+<tr>
+<td><code>absent()</code></td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+<td>117</td>
+</tr>
+<tr>
+<td><code>.bcr_selector_key()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>bcr_sync_selector()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>as_chr()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>53</td>
+</tr>
+<tr>
+<td><code>same_selection()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>bcr_filter_window_target()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>207</td>
+</tr>
+<tr>
+<td><code>bcr_follow_active_picker()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>216</td>
+</tr>
+<tr>
+<td><code>bcr_default_dataset()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>234</td>
+</tr>
+<tr>
+<td><code>bcr_keep_or_default()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>246</td>
+</tr>
+<tr>
+<td><code>bcr_target_label()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>bcr_trim_dataset_names()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>46</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">7. Packages et fonctions externes utilisées<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>Fonctions de packages appelées par cet onglet. Les fonctions de base R (<code>sum</code>, <code>merge</code>, <code>data.frame</code>, etc.) ne sont pas listées.</p>
+<p>L’onglet ne fait aucun calcul statistique ni aucun alignement de séquences.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Catégorie</th>
+<th>Paquet</th>
+<th>Fonction(s)</th>
+<th>Utilisation dans BarCodeR</th>
+<th>Source principale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objets et données</td>
+<td><code>phyloseq</code></td>
+<td><code>phyloseq::otu_table()</code>, <code>phyloseq::taxa_are_rows()</code>, <code>phyloseq::sample_data()</code>, <code>phyloseq::sample_names()</code>, <code>phyloseq::tax_table()</code>, <code>phyloseq::taxa_names()</code>, <code>phyloseq::refseq()</code>, <code>phyloseq::phy_tree()</code></td>
+<td>Lit et remplace les tables du dataset.</td>
+<td><code>modules/dataedition/</code></td>
+</tr>
+<tr>
+<td>Objets et données</td>
+<td><code>ape</code></td>
+<td><code>ape::read.tree()</code>, <code>ape::write.tree()</code>, <code>ape::drop.tip()</code></td>
+<td>Lit et écrit l’arbre en Newick. <code>drop.tip()</code> retire les feuilles en trop.</td>
+<td><code>modules/dataedition/</code></td>
+</tr>
+<tr>
+<td>Fichiers / système</td>
+<td><code>Biostrings</code></td>
+<td><code>Biostrings::readDNAStringSet()</code>, <code>Biostrings::writeXStringSet()</code></td>
+<td>Lit et écrit les séquences en FASTA.</td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+</tr>
+<tr>
+<td>Fichiers / système</td>
+<td><code>utils</code></td>
+<td><code>utils::read.csv()</code>, <code>utils::count.fields()</code>, <code>utils::write.table()</code></td>
+<td>Lit les fichiers tabulaires, contrôle leur nombre de champs et écrit les exports CSV.</td>
+<td><code>modules/dataedition/</code></td>
+</tr>
+<tr>
+<td>Visualisation / interface</td>
+<td><code>DT</code></td>
+<td><code>DT::DTOutput()</code>, <code>DT::renderDT()</code>, <code>DT::datatable()</code></td>
+<td>Tableaux modifiables. La cellule modifiée arrive dans l’entrée <code>&lt;table&gt;_cell_edit</code>.</td>
+<td><code>modules/dataedition/</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1194,9 +1596,9 @@
   </main>
   <aside class="toc" aria-label="Sur cette page">
     <div class="toc-title">Sur cette page</div>
-    <nav><a class="toc-l2" href="#section-1">1. Fichiers sources</a><a class="toc-l2" href="#section-2">2. Architecture et flux principaux</a><a class="toc-l3" href="#section-2-1">2.1. État réactif et mémoire</a><a class="toc-l3" href="#section-2-2">2.2. Chaînes de traçabilité</a><a class="toc-l2" href="#section-3">3. Entrées Shiny</a><a class="toc-l2" href="#section-4">4. Sorties Shiny</a><a class="toc-l2" href="#section-5">5. Validation et garde d’intégrité</a><a class="toc-l2" href="#section-6">6. Fonctions internes</a><a class="toc-l3" href="#section-6-1">6.1. Général</a><a class="toc-l3" href="#section-6-2">6.2. Interface / rendu</a><a class="toc-l3" href="#section-6-3">6.3. Validation / formatage</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. Fichiers sources</a><a class="toc-l2" href="#section-2">2. Architecture et flux principaux</a><a class="toc-l3" href="#section-2-1">2.1. État réactif et mémoire</a><a class="toc-l3" href="#section-2-2">2.2. Tables remises en accord avec l’OTU table</a><a class="toc-l3" href="#section-2-3">2.3. Fusion et import complet</a><a class="toc-l3" href="#section-2-4">2.4. Table sans colonne</a><a class="toc-l2" href="#section-3">3. Entrées Shiny</a><a class="toc-l2" href="#section-4">4. Sorties Shiny</a><a class="toc-l2" href="#section-5">5. Validation et garde d’intégrité</a><a class="toc-l2" href="#section-6">6. Fonctions internes</a><a class="toc-l3" href="#section-6-1">6.1. Général</a><a class="toc-l3" href="#section-6-2">6.2. Interface / rendu</a><a class="toc-l3" href="#section-6-3">6.3. Validation / formatage</a><a class="toc-l3" href="#section-6-4">6.4. Autres fonctions</a><a class="toc-l2" href="#section-7">7. Packages et fonctions externes utilisées</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · Data Edition</span><span>Version de la documentation 1.9.0</span></footer>
+<footer><span>BarCodeR · Data Edition</span><span>Version de la documentation 1.11.0</span></footer>
 </body>
 </html>

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Exploración — Guías metodológicas — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="es" data-kind="guide" data-module="exploration" data-no-result="No se encontró ningún resultado en esta página.">
-<a class="skip-link" href="#doc-content">Guías metodológicas</a>
+<a class="skip-link" href="#doc-content">Ir al contenido</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentación de BarCodeR</strong><small>Documentación integrada — funciona sin conexión</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentación de BarCodeR</strong><small>Documentación en línea</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>Volver a BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">Módulos</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">Primeros pasos</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -40,7 +43,7 @@
       <a class="module-link " href="../data-edition/guides-methodologiques.html">Edición de datos</a>
       
     
-      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtración</a>
+      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtrado</a>
       
     
       <a class="module-link active" href="../exploration/guides-methodologiques.html">Exploración</a>
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>Versión de la documentación</span><strong>1.9.0</strong><span>Generada el 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">Tema de la app</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Parámetros</a>
+      
+    
+    <div class="version-block"><span>Versión de la documentación</span><strong>1.11.0</strong><span>Generada el 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,121 +75,603 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>No se encontró ningún resultado en esta página.</div>
     <article class="doc-article"><h1 id="top">Exploración — Guía metodológica</h1>
-<h2 id="section-1">1. Objetivo y organización<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p><strong>Exploración</strong> visualiza, resume y compara objetos <code>phyloseq</code>. Incluye Barplot, diversidad alfa, Venn/UpSet, Heat Tree, árbol filogenético y calidad de asignación taxonómica. Algunos resultados son descriptivos; las pruebas dirigidas, los modelos alfa, ANCOM-BC y las comparaciones de Faith son inferenciales.</p>
-<h2 id="section-2">2. Funcionamiento común<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<p>Los parámetros científicos requieren volver a calcular; los ajustes visuales reutilizan normalmente el último cálculo. Una figura antigua puede seguir visible después de cambiar datasets, rangos, grupos, índices o métodos. Revisar los indicadores de recálculo, regeneración y guardado.</p>
-<p>Varios selectores siguen el dataset activo, pero una selección local no cambia necesariamente <code>active_ds()</code>. Alpha y Venn pueden utilizar varios datasets.</p>
-<h2 id="section-3">3. Filtración local<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>Barplot, Alpha, Venn, Heat Tree y Calidad taxonómica pueden aplicar una filtración temporal propia del submódulo. No modifica el registro, no se comparte con otras herramientas y no crea un phyloseq persistente. Para conservarla, reproducirla en Filtración, guardar el dataset y guardar el proyecto.</p>
-<h2 id="section-4">4. Barplot<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>Representa composiciones taxonómicas por muestra o grupo. La agregación usa <code>tax_glom(..., NArm = FALSE)</code> para conservar no asignados. El usuario define las etiquetas consideradas desconocidas.</p>
-<p>Por grupo, los reads se suman antes de calcular proporciones: es un pool ponderado por profundidad, no una media de proporciones individuales. Top N depende de los datos mostrados; el resto se agrupa como <strong>Otros</strong>. El umbral se aplica después de Top N y las filas retiradas no se añaden automáticamente a Otros. El modo 100 % renormaliza visualmente los segmentos restantes.</p>
-<p>La comparación dirigida de un taxón selecciona Student, Welch, Wilcoxon, ANOVA/Tukey, Welch ANOVA o Kruskal-Wallis según grupos, tamaños, normalidad y varianzas. Puede incluir covariables, pero no sustituye un análisis diferencial global composicional.</p>
-<h2 id="section-5">5. Diversidad alfa<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<p>Incluye Observed, Shannon, Simpson, InvSimpson, Chao1, ACE, Fisher y Pielou. Chao1, ACE y Fisher se devuelven como ausentes con datos no enteros.</p>
-<p>La rarefacción opcional usa <code>rarefy_even_depth()</code> con semilla 2026. Una profundidad cero usa el mínimo positivo de cada dataset por separado. Puede perder reads y muestras. Los diagnósticos de profundidad y cobertura de Good necesitan conteos enteros.</p>
-<p>El subpanel Estadísticas ejecuta pruebas automáticas para una variable o modelos ajustados <code>Y ~ V1 + V2</code> / <code>Y ~ V1 * V2</code> para varias variables, con diagnósticos y comparaciones <code>emmeans</code> cuando están disponibles.</p>
-<h2 id="section-6">6. Venn y UpSet<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>Compara presencia/ausencia entre datasets o modalidades de metadata. Los elementos pueden ser etiquetas taxonómicas o secuencias RefSeq exactas; no hay alineamiento ni similitud de secuencias.</p>
-<p>Las regex eliminan anotaciones ambiguas y la normalización armoniza prefijos, espacios, guiones bajos y mayúsculas, pudiendo fusionar etiquetas distintas. Venn admite hasta siete conjuntos; después se usa UpSet. Una intersección indica presencia compartida, no abundancia comparable.</p>
-<h2 id="section-7">7. Heat Tree<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>El modo simple muestra suma, media, ocurrencia, ASV contribuyentes, mediana, varianza, abundancia relativa, log-abundancia, dominancia o frecuencia.</p>
-<p>El diferencial rápido usa un log2 del cociente de medianas y es solamente descriptivo. ANCOM-BC realiza análisis inferencial composicional con covariables, filtros, corrección múltiple, alpha, ceros estructurales y parámetros de convergencia.</p>
-<p>ANCOM-BC se ejecuta por rango y contraste. Con <code>k</code> grupos hay <code>k(k-1)/2</code> contrastes; rango × contraste puede ser muy costoso. Los umbrales q y logFC posteriores son visuales y no recalculan el modelo.</p>
-<h2 id="section-8">8. Árbol filogenético<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<p>Requiere un <code>phy_tree</code> existente. Usa agregación, prevalencia, abundancia, Top N y limpieza de etiquetas. Deben quedar al menos tres taxones.</p>
-<p>Muestra diagnósticos del árbol y puede calcular Faith PD con <code>picante</code>. Faith se calcula antes de los filtros visuales de prevalencia, abundancia y Top N, por lo que estos no cambian su tabla. Un árbol parcial puede ignorar taxones y sesgar comparaciones; se informa la cobertura.</p>
-<p>Wilcoxon compara dos grupos y Kruskal-Wallis tres o más. Los motores son <code>ggtree</code>, <code>phyloseq</code> y <code>ape</code>.</p>
-<h2 id="section-9">9. Calidad de asignación taxonómica<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p>Calcula porcentaje de taxones asignados, porcentaje de reads asignados y profundidad continua estricta. Muchos ASV desconocidos pueden representar pocos reads.</p>
-<p>Los patrones no asignados incluyen NA, vacío, unknown/unclassified/uncultured, environmental, metagenome, prefijos vacíos y <code>sp.</code>. La profundidad se detiene en la primera ruptura jerárquica.</p>
-<p>Los contaminantes pueden excluirse solo del cálculo, cambiando el denominador sin modificar el dataset. Deben adaptarse al marcador.</p>
-<h2 id="section-10">10. Descriptivo e inferencial<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<p>Barplot principal, Venn, Heat Tree simple, árbol y calidad son sobre todo descriptivos. Las pruebas dirigidas, estadísticas alfa, ANCOM-BC y comparaciones de Faith son inferenciales. Diferencia visual no significa significación; significación no significa causalidad.</p>
-<h2 id="section-11">11. Historiales y reproducibilidad<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>Cada herramienta guarda su historial en una carpeta propia del proyecto. Una figura visible no se guarda automáticamente. Un snapshot puede incluir PNG, RDS, parámetros, datos, logs y tablas.</p>
-<p>El código R reproducible puede depender del RDS, versiones y paquetes especializados. Revisarlo antes de publicación. Los historiales dependen del proyecto actual y no tienen papelera interna.</p>
-<h2 id="section-12">12. Comparabilidad científica<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<p>Verificar marcador, región, tecnología, pipeline, definición ASV/OTU, taxonomía, muestras, tipo de abundancia, filtración, normalización y profundidad. Rarefacción, estimadores de riqueza, Good y ANCOM-BC presuponen conteos. La agregación cambia la unidad analizada y el tamaño de grupo afecta pools e intersecciones.</p>
-<h2 id="section-13">13. Rendimiento y dependencias<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<p>El coste aumenta con muestras, taxones, datasets, índices, conjuntos, rangos, contrastes y hojas del árbol. Paquetes posibles: <code>phyloseq</code>, <code>vegan</code>, <code>metacoder</code>, <code>ANCOMBC</code>, <code>ComplexUpset</code>, <code>ggtree</code>, <code>picante</code>, <code>plotly</code>, <code>emmeans</code>, <code>lmtest</code> y <code>openxlsx</code>.</p>
-<p>Reducir el coste filtrando, agregando, limitando grupos/rangos/contrastes y evitando interactividad excesiva.</p>
-<h2 id="section-14">14. Solución de problemas<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
+<h2 id="section-1">1. Para qué sirve la pestaña<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>Exploración</strong> reúne seis herramientas para examinar uno o varios conjuntos de datos. Ninguna modifica los datos guardados.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Síntoma</th>
-<th>Explicación</th>
+<th>Subpestaña</th>
+<th>Pregunta</th>
+<th>Prueba estadística</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Figura no coincide con parámetros</td>
-<td>Recalcular</td>
+<td><strong>Gráfico de barras</strong></td>
+<td>¿Qué taxones componen cada muestra o cada grupo?</td>
+<td>Sobre un taxón elegido</td>
 </tr>
 <tr>
-<td>Filtro local ausente en otro módulo</td>
-<td>Estados independientes</td>
+<td><strong>Diversidad alfa</strong></td>
+<td>¿Cuál es la diversidad de cada muestra?</td>
+<td>Sí</td>
 </tr>
 <tr>
-<td>Barplot agrupado no es una media</td>
-<td>Pool de reads</td>
+<td><strong>Diagrama de Venn</strong></td>
+<td>¿Qué taxones están presentes en varios conjuntos?</td>
+<td>No</td>
 </tr>
 <tr>
-<td>Chao1/ACE/Fisher ausentes</td>
-<td>Datos no enteros</td>
+<td><strong>Heat Tree</strong></td>
+<td>¿Dónde se sitúan las lecturas, o las diferencias, en la taxonomía?</td>
+<td>Opcional, con ANCOM-BC2</td>
 </tr>
 <tr>
-<td>Venn cambia a UpSet</td>
-<td>Más de siete conjuntos</td>
+<td><strong>Árbol filogenético</strong></td>
+<td>¿Cómo se sitúan los taxones en el árbol?</td>
+<td>Sobre la diversidad de Faith</td>
 </tr>
 <tr>
-<td>ANCOM-BC muy lento</td>
-<td>Demasiados rangos/contrastes/ASV</td>
-</tr>
-<tr>
-<td>Faith no cambia con Top N</td>
-<td>Cálculo anterior a filtros visuales</td>
-</tr>
-<tr>
-<td>Tasa aumenta al excluir contaminantes</td>
-<td>Cambio de denominador</td>
-</tr>
-<tr>
-<td>Historial vacío</td>
-<td>Proyecto incorrecto o resultado no guardado</td>
+<td><strong>Calidad de la asignación taxonómica</strong></td>
+<td>¿Hasta qué rango están asignados los taxones y las lecturas?</td>
+<td>No</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-15">15. Listas de control<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<p>Antes de explorar, verificar proyecto, datasets, naturaleza de abundancias, tablas, rangos, metadata, grupos y filtros locales. Antes de estadísticas, comprobar réplicas, valores ausentes, profundidad, supuestos, covariables y corrección múltiple. Antes de guardar, confirmar cálculo y renderizado actuales, título, colores, dimensiones, logs y tablas.</p>
-<h2 id="section-16">16. Limitaciones principales<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
-<p>Estados locales independientes, figuras potencialmente antiguas, grupos poolados, limitaciones con datos no enteros, rarefacción cero por dataset, Venn por primera presencia, normalización que puede fusionar etiquetas, diferencial mediano no inferencial, ANCOM-BC costoso, Faith sobre árbol parcial y calidad dependiente de regex.</p>
-<h2 id="section-17">17. Flujo recomendado<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
+<p>El rango elegido cambia la pregunta. Una diferencia visible en los ASV puede desaparecer en el nivel de género, si los ASV de ese género varían en sentidos opuestos. A la inversa, varios ASV que varían en el mismo sentido destacan más una vez agrupados.</p>
+<p>Para comparar dos conjuntos de datos, comprobar que tienen el mismo marcador, la misma región, el mismo tratamiento de las secuencias y la misma base taxonómica. Si no, una diferencia puede venir del método.</p>
+<h2 id="section-2">2. Lo que tienen en común las seis herramientas<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<h3 id="elegir-el-conjunto-de-datos">Elegir el conjunto de datos<a aria-label="Permalink" class="heading-anchor" href="#elegir-el-conjunto-de-datos">#</a></h3>
+<p>Las listas parten del conjunto activo. <strong>Gráfico de barras</strong>, <strong>Heat Tree</strong>, <strong>Árbol filogenético</strong> y <strong>Calidad de la asignación taxonómica</strong> lo siguen cuando cambia en otra pestaña, si forma parte de los <strong>Conjuntos de datos usados</strong>. Elegir aquí un conjunto no cambia el conjunto activo.</p>
+<p><strong>Contexto del análisis</strong> describe el conjunto antes del cálculo: número de OTU, de lecturas y de muestras, con los valores anteriores a la filtración, y principales ajustes. Cuando se analizan varios conjuntos, <strong>Conjunto de datos detallado</strong> elige el que se describe, sin efecto sobre el cálculo.</p>
+<h3 id="calcular-y-despu-s-ajustar-la-figura">Calcular y después ajustar la figura<a aria-label="Permalink" class="heading-anchor" href="#calcular-y-despu-s-ajustar-la-figura">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cuadro</th>
+<th>Efecto de un cambio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Parámetros de cálculo</strong> (naranja)</td>
+<td>El resultado en pantalla sigue siendo el del último cálculo. El botón de inicio parpadea: pulsarlo para recalcular.</td>
+</tr>
+<tr>
+<td><strong>Representación visual</strong> (verde)</td>
+<td>La figura cambia sin un nuevo cálculo.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Al abrir, el primer cuadro está desplegado y el segundo plegado. Al final de un cálculo, el cuadro del resultado se abre y la página se desplaza hasta él.</p>
+<h3 id="control-antes-del-c-lculo">Control antes del cálculo<a aria-label="Permalink" class="heading-anchor" href="#control-antes-del-c-lculo">#</a></h3>
+<p>Cada inicio vuelve a leer primero los datos y los ajustes. Si no hay nada que señalar, el cálculo empieza. Si no, la ventana <strong>Verificación previa al lanzamiento</strong> enumera los puntos encontrados:</p>
+<ul>
+<li><strong>Bloqueante</strong>: el cálculo fallaría o quedaría vacío. Corregir y volver a iniciar.</li>
+<li><strong>Atención</strong>: el cálculo es posible, con una reserva. <strong>Lanzar de todos modos</strong> la acepta solo para este inicio.</li>
+</ul>
+<p>La pestaña <strong>Registro</strong> guarda estos puntos y el detalle de las etapas. Su texto está en inglés. Se pierde al cerrar la aplicación. Para señalar un problema, adjuntar el archivo de <strong>Informe de diagnóstico</strong>, que añade al registro las versiones de R y de los paquetes.</p>
+<h2 id="section-3">3. Filtrar para una sola herramienta<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p><strong>Filtrar los conjuntos de datos</strong> (<strong>Filtrar este conjunto</strong> en <strong>Gráfico de barras</strong>) abre los cuatro bloques de la pestaña <strong>Filtrado</strong>. Después de <strong>Aplicar el filtrado</strong>, el filtro vale para el próximo cálculo de esta subpestaña, y solo para este conjunto. <strong>Restablecer este conjunto</strong> lo quita.</p>
+<p>Dos herramientas pueden, por tanto, mostrar datos diferentes a partir del mismo conjunto. <strong>Contexto del análisis</strong> separa los dos orígenes:</p>
+<ul>
+<li><strong>Filtrado previo</strong>: el conjunto viene de la pestaña <strong>Filtrado</strong>;</li>
+<li><strong>Filtrado en esta pestaña</strong>: se ha puesto un filtro aquí.</li>
+</ul>
+<p>Si el conjunto se modifica en otra pestaña, el filtro local se quita y un mensaje lo indica. Aplicarlo de nuevo si hace falta.</p>
+<p>Un filtro local no se guarda con el proyecto. Para conservarlo, repetir la misma filtración en <strong>Filtrado</strong> y guardar el resultado con un nombre nuevo.</p>
+<h2 id="section-4">4. Gráfico de barras<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>El barplot muestra la parte de cada taxón en las lecturas de una muestra o de un grupo.</p>
+<h3 id="del-conjunto-a-la-figura">Del conjunto a la figura<a aria-label="Permalink" class="heading-anchor" href="#del-conjunto-a-la-figura">#</a></h3>
 <ol>
-<li>Revisar datasets en Description.</li>
-<li>Identificar conteos o transformaciones.</li>
-<li>Comprobar grupos y réplicas.</li>
-<li>Probar filtración local.</li>
-<li>Empezar con visualización descriptiva.</li>
-<li>Elegir rango y limitar elementos.</li>
-<li>Recalcular tras cambios científicos.</li>
-<li>Ejecutar estadísticas con diseño válido.</li>
-<li>Leer logs y diagnósticos.</li>
-<li>Guardar figuras, parámetros y tablas.</li>
-<li>Revisar código R.</li>
-<li>Hacer persistentes los filtros en Filtración y guardar el proyecto.</li>
+<li>Los ASV se agrupan en el rango elegido con <code>phyloseq::tax_glom(NArm = FALSE)</code>. Los taxones sin nombre en ese rango se conservan. Con <strong>Ninguna (ASV/OTU)</strong>, cada ASV queda separado.</li>
+<li>Los nombres poco informativos se reúnen en <strong>Desconocido</strong>.</li>
+<li>Las lecturas se suman por muestra o por grupo y se dividen por el total de la barra.</li>
+<li>El Top N conserva los taxones con la mayor suma de partes en las barras elegidas: 10 al inicio, de 3 a 300. Los demás forman <strong>Otros</strong>.</li>
+<li>El umbral de abundancia (0 % al inicio, 10 % como máximo) se aplica barra por barra. Un taxón por debajo del umbral pasa a <strong>Otros</strong> en esa barra, y puede faltar en algunas barras.</li>
 </ol>
-<h2 id="section-18">18. Fuentes internas verificadas<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>Basado en los módulos principales de <code>modules/exploration/</code>, <code>_dirty_tracking.R</code>, <code>_active_dataset_sync.R</code> y las carpetas <code>barplot</code>, <code>alpha</code>, <code>venn</code>, <code>heattree</code>, <code>phylotree</code> y <code>tax_quality</code>, contrastadas con las notas de arquitectura 30–35.</p>
+<p>Cada barra suma siempre 100 %. El Top N cambia con el rango, los filtros y las barras elegidas.</p>
+<p><strong>Valores agrupados como Desconocido:</strong> contiene al inicio los valores ausentes (<code>__NA__</code>) y vacíos (<code>__EMPTY__</code>), <code>?</code>, <code>Unassigned</code>, <code>Unknown</code> y <code>unidentified</code>, en mayúsculas o minúsculas. Un prefijo de rango (<code>g__</code>, <code>D_5__</code>) no impide reconocerlos. Los nombres que contienen <code>uncultured</code> o <code>metagenome</code> quedan separados, salvo si se añade <code>__PATTERN_UNCULTURED__</code> o <code>__PATTERN_METAGENOME__</code>. Se pueden escribir otras palabras. Con una lista vacía, no se reúne nada.</p>
+<p>Dos taxones con el mismo nombre pero de linajes diferentes quedan separados. Se añade su grupo superior al nombre: <code>uncultured (FamU1)</code>.</p>
+<h3 id="barras-y-grupos">Barras y grupos<a aria-label="Permalink" class="heading-anchor" href="#barras-y-grupos">#</a></h3>
+<p>Sin grupo, una barra es una muestra. Con <strong>Agrupar por:</strong>, es una modalidad, y las lecturas de sus muestras se suman antes de calcular las partes. Una muestra de 10 000 lecturas pesa entonces diez veces más que una muestra de 1 000 lecturas.</p>
+<p>Para dar el mismo peso a cada muestra, elegir <strong>Media de las proporciones por muestra</strong>. Una muestra sin valor para la variable no está en ninguna barra.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo de figura</th>
+<th>Lo que se dibuja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apilado 100 %</strong>, <strong>Apilado 100 % horizontal</strong></td>
+<td>Partes de los taxones en cada barra</td>
+</tr>
+<tr>
+<td><strong>Apilado bruto (reads)</strong></td>
+<td>Lecturas sumadas. La altura da la profundidad total, no una media por muestra.</td>
+</tr>
+<tr>
+<td><strong>Agrupado por muestra</strong></td>
+<td>Las mismas partes, con los taxones uno al lado del otro</td>
+</tr>
+<tr>
+<td><strong>Agrupado por taxón</strong></td>
+<td>Las mismas partes, con las muestras o los grupos uno al lado del otro para cada taxón</td>
+</tr>
+<tr>
+<td><strong>Media de las proporciones por muestra</strong></td>
+<td>Media de las partes de las muestras del grupo, sin las que tienen 0 lecturas. El Top N y el umbral se aplican a las medias. Sin grupo, la figura es la de <strong>Apilado 100 %</strong>.</td>
+</tr>
+<tr>
+<td><strong>Una barra por taxón (media)</strong>, <strong>Piruletas por taxón (media)</strong></td>
+<td>Parte media del taxón en todas las barras, incluidas aquellas donde está ausente. Las partes son las anteriores al umbral.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Una parte no da una cantidad: 50 % pueden ser 500 lecturas de 1 000 o 50 000 de 100 000. Una parte también puede bajar porque otro taxón aumenta.</p>
+<p>El control señala, entre otras cosas, un Top N que cubre menos de un tercio de los taxones del rango, más de 60 barras, un grupo de una sola muestra y una variable numérica, que da una barra por valor.</p>
+<h3 id="an-lisis-detallado-del-tax-n-seleccionado">Análisis detallado del taxón seleccionado<a aria-label="Permalink" class="heading-anchor" href="#an-lisis-detallado-del-tax-n-seleccionado">#</a></h3>
+<p>Este cuadro compara un taxón de la figura entre los grupos. Usa la parte del taxón en cada muestra, antes del umbral, y no la altura de las barras. Las muestras sin lecturas se excluyen y se cuentan. Sin <strong>Agrupar por:</strong>, solo se dan las estadísticas descriptivas. <strong>Otros</strong> y los taxones fuera del Top N no se pueden probar.</p>
+<p><strong>Muestras independientes</strong>: la prueba se elige como en la sección 5. Un grupo de menos de dos muestras se descarta.</p>
+<p><strong>Pareado/medidas repetidas</strong> pide una variable que identifique al sujeto. Los sujetos vistos en una sola condición se descartan. Dos muestras de un mismo sujeto en la misma condición bloquean el análisis. BarCodeR nunca sustituye una prueba pareada por una prueba independiente.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Diseño pareado</th>
+<th>Prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 condiciones, sin covariable</td>
+<td>t pareada si las diferencias son compatibles con una distribución normal (Shapiro-Wilk, 5 %) o por encima de 30 pares; si no, Wilcoxon de rangos con signo</td>
+</tr>
+<tr>
+<td>3 condiciones o más, sujetos completos, sin covariable, residuos no normales</td>
+<td>Friedman y después pruebas de Wilcoxon pareadas con la corrección de Holm</td>
+</tr>
+<tr>
+<td>Otros casos</td>
+<td>Modelo mixto <code>nlme::lme()</code> con un efecto aleatorio del sujeto y después comparaciones <code>emmeans</code> con la corrección de Holm</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Covariables de ajuste:</strong> añade variables a un modelo lineal, o al modelo mixto. Si los residuos no son normales, el modelo se rehace con los rangos. Una columna de números guardados como texto entra como un factor: convertirla en <strong>Edición de datos</strong>. Una covariable constante, o diferente en cada muestra, se ignora y se señala.</p>
+<p>Con un diseño pareado y covariables, el valor p global del grupo y las comparaciones por pares están ajustados por esas covariables.</p>
+<p>Una diferencia <code>A - B</code> es la parte del primer grupo menos la del segundo. Para las pruebas de Wilcoxon, pareadas o no, es el desplazamiento de Hodges-Lehmann con su intervalo, no una diferencia de medias. En un modelo rehecho con los rangos, la diferencia está en rangos.</p>
+<p><strong>Riqueza ASV</strong> y <strong>Shannon de las ASV del taxón (abundancias)</strong> describen los ASV del taxón, con las lecturas sumadas en las barras elegidas. No son medidas de diversidad de una muestra.</p>
+<p>Elegir un taxón porque parece diferir en la figura hace que su valor p sea demasiado optimista, y repetir la prueba con varios taxones no se corrige. Para buscar qué taxones difieren, usar <strong>Análisis diferenciales</strong> en <strong>Análisis</strong>.</p>
+<h3 id="exportar">Exportar<a aria-label="Permalink" class="heading-anchor" href="#exportar">#</a></h3>
+<p><strong>Exportar datos (.xlsx)</strong> da las partes, las lecturas, la taxonomía, los ajustes y los valores dibujados. La hoja <strong>Formato largo</strong> indica si un valor está en <strong>Otros</strong> por el Top N o por el umbral.</p>
+<h2 id="section-5">5. Diversidad alfa<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>La diversidad alfa da un valor por muestra. No dice si dos muestras tienen los mismos taxones: para esa pregunta, usar <strong>Ordenaciones</strong> en <strong>Análisis</strong>.</p>
+<h3 id="elegir-un-ndice">Elegir un índice<a aria-label="Permalink" class="heading-anchor" href="#elegir-un-ndice">#</a></h3>
+<p>Los índices se calculan con <code>phyloseq::estimate_richness()</code>, salvo Pielou, que se deduce de ellos. Shannon está elegido al inicio.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Índice</th>
+<th>Lo que mide</th>
+<th>A tener en cuenta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Riqueza observada</strong></td>
+<td>Número de taxones vistos</td>
+<td>Aumenta con el número de lecturas</td>
+</tr>
+<tr>
+<td>Chao1, ACE</td>
+<td>Riqueza estimada, con los taxones no vistos</td>
+<td>Se basan en los taxones raros. Piden recuentos enteros.</td>
+</tr>
+<tr>
+<td>Shannon</td>
+<td>Riqueza y equitatividad juntas</td>
+<td>Depende menos del número de lecturas que la riqueza</td>
+</tr>
+<tr>
+<td>Simpson</td>
+<td>Probabilidad de que dos lecturas vengan de taxones diferentes, <code>1 - sum(p²)</code></td>
+<td>Depende sobre todo de los taxones abundantes</td>
+</tr>
+<tr>
+<td>InvSimpson</td>
+<td><code>1 / sum(p²)</code></td>
+<td>La misma información, en número de taxones equivalentes</td>
+</tr>
+<tr>
+<td>Fisher</td>
+<td>Parámetro de la serie logarítmica</td>
+<td>Supone esta distribución. Pide recuentos enteros.</td>
+</tr>
+<tr>
+<td>Pielou</td>
+<td>Equitatividad: Shannon / log(riqueza observada)</td>
+<td>No definido con un solo taxón</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si la tabla contiene decimales, Chao1, ACE y Fisher quedan vacíos. BarCodeR no redondea los recuentos. Si no hay ningún taxón visto una sola vez, Chao1 y ACE se calculan con una advertencia: su estimación es entonces poco fiable.</p>
+<p>Una muestra sin lecturas no tiene ningún índice. No se dibuja y no entra en las pruebas.</p>
+<h3 id="tener-en-cuenta-la-profundidad">Tener en cuenta la profundidad<a aria-label="Permalink" class="heading-anchor" href="#tener-en-cuenta-la-profundidad">#</a></h3>
+<p>Una muestra más secuenciada muestra más taxones raros. BarCodeR avisa cuando el mayor número de lecturas supera tres veces el menor.</p>
+<p><strong>Rarefaccionar a una profundidad común</strong> extrae el mismo número de lecturas en cada muestra, sin reemplazo, con <code>phyloseq::rarefy_even_depth()</code> y la semilla 2026. Las muestras por debajo de la profundidad objetivo se quitan, así como los taxones perdidos en la extracción. La tabla debe contener enteros. La profundidad queda igual, pero se descartan lecturas y la extracción añade azar.</p>
+<p>Un objetivo de 0 toma el menor total de cada conjunto. Para comparar varios conjuntos, escribir el mismo objetivo.</p>
+<p><strong>Mostrar el diagnóstico de profundidad (curva de rarefacción y cobertura de Good)</strong> ayuda a decidir:</p>
+<ul>
+<li>la curva da la riqueza a 12 profundidades. Si se aplana, secuenciar más aportaría pocos taxones;</li>
+<li>la cobertura de Good es <code>1 - F1 / N</code>, con F1 el número de taxones vistos una sola vez y N el número de lecturas. El resumen cuenta las muestras por debajo de 0,95. Un valor cercano a 1 no demuestra que se haya visto toda la diversidad.</li>
+</ul>
+<h3 id="calcular-la-figura">Calcular la figura<a aria-label="Permalink" class="heading-anchor" href="#calcular-la-figura">#</a></h3>
+<p>Los conjuntos se calculan uno tras otro. Si uno no se puede rarefactar, se ignora y los demás continúan. <strong>Cancelar el análisis</strong> detiene el cálculo entre dos conjuntos y conserva el resultado anterior. Un ajuste cambiado durante el cálculo solo cuenta en el siguiente.</p>
+<p><strong>Agrupar por:</strong> propone las variables presentes en todos los conjuntos mostrados. Las muestras sin valor forman el nivel <code>(NA)</code>, desmarcado al inicio. Marcarlo las muestra en la figura, pero las pruebas nunca las usan.</p>
+<p><strong>Gráfico de barras resumen</strong> dibuja medias sin barra de error. Para juzgar la dispersión, elegir un tipo con cajas o puntos.</p>
+<h3 id="estad-sticas">Estadísticas<a aria-label="Permalink" class="heading-anchor" href="#estad-sticas">#</a></h3>
+<p>Las pruebas usan los valores de la última figura, con la rarefacción y el filtro local. Solo se proponen sus índices. Recalcular la figura borra los resultados de las pruebas.</p>
+<p>Con la variable <strong>Dataset</strong>, los conjuntos se reúnen y se comparan entre sí. Si no, cada conjunto se prueba por separado. Todas las variables sirven de grupos: una variable numérica da un grupo por valor.</p>
+<p>Un grupo de menos de 3 muestras se quita. <strong>Mínimo de muestras por modalidad:</strong> cambia este número, con 2 como mínimo. <strong>Exclusiones automáticas</strong> enumera lo que se ha quitado, y por qué.</p>
+<p>Con una sola variable, la prueba depende de la normalidad de cada grupo (Shapiro-Wilk, o Anderson-Darling por encima de 5 000 valores) y de la igualdad de las varianzas (Fisher para dos grupos, Bartlett para más). El umbral es del 5 %.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Grupos</th>
+<th>Normalidad</th>
+<th>Varianzas</th>
+<th>Prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Compatible</td>
+<td>Iguales</td>
+<td>t de Student</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Compatible</td>
+<td>Diferentes</td>
+<td>t de Welch</td>
+</tr>
+<tr>
+<td>2</td>
+<td>No compatible, más de 30 muestras por grupo</td>
+<td></td>
+<td>t de Welch</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Otros casos</td>
+<td></td>
+<td>Wilcoxon-Mann-Whitney</td>
+</tr>
+<tr>
+<td>3 o más</td>
+<td>Compatible</td>
+<td>Iguales</td>
+<td>ANOVA y después Tukey</td>
+</tr>
+<tr>
+<td>3 o más</td>
+<td>Compatible</td>
+<td>Diferentes</td>
+<td>ANOVA de Welch y después t de Welch por pares (Holm)</td>
+</tr>
+<tr>
+<td>3 o más</td>
+<td>No compatible</td>
+<td></td>
+<td>Kruskal-Wallis y después Wilcoxon por pares (Holm)</td>
+</tr>
+</tbody>
+</table></div>
+<p>El motivo de la elección se escribe con el resultado. Con pocas muestras, Shapiro-Wilk detecta mal una desviación de la normalidad. Con muchas, reacciona a desviaciones sin importancia.</p>
+<p>Una diferencia <code>A - B</code> es el valor del primer grupo menos el del segundo. Para Wilcoxon, es el desplazamiento de Hodges-Lehmann, no la diferencia de las medianas.</p>
+<p><strong>Todas estas pruebas suponen muestras independientes.</strong> Para medidas repetidas en los mismos sujetos, exportar los valores y usar fuera de la aplicación una prueba pareada o un modelo mixto.</p>
+<h3 id="probar-varias-variables">Probar varias variables<a aria-label="Permalink" class="heading-anchor" href="#probar-varias-variables">#</a></h3>
+<p>Varias variables dan un modelo lineal <code>Alpha ~ V1 + V2</code>. Si sus residuos no son compatibles con una distribución normal, el modelo se rehace con los rangos de los valores. Las diferencias están entonces en rangos.</p>
+<p><strong>Incluir las interacciones entre variables (modo multivariable)</strong> ajusta <code>Alpha ~ V1 * V2</code>. Los efectos se prueban según el tipo II, como en <code>car::Anova()</code>: cada variable en el modelo sin interacción, la interacción en el modelo completo, con <code>drop1(test = "F")</code>. La interacción se abandona si una combinación no tiene ninguna muestra, o si cada combinación solo tiene una.</p>
+<p>Si la interacción es significativa, leerla primero. El efecto de una variable y las comparaciones <code>emmeans</code> (corregidas por Holm) son medias sobre los niveles de la otra, y pueden ocultar efectos opuestos.</p>
+<p><strong>Diagnósticos del modelo</strong> da el R², los grados de libertad, la normalidad de los residuos y la prueba de Breusch-Pagan (<code>lmtest::bptest()</code>) sobre su varianza.</p>
+<h3 id="exportar-2">Exportar<a aria-label="Permalink" class="heading-anchor" href="#exportar-2">#</a></h3>
+<p><strong>Resultados (.csv)</strong> reúne las tablas mostradas, unas debajo de otras. La columna <code>Table</code> indica cuál es. Los nombres de las columnas son técnicos y no siguen el idioma de la pantalla.</p>
+<h2 id="section-6">6. Diagrama de Venn<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>El diagrama cuenta los taxones o las secuencias presentes en varios conjuntos. Un elemento está presente en cuanto tiene una lectura en una muestra del conjunto. Su abundancia no se tiene en cuenta.</p>
+<h3 id="elegir-los-conjuntos">Elegir los conjuntos<a aria-label="Permalink" class="heading-anchor" href="#elegir-los-conjuntos">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Tipo de comparación:</strong></th>
+<th>Un conjunto es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entre conjuntos</strong></td>
+<td>Un conjunto de datos</td>
+</tr>
+<tr>
+<td><strong>Intra-conjunto (metadatos)</strong></td>
+<td>Un nivel de una variable, en un solo conjunto de datos</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="elegir-lo-que-se-compara">Elegir lo que se compara<a aria-label="Permalink" class="heading-anchor" href="#elegir-lo-que-se-compara">#</a></h3>
+<p><strong>Taxonomía</strong> compara los nombres en un rango. Las lecturas de los ASV con el mismo nombre se suman en cada muestra, y después se cuenta la presencia.</p>
+<p><strong>Secuencias (refseq)</strong> compara las secuencias de referencia exactas. Basta una base de diferencia para tener dos elementos. No hay alineamiento ni umbral de similitud.</p>
+<p>En el rango <code>Species</code>, algunas tablas solo contienen el epíteto, como <code>alba</code> después de <code>dada2::addSpecies()</code>. BarCodeR lo lee con el género, para no confundir <code>Alpha alba</code> y <code>Beta alba</code>. Un epíteto sin género conocido se descarta y se cuenta en el control. No se comprueba que la especie exista.</p>
+<h3 id="limpiar-los-nombres">Limpiar los nombres<a aria-label="Permalink" class="heading-anchor" href="#limpiar-los-nombres">#</a></h3>
+<p><strong>Patrones regex a excluir (taxones ambiguos):</strong> quita al inicio los nombres como <code>?</code>, <code>NA</code>, <code>unclassified</code>, <code>uncultured</code>, <code>unknown</code>, <code>unidentified</code>, <code>unassigned</code>, <code>undetermined</code>, <code>sp.</code>, <code>metagenome</code>, <code>environmental sample</code>, y los rangos vacíos como <code>g__</code>. Cada patrón se busca en el nombre completo y después sin su prefijo de rango. Si se quita un patrón de la lista, los nombres que descartaba se comparan como verdaderos taxones. Comunes a todos los conjuntos, aparecen entonces en el centro del diagrama.</p>
+<p><strong>Normalizar las cadenas antes de comparar (prefijos g__/s__, _/espacios, mayúsculas)</strong> escribe los nombres de la misma manera: <code>D_5__Gamma</code>, <code>g__Gamma</code> y <code>Gamma</code> pasan a ser <code>gamma</code>. Para las secuencias, se ignoran las mayúsculas, los espacios, los puntos y los guiones. Comprobar que no se reúnen así dos categorías distintas.</p>
+<h3 id="leer-el-diagrama">Leer el diagrama<a aria-label="Permalink" class="heading-anchor" href="#leer-el-diagrama">#</a></h3>
+<p>Una zona, o una barra, cuenta los elementos presentes exactamente en esa combinación: «A y B» excluye los que también están en C.</p>
+<p>Un Venn acepta 7 conjuntos. Por encima, se dibuja un UpSet. A partir de 5, el UpSet se lee mejor. Al inicio muestra las intersecciones de al menos 1 elemento, 40 como máximo: puede faltar, por tanto, una intersección en la figura.</p>
+<p>El UpSet puede añadir las lecturas de cada elemento, sumadas en los conjuntos, y su prevalencia, es decir, la mayor parte de muestras donde está presente.</p>
+<p>Un elemento «único» no siempre es propio de su grupo. Puede faltar en otros porque los demás grupos tienen menos muestras o menos lecturas, o porque un filtro lo ha quitado. Cuantas más muestras tiene un grupo, más probable es que contenga un taxón raro. Quitar los taxones muy raros con <strong>Filtrar los conjuntos de datos</strong> limita este efecto.</p>
+<p>El control avisa cuando más del 30 % de los elementos de un conjunto se basan en una sola lectura, cuando un conjunto tiene al menos 3 veces más elementos que otro, y cuando los patrones quitan más de la mitad de un conjunto. Bloquea si un conjunto está vacío: un círculo vacío se leería por error como «no comparte nada».</p>
+<p><strong>Exportar intersecciones (.xlsx)</strong> da la lista de los elementos de cada combinación, con sus lecturas y su número de muestras en cada conjunto. La exportación y la figura guardada siguen el tipo de figura mostrado.</p>
+<h2 id="section-7">7. Heat Tree<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>El Heat Tree dibuja la jerarquía taxonómica: cada nodo es un taxón, unido al rango superior. El tamaño y el color de los nodos llevan un valor calculado por <code>metacoder</code>.</p>
+<p><strong>Tipo de Heat Tree:</strong> propone tres figuras: un conjunto de datos (<strong>Heat Tree simple</strong>), dos grupos (<strong>Heat Tree diferencial (2 grupos)</strong>), o todos los pares de varios grupos (<strong>Heat Tree matriz (comparaciones múltiples)</strong>).</p>
+<h3 id="preparar-la-taxonom-a">Preparar la taxonomía<a aria-label="Permalink" class="heading-anchor" href="#preparar-la-taxonom-a">#</a></h3>
+<p><strong>Agrupar los taxones en el nivel:</strong> suma los ASV en el rango elegido, con <code>phyloseq::tax_glom(NArm = FALSE)</code>. Un ASV sin nombre en ese rango se sigue contando en su último rango con nombre. Un ASV sin ningún nombre se quita.</p>
+<p><strong>Patrones taxonómicos a eliminar:</strong> borra los nombres como <code>unclassified</code>, <code>unidentified</code>, <code>unknown</code>, <code>uncultured</code>, <code>environmental</code> o <code>metagenome</code>. Esta limpieza y la agrupación no se aplican a ANCOM-BC2, que prueba cada rango con los nombres originales.</p>
+<p>Dos taxones con el mismo nombre en familias diferentes siguen siendo dos nodos.</p>
+<h3 id="heat-tree-simple">Heat Tree simple<a aria-label="Permalink" class="heading-anchor" href="#heat-tree-simple">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Métrica a representar en el Heat Tree:</strong></th>
+<th>Valor de cada nodo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Suma de abundancias</strong></td>
+<td>Total de lecturas</td>
+</tr>
+<tr>
+<td><strong>Abundancia media</strong>, <strong>Abundancia mediana</strong>, <strong>Varianza de abundancias</strong></td>
+<td>Sobre las lecturas de cada muestra</td>
+</tr>
+<tr>
+<td><strong>Ocurrencia (número de muestras)</strong>, <strong>Frecuencia relativa (%)</strong></td>
+<td>Número o porcentaje de muestras donde el taxón está presente</td>
+</tr>
+<tr>
+<td><strong>Número de ASVs iniciales contribuyentes</strong></td>
+<td>Número de ASV antes de agrupar</td>
+</tr>
+<tr>
+<td><strong>Abundancia relativa media</strong></td>
+<td>Media de las proporciones por muestra</td>
+</tr>
+<tr>
+<td><strong>Log-abundancia (log10(total+1))</strong></td>
+<td><code>log10(total + 1)</code></td>
+</tr>
+<tr>
+<td><strong>Dominancia (máx/suma)</strong></td>
+<td>Parte del total que lleva la muestra más grande</td>
+</tr>
+</tbody>
+</table></div>
+<p>La media, la mediana, la varianza y la abundancia relativa media se calculan en las muestras donde el taxón está presente (elección inicial), o en todas. Para abundancias de 0, 0, 0, 20 y 30, la mediana es 25 en el primer caso y 0 en el segundo. Con todas las muestras, la mediana de la mayoría de los taxones raros es, por tanto, nula.</p>
+<p><strong>Escala log10 para el tamaño y el color</strong> ayuda a ver los nodos alejados de la raíz, que lleva todas las lecturas. Los valores exportados no cambian.</p>
+<h3 id="comparar-dos-grupos-sin-modelo">Comparar dos grupos sin modelo<a aria-label="Permalink" class="heading-anchor" href="#comparar-dos-grupos-sin-modelo">#</a></h3>
+<p><strong>Descriptiva rápida: ratio log2 de las medianas</strong> compara las proporciones medianas con <code>metacoder::compare_groups()</code>. +1 significa el doble en el primer grupo, -1 la mitad. El segundo grupo es la referencia.</p>
+<p>Una mediana nula en un solo grupo da un cociente infinito. El nodo toma entonces el color extremo, con un anillo negro. El taxón puede, aun así, estar presente en algunas muestras de ese grupo.</p>
+<p><strong>Umbral de amplitud mínima |log2 ratio|:</strong> oculta las diferencias pequeñas, solo para dos grupos. No es un umbral estadístico. La exportación contiene valores p de Wilcoxon, brutos y corregidos por BH, a título indicativo: no tienen en cuenta el sesgo de composición, y un nodo contiene las lecturas de los que dependen de él. Para sacar una conclusión, usar ANCOM-BC2.</p>
+<h3 id="comparar-con-ancom-bc2">Comparar con ANCOM-BC2<a aria-label="Permalink" class="heading-anchor" href="#comparar-con-ancom-bc2">#</a></h3>
+<p><strong>ANCOM-BC2: análisis diferencial estadístico</strong> ejecuta <code>ANCOMBC::ancombc2()</code> una vez por rango marcado y por par de grupos. Con 5 grupos y 7 rangos, hay 70 cálculos. El rango ASV no está marcado al inicio, porque es el más largo. Cada par se calcula solo con sus muestras, también en la matriz.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th style="text-align:right">Valor inicial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prevalencia mínima</strong></td>
+<td style="text-align:right">0,10</td>
+</tr>
+<tr>
+<td><strong>Tamaño mín. de biblioteca</strong></td>
+<td style="text-align:right">1 000 lecturas</td>
+</tr>
+<tr>
+<td><strong>Corrección del p-value</strong>, en cada rango</td>
+<td style="text-align:right">BH</td>
+</tr>
+<tr>
+<td>Alfa</td>
+<td style="text-align:right">0,05</td>
+</tr>
+<tr>
+<td><strong>Ceros estructurales</strong> y <strong>Cota inferior negativa</strong></td>
+<td style="text-align:right">Activados</td>
+</tr>
+<tr>
+<td><strong>Análisis de sensibilidad del pseudo-count</strong></td>
+<td style="text-align:right">Activado</td>
+</tr>
+<tr>
+<td><strong>Pseudo-count</strong></td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se pueden añadir al modelo covariables y un efecto aleatorio, por ejemplo <code>(1|site)</code>.</p>
+<p>El color es el <code>lfc</code>, en logaritmo natural: +1 corresponde a un factor de 2,7, no de 2. Es positivo cuando el taxón es más abundante en el primer grupo. Un nodo se colorea si su valor q está por debajo del <strong>Umbral q de visualización, sin nuevo cálculo. Por encima del alfa de la prueba, la lectura es solo exploratoria</strong> (0,05) y si <code>|lfc|</code> alcanza el <strong>Umbral visual |lfc| (logaritmo natural): sin recálculo</strong> (1). Un taxón significativo puede, por tanto, quedar gris si su efecto es pequeño. El resultado del análisis de sensibilidad está en las tablas, no en la figura.</p>
+<p>Un cero estructural es un taxón considerado ausente de uno de los dos grupos. No tiene ni <code>lfc</code> ni valor q: se dibuja con el color extremo, con un anillo.</p>
+<p>El control avisa para los rangos de menos de 50 taxones, donde <code>ANCOMBC</code> considera el sesgo mal estimado, para los grupos de menos de 3 muestras y a partir de 12 cálculos. Bloquea cuando el umbral de lecturas descarta la mitad de las muestras.</p>
+<p>Un panel muestra el avance de cada cálculo. Si uno falla, los siguientes continúan. <strong>Cancelar el análisis</strong> detiene el cálculo en curso o, cuando no se ejecuta en un proceso separado, espera a que termine.</p>
+<h3 id="leer-la-figura">Leer la figura<a aria-label="Permalink" class="heading-anchor" href="#leer-la-figura">#</a></h3>
+<p>La clave debajo de la figura da el grupo de cada color. En una matriz, cada casilla compara el grupo de su fila con el de su columna, y solo el árbol clave lleva nombres.</p>
+<p>Al inicio, solo el 10 % de los nodos tiene nombre: los de métrica más alta en un árbol simple, los más abundantes en el árbol clave. Para dos grupos, los nombres siguen los nodos destacados. Una serie de nodos coloreados en la misma rama puede venir de un solo taxón, ya que cada rango contiene las lecturas de los rangos inferiores.</p>
+<h2 id="section-8">8. Árbol filogenético<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>Esta herramienta dibuja el árbol del conjunto y calcula la diversidad filogenética de Faith. El conjunto ya debe contener un árbol (<code>phy_tree</code>): BarCodeR no lo construye a partir de las secuencias. Un árbol se importa en Data Edition.</p>
+<h3 id="el-rbol-dibujado">El árbol dibujado<a aria-label="Permalink" class="heading-anchor" href="#el-rbol-dibujado">#</a></h3>
+<p>El dibujo sigue estas etapas:</p>
+<ol>
+<li>Se quitan los taxones ausentes del árbol.</li>
+<li>Un nombre vacío, o reconocido por <strong>Anotaciones consideradas no asignadas:</strong>, pasa a ser <code>unclassified</code> seguido del último rango conocido.</li>
+<li><strong>Aglomerar los taxones al nivel:</strong> agrupa los ASV en el rango elegido. Al inicio, no se agrupa nada.</li>
+<li>Se aplican los filtros de prevalencia, de abundancia total y de número de taxones. Todos están a 0 al inicio, es decir, inactivos.</li>
+</ol>
+<p>Los N taxones más abundantes se eligen entre los que han conservado los otros dos filtros. Hacen falta al menos 3 taxones para dibujar un árbol.</p>
+<p>El tamaño y el color de los puntos pueden seguir un valor del taxón: suma, media, mediana o varianza de las lecturas, abundancia relativa media, prevalencia, log-abundancia o dominancia. Como en el Heat Tree, la media, la mediana, la varianza y la abundancia relativa se calculan al inicio en las muestras donde el taxón está presente.</p>
+<p><strong>Grupo dominante (metadatos)</strong> da a cada taxón el color del grupo donde su abundancia relativa media es mayor. No es una prueba.</p>
+<h3 id="la-diversidad-de-faith">La diversidad de Faith<a aria-label="Permalink" class="heading-anchor" href="#la-diversidad-de-faith">#</a></h3>
+<p>La PD de Faith es la suma de las longitudes de las ramas que unen los taxones presentes en una muestra. Se calcula con <code>picante::pd()</code> sobre los ASV presentes en el árbol, después de <strong>Filtrar los conjuntos de datos</strong>. El rango y los filtros del dibujo no la cambian.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>PD de Faith</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Árbol enraizado</td>
+<td>Calculada hasta la raíz</td>
+</tr>
+<tr>
+<td>Árbol sin raíz</td>
+<td>Calculada sin la raíz; <code>NA</code> para una muestra de un solo taxón</td>
+</tr>
+<tr>
+<td>Muestra sin lecturas</td>
+<td><code>NA</code></td>
+</tr>
+<tr>
+<td>Árbol sin longitudes de ramas</td>
+<td>No calculada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las muestras con <code>NA</code> se excluyen del gráfico y de la prueba, y se muestra su número. No comparar los valores de un árbol enraizado con los de un árbol sin raíz.</p>
+<p>Con una variable de grupo, BarCodeR calcula una prueba de Wilcoxon para 2 grupos, o de Kruskal-Wallis para más. No hay comparación por pares, ni covariable, ni diseño pareado. Los grupos deben ser independientes.</p>
+<p>Una muestra con más lecturas suele contener más taxones, y por tanto una PD más alta. El control avisa cuando la profundidad varía más de 5 veces. Rarefactar antes, en Filtration, limita este efecto.</p>
+<h3 id="un-rbol-que-no-contiene-todos-los-taxones">Un árbol que no contiene todos los taxones<a aria-label="Permalink" class="heading-anchor" href="#un-rbol-que-no-contiene-todos-los-taxones">#</a></h3>
+<p>Cuando el árbol es parcial, todo el análisis se refiere a los taxones que contiene. <strong>Cobertura del árbol</strong> da el número de taxones quitados y la parte de las lecturas conservada. Si esta parte cambia de un grupo a otro, la diferencia de PD puede venir de ahí.</p>
+<h3 id="dibujar-el-rbol">Dibujar el árbol<a aria-label="Permalink" class="heading-anchor" href="#dibujar-el-rbol">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Motor de renderizado</strong></th>
+<th>Particularidades</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ggtree (recomendado, completo)</strong></td>
+<td>El más completo, y el único interactivo</td>
+</tr>
+<tr>
+<td><strong>phyloseq::plot_tree (abundancias)</strong></td>
+<td>Un punto por muestra donde el taxón está presente, de tamaño igual a su abundancia; sin color según una métrica</td>
+</tr>
+<tr>
+<td><strong>ape (rápido, clásico)</strong></td>
+<td>Rápido; sin leyenda ni ordenación de los clados</td>
+</tr>
+</tbody>
+</table></div>
+<p>Por encima de 200 taxones, los nombres se ocultan. Por encima de 400, la figura deja de ser interactiva. Agrupar en un rango o conservar los taxones más abundantes hace el árbol más legible.</p>
+<p>Con <code>ggtree</code>, los nombres demasiado largos se reducen hasta 6 puntos y después se cortan en la figura. Las tablas conservan los nombres completos.</p>
+<p><strong>Diagnósticos</strong> indica si el árbol está enraizado, es ultramétrico y binario, y muestra la distribución de las longitudes de las ramas. Estas indicaciones describen su forma. No dicen si el alineamiento o el árbol es correcto.</p>
+<h2 id="section-9">9. Calidad de la asignación taxonómica<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<p>Esta herramienta mide, en cada rango, la parte de los taxones y de las lecturas que tienen un nombre. No dice si ese nombre es correcto.</p>
+<h3 id="leer-los-dos-porcentajes">Leer los dos porcentajes<a aria-label="Permalink" class="heading-anchor" href="#leer-los-dos-porcentajes">#</a></h3>
+<p>En cada rango:</p>
+<ul>
+<li><strong>Taxa asignados (%)</strong>: taxones con nombre, sobre el número de taxones;</li>
+<li><strong>Reads asignados (%)</strong>: lecturas de los taxones con nombre, sobre el total de lecturas.</li>
+</ul>
+<p>Los dos pueden ser muy diferentes. Muchos ASV raros sin nombre hacen bajar el primero sin cambiar el segundo.</p>
+<p><strong>Profundidad acumulada</strong> da, para cada taxón, el último rango con nombre sin interrupción desde arriba. Un taxón con nombre hasta el filo, sin clase, pero con una familia, se detiene en el filo. Solo cuentan los rangos marcados: saltarse uno puede dar una profundidad demasiado favorable, y el control avisa.</p>
+<h3 id="lo-que-cuenta-como-no-asignado">Lo que cuenta como no asignado<a aria-label="Permalink" class="heading-anchor" href="#lo-que-cuenta-como-no-asignado">#</a></h3>
+<p>Una casilla vacía y un nombre que no designa nada (<code>?</code>, <code>unidentified</code>, <code>g__</code>, <code>s__uncultured</code>, <code>metagenome</code>…) son siempre no asignados. La lista <strong>Patrones regex considerados como no asignados:</strong> añade casos: un nombre que empieza por <code>uncultured</code> o <code>unidentified</code>, <code>environmental sample</code>, <code>root</code>, <code>cellular organisms</code>, el sufijo <code>_X</code> de PR2, o una especie escrita <code>sp.</code>. Para añadir un patrón, escribirlo y pulsar Intro.</p>
+<p>La vista <strong>Motivos</strong> muestra por qué hay taxones no asignados. Cada casilla se cuenta una sola vez, para el primer patrón de la lista que la reconoce. La tabla debajo de la figura cuenta todas las coincidencias, incluso cuando varios patrones reconocen la misma casilla.</p>
+<h3 id="descartar-los-contaminantes">Descartar los contaminantes<a aria-label="Permalink" class="heading-anchor" href="#descartar-los-contaminantes">#</a></h3>
+<p><strong>Excluir estos taxa del cálculo</strong> está activado al inicio. Quita del cálculo las mitocondrias y los cloroplastos, frecuentes en 16S, sin modificar el conjunto. <code>Eukaryota</code>, <code>Archaea</code> y <code>Bacteria_unclassified</code> se proponen pero no están marcados. Con un marcador eucariota (ITS, 18S, 28S), no marcar <code>Eukaryota</code>: se quitaría todo y el cálculo quedaría bloqueado.</p>
+<p>Los porcentajes se refieren a lo que queda. Con 70 taxones con nombre sobre 100, quitar 20 taxones sin nombre hace pasar la tasa del 70 % al 87,5 %, aunque la asignación no ha cambiado. Un recuadro encima de la figura da los taxones y las lecturas quitados.</p>
+<h3 id="comparar-varios-conjuntos">Comparar varios conjuntos<a aria-label="Permalink" class="heading-anchor" href="#comparar-varios-conjuntos">#</a></h3>
+<p><strong>Comparar todos los datasets seleccionados</strong> los pone en la misma figura. Los rangos marcados deben existir en cada conjunto; si no, el cálculo se bloquea. La comparación tiene sentido si la base taxonómica, los rangos y los patrones son los mismos.</p>
+<h2 id="section-10">10. Figuras guardadas y exportaciones<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
+<p>Una figura solo entra en el <strong>Historial</strong> si se guarda con el botón previsto. Se registra entonces en el proyecto con sus datos, sus ajustes, el origen del conjunto, los filtros y las versiones de los paquetes. Ya no cambia, aunque se modifique el conjunto. Para aplicar ajustes nuevos, recalcular y guardar otra figura.</p>
+<p>Cada figura del historial se puede descargar, reproducir o eliminar. <strong>Eliminar</strong> borra sus archivos después de confirmar, sin vuelta atrás. Nada se borra automáticamente. Aparece un mensaje por encima de 100 figuras en una misma herramienta.</p>
+<p><strong>Código R</strong> da un script, en inglés, que vuelve a dibujar la figura a partir de los valores guardados. Para el Heat Tree y el árbol, lee el archivo <code>.rds</code> de la figura, que hay que conservar con el script. Con otras versiones de los paquetes, el resultado puede variar.</p>
+<p>Las exportaciones <code>.xlsx</code> contienen las tablas de resultados y los ajustes. Conservan los nombres completos y los valores sin redondear.</p>
+<h2 id="section-11">11. Si algo no funciona<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Observación</th>
+<th>Causa y solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La figura no corresponde a los ajustes</td>
+<td>Ha cambiado un ajuste naranja: volver a iniciar el cálculo</td>
+</tr>
+<tr>
+<td>Falta una muestra</td>
+<td>Está por debajo de la profundidad de rarefacción, no tiene lecturas después de la filtración, o no tiene valor para la variable de grupo</td>
+</tr>
+<tr>
+<td>No se propone una variable</td>
+<td>Debe existir en todos los conjuntos comparados</td>
+</tr>
+<tr>
+<td>Chao1, ACE o Fisher está vacío</td>
+<td>Estos índices piden recuentos enteros</td>
+</tr>
+<tr>
+<td>El Venn se convierte en un UpSet</td>
+<td>Hay más de 7 conjuntos</td>
+</tr>
+<tr>
+<td>No se propone <strong>Secuencias (refseq)</strong></td>
+<td>Uno de los conjuntos no tiene secuencias de referencia</td>
+</tr>
+<tr>
+<td>ANCOM-BC2 tarda mucho</td>
+<td>Marcar menos rangos o comparar menos grupos</td>
+</tr>
+<tr>
+<td>Un taxón significativo queda gris en el Heat Tree</td>
+<td>Su efecto está por debajo del umbral visual</td>
+</tr>
+<tr>
+<td>La PD de Faith está vacía</td>
+<td>El árbol no tiene longitudes de ramas, o la muestra no tiene lecturas</td>
+</tr>
+<tr>
+<td>Los nombres del árbol han desaparecido</td>
+<td>Hay más de 200 taxones</td>
+</tr>
+<tr>
+<td>Hay pocos taxones asignados, pero muchas lecturas lo están</td>
+<td>Los taxones sin nombre son raros</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si el problema persiste, adjuntar el <strong>Informe de diagnóstico</strong> al aviso.</p>
 </article>
   </main>
   <aside class="toc" aria-label="En esta página">
     <div class="toc-title">En esta página</div>
-    <nav><a class="toc-l2" href="#section-1">1. Objetivo y organización</a><a class="toc-l2" href="#section-2">2. Funcionamiento común</a><a class="toc-l2" href="#section-3">3. Filtración local</a><a class="toc-l2" href="#section-4">4. Barplot</a><a class="toc-l2" href="#section-5">5. Diversidad alfa</a><a class="toc-l2" href="#section-6">6. Venn y UpSet</a><a class="toc-l2" href="#section-7">7. Heat Tree</a><a class="toc-l2" href="#section-8">8. Árbol filogenético</a><a class="toc-l2" href="#section-9">9. Calidad de asignación taxonómica</a><a class="toc-l2" href="#section-10">10. Descriptivo e inferencial</a><a class="toc-l2" href="#section-11">11. Historiales y reproducibilidad</a><a class="toc-l2" href="#section-12">12. Comparabilidad científica</a><a class="toc-l2" href="#section-13">13. Rendimiento y dependencias</a><a class="toc-l2" href="#section-14">14. Solución de problemas</a><a class="toc-l2" href="#section-15">15. Listas de control</a><a class="toc-l2" href="#section-16">16. Limitaciones principales</a><a class="toc-l2" href="#section-17">17. Flujo recomendado</a><a class="toc-l2" href="#section-18">18. Fuentes internas verificadas</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. Para qué sirve la pestaña</a><a class="toc-l2" href="#section-2">2. Lo que tienen en común las seis herramientas</a><a class="toc-l3" href="#elegir-el-conjunto-de-datos">Elegir el conjunto de datos</a><a class="toc-l3" href="#calcular-y-despu-s-ajustar-la-figura">Calcular y después ajustar la figura</a><a class="toc-l3" href="#control-antes-del-c-lculo">Control antes del cálculo</a><a class="toc-l2" href="#section-3">3. Filtrar para una sola herramienta</a><a class="toc-l2" href="#section-4">4. Gráfico de barras</a><a class="toc-l3" href="#del-conjunto-a-la-figura">Del conjunto a la figura</a><a class="toc-l3" href="#barras-y-grupos">Barras y grupos</a><a class="toc-l3" href="#an-lisis-detallado-del-tax-n-seleccionado">Análisis detallado del taxón seleccionado</a><a class="toc-l3" href="#exportar">Exportar</a><a class="toc-l2" href="#section-5">5. Diversidad alfa</a><a class="toc-l3" href="#elegir-un-ndice">Elegir un índice</a><a class="toc-l3" href="#tener-en-cuenta-la-profundidad">Tener en cuenta la profundidad</a><a class="toc-l3" href="#calcular-la-figura">Calcular la figura</a><a class="toc-l3" href="#estad-sticas">Estadísticas</a><a class="toc-l3" href="#probar-varias-variables">Probar varias variables</a><a class="toc-l3" href="#exportar-2">Exportar</a><a class="toc-l2" href="#section-6">6. Diagrama de Venn</a><a class="toc-l3" href="#elegir-los-conjuntos">Elegir los conjuntos</a><a class="toc-l3" href="#elegir-lo-que-se-compara">Elegir lo que se compara</a><a class="toc-l3" href="#limpiar-los-nombres">Limpiar los nombres</a><a class="toc-l3" href="#leer-el-diagrama">Leer el diagrama</a><a class="toc-l2" href="#section-7">7. Heat Tree</a><a class="toc-l3" href="#preparar-la-taxonom-a">Preparar la taxonomía</a><a class="toc-l3" href="#heat-tree-simple">Heat Tree simple</a><a class="toc-l3" href="#comparar-dos-grupos-sin-modelo">Comparar dos grupos sin modelo</a><a class="toc-l3" href="#comparar-con-ancom-bc2">Comparar con ANCOM-BC2</a><a class="toc-l3" href="#leer-la-figura">Leer la figura</a><a class="toc-l2" href="#section-8">8. Árbol filogenético</a><a class="toc-l3" href="#el-rbol-dibujado">El árbol dibujado</a><a class="toc-l3" href="#la-diversidad-de-faith">La diversidad de Faith</a><a class="toc-l3" href="#un-rbol-que-no-contiene-todos-los-taxones">Un árbol que no contiene todos los taxones</a><a class="toc-l3" href="#dibujar-el-rbol">Dibujar el árbol</a><a class="toc-l2" href="#section-9">9. Calidad de la asignación taxonómica</a><a class="toc-l3" href="#leer-los-dos-porcentajes">Leer los dos porcentajes</a><a class="toc-l3" href="#lo-que-cuenta-como-no-asignado">Lo que cuenta como no asignado</a><a class="toc-l3" href="#descartar-los-contaminantes">Descartar los contaminantes</a><a class="toc-l3" href="#comparar-varios-conjuntos">Comparar varios conjuntos</a><a class="toc-l2" href="#section-10">10. Figuras guardadas y exportaciones</a><a class="toc-l2" href="#section-11">11. Si algo no funciona</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · Exploración</span><span>Versión de la documentación 1.9.0</span></footer>
+<footer><span>BarCodeR · Exploración</span><span>Versión de la documentación 1.11.0</span></footer>
 </body>
 </html>

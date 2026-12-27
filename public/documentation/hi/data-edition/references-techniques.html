@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>डेटा संपादन — तकनीकी संदर्भ — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="hi" data-kind="reference" data-module="data-edition" data-no-result="इस पृष्ठ पर कोई परिणाम नहीं मिला।">
-<a class="skip-link" href="#doc-content">तकनीकी संदर्भ</a>
+<a class="skip-link" href="#doc-content">मुख्य सामग्री पर जाएँ</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>एम्बेडेड दस्तावेज़ — ऑफ़लाइन कार्य करता है</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>ऑनलाइन दस्तावेज़</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>BarCodeR पर वापस जाएँ</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">मॉड्यूल</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">पहले कदम</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -48,7 +51,7 @@
       <a class="module-link " href="../filtration/guides-methodologiques.html">फ़िल्ट्रेशन</a>
       
     
-      <a class="module-link " href="../exploration/guides-methodologiques.html">एक्सप्लोरेशन</a>
+      <a class="module-link " href="../exploration/guides-methodologiques.html">अन्वेषण</a>
       
     
       <a class="module-link " href="../analyse/guides-methodologiques.html">विश्लेषण</a>
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.9.0</strong><span>निर्माण तिथि 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">ऐप थीम</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">पैरामीटर</a>
+      
+    
+    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.11.0</strong><span>निर्माण तिथि 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,1127 +75,1520 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>इस पृष्ठ पर कोई परिणाम नहीं मिला।</div>
     <article class="doc-article"><h1 id="top">डेटा संपादन — तकनीकी संदर्भ</h1>
-<p>इस BarCodeR संस्करण में मौजूद वास्तविक कोड से बनाया गया तकनीकी इन्वेंटरी।</p>
-<blockquote>
-<p><strong>यह पृष्ठ documentation-src/build_docs.py द्वारा दोबारा बनाया जाता है। Function names, identifiers और line numbers वर्तमान source code से आते हैं।</strong></p>
-</blockquote>
+<p>यह पृष्ठ डेटा संपादन टैब का कोड बताता है: फ़ाइलें, इनपुट, आउटपुट, जाँच और फ़ंक्शन। टैब का इस्तेमाल मार्गदर्शिका में बताया गया है।</p>
 <h2 id="section-1">1. स्रोत फ़ाइलें<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>भूमिका</th>
-<th>Path</th>
+<th>पथ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Main interface</td>
+<td>टैब का इंटरफ़ेस</td>
 <td><code>modules/dataedition/mod_dataedition_main_ui.R</code></td>
 </tr>
 <tr>
-<td>Main server and edit log</td>
+<td>संपादित डेटासेट, लॉग और नाम के साथ सहेजना</td>
 <td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
 </tr>
 <tr>
-<td>Metadata editor</td>
+<td>मेटाडेटा संपादक</td>
 <td><code>modules/dataedition/edit_metadata/</code></td>
 </tr>
 <tr>
-<td>OTU editor</td>
+<td>OTU तालिका का संपादक</td>
 <td><code>modules/dataedition/edit_otu/</code></td>
 </tr>
 <tr>
-<td>Taxonomy editor</td>
+<td>वर्गीकरण संपादक</td>
 <td><code>modules/dataedition/edit_taxonomy/</code></td>
 </tr>
 <tr>
-<td>Full component import/export/deletion</td>
+<td>तालिकाओं का आयात, निर्यात और हटाना</td>
 <td><code>modules/dataedition/input_tables/</code></td>
 </tr>
 <tr>
-<td>Active-dataset synchronization</td>
-<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>मिलाई जाने वाली फ़ाइलें और दशमलव अल्पविराम पढ़ना</td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
 </tr>
 <tr>
-<td>Dataset naming</td>
+<td>डेटासेट के नामों के नियम</td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
 </tr>
 <tr>
-<td>Application integration</td>
-<td><code>app.R</code></td>
+<td>चयन सूची और सक्रिय डेटासेट का संबंध</td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
 </tr>
 <tr>
-<td>Documentation source</td>
+<td>दस्तावेज़ का स्रोत</td>
 <td><code>documentation-src/hi/data-edition/</code></td>
 </tr>
 <tr>
-<td>Generated documentation</td>
+<td>बना हुआ दस्तावेज़</td>
 <td><code>www/documentation/hi/data-edition/</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="section-2">2. आर्किटेक्चर और मुख्य डेटा प्रवाह<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<pre tabindex="0"><code class="language-text">datasets() + active_ds()
-  → selected_dataset
-  → metadata / OTU / taxonomy local editor state
-  → immediate apply to the phyloseq object
-  → datasets() replacement
-  → edit_log append
-  → explicit project save in Datasets
+<p>हर क्रिया <code>datasets()</code> में phyloseq ऑब्जेक्ट की एक तालिका बदलती है, फिर उसके <code>edit_log</code> गुण में एक प्रविष्टि जोड़ती है। परियोजना यहाँ डिस्क पर नहीं लिखी जाती।</p>
+<pre tabindex="0"><code class="language-text">cell, column, merge, undo, reset
+  → apply_meta()  |  apply_otu()  |  apply_tax()
+  → apply_otu() only: taxonomy, metadata, sequences and tree put in line
+  → datasets()
+  → log_append() → attr(ps, "edit_log")
+
+file chosen in the import panel
+  → do_import()                      names checked, missing names added or file refused
+  → datasets() → log_append()
+  → the editor of that table reloads
+
+duplicate_before_edit, save_to_registry
+  → copy in datasets() → active_ds() → log_append()
 </code></pre>
-<pre tabindex="0"><code class="language-text">full component import
-  → fileInput selection
-  → identifier and coverage checks
-  → slot replacement
-  → local editors must be refreshed
-</code></pre>
-<h3 id="section-2-1">2.1. Reactive state और memory<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
+<h3 id="section-2-1">2.1. रिएक्टिव अवस्था और स्मृति<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
+<th>पहचानकर्ता</th>
 <th>भूमिका</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>selected_dataset</code></td>
-<td>active_ds() के साथ synchronized संपादित dataset।</td>
+<td><code>selected_dataset()</code></td>
+<td>संपादित डेटासेट: चयन सूची का विकल्प, नहीं तो सक्रिय डेटासेट।</td>
 </tr>
 <tr>
-<td><code>edit_log</code></td>
-<td>Operations की descriptive audit entries रखने वाला phyloseq attribute।</td>
+<td><code>meta_data()</code>, <code>otu_data()</code>, <code>tax_data()</code></td>
+<td>हर संपादक में दिखने वाली तालिका।</td>
 </tr>
 <tr>
-<td><code>initial_data</code> / <code>previous_data</code></td>
-<td>हर submodule में Reset और Undo के local states।</td>
+<td><code>meta_prev()</code>, <code>otu_prev()</code>, <code>tax_prev()</code></td>
+<td>आखिरी क्रिया से पहले की स्थिति, पूर्ववत करने के लिए। केवल एक स्तर रखा जाता है।</td>
 </tr>
 <tr>
-<td><code>tax_edit_info_seen</code></td>
-<td>Taxonomy-edit warning दिखाया गया या नहीं।</td>
+<td><code>meta_initial()</code>, <code>otu_initial()</code>, <code>tax_initial()</code></td>
+<td>तालिका लोड होने के समय की स्थिति, रीसेट के लिए।</td>
 </tr>
 <tr>
-<td><code>replacement_preview</code></td>
-<td>Replacement patterns से मेल खाने वाली taxonomy cells की सूची।</td>
+<td><code>meta_source()</code>, <code>otu_source()</code>, <code>tax_source()</code></td>
+<td>डेटासेट से पढ़ी गई आखिरी तालिका। मौजूदा तालिका से तुलना करने पर कहीं और हुआ बदलाव दिखता है।</td>
 </tr>
 <tr>
-<td><code>pending_save_label</code></td>
-<td>Overwrite confirmation की प्रतीक्षा कर रहा cleaned name।</td>
+<td><code>taxa_are_rows_state()</code></td>
+<td>OTU तालिका की दिशा।</td>
+</tr>
+<tr>
+<td><code>removed_parts()</code>, <code>taxa_to_initial()</code></td>
+<td>हटाए गए टैक्सॉन और नमूनों की जानकारी, और लोड होने के समय उनके नाम।</td>
+</tr>
+<tr>
+<td><code>tax_edit_confirmed()</code></td>
+<td>वर्गीकरण के पहले बदलाव की विंडो दिखाई जा चुकी है या नहीं। हर बार डेटासेट चुनने पर फिर <code>FALSE</code>।</td>
+</tr>
+<tr>
+<td><code>attr(ps, "edit_log")</code></td>
+<td>क्रियाओं की सूची: तारीख, तालिका, क्रिया, विवरण, आकार और चेतावनियाँ।</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-2">2.2. Traceability chains<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
-<pre tabindex="0"><code class="language-text">cell / structure action
-  → capture previous local state
-  → rebuild sample_data / otu_table / tax_table
-  → update datasets()[selected_dataset]
-  → append edit_log
-  → mark project unsaved
-</code></pre>
-<pre tabindex="0"><code class="language-text">Save under another name
-  → edited source already changed
-  → copy current edited state to a new registry key
-  → new key becomes active
-  → project still requires explicit disk save
-</code></pre>
-<h2 id="section-3">3. Shiny inputs<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<h3 id="section-2-2">2.2. OTU तालिका के अनुसार ठीक की जाने वाली तालिकाएँ<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Widget</th>
-<th>UI Source</th>
-<th>Server references</th>
+<th>तालिका</th>
+<th>फ़ंक्शन</th>
+<th>नियम</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>add_col_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_ui.R:155</code></td>
-<td><code>mod_edit_metadata_server.R:450</code>, <code>mod_edit_otu_server.R:545</code>, <code>mod_edit_taxonomy_server.R:580</code></td>
+<td><code>tax_table</code></td>
+<td><code>apply_otu()</code></td>
+<td>पंक्तियाँ टैक्सॉन के क्रम में रखी जाती हैं। अज्ञात टैक्सॉन को <code>NA</code> मिलता है।</td>
 </tr>
 <tr>
-<td><code>apply_asv_rename_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_otu_ui.R:185</code></td>
-<td><code>mod_edit_otu_server.R:889</code></td>
+<td><code>sam_data</code></td>
+<td><code>align_sample_data_to_samples()</code></td>
+<td>नए नमूने के लिए खाली पंक्ति, अनुपस्थित नमूने की पंक्ति हटती है।</td>
 </tr>
 <tr>
-<td><code>apply_csv_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_ui.R:244</code></td>
-<td><code>mod_edit_metadata_server.R:800</code></td>
+<td><code>refseq</code></td>
+<td><code>align_refseq_to_taxa()</code></td>
+<td>अनुक्रम टैक्सॉन के क्रम में रखे जाते हैं। एक भी कम हो तो सब हटते हैं। बिना नाम वाले अनुक्रम संख्या बराबर होने पर टैक्सॉन के नाम ले लेते हैं।</td>
 </tr>
 <tr>
-<td><code>apply_csv_otu_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_otu_ui.R:241</code></td>
-<td><code>mod_edit_otu_server.R:807</code></td>
+<td><code>phy_tree</code></td>
+<td><code>align_tree_to_taxa()</code></td>
+<td>अतिरिक्त सिरे <code>ape::drop.tip()</code> से हटते हैं। कोई टैक्सॉन कम हो तो वृक्ष हटा दिया जाता है।</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-3">2.3. फ़ाइल मिलाना और पूरा आयात<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>बिंदु</th>
+<th>मिलाना, संपादक में</th>
+<th>आयात, <code>do_import()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>पढ़ना</td>
+<td><code>utils::count.fields()</code>, <code>utils::read.csv(fill = FALSE)</code></td>
+<td><code>utils::read.csv(row.names = 1)</code></td>
 </tr>
 <tr>
-<td><code>apply_csv_tax_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_taxonomy_ui.R:290</code></td>
-<td><code>mod_edit_taxonomy_server.R:814</code></td>
+<td>विभाजक</td>
+<td>फ़ाइल चुनने पर <code>bcr_detect_delimiter()</code></td>
+<td><code>bcr_detect_delimiter()</code></td>
 </tr>
 <tr>
-<td><code>apply_remove</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:610</code></td>
+<td>दशमलव अल्पविराम</td>
+<td>मेटाडेटा और OTU तालिका में बदली जाती है</td>
+<td>मेटाडेटा और OTU तालिका में बदली जाती है</td>
 </tr>
 <tr>
-<td><code>apply_replace_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_taxonomy_ui.R:239</code></td>
-<td><code>mod_edit_taxonomy_server.R:1004</code></td>
+<td>गणना का खाली खाना</td>
+<td>0</td>
+<td>0</td>
 </tr>
 <tr>
-<td><code>asv_in_cols</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_otu_server.R:864</code>, <code>mod_edit_otu_server.R:899</code></td>
+<td>डेटासेट में न होने वाला नाम</td>
+<td>छोड़ा और गिनाया जाता है</td>
+<td>फ़ाइल अस्वीकार</td>
 </tr>
+</tbody>
+</table></div>
+<p>दोनों स्थितियों में गणनाओं की जाँच <code>bcr_clean_counts()</code> करता है। आयात में पाठ वाले कॉलम का खाली खाना <code>NA</code> बन जाता है और पहले से मौजूद फ़ैक्टर अपने स्तरों का क्रम रखता है। दोहराए गए नाम वाली FASTA फ़ाइल अस्वीकार होती है।</p>
+<h3 id="section-2-4">2.4. बिना कॉलम की तालिका<a aria-label="Permalink" class="heading-anchor" href="#section-2-4">#</a></h3>
+<p><code>phyloseq::sample_data()</code>, <code>phyloseq::otu_table()</code> और <code>phyloseq::tax_table()</code> बिना कॉलम की तालिका पर रुक जाते हैं। इसलिए तीनों संपादक आखिरी कॉलम हटाने नहीं देते। OTU तालिका न हो तो <code>phyloseq::sample_names()</code> भी विफल होता है: <code>bcr_ps_samples()</code> और <code>bcr_ps_taxa()</code> बची हुई तालिकाओं से नाम पढ़ते हैं।</p>
+<h2 id="section-3">3. Shiny इनपुट<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
 <tr>
-<td><code>confirm_apply_replace_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_taxonomy_server.R:956</code></td>
-<td><code>mod_edit_taxonomy_server.R:963</code></td>
+<th>पहचानकर्ता</th>
+<th>Shiny नामस्थान</th>
+<th>विजेट</th>
+<th>UI स्रोत</th>
+<th>सर्वर संदर्भ</th>
 </tr>
-<tr>
-<td><code>confirm_del_suggest_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_server.R:600</code></td>
-<td><code>mod_edit_metadata_server.R:653</code>, <code>mod_edit_otu_server.R:727</code>, <code>mod_edit_taxonomy_server.R:764</code></td>
-</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>confirm_overwrite_registry</code></td>
+<td><code>modules/dataedition</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_dataedition_main_server.R:355</code></td>
-<td><code>mod_dataedition_main_server.R:374</code></td>
+<td><code>mod_dataedition_main_server.R:394</code></td>
+<td><code>mod_dataedition_main_server.R:414</code></td>
 </tr>
 <tr>
-<td><code>confirm_remove</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:673</code></td>
-</tr>
-<tr>
-<td><code>csv_row_names</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_metadata_server.R:808</code></td>
-</tr>
-<tr>
-<td><code>csv_sep</code></td>
-<td><code>selectInput</code></td>
-<td><code>mod_edit_metadata_ui.R:220</code></td>
-<td><code>mod_edit_metadata_server.R:773</code>, <code>mod_edit_metadata_server.R:807</code>, <code>mod_edit_metadata_server.R:865</code></td>
-</tr>
-<tr>
-<td><code>del_col</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_edit_metadata_ui.R:159</code></td>
-<td><code>mod_edit_metadata_server.R:544</code>, <code>mod_edit_otu_server.R:631</code>, <code>mod_edit_taxonomy_server.R:666</code></td>
-</tr>
-<tr>
-<td><code>del_col_btn</code></td>
+<td><code>duplicate_before_edit</code></td>
+<td><code>modules/dataedition</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_ui.R:160</code></td>
-<td><code>mod_edit_metadata_server.R:540</code>, <code>mod_edit_otu_server.R:627</code>, <code>mod_edit_taxonomy_server.R:661</code></td>
-</tr>
-<tr>
-<td><code>empty_patterns</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_taxonomy_server.R:880</code>, <code>mod_edit_taxonomy_server.R:969</code></td>
-</tr>
-<tr>
-<td><code>export_meta_csv</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:215</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>export_otu</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:219</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>export_refseq_fasta</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:232</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>export_tax</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:223</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>export_tree_nwk</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:236</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>import_meta_file</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:563</code></td>
-</tr>
-<tr>
-<td><code>import_otu_file</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:564</code></td>
-</tr>
-<tr>
-<td><code>import_refseq_file</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:566</code></td>
-</tr>
-<tr>
-<td><code>import_tax_file</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:565</code></td>
-</tr>
-<tr>
-<td><code>import_tree_file</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:567</code></td>
-</tr>
-<tr>
-<td><code>meta_file</code></td>
-<td><code>fileInput</code></td>
-<td><code>mod_edit_metadata_ui.R:212</code></td>
-<td><code>mod_edit_metadata_server.R:765</code>, <code>mod_edit_metadata_server.R:766</code>, <code>mod_edit_metadata_server.R:802</code></td>
-</tr>
-<tr>
-<td><code>meta_table_editable_cell_edit</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_metadata_server.R:379</code>, <code>mod_edit_metadata_server.R:380</code></td>
-</tr>
-<tr>
-<td><code>new_col</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_edit_metadata_ui.R:154</code></td>
-<td><code>mod_edit_metadata_server.R:454</code>, <code>mod_edit_otu_server.R:549</code>, <code>mod_edit_taxonomy_server.R:585</code></td>
-</tr>
-<tr>
-<td><code>otu_csv_row_names</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_otu_server.R:816</code></td>
-</tr>
-<tr>
-<td><code>otu_csv_sep</code></td>
-<td><code>selectInput</code></td>
-<td><code>mod_edit_otu_ui.R:217</code></td>
-<td><code>mod_edit_otu_server.R:784</code>, <code>mod_edit_otu_server.R:815</code>, <code>mod_edit_otu_server.R:883</code></td>
-</tr>
-<tr>
-<td><code>otu_file</code></td>
-<td><code>fileInput</code></td>
-<td><code>mod_edit_otu_ui.R:213</code></td>
-<td><code>mod_edit_otu_server.R:777</code>, <code>mod_edit_otu_server.R:778</code>, <code>mod_edit_otu_server.R:809</code></td>
-</tr>
-<tr>
-<td><code>otu_table_editable_cell_edit</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_otu_server.R:506</code>, <code>mod_edit_otu_server.R:507</code></td>
-</tr>
-<tr>
-<td><code>preview_replace_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_taxonomy_ui.R:233</code></td>
-<td><code>mod_edit_taxonomy_server.R:877</code>, <code>mod_edit_taxonomy_server.R:1005</code></td>
-</tr>
-<tr>
-<td><code>rename_asv_prefix</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_edit_otu_ui.R:180</code></td>
-<td><code>mod_edit_otu_server.R:891</code></td>
-</tr>
-<tr>
-<td><code>rename_col_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_ui.R:198</code></td>
-<td><code>mod_edit_metadata_server.R:296</code></td>
-</tr>
-<tr>
-<td><code>rename_new_col</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_edit_metadata_ui.R:189</code></td>
-<td><code>mod_edit_metadata_server.R:300</code></td>
-</tr>
-<tr>
-<td><code>rename_old_col</code></td>
-<td><code>selectInput</code></td>
-<td><code>mod_edit_metadata_ui.R:180</code></td>
-<td><code>mod_edit_metadata_server.R:238</code>, <code>mod_edit_metadata_server.R:299</code></td>
-</tr>
-<tr>
-<td><code>replace_value</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_edit_taxonomy_ui.R:224</code></td>
-<td><code>mod_edit_taxonomy_server.R:881</code>, <code>mod_edit_taxonomy_server.R:970</code></td>
-</tr>
-<tr>
-<td><code>reset_btn</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_ui.R:170</code></td>
-<td><code>mod_edit_metadata_server.R:689</code>, <code>mod_edit_otu_server.R:763</code>, <code>mod_edit_taxonomy_server.R:800</code></td>
+<td><code>mod_dataedition_main_ui.R:157</code></td>
+<td><code>mod_dataedition_main_server.R:317</code></td>
 </tr>
 <tr>
 <td><code>save_label</code></td>
+<td><code>modules/dataedition</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_dataedition_main_ui.R:156</code></td>
-<td><code>mod_dataedition_main_server.R:276</code>, <code>mod_dataedition_main_server.R:300</code></td>
+<td><code>mod_dataedition_main_ui.R:148</code></td>
+<td><code>mod_dataedition_main_server.R:301</code>, <code>mod_dataedition_main_server.R:323</code>, <code>mod_dataedition_main_server.R:350</code></td>
 </tr>
 <tr>
 <td><code>save_to_registry</code></td>
+<td><code>modules/dataedition</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_dataedition_main_ui.R:165</code></td>
-<td><code>mod_dataedition_main_server.R:294</code></td>
+<td><code>mod_dataedition_main_ui.R:158</code></td>
+<td><code>mod_dataedition_main_server.R:340</code></td>
 </tr>
 <tr>
 <td><code>selected_dataset</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_main_server.R:218</code>, <code>mod_dataedition_main_server.R:232</code></td>
+<td><code>modules/dataedition</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_dataedition_main_ui.R:31</code></td>
+<td><code>mod_dataedition_main_server.R:239</code>, <code>mod_dataedition_main_server.R:250</code>, <code>mod_dataedition_main_server.R:256</code></td>
 </tr>
 <tr>
-<td><code>sort_by_asv</code></td>
-<td><code>checkboxInput</code></td>
-<td><code>mod_edit_otu_ui.R:252</code></td>
-<td><code>mod_edit_otu_server.R:474</code>, <code>mod_edit_otu_server.R:514</code>, <code>mod_edit_taxonomy_server.R:515</code>, <code>mod_edit_taxonomy_server.R:552</code></td>
+<td><code>add_col_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_metadata_ui.R:157</code></td>
+<td><code>mod_edit_metadata_server.R:553</code></td>
 </tr>
 <tr>
-<td><code>tables_to_remove</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:619</code></td>
+<td><code>apply_csv_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_metadata_ui.R:239</code></td>
+<td><code>mod_edit_metadata_server.R:885</code></td>
 </tr>
 <tr>
-<td><code>tax_csv_row_names</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_edit_taxonomy_server.R:825</code></td>
+<td><code>confirm_del_suggest_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_metadata_server.R:712</code>, <code>mod_edit_metadata_server.R:736</code></td>
+<td><code>mod_edit_metadata_server.R:789</code></td>
 </tr>
 <tr>
-<td><code>tax_csv_sep</code></td>
+<td><code>csv_sep</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_edit_taxonomy_ui.R:266</code></td>
-<td><code>mod_edit_taxonomy_server.R:824</code>, <code>mod_edit_taxonomy_server.R:1102</code></td>
+<td><code>mod_edit_metadata_ui.R:222</code></td>
+<td><code>mod_edit_metadata_server.R:863</code>, <code>mod_edit_metadata_server.R:892</code>, <code>mod_edit_metadata_server.R:948</code></td>
 </tr>
 <tr>
-<td><code>tax_file</code></td>
+<td><code>del_col</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_metadata_ui.R:161</code></td>
+<td><code>mod_edit_metadata_server.R:647</code></td>
+</tr>
+<tr>
+<td><code>del_col_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_metadata_ui.R:162</code></td>
+<td><code>mod_edit_metadata_server.R:643</code></td>
+</tr>
+<tr>
+<td><code>meta_file</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
 <td><code>fileInput</code></td>
-<td><code>mod_edit_taxonomy_ui.R:258</code></td>
-<td><code>mod_edit_taxonomy_server.R:818</code></td>
+<td><code>mod_edit_metadata_ui.R:214</code></td>
+<td><code>mod_edit_metadata_server.R:855</code>, <code>mod_edit_metadata_server.R:856</code>, <code>mod_edit_metadata_server.R:887</code></td>
 </tr>
 <tr>
-<td><code>tax_table_editable_cell_edit</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>meta_table_editable_cell_edit</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>सर्वर का इनपुट / गतिशील पहचानकर्ता</code></td>
 <td></td>
-<td><code>mod_edit_taxonomy_server.R:545</code>, <code>mod_edit_taxonomy_server.R:548</code></td>
+<td><code>mod_edit_metadata_server.R:446</code>, <code>mod_edit_metadata_server.R:447</code></td>
+</tr>
+<tr>
+<td><code>new_col</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_metadata_ui.R:156</code></td>
+<td><code>mod_edit_metadata_server.R:557</code></td>
+</tr>
+<tr>
+<td><code>rename_col_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_metadata_ui.R:200</code></td>
+<td><code>mod_edit_metadata_server.R:362</code></td>
+</tr>
+<tr>
+<td><code>rename_new_col</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_metadata_ui.R:191</code></td>
+<td><code>mod_edit_metadata_server.R:366</code></td>
+</tr>
+<tr>
+<td><code>rename_old_col</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>selectInput</code></td>
+<td><code>mod_edit_metadata_ui.R:182</code></td>
+<td><code>mod_edit_metadata_server.R:308</code>, <code>mod_edit_metadata_server.R:365</code></td>
+</tr>
+<tr>
+<td><code>reset_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_metadata_ui.R:172</code></td>
+<td><code>mod_edit_metadata_server.R:835</code></td>
 </tr>
 <tr>
 <td><code>undo_btn</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_edit_metadata_ui.R:165</code></td>
-<td><code>mod_edit_metadata_server.R:679</code>, <code>mod_edit_otu_server.R:753</code>, <code>mod_edit_taxonomy_server.R:789</code></td>
+<td><code>mod_edit_metadata_ui.R:167</code></td>
+<td><code>mod_edit_metadata_server.R:825</code></td>
+</tr>
+<tr>
+<td><code>add_col_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_ui.R:157</code></td>
+<td><code>mod_edit_otu_server.R:861</code></td>
+</tr>
+<tr>
+<td><code>apply_asv_rename_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_ui.R:187</code></td>
+<td><code>mod_edit_otu_server.R:1356</code></td>
+</tr>
+<tr>
+<td><code>apply_csv_otu_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_ui.R:236</code></td>
+<td><code>mod_edit_otu_server.R:1180</code></td>
+</tr>
+<tr>
+<td><code>asv_in_cols</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>switchInput</code></td>
+<td><code>mod_edit_otu_ui.R:196</code></td>
+<td><code>mod_edit_otu_server.R:1263</code>, <code>mod_edit_otu_server.R:1365</code></td>
+</tr>
+<tr>
+<td><code>confirm_asv_rename</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_server.R:1404</code></td>
+<td><code>mod_edit_otu_server.R:1409</code></td>
+</tr>
+<tr>
+<td><code>confirm_del_suggest_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_server.R:1015</code>, <code>mod_edit_otu_server.R:1030</code></td>
+<td><code>mod_edit_otu_server.R:1082</code></td>
+</tr>
+<tr>
+<td><code>del_col</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_otu_ui.R:161</code></td>
+<td><code>mod_edit_otu_server.R:956</code></td>
+</tr>
+<tr>
+<td><code>del_col_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_ui.R:162</code></td>
+<td><code>mod_edit_otu_server.R:952</code></td>
+</tr>
+<tr>
+<td><code>new_col</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_otu_ui.R:156</code></td>
+<td><code>mod_edit_otu_server.R:869</code></td>
+</tr>
+<tr>
+<td><code>otu_csv_sep</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>selectInput</code></td>
+<td><code>mod_edit_otu_ui.R:219</code></td>
+<td><code>mod_edit_otu_server.R:1157</code>, <code>mod_edit_otu_server.R:1192</code>, <code>mod_edit_otu_server.R:1283</code></td>
+</tr>
+<tr>
+<td><code>otu_file</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_edit_otu_ui.R:215</code></td>
+<td><code>mod_edit_otu_server.R:1150</code>, <code>mod_edit_otu_server.R:1151</code>, <code>mod_edit_otu_server.R:1186</code></td>
+</tr>
+<tr>
+<td><code>otu_table_editable_cell_edit</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>सर्वर का इनपुट / गतिशील पहचानकर्ता</code></td>
+<td></td>
+<td><code>mod_edit_otu_server.R:786</code>, <code>mod_edit_otu_server.R:787</code></td>
+</tr>
+<tr>
+<td><code>rename_asv_prefix</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_otu_ui.R:182</code></td>
+<td><code>mod_edit_otu_server.R:1359</code></td>
+</tr>
+<tr>
+<td><code>reset_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_ui.R:172</code></td>
+<td><code>mod_edit_otu_server.R:1133</code></td>
+</tr>
+<tr>
+<td><code>sort_by_asv</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>checkboxInput</code></td>
+<td><code>mod_edit_otu_ui.R:247</code></td>
+<td><code>mod_edit_otu_server.R:756</code>, <code>mod_edit_otu_server.R:794</code></td>
+</tr>
+<tr>
+<td><code>undo_btn</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_otu_ui.R:167</code></td>
+<td><code>mod_edit_otu_server.R:1120</code></td>
+</tr>
+<tr>
+<td><code>add_col_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:179</code></td>
+<td><code>mod_edit_taxonomy_server.R:637</code></td>
+</tr>
+<tr>
+<td><code>apply_csv_tax_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:284</code></td>
+<td><code>mod_edit_taxonomy_server.R:933</code></td>
+</tr>
+<tr>
+<td><code>apply_replace_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:240</code></td>
+<td><code>mod_edit_taxonomy_server.R:1131</code></td>
+</tr>
+<tr>
+<td><code>confirm_apply_replace_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_server.R:1082</code></td>
+<td><code>mod_edit_taxonomy_server.R:1089</code></td>
+</tr>
+<tr>
+<td><code>confirm_del_suggest_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_server.R:776</code>, <code>mod_edit_taxonomy_server.R:791</code></td>
+<td><code>mod_edit_taxonomy_server.R:845</code></td>
+</tr>
+<tr>
+<td><code>del_col</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:183</code></td>
+<td><code>mod_edit_taxonomy_server.R:723</code></td>
+</tr>
+<tr>
+<td><code>del_col_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:184</code></td>
+<td><code>mod_edit_taxonomy_server.R:718</code></td>
+</tr>
+<tr>
+<td><code>empty_patterns</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>selectizeInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:204</code></td>
+<td><code>mod_edit_taxonomy_server.R:998</code>, <code>mod_edit_taxonomy_server.R:1095</code></td>
+</tr>
+<tr>
+<td><code>new_col</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:178</code></td>
+<td><code>mod_edit_taxonomy_server.R:642</code></td>
+</tr>
+<tr>
+<td><code>preview_replace_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:234</code></td>
+<td><code>mod_edit_taxonomy_server.R:1048</code></td>
+</tr>
+<tr>
+<td><code>replace_value</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:225</code></td>
+<td><code>mod_edit_taxonomy_server.R:999</code>, <code>mod_edit_taxonomy_server.R:1096</code></td>
+</tr>
+<tr>
+<td><code>reset_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:194</code></td>
+<td><code>mod_edit_taxonomy_server.R:892</code></td>
+</tr>
+<tr>
+<td><code>sort_by_asv</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>checkboxInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:295</code></td>
+<td><code>mod_edit_taxonomy_server.R:576</code>, <code>mod_edit_taxonomy_server.R:611</code></td>
+</tr>
+<tr>
+<td><code>tax_csv_sep</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>selectInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:267</code></td>
+<td><code>mod_edit_taxonomy_server.R:917</code>, <code>mod_edit_taxonomy_server.R:943</code>, <code>mod_edit_taxonomy_server.R:1250</code></td>
+</tr>
+<tr>
+<td><code>tax_file</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:259</code></td>
+<td><code>mod_edit_taxonomy_server.R:912</code>, <code>mod_edit_taxonomy_server.R:913</code>, <code>mod_edit_taxonomy_server.R:937</code></td>
+</tr>
+<tr>
+<td><code>tax_table_editable_cell_edit</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>सर्वर का इनपुट / गतिशील पहचानकर्ता</code></td>
+<td></td>
+<td><code>mod_edit_taxonomy_server.R:604</code>, <code>mod_edit_taxonomy_server.R:607</code></td>
+</tr>
+<tr>
+<td><code>undo_btn</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_edit_taxonomy_ui.R:189</code></td>
+<td><code>mod_edit_taxonomy_server.R:881</code></td>
+</tr>
+<tr>
+<td><code>apply_remove</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:246</code></td>
+<td><code>mod_dataedition_input_tables_server.R:687</code></td>
+</tr>
+<tr>
+<td><code>confirm_remove</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_dataedition_input_tables_server.R:762</code></td>
+<td><code>mod_dataedition_input_tables_server.R:772</code></td>
+</tr>
+<tr>
+<td><code>import_meta_file</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:140</code></td>
+<td><code>mod_dataedition_input_tables_server.R:642</code></td>
+</tr>
+<tr>
+<td><code>import_otu_file</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:152</code></td>
+<td><code>mod_dataedition_input_tables_server.R:643</code></td>
+</tr>
+<tr>
+<td><code>import_refseq_file</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:176</code></td>
+<td><code>mod_dataedition_input_tables_server.R:645</code></td>
+</tr>
+<tr>
+<td><code>import_tax_file</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:164</code></td>
+<td><code>mod_dataedition_input_tables_server.R:644</code></td>
+</tr>
+<tr>
+<td><code>import_tree_file</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>fileInput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:191</code></td>
+<td><code>mod_dataedition_input_tables_server.R:646</code></td>
+</tr>
+<tr>
+<td><code>tables_to_remove</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>checkboxGroupButtons</code></td>
+<td><code>mod_dataedition_input_tables_server.R:677</code></td>
+<td><code>mod_dataedition_input_tables_server.R:696</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-4">4. Shiny outputs<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<h2 id="section-4">4. Shiny आउटपुट<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Widget</th>
-<th>UI Source</th>
-<th>Server references</th>
+<th>पहचानकर्ता</th>
+<th>Shiny नामस्थान</th>
+<th>विजेट</th>
+<th>UI स्रोत</th>
+<th>सर्वर संदर्भ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>add_feedback</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:552</code></td>
-</tr>
-<tr>
-<td><code>asv_axis_info</code></td>
-<td><code>uiOutput</code></td>
-<td><code>mod_edit_otu_ui.R:203</code></td>
-<td><code>mod_edit_otu_server.R:863</code></td>
-</tr>
-<tr>
-<td><code>export_meta_csv</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:215</code></td>
-<td><code>mod_dataedition_input_tables_server.R:116</code></td>
-</tr>
-<tr>
-<td><code>export_otu</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:219</code></td>
-<td><code>mod_dataedition_input_tables_server.R:162</code></td>
-</tr>
-<tr>
-<td><code>export_refseq_fasta</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:232</code></td>
-<td><code>mod_dataedition_input_tables_server.R:243</code></td>
-</tr>
-<tr>
-<td><code>export_tax</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:223</code></td>
-<td><code>mod_dataedition_input_tables_server.R:202</code></td>
-</tr>
-<tr>
-<td><code>export_tree_nwk</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:236</code></td>
-<td><code>mod_dataedition_input_tables_server.R:272</code></td>
-</tr>
-<tr>
 <td><code>full_history_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_dataedition_main_server.R:253</code></td>
+<td><code>modules/dataedition</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_dataedition_main_ui.R:128</code></td>
+<td><code>mod_dataedition_main_server.R:276</code></td>
 </tr>
 <tr>
 <td><code>global_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_dataedition_main_server.R:263</code></td>
-</tr>
-<tr>
-<td><code>meta_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_edit_metadata_server.R:871</code></td>
-</tr>
-<tr>
-<td><code>meta_table_editable</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_edit_metadata_ui.R:257</code></td>
-<td><code>mod_edit_metadata_server.R:357</code></td>
-</tr>
-<tr>
-<td><code>otu_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_edit_otu_server.R:870</code></td>
-</tr>
-<tr>
-<td><code>otu_table_editable</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_edit_otu_ui.R:261</code></td>
-<td><code>mod_edit_otu_server.R:468</code></td>
-</tr>
-<tr>
-<td><code>remove_feedback</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_dataedition_input_tables_server.R:782</code></td>
-</tr>
-<tr>
-<td><code>replace_preview_ui</code></td>
-<td><code>uiOutput</code></td>
-<td><code>mod_edit_taxonomy_ui.R:249</code></td>
-<td><code>mod_edit_taxonomy_server.R:1009</code></td>
+<td><code>modules/dataedition</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_dataedition_main_ui.R:124</code></td>
+<td><code>mod_dataedition_main_server.R:286</code></td>
 </tr>
 <tr>
 <td><code>save_label_warning</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_dataedition_main_server.R:273</code></td>
+<td><code>modules/dataedition</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_dataedition_main_ui.R:155</code></td>
+<td><code>mod_dataedition_main_server.R:298</code></td>
 </tr>
 <tr>
 <td><code>summary_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_dataedition_main_server.R:243</code></td>
+<td><code>modules/dataedition</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_dataedition_main_ui.R:132</code></td>
+<td><code>mod_dataedition_main_server.R:266</code></td>
+</tr>
+<tr>
+<td><code>meta_log</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_edit_metadata_ui.R:257</code></td>
+<td><code>mod_edit_metadata_server.R:954</code></td>
+</tr>
+<tr>
+<td><code>meta_table_editable</code></td>
+<td><code>modules/dataedition/edit_metadata</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_edit_metadata_ui.R:252</code></td>
+<td><code>mod_edit_metadata_server.R:423</code></td>
+</tr>
+<tr>
+<td><code>asv_axis_info</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_edit_otu_ui.R:205</code></td>
+<td><code>mod_edit_otu_server.R:1262</code></td>
+</tr>
+<tr>
+<td><code>otu_log</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_edit_otu_ui.R:262</code></td>
+<td><code>mod_edit_otu_server.R:1270</code></td>
+</tr>
+<tr>
+<td><code>otu_table_editable</code></td>
+<td><code>modules/dataedition/edit_otu</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_edit_otu_ui.R:257</code></td>
+<td><code>mod_edit_otu_server.R:749</code></td>
+</tr>
+<tr>
+<td><code>replace_preview_ui</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:250</code></td>
+<td><code>mod_edit_taxonomy_server.R:1165</code></td>
 </tr>
 <tr>
 <td><code>tax_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_edit_taxonomy_server.R:1107</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_edit_taxonomy_ui.R:309</code></td>
+<td><code>mod_edit_taxonomy_server.R:1255</code></td>
 </tr>
 <tr>
 <td><code>tax_table_editable</code></td>
+<td><code>modules/dataedition/edit_taxonomy</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_edit_taxonomy_ui.R:310</code></td>
-<td><code>mod_edit_taxonomy_server.R:512</code></td>
+<td><code>mod_edit_taxonomy_ui.R:304</code></td>
+<td><code>mod_edit_taxonomy_server.R:573</code></td>
+</tr>
+<tr>
+<td><code>add_feedback</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:202</code></td>
+<td><code>mod_dataedition_input_tables_server.R:631</code></td>
+</tr>
+<tr>
+<td><code>export_meta_csv</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:212</code></td>
+<td><code>mod_dataedition_input_tables_server.R:135</code></td>
+</tr>
+<tr>
+<td><code>export_missing_note</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:237</code></td>
+<td><code>mod_dataedition_input_tables_server.R:126</code></td>
+</tr>
+<tr>
+<td><code>export_otu</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:216</code></td>
+<td><code>mod_dataedition_input_tables_server.R:182</code></td>
+</tr>
+<tr>
+<td><code>export_refseq_fasta</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:229</code></td>
+<td><code>mod_dataedition_input_tables_server.R:266</code></td>
+</tr>
+<tr>
+<td><code>export_tax</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:220</code></td>
+<td><code>mod_dataedition_input_tables_server.R:224</code></td>
+</tr>
+<tr>
+<td><code>export_tree_nwk</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:233</code></td>
+<td><code>mod_dataedition_input_tables_server.R:295</code></td>
+</tr>
+<tr>
+<td><code>remove_feedback</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:252</code></td>
+<td><code>mod_dataedition_input_tables_server.R:880</code></td>
 </tr>
 <tr>
 <td><code>ui_remove_tables</code></td>
+<td><code>modules/dataedition/input_tables</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_dataedition_input_tables_ui.R:247</code></td>
-<td><code>mod_dataedition_input_tables_server.R:593</code></td>
+<td><code>mod_dataedition_input_tables_ui.R:244</code></td>
+<td><code>mod_dataedition_input_tables_server.R:670</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-5">5. Validation और integrity guard<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<h2 id="section-5">5. सत्यापन और अखंडता सुरक्षा<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Control</th>
-<th>Function</th>
-<th>Effect</th>
+<th>किसकी जाँच</th>
+<th>फ़ंक्शन</th>
+<th>असर</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Active synchronization</td>
-<td><code>bcr_bind_active_picker()</code></td>
-<td>Data Edition picker को global active dataset से जोड़ता है।</td>
+<td>कॉलम का नाम</td>
+<td><code>check_colname_compatibility()</code></td>
+<td>जो नाम <code>^[A-Za-z][A-Za-z0-9_]*$</code> के अनुसार नहीं है उसे अस्वीकार करता है और सही नाम सुझाता है।</td>
 </tr>
 <tr>
-<td>Immediate application</td>
-<td><code>apply_*()</code> functions</td>
-<td>हर action पर phyloseq component और datasets() पुनर्लिखे जाते हैं।</td>
+<td>लिखी गई गणना</td>
+<td><code>bcr_parse_decimal()</code></td>
+<td>पाठ और ऋणात्मक संख्या अस्वीकार। खाली किया गया खाना 0 बनता है।</td>
 </tr>
 <tr>
-<td>Audit trail</td>
-<td><code>add_edit_log()</code></td>
-<td>Previous object का full snapshot रखे बिना descriptive entry जोड़ता है।</td>
+<td>संख्यात्मक कॉलम में पाठ</td>
+<td><code>apply_meta()</code></td>
+<td>स्वीकार। पूरा कॉलम पाठ बनता है और चेतावनी दर्ज होती है।</td>
 </tr>
 <tr>
-<td>Numeric OTU</td>
-<td>matrix/numeric conversion</td>
-<td>Non-convertible values NA बनते हैं और warning आती है।</td>
+<td>मिलाई जाने वाली फ़ाइल</td>
+<td><code>bcr_read_merge_table()</code></td>
+<td>असमान पंक्तियाँ, दो से कम कॉलम, खाली या दोहराया हुआ नाम अस्वीकार।</td>
 </tr>
 <tr>
-<td>RefSeq / tree</td>
-<td>post-OTU realignment</td>
-<td>सभी taxa cover न होने पर component reorder या remove होता है।</td>
+<td>आयात किए गए अनुक्रम और वृक्ष</td>
+<td><code>do_import()</code></td>
+<td>डेटासेट का कोई टैक्सॉन कम हो तो अस्वीकार।</td>
 </tr>
 <tr>
-<td>Full import</td>
-<td>fileInput handlers</td>
-<td>File चुनते ही selected slot replace होता है, general preview नहीं है।</td>
+<td>नाम बदलते समय OTU तालिका की दिशा</td>
+<td><code>confirm_asv_rename</code></td>
+<td>स्विच दर्ज दिशा से मेल न खाए तो पुष्टि माँगी जाती है।</td>
 </tr>
 <tr>
-<td>Registry save</td>
-<td><code>save_to_registry</code></td>
-<td>Registry entry copy/overwrite करता है; project disk पर persist नहीं करता।</td>
+<td>नाम जो किसी दूसरे डेटासेट का है</td>
+<td><code>confirm_overwrite_registry</code></td>
+<td>बदलने से पहले पुष्टि। संपादन से पहले की प्रतिलिपि के लिए अस्वीकार।</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-6">6. आंतरिक functions<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<h3 id="section-6-1">6.1. General<a aria-label="Permalink" class="heading-anchor" href="#section-6-1">#</a></h3>
+<h2 id="section-6">6. आंतरिक फ़ंक्शन<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<h3 id="section-6-1">6.1. सामान्य<a aria-label="Permalink" class="heading-anchor" href="#section-6-1">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Source</th>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
 <th>पंक्ति</th>
 <th>भूमिका</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>mod_dataedition_main_server()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>3</td>
-<td>General layer का internal helper।</td>
+<td><code>bcr_coerce_decimal_comma()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>18</td>
+<td>जिन कॉलमों के सभी मान दशमलव अल्पविराम से लिखे हैं, उन्हें संख्याओं में बदलता है।</td>
 </tr>
 <tr>
-<td><code>tr()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>13</td>
-<td>General layer का internal helper।</td>
+<td><code>bcr_read_thousands()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>36</td>
+<td>गिनती की तालिका में “1 234”, “1,234” या “1.234” को हज़ार के रूप में पढ़ता है। एक भी कोशिका में असली दशमलव हो तो कुछ नहीं बदलता।</td>
 </tr>
 <tr>
-<td><code>make_code_chip_list()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td><code>bcr_thousands_note()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
 <td>57</td>
-<td>General layer का internal helper।</td>
+<td>वह वाक्य जो एक उदाहरण के साथ बताता है कि कितनी कोशिकाएँ हज़ार के रूप में पढ़ी गईं।</td>
+</tr>
+<tr>
+<td><code>bcr_detect_delimiter()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>96</td>
+<td>30 पंक्तियों में खानों की संख्या और उनकी नियमितता देखकर अल्पविराम, अर्धविराम और टैब में से चुनता है। उद्धरण चिह्नों के भीतर का पाठ छोड़ दिया जाता है।</td>
+</tr>
+<tr>
+<td><code>bcr_read_merge_table()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>153</td>
+<td>मिलाई जाने वाली फ़ाइल पढ़ता है, पहला कॉलम जाँचता है और तालिका या अस्वीकार का कारण देता है। <code>#</code> चिह्न बना रहता है।</td>
+</tr>
+<tr>
+<td><code>bcr_merge_ignored_ids()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>183</td>
+<td>फ़ाइल के वे नाम बताता है जो तालिका में नहीं हैं।</td>
 </tr>
 <tr>
 <td><code>log_append()</code></td>
 <td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>163</td>
-<td>General layer का internal helper।</td>
+<td>187</td>
+<td>डेटासेट के <code>edit_log</code> गुण में एक प्रविष्टि जोड़ता है।</td>
+</tr>
+<tr>
+<td><code>detect_meta_empty_issues()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>201</td>
+<td>खाली खाने गिनता है और पाँच उदाहरण देता है।</td>
+</tr>
+<tr>
+<td><code>apply_meta()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>235</td>
+<td>डेटासेट का मेटाडेटा नमूनों के क्रम में बदलता है और क्रिया दर्ज करता है।</td>
+</tr>
+<tr>
+<td><code>detect_otu_issues()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>203</td>
+<td>खाली खाने और वे मान गिनता है जो संख्या नहीं हैं।</td>
+</tr>
+<tr>
+<td><code>align_sample_data_to_samples()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>313</td>
+<td>OTU तालिका के हर नमूने के लिए मेटाडेटा की एक पंक्ति, उसी क्रम में।</td>
+</tr>
+<tr>
+<td><code>align_refseq_to_taxa()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>354</td>
+<td>अनुक्रम टैक्सॉन के क्रम में रखता है, या एक भी कम हो तो सब हटा देता है।</td>
+</tr>
+<tr>
+<td><code>align_tree_to_taxa()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>383</td>
+<td>अतिरिक्त सिरे हटाता है, या कोई टैक्सॉन कम हो तो वृक्ष हटा देता है।</td>
+</tr>
+<tr>
+<td><code>merge_levels()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>415</td>
+<td>फ़ैक्टर का खोया हुआ स्तर अपनी जगह लौटाता है, बाकी का क्रम बदले बिना।</td>
+</tr>
+<tr>
+<td><code>restore_removed_parts()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>430</td>
+<td>लौटाए गए टैक्सॉन या नमूने को उसकी सारी जानकारी वापस देता है। पुराना वृक्ष तभी लिया जाता है जब मौजूदा टैक्सॉन तक सीमित करने पर वह मौजूदा वृक्ष के समान हो।</td>
+</tr>
+<tr>
+<td><code>bank_removed_parts()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>542</td>
+<td>हटाई गई चीज़ों का वर्गीकरण, अनुक्रम, वृक्ष या मेटाडेटा रीसेट के लिए रखता है।</td>
+</tr>
+<tr>
+<td><code>apply_otu()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>599</td>
+<td>तालिका को संख्याओं में बदलता है, डेटासेट की तालिका बदलता है, बाकी तालिकाएँ उसके अनुसार ठीक करता है और क्रिया दर्ज करता है।</td>
+</tr>
+<tr>
+<td><code>run_asv_rename()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>1290</td>
+<td>नए नाम बनाता है: सभी अंतिम संख्याएँ अलग हों तो वही रहती हैं, नहीं तो तालिका के क्रम में संख्या दी जाती है।</td>
+</tr>
+<tr>
+<td><code>detect_tax_issues()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>202</td>
+<td>वर्गीकरण के खाली खाने गिनता है।</td>
+</tr>
+<tr>
+<td><code>ensure_tax_edit_confirmed()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>217</td>
+<td>पहले बदलाव पर सूचना विंडो दिखाता है। बदलाव हर हाल में लागू होता है।</td>
+</tr>
+<tr>
+<td><code>apply_tax()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>515</td>
+<td>डेटासेट का वर्गीकरण बदलता है और क्रिया दर्ज करता है।</td>
+</tr>
+<tr>
+<td><code>compute_replace_or_warn()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>994</td>
+<td>पैटर्न और प्रतिस्थापन मान जाँचता है, फिर दोनों बटनों के लिए साझा गिनती करता है।</td>
+</tr>
+<tr>
+<td><code>do_import()</code></td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+<td>326</td>
+<td>फ़ाइल पढ़ता है, नाम जाँचता है, पूरा करता है या अस्वीकार करता है, फिर डेटासेट की तालिका बदलता है।</td>
+</tr>
+<tr>
+<td><code>bcr_bind_active_picker()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>128</td>
+<td>चयन सूची सक्रिय डेटासेट के साथ चलती है और उसे बदलती भी है।</td>
+</tr>
+<tr>
+<td><code>bcr_make_unique_label()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>30</td>
+<td>ख़ाली नाम मिलने तक <code>_2</code>, <code>_3</code>… जोड़ता है।</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-2">6.2. इंटरफ़ेस / रेंडरिंग<a aria-label="Permalink" class="heading-anchor" href="#section-6-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
+<th>पंक्ति</th>
+<th>भूमिका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compute_replace_preview()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>251</td>
+<td>सभी रैंक में पैटर्न खोजता है, बड़े-छोटे अक्षर और आसपास की खाली जगह को छोड़कर, और हर पैटर्न व रैंक के खाने गिनता है।</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-3">6.3. सत्यापन / प्रारूपण<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
+<th>पंक्ति</th>
+<th>भूमिका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bcr_parse_decimal()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>7</td>
+<td>बिंदु या अल्पविराम से लिखी संख्या पढ़ता है। किसी और पाठ के लिए <code>NA</code> देता है।</td>
+</tr>
+<tr>
+<td><code>bcr_clean_counts()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>67</td>
+<td>फ़ाइल की गणनाएँ जाँचता है: <code>7,2</code> पढ़ता है, खाली खाने 0 करता है, पाठ और ऋणात्मक संख्याएँ बताता है।</td>
+</tr>
+<tr>
+<td><code>sanitize_metadata()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>121</td>
+<td>संपादक के लिए मेटाडेटा तैयार करता है। फ़ैक्टर के स्तर बने रहते हैं; सूचियों वाला कॉलम अल्पविराम से अलग किया गया पाठ बनता है।</td>
+</tr>
+<tr>
+<td><code>check_colname_compatibility()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>315</td>
+<td>जोड़े गए या बदले गए कॉलम का नाम जाँचता है।</td>
+</tr>
+<tr>
+<td><code>check_colname_compatibility()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>152</td>
+<td>जोड़े गए या बदले गए कॉलम का नाम जाँचता है।</td>
+</tr>
+<tr>
+<td><code>sanitize_metadata()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>148</td>
+<td>संपादक के लिए वर्गीकरण को पाठ के रूप में तैयार करता है।</td>
+</tr>
+<tr>
+<td><code>check_colname_compatibility()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>159</td>
+<td>जोड़े गए या बदले गए कॉलम का नाम जाँचता है।</td>
+</tr>
+<tr>
+<td><code>log_safe()</code></td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+<td>84</td>
+<td><code>log_append()</code> को बुलाता है। लॉग विफल हो तो भी आयात या निर्यात नहीं रुकता।</td>
+</tr>
+<tr>
+<td><code>bcr_clean_label()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>11</td>
+<td>अक्षर, अंक, <code>_</code> और <code>-</code> को छोड़कर हर वर्ण की जगह <code>_</code> रखता है। कुछ न बचे तो <code>dataset</code> देता है।</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-4">6.4. अन्य फ़ंक्शन<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
+<p>बाकी फ़ंक्शन और कोड में उनका स्थान।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>पहचानकर्ता</th>
+<th>स्रोत</th>
+<th>पंक्ति</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode_value()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>111</td>
+</tr>
+<tr>
+<td><code>score_one()</code></td>
+<td><code>modules/_shared/_tabular_input.R</code></td>
+<td>116</td>
+</tr>
+<tr>
+<td><code>mod_dataedition_main_server()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>35</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>57</td>
+</tr>
+<tr>
+<td><code>make_code_chip_list()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>64</td>
+</tr>
+<tr>
+<td><code>build_log_line()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>75</td>
+</tr>
+<tr>
+<td><code>fmt_dim()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>82</td>
+</tr>
+<tr>
+<td><code>build_full_history_html()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>118</td>
+</tr>
+<tr>
+<td><code>log_table_labels()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>130</td>
+</tr>
+<tr>
+<td><code>build_summary_html()</code></td>
+<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
+<td>141</td>
 </tr>
 <tr>
 <td><code>mod_edit_metadata_server()</code></td>
 <td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
 <td>1</td>
-<td>General layer का internal helper।</td>
 </tr>
 <tr>
 <td><code>tr()</code></td>
 <td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>9</td>
-<td>General layer का internal helper।</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>30</td>
 </tr>
 <tr>
 <td><code>make_issue_list()</code></td>
 <td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>56</td>
-<td>General layer का internal helper।</td>
+<td>62</td>
 </tr>
 <tr>
 <td><code>make_code_chip_list()</code></td>
 <td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>62</td>
-<td>General layer का internal helper।</td>
+<td>68</td>
 </tr>
 <tr>
-<td><code>detect_meta_empty_issues()</code></td>
+<td><code>make_modal_info_box()</code></td>
 <td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>126</td>
-<td>General layer का internal helper।</td>
+<td>80</td>
+</tr>
+<tr>
+<td><code>render_meta_log()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>91</td>
+</tr>
+<tr>
+<td><code>same_table()</code></td>
+<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
+<td>135</td>
 </tr>
 <tr>
 <td><code>is_numeric_like()</code></td>
 <td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>152</td>
-<td>General layer का internal helper।</td>
+<td>227</td>
 </tr>
 <tr>
-<td><code>apply_meta()</code></td>
+<td><code>make_safe_name()</code></td>
 <td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>160</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>detect_delimiter()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>702</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>strip_quoted()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>714</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>mode_value()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>719</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>score_one()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>724</td>
-<td>General layer का internal helper।</td>
+<td>339</td>
 </tr>
 <tr>
 <td><code>sep_label()</code></td>
 <td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>758</td>
-<td>General layer का internal helper।</td>
+<td>848</td>
 </tr>
 <tr>
 <td><code>mod_edit_otu_server()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
 <td>1</td>
-<td>General layer का internal helper।</td>
 </tr>
 <tr>
 <td><code>tr()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>8</td>
-<td>General layer का internal helper।</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>44</td>
 </tr>
 <tr>
 <td><code>make_issue_list()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>56</td>
-<td>General layer का internal helper।</td>
+<td>76</td>
 </tr>
 <tr>
 <td><code>make_code_chip_list()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>62</td>
-<td>General layer का internal helper।</td>
+<td>82</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>94</td>
+</tr>
+<tr>
+<td><code>render_otu_log()</code></td>
+<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
+<td>105</td>
 </tr>
 <tr>
 <td><code>get_refseq_aligned()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>84</td>
-<td>General layer का internal helper।</td>
+<td>129</td>
 </tr>
 <tr>
-<td><code>detect_delimiter()</code></td>
+<td><code>make_safe_name()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>151</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>strip_quoted()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>161</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>mode_value()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>166</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>score_one()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>171</td>
-<td>General layer का internal helper।</td>
+<td>173</td>
 </tr>
 <tr>
 <td><code>sep_label()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>191</td>
-<td>General layer का internal helper।</td>
+<td>196</td>
 </tr>
 <tr>
-<td><code>detect_otu_issues()</code></td>
+<td><code>otu_taxa_of()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>198</td>
-<td>General layer का internal helper।</td>
+<td>255</td>
 </tr>
 <tr>
-<td><code>align_refseq_to_taxa()</code></td>
+<td><code>otu_parts_of()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>290</td>
-<td>General layer का internal helper।</td>
+<td>258</td>
 </tr>
 <tr>
-<td><code>align_tree_to_taxa()</code></td>
+<td><code>fmt_ids()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>319</td>
-<td>General layer का internal helper।</td>
+<td>411</td>
 </tr>
 <tr>
-<td><code>apply_otu()</code></td>
+<td><code>to_init()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>350</td>
-<td>General layer का internal helper।</td>
+<td>557</td>
 </tr>
 <tr>
 <td><code>asv_order_natural()</code></td>
 <td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>460</td>
-<td>General layer का internal helper।</td>
+<td>741</td>
 </tr>
 <tr>
 <td><code>mod_edit_taxonomy_server()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
 <td>3</td>
-<td>General layer का internal helper।</td>
 </tr>
 <tr>
 <td><code>tr()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
 <td>11</td>
-<td>General layer का internal helper।</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>32</td>
 </tr>
 <tr>
 <td><code>make_issue_list()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>61</td>
-<td>General layer का internal helper।</td>
+<td>64</td>
 </tr>
 <tr>
 <td><code>make_code_chip_list()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>67</td>
-<td>General layer का internal helper।</td>
+<td>70</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>82</td>
 </tr>
 <tr>
 <td><code>make_report_table()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>88</td>
-<td>General layer का internal helper।</td>
+<td>91</td>
 </tr>
 <tr>
-<td><code>detect_tax_issues()</code></td>
+<td><code>render_tax_log()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>162</td>
-<td>General layer का internal helper।</td>
+<td>110</td>
 </tr>
 <tr>
-<td><code>ensure_tax_edit_confirmed()</code></td>
+<td><code>make_safe_name()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>176</td>
-<td>General layer का internal helper।</td>
+<td>180</td>
+</tr>
+<tr>
+<td><code>build_replace_modal_body()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>329</td>
+</tr>
+<tr>
+<td><code>same_table()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>401</td>
 </tr>
 <tr>
 <td><code>rename_rows()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>393</td>
-<td>General layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>apply_tax()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>451</td>
-<td>General layer का internal helper।</td>
+<td>464</td>
 </tr>
 <tr>
 <td><code>extract_asv_num()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>497</td>
-<td>General layer का internal helper।</td>
+<td>559</td>
 </tr>
 <tr>
 <td><code>order_asv_natural()</code></td>
 <td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>502</td>
-<td>General layer का internal helper।</td>
+<td>563</td>
+</tr>
+<tr>
+<td><code>sep_label()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>905</td>
+</tr>
+<tr>
+<td><code>replacement_value()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>988</td>
+</tr>
+<tr>
+<td><code>replacement_label()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>989</td>
+</tr>
+<tr>
+<td><code>pattern_label()</code></td>
+<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
+<td>990</td>
 </tr>
 <tr>
 <td><code>mod_dataedition_input_tables_server()</code></td>
 <td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
 <td>3</td>
-<td>General layer का internal helper।</td>
 </tr>
 <tr>
 <td><code>tr()</code></td>
 <td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>10</td>
-<td>General layer का internal helper।</td>
+<td>11</td>
 </tr>
 <tr>
 <td><code>tr_tokens()</code></td>
 <td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>15</td>
-<td>General layer का internal helper।</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+<td>36</td>
 </tr>
 <tr>
 <td><code>make_code_chip_list()</code></td>
 <td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>67</td>
-<td>General layer का internal helper।</td>
+<td>68</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
+<td>76</td>
 </tr>
 <tr>
 <td><code>detect.sep()</code></td>
 <td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>100</td>
-<td>General layer का internal helper।</td>
+<td>103</td>
 </tr>
 <tr>
-<td><code>do_import()</code></td>
+<td><code>absent()</code></td>
 <td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>305</td>
-<td>General layer का internal helper।</td>
+<td>117</td>
 </tr>
 <tr>
-<td><code>bcr_bind_active_picker()</code></td>
+<td><code>.bcr_selector_key()</code></td>
 <td><code>modules/_shared/_active_dataset_sync.R</code></td>
-<td>30</td>
-<td>General layer का internal helper।</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>bcr_sync_selector()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>as_chr()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>53</td>
+</tr>
+<tr>
+<td><code>same_selection()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>bcr_filter_window_target()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>207</td>
 </tr>
 <tr>
 <td><code>bcr_follow_active_picker()</code></td>
 <td><code>modules/_shared/_active_dataset_sync.R</code></td>
-<td>51</td>
-<td>General layer का internal helper।</td>
+<td>216</td>
 </tr>
 <tr>
-<td><code>bcr_make_unique_label()</code></td>
+<td><code>bcr_default_dataset()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>234</td>
+</tr>
+<tr>
+<td><code>bcr_keep_or_default()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>246</td>
+</tr>
+<tr>
+<td><code>bcr_target_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>35</td>
-<td>General layer का internal helper।</td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>bcr_trim_dataset_names()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>46</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-6-2">6.2. UI / rendering<a aria-label="Permalink" class="heading-anchor" href="#section-6-2">#</a></h3>
+<h2 id="section-7">7. उपयोग किए गए बाहरी पैकेज और फ़ंक्शन<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>इस टैब में इस्तेमाल होने वाले पैकेज फ़ंक्शन। बेस R फ़ंक्शन (<code>sum</code>, <code>merge</code>, <code>data.frame</code> आदि) यहाँ नहीं दिए गए हैं।</p>
+<p>यह टैब न कोई सांख्यिकीय गणना करता है, न अनुक्रमों का संरेखण।</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Identifier</th>
-<th>Source</th>
-<th>पंक्ति</th>
-<th>भूमिका</th>
+<th>श्रेणी</th>
+<th>पैकेज</th>
+<th>फ़ंक्शन</th>
+<th>BarCodeR में उपयोग</th>
+<th>मुख्य स्रोत</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>28</td>
-<td>UI / rendering layer का internal helper।</td>
+<td>ऑब्जेक्ट और डेटा</td>
+<td><code>phyloseq</code></td>
+<td><code>phyloseq::otu_table()</code>, <code>phyloseq::taxa_are_rows()</code>, <code>phyloseq::sample_data()</code>, <code>phyloseq::sample_names()</code>, <code>phyloseq::tax_table()</code>, <code>phyloseq::taxa_names()</code>, <code>phyloseq::refseq()</code>, <code>phyloseq::phy_tree()</code></td>
+<td>डेटासेट की तालिकाएँ पढ़ता और बदलता है।</td>
+<td><code>modules/dataedition/</code></td>
 </tr>
 <tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>50</td>
-<td>UI / rendering layer का internal helper।</td>
+<td>ऑब्जेक्ट और डेटा</td>
+<td><code>ape</code></td>
+<td><code>ape::read.tree()</code>, <code>ape::write.tree()</code>, <code>ape::drop.tip()</code></td>
+<td>वृक्ष को Newick में पढ़ता और लिखता है। <code>drop.tip()</code> अतिरिक्त सिरे हटाता है।</td>
+<td><code>modules/dataedition/</code></td>
 </tr>
 <tr>
-<td><code>build_log_line()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>68</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>build_full_history_html()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>111</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>build_summary_html()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>122</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>24</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>74</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>24</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>74</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>29</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>79</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>compute_replace_preview()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>215</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>build_replace_modal_body()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>293</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>build_modal_shell()</code></td>
+<td>फ़ाइल / सिस्टम</td>
+<td><code>Biostrings</code></td>
+<td><code>Biostrings::readDNAStringSet()</code>, <code>Biostrings::writeXStringSet()</code></td>
+<td>अनुक्रमों को FASTA में पढ़ता और लिखता है।</td>
 <td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>35</td>
-<td>UI / rendering layer का internal helper।</td>
 </tr>
 <tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>75</td>
-<td>UI / rendering layer का internal helper।</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="section-6-3">6.3. Validation / formatting<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Identifier</th>
-<th>Source</th>
-<th>पंक्ति</th>
-<th>भूमिका</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>fmt_dim()</code></td>
-<td><code>modules/dataedition/mod_dataedition_main_server.R</code></td>
-<td>75</td>
-<td>Validation / formatting layer का internal helper।</td>
+<td>फ़ाइल / सिस्टम</td>
+<td><code>utils</code></td>
+<td><code>utils::read.csv()</code>, <code>utils::count.fields()</code>, <code>utils::write.table()</code></td>
+<td>तालिका फ़ाइलें पढ़ता है, खानों की संख्या जाँचता है और CSV निर्यात लिखता है।</td>
+<td><code>modules/dataedition/</code></td>
 </tr>
 <tr>
-<td><code>sanitize_metadata()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>83</td>
-<td>Validation / formatting layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>check_colname_compatibility()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>247</td>
-<td>Validation / formatting layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>make_safe_name()</code></td>
-<td><code>modules/dataedition/edit_metadata/mod_edit_metadata_server.R</code></td>
-<td>271</td>
-<td>Validation / formatting layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>check_colname_compatibility()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>107</td>
-<td>Validation / formatting layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>make_safe_name()</code></td>
-<td><code>modules/dataedition/edit_otu/mod_edit_otu_server.R</code></td>
-<td>128</td>
-<td>Validation / formatting layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>sanitize_metadata()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>108</td>
-<td>Validation / formatting layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>check_colname_compatibility()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>119</td>
-<td>Validation / formatting layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>make_safe_name()</code></td>
-<td><code>modules/dataedition/edit_taxonomy/mod_edit_taxonomy_server.R</code></td>
-<td>140</td>
-<td>Validation / formatting layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>log_safe()</code></td>
-<td><code>modules/dataedition/input_tables/mod_dataedition_input_tables_server.R</code></td>
-<td>83</td>
-<td>Validation / formatting layer का internal helper।</td>
-</tr>
-<tr>
-<td><code>bcr_clean_label()</code></td>
-<td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>25</td>
-<td>Validation / formatting layer का internal helper।</td>
+<td>विज़ुअलाइज़ेशन / इंटरफ़ेस</td>
+<td><code>DT</code></td>
+<td><code>DT::DTOutput()</code>, <code>DT::renderDT()</code>, <code>DT::datatable()</code></td>
+<td>संपादन योग्य तालिकाएँ। बदला गया खाना <code>&lt;table&gt;_cell_edit</code> इनपुट में आता है।</td>
+<td><code>modules/dataedition/</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1194,9 +1596,9 @@
   </main>
   <aside class="toc" aria-label="इस पृष्ठ पर">
     <div class="toc-title">इस पृष्ठ पर</div>
-    <nav><a class="toc-l2" href="#section-1">1. स्रोत फ़ाइलें</a><a class="toc-l2" href="#section-2">2. आर्किटेक्चर और मुख्य डेटा प्रवाह</a><a class="toc-l3" href="#section-2-1">2.1. Reactive state और memory</a><a class="toc-l3" href="#section-2-2">2.2. Traceability chains</a><a class="toc-l2" href="#section-3">3. Shiny inputs</a><a class="toc-l2" href="#section-4">4. Shiny outputs</a><a class="toc-l2" href="#section-5">5. Validation और integrity guard</a><a class="toc-l2" href="#section-6">6. आंतरिक functions</a><a class="toc-l3" href="#section-6-1">6.1. General</a><a class="toc-l3" href="#section-6-2">6.2. UI / rendering</a><a class="toc-l3" href="#section-6-3">6.3. Validation / formatting</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. स्रोत फ़ाइलें</a><a class="toc-l2" href="#section-2">2. आर्किटेक्चर और मुख्य डेटा प्रवाह</a><a class="toc-l3" href="#section-2-1">2.1. रिएक्टिव अवस्था और स्मृति</a><a class="toc-l3" href="#section-2-2">2.2. OTU तालिका के अनुसार ठीक की जाने वाली तालिकाएँ</a><a class="toc-l3" href="#section-2-3">2.3. फ़ाइल मिलाना और पूरा आयात</a><a class="toc-l3" href="#section-2-4">2.4. बिना कॉलम की तालिका</a><a class="toc-l2" href="#section-3">3. Shiny इनपुट</a><a class="toc-l2" href="#section-4">4. Shiny आउटपुट</a><a class="toc-l2" href="#section-5">5. सत्यापन और अखंडता सुरक्षा</a><a class="toc-l2" href="#section-6">6. आंतरिक फ़ंक्शन</a><a class="toc-l3" href="#section-6-1">6.1. सामान्य</a><a class="toc-l3" href="#section-6-2">6.2. इंटरफ़ेस / रेंडरिंग</a><a class="toc-l3" href="#section-6-3">6.3. सत्यापन / प्रारूपण</a><a class="toc-l3" href="#section-6-4">6.4. अन्य फ़ंक्शन</a><a class="toc-l2" href="#section-7">7. उपयोग किए गए बाहरी पैकेज और फ़ंक्शन</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · डेटा संपादन</span><span>दस्तावेज़ संस्करण 1.9.0</span></footer>
+<footer><span>BarCodeR · डेटा संपादन</span><span>दस्तावेज़ संस्करण 1.11.0</span></footer>
 </body>
 </html>

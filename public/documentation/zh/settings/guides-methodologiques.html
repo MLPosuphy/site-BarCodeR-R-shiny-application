@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>参数 — 方法指南 — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="zh" data-kind="guide" data-module="settings" data-no-result="本页未找到结果。">
+<a class="skip-link" href="#doc-content">跳到主要内容</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>在线文档</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>返回 BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="zh" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" >English</option><option value="es" >Español</option><option value="zh" selected>中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">模块</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">入门</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">数据导入</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">数据集</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">描述</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">数据编辑</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">筛选</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">探索</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">分析</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">多视图</a>
+      
+    
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">应用主题</a>
+      
+    
+      <a class="module-link active" href="../settings/guides-methodologiques.html">参数</a>
+      
+      <nav class="level-nav">
+        <a class="active" href="guides-methodologiques.html">方法指南</a>
+        <a class="" href="references-techniques.html">技术参考</a>
+      </nav>
+      
+    
+    <div class="version-block"><span>文档版本</span><strong>1.11.0</strong><span>生成日期 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">参数</a><span>›</span><span>方法指南</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="在本页搜索…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>本页未找到结果。</div>
+    <article class="doc-article"><h1 id="top">参数 — 方法指南</h1>
+<h2 id="section-1">1. 本选项卡的作用<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>参数</strong>选项卡汇集所有项目共用的设置：自动保存、恢复上次的工作状态、启动时的语言和主题、随机种子、图形分辨率、存储空间和使用计数。某项分析的设置（距离、阈值、置换次数）仍在该分析的选项卡中。更改参数不会改变已经计算出的结果。</p>
+<p>这里没有保存按钮：每次更改都会立即保存。如果保存失败，会显示提示并恢复原来的值。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>生效时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自动保存</td>
+<td>开启，10 分钟</td>
+<td>立即</td>
+</tr>
+<tr>
+<td>恢复选项卡和设置</td>
+<td>开启</td>
+<td>下次打开项目时</td>
+</tr>
+<tr>
+<td>语言</td>
+<td>法语</td>
+<td>下次启动时</td>
+</tr>
+<tr>
+<td>主题</td>
+<td>上次使用的主题</td>
+<td>下次启动时</td>
+</tr>
+<tr>
+<td>随机种子</td>
+<td>2026</td>
+<td>每个选项卡首次打开时</td>
+</tr>
+<tr>
+<td>PNG 分辨率</td>
+<td>150 dpi</td>
+<td>下一次导出或保存图形时</td>
+</tr>
+<tr>
+<td>每个历史记录保留的图形</td>
+<td>全部</td>
+<td>仅在点击<strong>立即应用上限</strong>后</td>
+</tr>
+<tr>
+<td>使用计数</td>
+<td>开启</td>
+<td>立即</td>
+</tr>
+</tbody>
+</table></div>
+<p>在同一安装上打开的两个 BarCodeR 窗口共用这些设置，最好每次只在一个窗口中修改。</p>
+<h2 id="section-2">2. 自动保存<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>每到设定的时间，如果当前项目有未保存的更改，BarCodeR 就会保存；否则不会重写任何文件。间隔可选 1、5、10、15、30 或 60 分钟。</p>
+<p>开启自动保存或更改间隔会重新开始倒计时。只要有内容需要保存，倒计时就会显示在程序顶部的指示灯旁。设置下方显示的上次自动保存时间只针对当前会话，不包括手动保存。</p>
+<p>保存的内容包括项目的数据集、当前打开的选项卡和各项设置。自动保存不会启动计算，也不会向历史记录添加图形。</p>
+<p>自动保存失败时不会提示，否则每个间隔都会重复出现。如果过了保存时间，指示灯仍显示“未保存的更改”，请手动保存，此时会显示错误信息。</p>
+<h2 id="section-3">3. 从上次的位置继续<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>开启<strong>恢复上次的选项卡与设置</strong>后，项目会回到上次访问的选项卡，并恢复其子选项卡和设置。每个选项卡的设置在首次打开时恢复，之后仍可修改。部分字段不会被记住，中断的计算也不会重新运行。</p>
+<p>从项目管理器打开的项目会先显示<strong>数据集</strong>，以便确认打开的是正确的项目。</p>
+<p>直接回到<strong>探索</strong>或<strong>分析</strong>会延长启动时间，因为这些选项卡加载较慢。关闭此选项可以避免。已记住的设置仍保存在项目中，重新开启后会恢复。</p>
+<h2 id="section-4">4. 启动时的语言和主题<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p><strong>启动时的界面语言</strong>决定打开程序时的语言：法语、英语、西班牙语、中文或印地语。使用过程中，可以随时通过右上角的选择器切换语言。</p>
+<p>主题有两种选择：</p>
+<ul>
+<li><strong>沿用上次使用的主题</strong>：使用最近在<strong>应用主题</strong>中选择的主题。</li>
+<li><strong>始终以指定主题启动</strong>：每次都使用同一主题。在<strong>应用主题</strong>中最后选择的主题仍会保留，改回第一个选项后即可恢复。</li>
+</ul>
+<h2 id="section-5">5. 随机种子<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>稀释、置换检验、NMDS 和重抽样都用到随机数。数据和种子相同时，结果也相同，除非软件包版本或核心数发生变化。</p>
+<p>这里设置的种子是大于或等于 1 的整数，默认为 <strong>2026</strong>。每个选项卡首次打开时会采用该值，已经打开的选项卡保留原来的值。每项分析中仍可修改种子，计算时使用的是启动时显示的值。旧版本中的 0 会按 2026 读取。</p>
+<h2 id="section-6">6. 图形分辨率<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p><strong>导出分辨率</strong>适用于所有下载或保存到历史记录的 PNG。图形的尺寸、比例和文字大小都不变，只有像素数改变。从 150 dpi 改为 300 dpi 时，每条边的像素数加倍，总像素数为原来的四倍。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>96 dpi</td>
+<td>屏幕显示，文件较小</td>
+</tr>
+<tr>
+<td>150 dpi</td>
+<td>默认值</td>
+</tr>
+<tr>
+<td>300 dpi</td>
+<td>发表论文</td>
+</tr>
+<tr>
+<td>600 dpi</td>
+<td>极高分辨率，文件大，占用更多内存</td>
+</tr>
+</tbody>
+</table></div>
+<p>图库的缩略图保持固定大小。</p>
+<h2 id="section-7">7. 存储<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>该面板统计项目（数据集和图形）与会话文件占用的空间，不包括程序本身、R 及其软件包。保存新图形后，点击<strong>刷新</strong>重新计算。</p>
+<h3 id="heading">限制图形数量<a aria-label="Permalink" class="heading-anchor" href="#heading">#</a></h3>
+<p><strong>每个历史记录保留的图形数量</strong>可选<strong>全部保留</strong>（默认）、10、25、50 或 100。仅选择数值不会删除任何内容。点击<strong>立即应用上限</strong>后，程序会在所有项目中查找超出的图形，列出名称和可释放的空间，并等待确认。删除后无法恢复。</p>
+<ul>
+<li>每个图库保留最新的图形，所有图形类型合并计算。日期取自文件名。</li>
+<li>在排序分析中，同一方法的主图和附加图合并计算。Procrustes / GPA 图库包含两种模式。</li>
+<li><strong>多视图</strong>中收藏的图形始终保留，不计入上限。如果某个项目的收藏文件无法读取，该项目不会改动，并显示其名称。</li>
+<li>同一图形的图像、数据和表格会一起删除，标签也一并移除。<strong>多视图</strong>的组合以及排序分析中不完整的文件会保留。</li>
+<li>如果列出的某个文件在此期间发生了变化，则不会删除任何内容，需要重新操作。列出之后保存的图形会保留。</li>
+</ul>
+<p>Barplot、Alpha、Venn、Heat Tree、分类质量或 DAA 的历史记录超过 100 张图时，每次保存都会提示。</p>
+<h3 id="heading-2">旧统计文件<a aria-label="Permalink" class="heading-anchor" href="#heading-2">#</a></h3>
+<p>早期版本会准备用于发送的统计数据。如果 <code>save/telemetry</code> 中仍有这些文件，面板会显示其大小以及<strong>删除旧统计文件</strong>按钮，删除前需要确认。这些文件不会再发送。</p>
+<h2 id="section-8">8. 使用计数<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>为了在<strong>主页</strong>的“使用统计”面板中显示数据，BarCodeR 会记录每个项目的使用时长、打开次数和使用天数。不会发送任何数据。这些数值保存在 <code>save/usage_stats.rds</code> 中，与项目分开：导出项目时不会附带，删除项目时一并清除。</p>
+<p>使用时长根据点击、键入和滚动估算。超过 5 分钟的停顿不计入，因此没有任何操作的长时间计算也不计入。</p>
+<p><strong>统计使用时长和打开次数</strong>开关立即生效，已统计的数值仍会显示。<strong>清除计数</strong>在确认后将所有项目的计数清零，之后显示的活跃天数来自图形的日期。如果在旧版本中曾拒绝发送统计数据，计数在开始时为关闭状态。</p>
+<h2 id="section-9">9. 常见问题<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自动保存没有动作</td>
+<td>没有需要保存的内容：指示灯显示“项目已保存”。</td>
+</tr>
+<tr>
+<td>没有回到上次的选项卡</td>
+<td>该选项已关闭，或者项目是从项目管理器打开的。</td>
+</tr>
+<tr>
+<td>所选的语言或主题没有出现</td>
+<td>需要重新启动 BarCodeR。</td>
+</tr>
+<tr>
+<td>某个选项卡仍使用旧的种子</td>
+<td>该选项卡之前已经打开。请在选项卡中修改种子，或重新启动。</td>
+</tr>
+<tr>
+<td>提示设置文件无法读取</td>
+<td>旧文件已移到 <code>save</code> 文件夹中另存。请检查各项设置，必要时重新开启使用计数。</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <nav><a class="toc-l2" href="#section-1">1. 本选项卡的作用</a><a class="toc-l2" href="#section-2">2. 自动保存</a><a class="toc-l2" href="#section-3">3. 从上次的位置继续</a><a class="toc-l2" href="#section-4">4. 启动时的语言和主题</a><a class="toc-l2" href="#section-5">5. 随机种子</a><a class="toc-l2" href="#section-6">6. 图形分辨率</a><a class="toc-l2" href="#section-7">7. 存储</a><a class="toc-l3" href="#heading">限制图形数量</a><a class="toc-l3" href="#heading-2">旧统计文件</a><a class="toc-l2" href="#section-8">8. 使用计数</a><a class="toc-l2" href="#section-9">9. 常见问题</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · 参数</span><span>文档版本 1.11.0</span></footer>
+</body>
+</html>

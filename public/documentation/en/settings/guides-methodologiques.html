@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Parameters — Methodological guides — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="en" data-kind="guide" data-module="settings" data-no-result="No result found on this page.">
+<a class="skip-link" href="#doc-content">Skip to content</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR documentation</strong><small>Online documentation</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>Back to BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="en" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" selected>English</option><option value="es" >Español</option><option value="zh" >中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">First steps</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">Input data</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">Datasets</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">Description</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">Data Edition</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtration</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">Exploration</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">Analysis</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      
+    
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+    
+      <a class="module-link active" href="../settings/guides-methodologiques.html">Parameters</a>
+      
+      <nav class="level-nav">
+        <a class="active" href="guides-methodologiques.html">Methodological guides</a>
+        <a class="" href="references-techniques.html">Technical reference</a>
+      </nav>
+      
+    
+    <div class="version-block"><span>Documentation version</span><strong>1.11.0</strong><span>Generated on 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">Parameters</a><span>›</span><span>Methodological guides</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="Search this page…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>No result found on this page.</div>
+    <article class="doc-article"><h1 id="top">Parameters — Methodological guide</h1>
+<h2 id="section-1">1. What this tab controls<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p>The <strong>Parameters</strong> tab holds the settings shared by all projects: autosave, picking up where you left off, language and theme at startup, seed, figure resolution, storage and usage counter. The settings of an analysis (distance, threshold, permutations) stay in the tab of that analysis. Changing a parameter does not alter any computed result.</p>
+<p>There is no save button: every change is saved at once. If it cannot be saved, a message appears and the previous value comes back.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Takes effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autosave</td>
+<td>on, 10 minutes</td>
+<td>at once</td>
+</tr>
+<tr>
+<td>Last tab and settings</td>
+<td>on</td>
+<td>the next time the project is opened</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>French</td>
+<td>at the next startup</td>
+</tr>
+<tr>
+<td>Theme</td>
+<td>last theme used</td>
+<td>at the next startup</td>
+</tr>
+<tr>
+<td>Seed</td>
+<td>2026</td>
+<td>the first time each tab is opened</td>
+</tr>
+<tr>
+<td>PNG resolution</td>
+<td>150 dpi</td>
+<td>with the next figure exported or saved</td>
+</tr>
+<tr>
+<td>Figures kept per history</td>
+<td>all</td>
+<td>only with <strong>Apply the cap now</strong></td>
+</tr>
+<tr>
+<td>Usage counter</td>
+<td>on</td>
+<td>at once</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two BarCodeR windows open on the same installation share these settings. It is safer to change them from one window at a time.</p>
+<h2 id="section-2">2. Autosave<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>At each interval, BarCodeR saves the open project if it has unsaved changes. Otherwise nothing is rewritten. The interval can be 1, 5, 10, 15, 30 or 60 minutes.</p>
+<p>Turning autosave on, or changing the interval, restarts the countdown. It is shown next to the indicator at the top of the application as soon as there is something to save. The date of the last autosave, written under the setting, covers the current session only and ignores manual saves.</p>
+<p>The datasets of the project, the open tab and the settings are saved. No computation is started and no figure is added to the histories.</p>
+<p>A failed autosave shows no message, since it would come back at every interval. If the indicator still reads <strong>Unsaved changes</strong> after the interval, save by hand: the error will then be shown.</p>
+<h2 id="section-3">3. Picking a project up where it was<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>With <strong>Restore the last tab and settings</strong>, a project reopens on the last tab visited, with its sub-tabs and settings. The settings of a tab come back the first time it is opened and can still be changed. Some fields are not remembered, and an interrupted computation is not restarted.</p>
+<p>A project opened from the project manager first shows <strong>Datasets</strong>, to check that it is the right one.</p>
+<p>Reopening straight on <strong>Exploration</strong> or <strong>Analysis</strong> makes startup longer, because these tabs take time to load. Turning the option off avoids this. The settings already remembered stay in the project and come back if the option is turned on again.</p>
+<h2 id="section-4">4. Language and theme at startup<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p><strong>Interface language at startup</strong> sets the opening language: French, English, Spanish, Chinese or Hindi. During the session, the selector at the top right changes it at any time.</p>
+<p>For the theme, there are two options:</p>
+<ul>
+<li><strong>Resume the last theme used</strong> reopens the last theme chosen in <strong>App Theme</strong>.</li>
+<li><strong>Always start on a specific theme</strong> always opens the same theme. The last choice made in <strong>App Theme</strong> is still remembered and comes back when the first option is selected again.</li>
+</ul>
+<h2 id="section-5">5. Random seed<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>Rarefaction, permutation tests, NMDS and resampling rely on chance. With the same data and the same seed, they give the same result again, unless the package versions or the number of cores change.</p>
+<p>The seed set here is a whole number from 1 upwards, <strong>2026</strong> by default. It is offered the first time each tab is opened; a tab already open keeps its own. It can be changed in each analysis, and the value shown at launch is the one used. A former value of 0 is read as 2026.</p>
+<h2 id="section-6">6. Figure resolution<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p><strong>Export resolution</strong> applies to every PNG that is downloaded or saved in a history. The size of the figure, its proportions and its text do not change, only the number of pixels does. From 150 to 300 dpi, it doubles along each side, so there are four times as many in total.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>96 dpi</td>
+<td>screen, light files</td>
+</tr>
+<tr>
+<td>150 dpi</td>
+<td>default</td>
+</tr>
+<tr>
+<td>300 dpi</td>
+<td>publication</td>
+</tr>
+<tr>
+<td>600 dpi</td>
+<td>very high resolution, heavy files and more memory</td>
+</tr>
+</tbody>
+</table></div>
+<p>The thumbnails of the galleries keep a fixed size.</p>
+<h2 id="section-7">7. Storage<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>The panel adds up the space taken by the projects (datasets and figures) and by the session files. The application, R and its packages are not counted. After saving figures, click <strong>Refresh</strong> to compute it again.</p>
+<h3 id="limiting-the-number-of-figures">Limiting the number of figures<a aria-label="Permalink" class="heading-anchor" href="#limiting-the-number-of-figures">#</a></h3>
+<p><strong>Number of figures kept per history</strong> offers <strong>Keep everything</strong> (default), 10, 25, 50 or 100. This choice deletes nothing by itself. The <strong>Apply the cap now</strong> button looks for the extra figures in all projects, names them, gives the space freed and waits for confirmation. Deletion is final.</p>
+<ul>
+<li>Each gallery keeps its most recent figures, all chart types together. The date is the one written in the file name.</li>
+<li>In the ordinations, the main and additional figures of a method count together. The Procrustes / GPA gallery covers both modes.</li>
+<li>The favourites of <strong>MultiView</strong> are always kept and do not count towards the cap. If the favourites file of a project cannot be read, that project is left alone and its name is shown.</li>
+<li>The image, data and tables of a figure are deleted together, along with its tags. <strong>MultiView</strong> compositions and incomplete ordination files are kept.</li>
+<li>If one of the listed files has changed in the meantime, nothing is deleted and the check has to be run again. A figure saved after the list was made is kept.</li>
+</ul>
+<p>Above 100 figures in a history of Barplot, Alpha, Venn, Heat Tree, Taxonomic quality or DAA, a message says so at each save.</p>
+<h3 id="former-statistics-files">Former statistics files<a aria-label="Permalink" class="heading-anchor" href="#former-statistics-files">#</a></h3>
+<p>Earlier versions prepared statistics meant to be sent. If any are left in <code>save/telemetry</code>, the panel gives their size and shows the <strong>Delete the former statistics files</strong> button, with a confirmation. They are no longer sent.</p>
+<h2 id="section-8">8. Usage counter<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>For the <strong>Usage statistics</strong> panel of the <strong>Home</strong> tab, BarCodeR records the time spent, the number of openings and the days of use of each project. Nothing is sent. These values are kept in <code>save/usage_stats.rds</code>, apart from the projects: they do not go with an exported project, and they are erased with a deleted one.</p>
+<p>Time is estimated from clicks, typing and scrolling. A pause of more than 5 minutes is not counted. A long computation without any action is therefore not counted either.</p>
+<p>The <strong>Count time spent and openings</strong> switch acts at once, and the values already counted stay visible. <strong>Erase the counters</strong> resets those of all projects, after confirmation. The active days shown afterwards come from the dates of the figures. If sending statistics had been refused in an earlier version, the counter starts switched off.</p>
+<h2 id="section-9">9. Troubleshooting<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autosave does nothing</td>
+<td>There is nothing to save: the indicator reads <strong>Project saved</strong>.</td>
+</tr>
+<tr>
+<td>The last tab does not come back</td>
+<td>The option is off, or the project was opened from the project manager.</td>
+</tr>
+<tr>
+<td>The chosen language or theme does not appear</td>
+<td>BarCodeR has to be restarted.</td>
+</tr>
+<tr>
+<td>A tab keeps the old seed</td>
+<td>It was already open. Change the seed in the tab, or restart.</td>
+</tr>
+<tr>
+<td>A message mentions an unreadable settings file</td>
+<td>The old file is set aside in the <code>save</code> folder. Check the settings, then turn the usage counter back on if needed.</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <nav><a class="toc-l2" href="#section-1">1. What this tab controls</a><a class="toc-l2" href="#section-2">2. Autosave</a><a class="toc-l2" href="#section-3">3. Picking a project up where it was</a><a class="toc-l2" href="#section-4">4. Language and theme at startup</a><a class="toc-l2" href="#section-5">5. Random seed</a><a class="toc-l2" href="#section-6">6. Figure resolution</a><a class="toc-l2" href="#section-7">7. Storage</a><a class="toc-l3" href="#limiting-the-number-of-figures">Limiting the number of figures</a><a class="toc-l3" href="#former-statistics-files">Former statistics files</a><a class="toc-l2" href="#section-8">8. Usage counter</a><a class="toc-l2" href="#section-9">9. Troubleshooting</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · Parameters</span><span>Documentation version 1.11.0</span></footer>
+</body>
+</html>

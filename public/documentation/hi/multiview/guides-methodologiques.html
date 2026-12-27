@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>MultiView — पद्धति संबंधी मार्गदर्शिकाएँ — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="hi" data-kind="guide" data-module="multiview" data-no-result="इस पृष्ठ पर कोई परिणाम नहीं मिला।">
-<a class="skip-link" href="#doc-content">पद्धति संबंधी मार्गदर्शिकाएँ</a>
+<a class="skip-link" href="#doc-content">मुख्य सामग्री पर जाएँ</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>एम्बेडेड दस्तावेज़ — ऑफ़लाइन कार्य करता है</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>ऑनलाइन दस्तावेज़</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>BarCodeR पर वापस जाएँ</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">मॉड्यूल</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">पहले कदम</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -43,7 +46,7 @@
       <a class="module-link " href="../filtration/guides-methodologiques.html">फ़िल्ट्रेशन</a>
       
     
-      <a class="module-link " href="../exploration/guides-methodologiques.html">एक्सप्लोरेशन</a>
+      <a class="module-link " href="../exploration/guides-methodologiques.html">अन्वेषण</a>
       
     
       <a class="module-link " href="../analyse/guides-methodologiques.html">विश्लेषण</a>
@@ -57,7 +60,13 @@
       </nav>
       
     
-    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.9.0</strong><span>निर्माण तिथि 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">ऐप थीम</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">पैरामीटर</a>
+      
+    
+    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.11.0</strong><span>निर्माण तिथि 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -65,110 +74,84 @@
       <div class="search-wrap"><input id="doc-search" type="search" placeholder="इस पृष्ठ में खोजें…" autocomplete="off"><kbd>/</kbd></div>
     </div>
     <div id="search-empty" class="search-empty" hidden>इस पृष्ठ पर कोई परिणाम नहीं मिला।</div>
-    <article class="doc-article"><h1 id="top">MultiView — पद्धति संबंधी मार्गदर्शिका</h1>
-<h2 id="section-1">1. सामान्य भूमिका<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p>MultiView BarCodeR के scientific modules में पहले से save की गई figures को खोजता, filter करता, favorite/tag करता और GridStack grid में move/resize करके composite PNG या layout composition बनाता है। यह <strong>कोई scientific recalculation नहीं करता</strong>, Plotly interactivity restore नहीं करता, axes synchronize नहीं करता और analysis parameters/colors नहीं बदलता। Analysis बदलने के लिए source module पर लौटें।</p>
-<h2 id="section-2">2. Figures का स्रोत<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<p>Current project के <code>save/projects/&lt;project&gt;/</code> folders recursively scan होते हैं; MultiView का अपना folder exclude होता है। Type path से derive होता है और manually placed PNG भी दिख सकता है। हर folder के केवल <strong>100 सबसे हाल में modified PNG</strong> load होते हैं; pagination नहीं है और date filter cap से बाहर files वापस नहीं ला सकता।</p>
-<h2 id="section-3">3. PNG/RDS pairing<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>PNG केवल उसी exact basename वाले RDS से pair होता है। दोनों होने पर dataset, description, parameters और badges मिलते हैं; केवल PNG limited metadata के साथ दिखता है; केवल RDS नहीं दिखता। Reader datasets, transformation, distance, taxonomic rank, group, permutations और seed खोजता है; non-standard snapshots incomplete हो सकते हैं।</p>
-<h2 id="section-4">4. Loading और refresh<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>Scan MultiView खुलने पर ही शुरू होता है। Refresh manual rescan करता है; auto-refresh active tab में हर 10 seconds चलता है और network disk/large RDS पर महंगा हो सकता है। Displayed date PNG modification time है, analysis date नहीं।</p>
-<h2 id="section-5">5. Search, filters और sorting<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<p>Type, exact dataset label, date, favorites और tags से filter करें; multiple tags OR logic उपयोग करते हैं। Literal case-insensitive search key, dataset, description और parameters पर चलता है। Multi-dataset run combined label हो सकता है। KPI orphan favorites को भी count कर सकता है।</p>
-<h2 id="section-6">6. Gallery और table<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>Gallery preview, type, filename, date, dataset, badges, tags और favorite दिखाती है। “Comparable” केवल same type + same dataset label है; transformation, distance, filtering, rank, groups, axes या method validate नहीं होते। Table selection open/replace actions से linked नहीं है, इसलिए multi-selection Gallery में करें।</p>
-<h2 id="section-7">7. Figure selection<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>Checkbox/Space select, click/Enter details, double-click या drag-drop grid में add, star favorite और Escape panel close करता है। Select All केवल visible cards चुनता है, पर filter बदलने के बाद hidden selection रह सकती है। नई comparison से पहले Clear selection करें। बहुत बड़ी selection browser को धीमा कर सकती है।</p>
-<h2 id="section-8">8. Details panel<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<p>Large image, type, date, dataset, key, main/technical parameters, tags, favorite, PNG download और grid opening दिखाता है। Scientific RDS download, source module खोलना, R code generate करना, analysis rerun करना या parameter sets auto-compare करना उपलब्ध नहीं है।</p>
-<h2 id="section-9">9. Favorites और tags<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p><code>save/projects/&lt;project&gt;/multiview/tags.rds</code> में तुरंत save होते हैं; पुराना <code>save/multiview/tags.rds</code> message obsolete है। Tags comma/semicolon accept करते हैं। Deleted PNG orphan references छोड़ते हैं। Same project की sessions state share करती हैं; user isolation और full concurrent locking नहीं है।</p>
-<h2 id="section-10">10. Open analyses grid<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<p>Selection, double-click, drag-drop या details से figures add होती हैं; duplicate रोका जाता है। 12-column grid का default दो cards per row है (width 6, height 6)। <code>object-fit: contain</code> पूरा PNG रखता है पर whitespace हो सकता है; resize resolution नहीं बढ़ाता। Edit mode move/resize control करता है; card close करने से files delete नहीं होतीं।</p>
-<h2 id="section-11">11. Pin, replace और close<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>Pinned cards Replace और Close all से बचते हैं, लेकिन move/resize/individual close हो सकते हैं। Replace pins रखता, बाकी हटाता और current selection जोड़ता है।</p>
-<h2 id="section-12">12. Layout presets<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<p>1×2, 2×2, 1×3, 3×1 और Hero+2 उपलब्ध हैं। Slots से अधिक figures last position reuse करके overlap कर सकती हैं। Manually rearrange, दूसरा preset या कम figures चुनें। Reset default layout देता है, cards close नहीं करता।</p>
-<h2 id="section-13">13. Composite PNG export<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<p><code>html-to-image</code> white background और pixelRatio 2 के साथ पूरे grid DOM को capture करता है, इसलिए titles, metadata और buttons भी आ सकते हैं। यह scientific PNGs की clean merge नहीं है। Output browser-side raster PNG है, history में नहीं जुड़ता और structured data नहीं रखता। PDF/SVG/TIFF/PowerPoint/interactive HTML नहीं है। Large grid, huge PNG, missing CDN या empty grid समस्या दे सकते हैं।</p>
-<h2 id="section-14">14. Composition save करना<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
-<p><code>multiview/compositions/</code> का RDS name, description, date, figure keys, layout, dimensions, pins और filter values रखता है। यह PNG, scientific RDS, phyloseq, tables, tags या favorites copy <strong>नहीं</strong> करता; केवल layout recipe है। Load केवल existing figures, layout और pins restore करता है; saved filters reapply नहीं होते। Missing/renamed files omit हो जाती हैं।</p>
-<h2 id="section-15">15. Composition import/export<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<p>Export recipe RDS download करता है। Import मुख्यतः list में <code>tabs</code> verify करके current project में copy करता है, auto-load नहीं करता। Recipe अकेली portable नहीं है: target project में identical type+filename keys चाहिए। Sharing के लिए composite PNG या original PNG/RDS दें। External PNG direct import उपलब्ध नहीं है।</p>
-<h2 id="section-16">16. Figures सही तरह compare करना<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
-<p>Dataset, samples, filtering, transformation, normalization, rank, method, distance, groups, axes, limits, units, colors, categories, thresholds और data version verify करें। Top N/Other barplots बदल सकते हैं; independent ordinations rotate/invert हो सकती हैं और quantitative comparison के लिए Procrustes चाहिए; volcano plots की references/effect units अलग हो सकती हैं। MultiView organization/presentation tool है, statistical comparison नहीं।</p>
-<h2 id="section-17">17. Projects, sessions और multi-user<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
-<p>Library, tags, favorites और compositions current project के साथ बदलते हैं। Live grid session-only है जब तक composition save न हो। कुछ settings restore होती हैं, पर dataset/tag/date filters, selection और unsaved layout नहीं। Static Shiny resources process-wide हैं; concurrent projects wrong resource दिखा सकते हैं। State user-isolated नहीं है, इसलिए concurrent multi-user deployment पूरी तरह सुरक्षित नहीं।</p>
-<h2 id="section-18">18. External dependencies और offline use<a aria-label="Permalink" class="heading-anchor" href="#section-18">#</a></h2>
-<p>GridStack, SortableJS और html-to-image jsDelivr से load होते हैं। Offline browsing कुछ हद तक चलेगी, पर move, resize, drag-drop, presets या export fail हो सकते हैं। GridStack लगभग 6 seconds wait करके छोड़ देता है। Full offline के लिए libraries <code>www/</code> में bundle करें।</p>
-<h2 id="section-19">19. Troubleshooting<a aria-label="Permalink" class="heading-anchor" href="#section-19">#</a></h2>
+    <article class="doc-article"><h1 id="top">MultiView — कार्यपद्धति मार्गदर्शिका</h1>
+<h2 id="section-1">1. MultiView किस काम आता है<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>MultiView</strong> में वे चित्र एक जगह मिलते हैं जो बाकी टैब ने परियोजना में सहेजे हैं। यहाँ कोई चित्र खोजा जा सकता है, कई चित्र ग्रिड में साथ-साथ रखे जा सकते हैं, और फिर ग्रिड को PNG में निर्यात किया या बाद में खोलने के लिए सहेजा जा सकता है।</p>
+<p>ये चित्र केवल छवियाँ हैं। कुछ भी दोबारा नहीं निकाला जाता, और साथ रखे गए दो चित्रों के अक्ष, पैमाने और रंग अपने-अपने ही रहते हैं।</p>
+<h2 id="section-2">2. लाइब्रेरी के चित्र<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>लाइब्रेरी खुली परियोजना के इतिहास वाले PNG दिखाती है, हर फ़ोल्डर के अधिकतम <strong>100 सबसे नए</strong>। इनसे पुराना चित्र तारीख के फ़िल्टर से भी नहीं दिखता। जिस संयोजन में वह शामिल हो, वह उसे फिर भी ढूँढ लेता है।</p>
+<p>फ़ोल्डर टैब खुलने पर पढ़े जाते हैं। <strong>ताज़ा करें</strong> उन्हें दोबारा पढ़ता है, जैसे कोई चित्र सहेजने के बाद। <strong>स्वतः-रिफ्रेश (10 s)</strong> हर दस सेकंड में ऐसा करता है, जिससे नेटवर्क डिस्क या बहुत बड़ी परियोजना धीमी हो सकती है।</p>
+<p>डेटासेट, विवरण और पैरामीटर उसी नाम की RDS फ़ाइल से आते हैं जो छवि का है। वह फ़ाइल न हो या उसका नाम बदल दिया गया हो, तो चित्र इस जानकारी के बिना दिखता है और किसी डेटासेट में नहीं आता। इतिहास में हाथ से जोड़े गए PNG के साथ भी यही होता है।</p>
+<p>तारीख सहेजने की होती है, जो फ़ाइल के नाम से या फिर RDS से पढ़ी जाती है। दोनों में न मिले तो डिस्क पर फ़ाइल की तारीख ली जाती है, जो परियोजना की प्रति बनाने पर बदल जाती है; चित्र के विवरण में यह बताया जाता है।</p>
+<h2 id="section-3">3. चित्र खोजना<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>सूची को विश्लेषण के प्रकार, डेटासेट, अवधि, पसंदीदा और टैग से छाँटा जा सकता है। कई टैग चुनने पर चित्र में उनमें से एक होना काफ़ी है। कई डेटासेट से बना चित्र हर एक के अंतर्गत दिखता है।</p>
+<p>खोज नाम, डेटासेट, विवरण और पैरामीटर में होती है। वह बड़े-छोटे अक्षरों में अंतर नहीं करती और वर्तनी नहीं सुधारती। चित्रों को तारीख, प्रकार या डेटासेट के क्रम में रखा जा सकता है; बराबरी पर सबसे नया चित्र पहले आता है।</p>
+<p><strong>प्रदर्शित</strong> छाँटने के बाद बचे चित्रों की संख्या है और <strong>कुल</strong> लाइब्रेरी की कुल संख्या। <strong>पसंदीदा</strong> में वे पसंदीदा भी गिने जाते हैं जिनकी छवि मिटाई जा चुकी है।</p>
+<p>तुलनीय विश्लेषण वाला लेबल एक ही प्रकार और एक ही डेटासेट के चित्र बताता है। वह विधि, फ़िल्टर या पैमाने नहीं देखता।</p>
+<h2 id="section-4">4. चुनना और देखना<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>चित्र <strong>गैलरी</strong> में उसके कार्ड पर या <strong>तालिका</strong> में उसकी पंक्ति पर चुना जाता है; दोनों दृश्यों में चयन एक ही रहता है। <strong>सभी चुनें</strong> फ़िल्टर से बचे सभी चित्र चुनता है। चुना हुआ चित्र बाद में फ़िल्टर से छिप जाए तो भी चुना रहता है; <strong>चयन हटाएँ</strong> से नई शुरुआत होती है। कीबोर्ड पर Space कार्ड चुनता है और Enter उसका विवरण खोलता है।</p>
+<p>विवरण में बड़ी छवि, तारीख, डेटासेट, पैरामीटर और टैग दिखते हैं। <strong>PNG डाउनलोड करें</strong> बटन मूल फ़ाइल देता है।</p>
+<h2 id="section-5">5. पसंदीदा और टैग<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>तारा उस चित्र को चिह्नित करता है जिसे फिर खोजना हो। टैग अपनी मर्ज़ी से लिखे जाते हैं और अल्पविराम या अर्धविराम से अलग किए जाते हैं। अलग वर्तनी का मतलब अलग टैग है।</p>
+<p>पसंदीदा और टैग परियोजना की <code>multiview/tags.rds</code> फ़ाइल में सहेजे जाते हैं और <strong>विश्लेषण</strong> → <strong>Ordinations</strong> → <strong>तुलनाएँ</strong> में भी काम आते हैं। एक ही परियोजना दो विंडो में खुली हो, तो दोनों में जोड़ी गई चीज़ें बनी रहती हैं और <strong>ताज़ा करें</strong> दूसरी विंडो के बदलाव दिखाता है। दोनों एक ही पसंदीदा या टैग बदलें, तो आख़िरी सेव मान्य होता है।</p>
+<p>सहेजना विफल हो तो संदेश दिखता है और तारा या टैग नहीं दिखता। हाथ से मिटाए गए PNG का पसंदीदा चिह्न और टैग बने रहते हैं।</p>
+<h2 id="section-6">6. ग्रिड बनाना<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>चित्र को ग्रिड में लाने के तरीके: <strong>चयन खोलें</strong>, कार्ड पर डबल-क्लिक, कार्ड को बिंदीदार फ़्रेम में खींचना, या विवरण में <strong>ग्रिड में खोलें</strong>। हर चित्र केवल एक बार खुलता है।</p>
+<p><strong>संपादन मोड</strong> में कार्ड खिसकाए और छोटे-बड़े किए जा सकते हैं। छवि कभी काटी नहीं जाती। बड़ा करने से उसमें पिक्सेल नहीं जुड़ते।</p>
+<p><strong>1×2</strong>, <strong>2×2</strong>, <strong>1×3</strong>, <strong>3×1</strong> और <strong>Hero + 2</strong> व्यवस्थाएँ खुले कार्डों की जगह बदलती हैं। चित्र जगहों से अधिक हों तो आख़िरी चित्र एक-दूसरे पर आ जाते हैं। <strong>रीसेट करें</strong> कुछ भी बंद किए बिना प्रति पंक्ति दो कार्ड पर लौटाता है।</p>
+<p>पिन किया गया कार्ड <strong>ग्रिड में बदलें</strong> और <strong>सभी बंद करें</strong> के बाद भी बना रहता है। उसे अलग से खिसकाया या बंद किया जा सकता है। कार्ड बंद करने से चित्र नहीं मिटता।</p>
+<p>संयोजन के रूप में न सहेजा गया ग्रिड पेज दोबारा लोड करने पर खो जाता है।</p>
+<h2 id="section-7">7. ग्रिड को PNG में निर्यात करना<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p><strong>संयुक्त PNG निर्यात करें</strong> ग्रिड को वैसा ही सहेजता है जैसा स्क्रीन पर दिखता है, कार्डों के शीर्षक और जानकारी सहित। यह छवि संदेश या प्रस्तुति के लिए ठीक है। प्रकाशन के लिए हर मूल PNG उसके विवरण से डाउनलोड करना बेहतर है।</p>
+<p>छवि ब्राउज़र में बनती है, इंटरनेट की ज़रूरत नहीं। बहुत बड़े ग्रिड पर यह विफल हो सकता है, तब एक संदेश दिखता है। PDF, SVG या PowerPoint में निर्यात नहीं होता।</p>
+<h2 id="section-8">8. संयोजन सहेजना<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p><strong>इस संयोजन को सहेजें</strong> परियोजना में नाम, विवरण और ग्रिड सहेजता है: चित्र, उनकी जगह, आकार और पिन। छवियों की प्रति नहीं बनती। उस समय के फ़िल्टर भी दर्ज होते हैं, पर लोड करने पर लागू नहीं होते।</p>
+<p><strong>लोड करें</strong> ग्रिड को फिर खोलता है। अगर कुछ चित्र मिटाए गए हों, उनका नाम बदला हो या वे दूसरी परियोजना के हों, तो एक विंडो उनकी सूची देती है। <strong>मिले हुए चित्र लोड करें</strong> बाकी चित्र खोलता है और <strong>रद्द करें</strong> ग्रिड को वैसा ही रहने देता है। कोई भी चित्र न मिले तो ग्रिड नहीं बदलता।</p>
+<p><strong>निर्यात करें</strong> संयोजन डाउनलोड करता है और <strong>आयात करें (.rds)</strong> उसे खोले बिना परियोजना में जोड़ता है। उसमें छवियाँ नहीं होतीं: दूसरी परियोजना में वह तभी काम आता है जब वही चित्र वहाँ हों। जो फ़ाइल संयोजन नहीं है, वह अस्वीकार हो जाती है।</p>
+<p>संयोजन मिटाने से उसके चित्र नहीं मिटते। दो विंडो एक ही संयोजन बदलें, तो आख़िरी बार लिखा गया मान्य होता है।</p>
+<h2 id="section-9">9. दो चित्रों की तुलना से पहले<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<p>एक ही प्रकार के दो चित्र अलग फ़िल्टर, दूरी या सीमा से बने हो सकते हैं। पैरामीटर हर चित्र के विवरण में मिलते हैं।</p>
+<p>दो बारप्लॉट के बीच, दिखाए गए टैक्सा की संख्या, वर्गिकी स्तर और <strong>अन्य</strong> श्रेणी से ही रूप बदल सकता है, भले ही डेटा वही हो।</p>
+<p>दो ऑर्डिनेशन के बीच अक्ष उलटे या घूमे हुए हो सकते हैं, इसलिए बाएँ या दाएँ की स्थिति सीधे नहीं मिलाई जा सकती। <strong>विश्लेषण</strong> → <strong>Ordinations</strong> → <strong>तुलनाएँ</strong> में <strong>ordination के बीच Procrustes</strong> दो ऑर्डिनेशन को एक-दूसरे पर रखकर उनका मेल मापता है।</p>
+<p>दो विभेदक विश्लेषणों के बीच संदर्भ समूह, प्रभाव का पैमाना, परीक्षणों का सुधार और सीमा एक जैसे होने चाहिए।</p>
+<h2 id="section-10">10. समस्या होने पर<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>समस्या</th>
-<th>कारण</th>
 <th>समाधान</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>कोई figure नहीं</td>
-<td>Saved PNG नहीं</td>
-<td>Scientific module में save करें</td>
+<td>कोई चित्र नहीं दिखता</td>
+<td>किसी दूसरे टैब में चित्र सहेजें, फिर <strong>ताज़ा करें</strong> पर क्लिक करें।</td>
 </tr>
 <tr>
-<td>नई figure missing</td>
-<td>Rescan नहीं हुआ</td>
-<td>Refresh</td>
+<td>पुराना चित्र नहीं मिलता</td>
+<td>उसके फ़ोल्डर में 100 से अधिक नए PNG हैं। उसे उसके अपने टैब के इतिहास में देखें।</td>
 </tr>
 <tr>
-<td>पुरानी figure missing</td>
-<td>100-file cap</td>
-<td>Folder inspect/archive करें</td>
+<td>ग्रिड में अनचाहे चित्र आ जाते हैं</td>
+<td>पिछला चयन बना हुआ है। <strong>चयन हटाएँ</strong> पर क्लिक करके दोबारा चुनें।</td>
 </tr>
 <tr>
-<td>Parameters missing</td>
-<td>RDS absent/mismatch</td>
-<td>Basename ठीक करें</td>
+<td>खींचा हुआ कार्ड नहीं टिकता</td>
+<td>उसे बिंदीदार फ़्रेम के भीतर छोड़ें या उस पर डबल-क्लिक करें।</td>
 </tr>
 <tr>
-<td>Table selection काम नहीं</td>
-<td>State से link नहीं</td>
-<td>Gallery उपयोग करें</td>
-</tr>
-<tr>
-<td>Cards overlap</td>
-<td>Preset slots कम</td>
-<td>Manually arrange करें</td>
-</tr>
-<tr>
-<td>Composition incomplete</td>
-<td>Source files missing</td>
-<td>Histories restore करें</td>
-</tr>
-<tr>
-<td>Filters restore नहीं</td>
-<td>Current loader behavior</td>
-<td>Manually set करें</td>
+<td>कार्ड एक-दूसरे पर आ जाते हैं</td>
+<td>व्यवस्था में जगहें चित्रों से कम हैं। दूसरी व्यवस्था चुनें या कार्ड खिसकाएँ।</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-20">20. Checklists<a aria-label="Permalink" class="heading-anchor" href="#section-20">#</a></h2>
-<p>Compose से पहले project, refresh, PNG/RDS pairs, parameters, old selection और card count जाँचें। Scientific comparison से पहले data, filters, methods, ranks, axes, units, colors और thresholds harmonize करें। Export से पहले overlap/resolution जाँचें और downloaded file खोलें। Save से पहले layout/pins, name/description, non-copied images और reload test समझें; portable PNG भी export करें।</p>
-<h2 id="section-21">21. मुख्य सीमाएँ<a aria-label="Permalink" class="heading-anchor" href="#section-21">#</a></h2>
-<p>PNG-only library, lost interactivity, no recomputation/axis harmonization, 100-file cap, mtime dates, RDS-dependent metadata, Table-selection bug, weak comparable badge, orphan/shared tags, overlapping presets, controls सहित raster export, non-self-contained recipes, filters not restored, CDN dependence, multi-user fragility और unsaved grid loss।</p>
-<h2 id="section-22">22. Recommended workflow<a aria-label="Permalink" class="heading-anchor" href="#section-22">#</a></h2>
-<p>Source figures save करें; MultiView खोलकर refresh करें; filter और parameters inspect करें; tags/favorites जोड़ें; Gallery में select करें; grid खोलें; scientific comparability verify करें; preset और manual adjustment करें; key cards pin करें; PNG export/check करें; composition save/reload test करें; original histories रखें और conclusions के लिए statistical tables उपयोग करें।</p>
-<h2 id="section-23">23. सत्यापित आंतरिक स्रोत<a aria-label="Permalink" class="heading-anchor" href="#section-23">#</a></h2>
-<p><code>app.R</code>, <code>modules/multiview/mod_multiview_ui.R</code>, <code>modules/multiview/mod_multiview_server.R</code>, <code>modules/multiview/_shared/mod_multiview_helpers.R</code>, <code>modules/_shared/_project_store.R</code>, <code>.claude/architecture/16-multiview.md</code>।</p>
 </article>
   </main>
   <aside class="toc" aria-label="इस पृष्ठ पर">
     <div class="toc-title">इस पृष्ठ पर</div>
-    <nav><a class="toc-l2" href="#section-1">1. सामान्य भूमिका</a><a class="toc-l2" href="#section-2">2. Figures का स्रोत</a><a class="toc-l2" href="#section-3">3. PNG/RDS pairing</a><a class="toc-l2" href="#section-4">4. Loading और refresh</a><a class="toc-l2" href="#section-5">5. Search, filters और sorting</a><a class="toc-l2" href="#section-6">6. Gallery और table</a><a class="toc-l2" href="#section-7">7. Figure selection</a><a class="toc-l2" href="#section-8">8. Details panel</a><a class="toc-l2" href="#section-9">9. Favorites और tags</a><a class="toc-l2" href="#section-10">10. Open analyses grid</a><a class="toc-l2" href="#section-11">11. Pin, replace और close</a><a class="toc-l2" href="#section-12">12. Layout presets</a><a class="toc-l2" href="#section-13">13. Composite PNG export</a><a class="toc-l2" href="#section-14">14. Composition save करना</a><a class="toc-l2" href="#section-15">15. Composition import/export</a><a class="toc-l2" href="#section-16">16. Figures सही तरह compare करना</a><a class="toc-l2" href="#section-17">17. Projects, sessions और multi-user</a><a class="toc-l2" href="#section-18">18. External dependencies और offline use</a><a class="toc-l2" href="#section-19">19. Troubleshooting</a><a class="toc-l2" href="#section-20">20. Checklists</a><a class="toc-l2" href="#section-21">21. मुख्य सीमाएँ</a><a class="toc-l2" href="#section-22">22. Recommended workflow</a><a class="toc-l2" href="#section-23">23. सत्यापित आंतरिक स्रोत</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. MultiView किस काम आता है</a><a class="toc-l2" href="#section-2">2. लाइब्रेरी के चित्र</a><a class="toc-l2" href="#section-3">3. चित्र खोजना</a><a class="toc-l2" href="#section-4">4. चुनना और देखना</a><a class="toc-l2" href="#section-5">5. पसंदीदा और टैग</a><a class="toc-l2" href="#section-6">6. ग्रिड बनाना</a><a class="toc-l2" href="#section-7">7. ग्रिड को PNG में निर्यात करना</a><a class="toc-l2" href="#section-8">8. संयोजन सहेजना</a><a class="toc-l2" href="#section-9">9. दो चित्रों की तुलना से पहले</a><a class="toc-l2" href="#section-10">10. समस्या होने पर</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · MultiView</span><span>दस्तावेज़ संस्करण 1.9.0</span></footer>
+<footer><span>BarCodeR · MultiView</span><span>दस्तावेज़ संस्करण 1.11.0</span></footer>
 </body>
 </html>

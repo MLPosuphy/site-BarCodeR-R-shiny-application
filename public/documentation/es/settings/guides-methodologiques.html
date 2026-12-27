@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Parámetros — Guías metodológicas — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="es" data-kind="guide" data-module="settings" data-no-result="No se encontró ningún resultado en esta página.">
+<a class="skip-link" href="#doc-content">Ir al contenido</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentación de BarCodeR</strong><small>Documentación en línea</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>Volver a BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="es" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" >English</option><option value="es" selected>Español</option><option value="zh" >中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">Módulos</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">Primeros pasos</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">Datos de entrada</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">Conjuntos de datos</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">Descripción</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">Edición de datos</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">Filtrado</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">Exploración</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">Análisis</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      
+    
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">Tema de la app</a>
+      
+    
+      <a class="module-link active" href="../settings/guides-methodologiques.html">Parámetros</a>
+      
+      <nav class="level-nav">
+        <a class="active" href="guides-methodologiques.html">Guías metodológicas</a>
+        <a class="" href="references-techniques.html">Referencias técnicas</a>
+      </nav>
+      
+    
+    <div class="version-block"><span>Versión de la documentación</span><strong>1.11.0</strong><span>Generada el 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">Parámetros</a><span>›</span><span>Guías metodológicas</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="Buscar en esta página…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>No se encontró ningún resultado en esta página.</div>
+    <article class="doc-article"><h1 id="top">Parámetros — Guía metodológica</h1>
+<h2 id="section-1">1. Qué se ajusta aquí<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p>La pestaña <strong>Parámetros</strong> reúne los ajustes comunes a todos los proyectos: guardado automático, reanudación del trabajo, idioma y tema al iniciar, semilla, resolución de las figuras, almacenamiento y contador de uso. Los ajustes de un análisis (distancia, umbral, permutaciones) están en la pestaña de ese análisis. Cambiar un parámetro no modifica ningún resultado ya calculado.</p>
+<p>No hay botón de guardar: cada cambio se guarda al momento. Si no se puede guardar, aparece un mensaje y vuelve el valor anterior.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Valor por defecto</th>
+<th>Se aplica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guardado automático</td>
+<td>activado, 10 minutos</td>
+<td>al momento</td>
+</tr>
+<tr>
+<td>Última pestaña y ajustes</td>
+<td>activado</td>
+<td>la próxima vez que se abra el proyecto</td>
+</tr>
+<tr>
+<td>Idioma</td>
+<td>francés</td>
+<td>en el próximo inicio</td>
+</tr>
+<tr>
+<td>Tema</td>
+<td>último tema utilizado</td>
+<td>en el próximo inicio</td>
+</tr>
+<tr>
+<td>Semilla</td>
+<td>2026</td>
+<td>la primera vez que se abre cada pestaña</td>
+</tr>
+<tr>
+<td>Resolución de los PNG</td>
+<td>150 dpi</td>
+<td>en la próxima figura exportada o guardada</td>
+</tr>
+<tr>
+<td>Figuras conservadas por historial</td>
+<td>todas</td>
+<td>solo con <strong>Aplicar el límite ahora</strong></td>
+</tr>
+<tr>
+<td>Contador de uso</td>
+<td>activado</td>
+<td>al momento</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dos ventanas de BarCodeR abiertas sobre la misma instalación comparten estos ajustes. Es mejor cambiarlos desde una sola a la vez.</p>
+<h2 id="section-2">2. Guardado automático<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>En cada intervalo, BarCodeR guarda el proyecto abierto si tiene cambios sin guardar. Si no, no se reescribe nada. El intervalo puede ser de 1, 5, 10, 15, 30 o 60 minutos.</p>
+<p>Activar el guardado automático o cambiar el intervalo reinicia la cuenta atrás. Se muestra junto al indicador, en la parte superior de la aplicación, en cuanto hay algo que guardar. La fecha del último guardado automático, escrita bajo el ajuste, se refiere solo a la sesión en curso y no tiene en cuenta los guardados manuales.</p>
+<p>Se guardan los conjuntos de datos del proyecto, la pestaña abierta y los ajustes. No se inicia ningún cálculo ni se añaden figuras a los historiales.</p>
+<p>Un guardado automático fallido no muestra ningún mensaje, porque volvería en cada intervalo. Si el indicador sigue en <strong>Cambios sin guardar</strong> pasado el intervalo, guardar a mano: el error se mostrará entonces.</p>
+<h2 id="section-3">3. Retomar un proyecto donde estaba<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>Con <strong>Restaurar la última pestaña y los ajustes</strong>, un proyecto se abre en la última pestaña visitada, con sus subpestañas y sus ajustes. Los ajustes de una pestaña vuelven la primera vez que se abre y se pueden cambiar. Algunos campos no se memorizan, y un cálculo interrumpido no se reanuda.</p>
+<p>Un proyecto abierto desde el gestor de proyectos muestra primero <strong>Conjuntos de datos</strong>, para comprobar que es el correcto.</p>
+<p>Abrir directamente <strong>Exploración</strong> o <strong>Análisis</strong> alarga el inicio, porque estas pestañas tardan en cargarse. Desactivar la opción lo evita. Los ajustes ya memorizados se quedan en el proyecto y vuelven si se activa de nuevo.</p>
+<h2 id="section-4">4. Idioma y tema al iniciar<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p><strong>Idioma de la interfaz al iniciar</strong> fija el idioma de apertura: francés, inglés, español, chino o hindi. Durante la sesión, el selector de arriba a la derecha lo cambia en cualquier momento.</p>
+<p>Para el tema hay dos opciones:</p>
+<ul>
+<li><strong>Retomar el último tema utilizado</strong> abre el último tema elegido en <strong>Tema de la app</strong>.</li>
+<li><strong>Iniciar siempre con un tema concreto</strong> abre siempre el mismo tema. La última elección hecha en <strong>Tema de la app</strong> sigue memorizada y vuelve al marcar de nuevo la primera opción.</li>
+</ul>
+<h2 id="section-5">5. Semilla aleatoria<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>La rarefacción, las pruebas por permutación, la NMDS y el remuestreo recurren al azar. Con los mismos datos y la misma semilla, dan otra vez el mismo resultado, salvo que cambien las versiones de los paquetes o el número de núcleos.</p>
+<p>La semilla fijada aquí es un entero a partir de 1, <strong>2026</strong> por defecto. Se propone la primera vez que se abre cada pestaña; una pestaña ya abierta conserva la suya. Se puede cambiar en cada análisis, y cuenta el valor mostrado al lanzar el cálculo. Un antiguo valor 0 se lee como 2026.</p>
+<h2 id="section-6">6. Resolución de las figuras<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p><strong>Resolución de exportación</strong> se aplica a todos los PNG descargados o guardados en un historial. El tamaño de la figura, sus proporciones y el del texto no cambian, solo el número de píxeles. De 150 a 300 dpi se duplica en cada lado, es decir, se cuadruplica en total.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>96 dpi</td>
+<td>pantalla, archivos ligeros</td>
+</tr>
+<tr>
+<td>150 dpi</td>
+<td>valor por defecto</td>
+</tr>
+<tr>
+<td>300 dpi</td>
+<td>publicación</td>
+</tr>
+<tr>
+<td>600 dpi</td>
+<td>resolución muy alta, archivos pesados y más memoria</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las miniaturas de las galerías conservan un tamaño fijo.</p>
+<h2 id="section-7">7. Almacenamiento<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>El panel suma el espacio que ocupan los proyectos (conjuntos de datos y figuras) y los archivos de sesión. La aplicación, R y sus paquetes no se cuentan. Después de guardar figuras, hacer clic en <strong>Actualizar</strong> para volver a calcularlo.</p>
+<h3 id="limitar-el-n-mero-de-figuras">Limitar el número de figuras<a aria-label="Permalink" class="heading-anchor" href="#limitar-el-n-mero-de-figuras">#</a></h3>
+<p><strong>Número de figuras conservadas por historial</strong> propone <strong>Conservar todo</strong> (por defecto), 10, 25, 50 o 100. Esta elección no borra nada por sí sola. El botón <strong>Aplicar el límite ahora</strong> busca las figuras sobrantes en todos los proyectos, las nombra, indica el espacio liberado y espera la confirmación. El borrado es definitivo.</p>
+<ul>
+<li>Cada galería conserva sus figuras más recientes, con todos los tipos de gráfico juntos. La fecha es la escrita en el nombre del archivo.</li>
+<li>En las ordenaciones, las figuras principales y adicionales de un método cuentan juntas. La galería Procrustes / GPA reúne los dos modos.</li>
+<li>Las favoritas de <strong>MultiView</strong> se conservan siempre y no cuentan para el límite. Si el archivo de favoritos de un proyecto no se puede leer, ese proyecto no se toca y se muestra su nombre.</li>
+<li>La imagen, los datos y las tablas de una figura se borran juntos, con sus etiquetas. Las composiciones de <strong>MultiView</strong> y los archivos incompletos de las ordenaciones se conservan.</li>
+<li>Si uno de los archivos anunciados ha cambiado entretanto, no se borra nada y hay que empezar de nuevo. Una figura guardada después del aviso se conserva.</li>
+</ul>
+<p>Por encima de 100 figuras en un historial de Barplot, Alpha, Venn, Heat Tree, Calidad taxonómica o DAA, un mensaje lo indica en cada guardado.</p>
+<h3 id="archivos-de-estad-sticas-antiguos">Archivos de estadísticas antiguos<a aria-label="Permalink" class="heading-anchor" href="#archivos-de-estad-sticas-antiguos">#</a></h3>
+<p>Las versiones anteriores preparaban estadísticas destinadas a enviarse. Si queda alguna en <code>save/telemetry</code>, el panel indica su tamaño y muestra el botón <strong>Eliminar los archivos de estadísticas antiguos</strong>, con una confirmación. Ya no se envían.</p>
+<h2 id="section-8">8. Contador de uso<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p>Para el panel <strong>Estadísticas de uso</strong> de <strong>Inicio</strong>, BarCodeR anota en cada proyecto el tiempo dedicado, el número de aperturas y los días de uso. No se envía nada. Estos valores se guardan en <code>save/usage_stats.rds</code>, aparte de los proyectos: no acompañan a un proyecto exportado y desaparecen con un proyecto eliminado.</p>
+<p>El tiempo se estima a partir de los clics, la escritura y el desplazamiento. Una pausa de más de 5 minutos no se cuenta. Por tanto, tampoco cuenta un cálculo largo sin ninguna acción.</p>
+<p>El interruptor <strong>Contar el tiempo dedicado y las aperturas</strong> actúa al momento, y los valores ya contados siguen visibles. <strong>Borrar los contadores</strong> pone a cero los de todos los proyectos, tras confirmarlo. Los días activos que se muestran después vienen de las fechas de las figuras. Si en una versión anterior se había rechazado el envío de estadísticas, el contador empieza desactivado.</p>
+<h2 id="section-9">9. Si algo no funciona<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Explicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El guardado automático no hace nada</td>
+<td>No hay nada que guardar: el indicador muestra <strong>Proyecto guardado</strong>.</td>
+</tr>
+<tr>
+<td>La última pestaña no vuelve</td>
+<td>La opción está desactivada, o el proyecto se abrió desde el gestor de proyectos.</td>
+</tr>
+<tr>
+<td>El idioma o el tema elegido no aparece</td>
+<td>Hay que reiniciar BarCodeR.</td>
+</tr>
+<tr>
+<td>Una pestaña conserva la semilla antigua</td>
+<td>Ya estaba abierta. Cambiar la semilla en la pestaña o reiniciar.</td>
+</tr>
+<tr>
+<td>Un mensaje habla de un archivo de ajustes ilegible</td>
+<td>El archivo antiguo se aparta en la carpeta <code>save</code>. Comprobar los ajustes y volver a activar el contador de uso si hace falta.</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="En esta página">
+    <div class="toc-title">En esta página</div>
+    <nav><a class="toc-l2" href="#section-1">1. Qué se ajusta aquí</a><a class="toc-l2" href="#section-2">2. Guardado automático</a><a class="toc-l2" href="#section-3">3. Retomar un proyecto donde estaba</a><a class="toc-l2" href="#section-4">4. Idioma y tema al iniciar</a><a class="toc-l2" href="#section-5">5. Semilla aleatoria</a><a class="toc-l2" href="#section-6">6. Resolución de las figuras</a><a class="toc-l2" href="#section-7">7. Almacenamiento</a><a class="toc-l3" href="#limitar-el-n-mero-de-figuras">Limitar el número de figuras</a><a class="toc-l3" href="#archivos-de-estad-sticas-antiguos">Archivos de estadísticas antiguos</a><a class="toc-l2" href="#section-8">8. Contador de uso</a><a class="toc-l2" href="#section-9">9. Si algo no funciona</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · Parámetros</span><span>Versión de la documentación 1.11.0</span></footer>
+</body>
+</html>

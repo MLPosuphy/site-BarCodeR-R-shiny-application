@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>应用主题 — 方法指南 — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="zh" data-kind="guide" data-module="app-theme" data-no-result="本页未找到结果。">
+<a class="skip-link" href="#doc-content">跳到主要内容</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>在线文档</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>返回 BarCodeR</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="zh" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" >English</option><option value="es" >Español</option><option value="zh" selected>中文</option><option value="hi" >हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">模块</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">入门</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">数据导入</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">数据集</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">描述</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">数据编辑</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">筛选</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">探索</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">分析</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">多视图</a>
+      
+    
+      <a class="module-link active" href="../app-theme/guides-methodologiques.html">应用主题</a>
+      
+      <nav class="level-nav">
+        <a class="active" href="guides-methodologiques.html">方法指南</a>
+        <a class="" href="references-techniques.html">技术参考</a>
+      </nav>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">参数</a>
+      
+    
+    <div class="version-block"><span>文档版本</span><strong>1.11.0</strong><span>生成日期 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">应用主题</a><span>›</span><span>方法指南</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="在本页搜索…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>本页未找到结果。</div>
+    <article class="doc-article"><h1 id="top">应用主题 — 方法指南</h1>
+<h2 id="section-1">1. 选择主题<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>应用主题</strong>用于更改界面颜色：顶部栏、菜单、背景、输入框、选项卡、链接和按钮。点击缩略图即可立即应用主题，不会重新运行任何分析。图中数据的颜色（组别、分类单元、色阶）在生成该图的选项卡中设置。</p>
+<p>图库提供 30 个主题，分为 6 类，每类 5 个：中性色与灰色、蓝色、绿色、暖色、粉红与红色、紫色。每个缩略图都用该主题的颜色绘制。当前主题的名称显示在图库上方。如果加载的颜色与图库中的任何主题都不一致，则显示“没有完全匹配的预设主题”。</p>
+<p>颜色不能逐个修改，也不能创建、导入或导出主题。</p>
+<h2 id="section-2">2. 预览<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>右侧一栏用主题颜色显示一个小型界面。平时按钮与框的背景相同，鼠标悬停时才显示自己的颜色。这是有意的设计，以免画面过于花哨。大型表格或较长的表单，最好直接在其所在的选项卡中查看效果。</p>
+<h2 id="section-3">3. 可读性<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>该面板计算界面中 13 处文字与背景之间的 WCAG 对比度：背景上和框内的文字、链接、标题、菜单、顶部栏、当前选项卡，以及六种状态颜色的框标题。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>等级</th>
+<th>对比度</th>
+<th>阅读感受</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AAA</strong></td>
+<td>7 或以上</td>
+<td>舒适，适合长时间阅读</td>
+</tr>
+<tr>
+<td><strong>AA</strong></td>
+<td>4.5 至 7</td>
+<td>正文的最低要求</td>
+</tr>
+<tr>
+<td><strong>失败</strong></td>
+<td>低于 4.5</td>
+<td>阅读困难</td>
+</tr>
+</tbody>
+</table></div>
+<p>面板会提示有多少组低于 AA 阈值，但主题仍可使用。在彩色标题上，BarCodeR 会在浅色和深色文字中选用对比度更高的一种。文字大小和键盘操作不在评估范围内。</p>
+<h2 id="section-4">4. 启动主题<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>所选主题保存在本机，对所有项目有效，下次启动时会恢复。如果希望每次都以同一主题打开，请在<strong>参数</strong>的“启动时”中选择<strong>始终以指定主题启动</strong>。图库中最后选择的主题仍会保留，改回<strong>沿用上次使用的主题</strong>后即可恢复。没有已保存的主题时，BarCodeR 以<strong>天蓝</strong>打开。</p>
+<p>如果保存失败，会显示提示。主题在关闭程序前一直有效，但下次不会恢复。</p>
+<p>浏览器也会保留最近收到的颜色，以免加载时先显示默认主题。如果这些颜色与启动主题不同，屏幕颜色会变化一次。同时打开的两个窗口在重新加载之前可以保持不同的主题。</p>
+<p>从磁盘读取的颜色会经过检查，无效的值由备用颜色代替。</p>
+<h2 id="section-5">5. 常见问题<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>启动时出现另一个主题</td>
+<td>在<strong>参数</strong>中选择了<strong>始终以指定主题启动</strong>。</td>
+</tr>
+<tr>
+<td>所选主题没有恢复</td>
+<td>保存失败。请检查用户主目录下的 <code>.BarCodeR_theme</code> 文件夹是否可写。</td>
+</tr>
+<tr>
+<td>图的颜色没有变化</td>
+<td>图的颜色在该图所在的选项卡中设置。</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <nav><a class="toc-l2" href="#section-1">1. 选择主题</a><a class="toc-l2" href="#section-2">2. 预览</a><a class="toc-l2" href="#section-3">3. 可读性</a><a class="toc-l2" href="#section-4">4. 启动主题</a><a class="toc-l2" href="#section-5">5. 常见问题</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · 应用主题</span><span>文档版本 1.11.0</span></footer>
+</body>
+</html>

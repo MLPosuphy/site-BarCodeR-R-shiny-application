@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Filtration — Methodological guides — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="en" data-kind="guide" data-module="filtration" data-no-result="No result found on this page.">
-<a class="skip-link" href="#doc-content">Methodological guides</a>
+<a class="skip-link" href="#doc-content">Skip to content</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR documentation</strong><small>Embedded documentation — works offline</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR documentation</strong><small>Online documentation</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>Back to BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">First steps</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>Documentation version</span><strong>1.9.0</strong><span>Generated on 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Parameters</a>
+      
+    
+    <div class="version-block"><span>Documentation version</span><strong>1.11.0</strong><span>Generated on 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -65,102 +74,13 @@
       <div class="search-wrap"><input id="doc-search" type="search" placeholder="Search this page…" autocomplete="off"><kbd>/</kbd></div>
     </div>
     <div id="search-empty" class="search-empty" hidden>No result found on this page.</div>
-    <article class="doc-article"><h1 id="top">Filtration — Methodological guide</h1>
-<h2 id="section-1">1. General purpose of the tab<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
-<p>The <strong>Filtration</strong> tab builds a subset of a <code>phyloseq</code> object already loaded in BarCodeR. It can remove taxa according to taxonomy, low-abundance or low-prevalence ASVs, samples according to depth, richness, name or metadata, and sequences that fail technical criteria.</p>
-<p>The result is first built as a temporary reactive object:</p>
-<pre tabindex="0"><code class="language-r">ps_filtered
-</code></pre>
-<p>It can then be reviewed in the summary, saved under a new name, used to replace its parent dataset, inspected in Description, compared with other datasets and exported.</p>
-<h3 id="difference-from-data-edition">Difference from Data Edition<a aria-label="Permalink" class="heading-anchor" href="#difference-from-data-edition">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Data Edition</th>
-<th>Filtration</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Directly changes the selected dataset tables</td>
-<td>First builds a temporary derived object</td>
-</tr>
-<tr>
-<td>Changes are immediate in <code>datasets()</code></td>
-<td>The parent remains unchanged while parameters are adjusted</td>
-</tr>
-<tr>
-<td>Intended for cell and structural corrections</td>
-<td>Intended for removing samples or taxa using criteria</td>
-</tr>
-<tr>
-<td>Records edits in <code>edit_log</code></td>
-<td>Records filtering in <code>filtration_log</code></td>
-</tr>
-</tbody>
-</table></div>
-<p>Until the result is saved, it does not appear in Datasets, is not available to other modules, is not written to disk and may be lost if the session is reloaded.</p>
-<h2 id="section-2">2. Automatic operation and result life cycle<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<p>There is no <strong>Apply filters</strong> button. Filtering is recalculated automatically whenever an active parameter changes: enabling a block, changing a threshold, selecting a taxonomic value, adding a metadata condition or changing the dataset.</p>
-<p>On a large dataset, each change may read the OTU table, recalculate abundance and prevalence, run several <code>prune_taxa()</code> or <code>prune_samples()</code> calls, inspect sequences and rebuild the log and summary. Change settings progressively and allow recalculation to finish.</p>
-<h3 id="the-parent-remains-intact-while-settings-are-adjusted">The parent remains intact while settings are adjusted<a aria-label="Permalink" class="heading-anchor" href="#the-parent-remains-intact-while-settings-are-adjusted">#</a></h3>
-<pre tabindex="0"><code class="language-text">parent dataset
-      ↓
-reactive calculation
-      ↓
-temporary filtered dataset
-</code></pre>
-<p>The parent is replaced only when the result is saved under the same name.</p>
-<h3 id="empty-save-name-warning">Empty save name warning<a aria-label="Permalink" class="heading-anchor" href="#empty-save-name-warning">#</a></h3>
-<p>The save field is empty by default. An empty value means:</p>
-<blockquote>
-<p>Save the result using the parent name and replace the parent.</p>
-</blockquote>
-<p>No additional confirmation is requested. To preserve raw data, enter a distinct name such as <code>COI_raw</code> and <code>COI_filtered</code>.</p>
-<p>Saving only changes BarCodeR memory. Use <strong>Datasets → Save project</strong> afterwards to persist the result.</p>
-<h2 id="section-3">3. Fixed order of filters<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
-<p>Filters are always applied in this order:</p>
-<pre tabindex="0"><code class="language-text">1. Taxonomy
-2. ASV abundance
-3. Samples
-4. Sequences
-</code></pre>
-<p>This order is fixed and does not depend on the order in which boxes were opened or configured.</p>
-<h3 id="consequences">Consequences<a aria-label="Permalink" class="heading-anchor" href="#consequences">#</a></h3>
-<p>Each block works on the output of the previous block. For example:</p>
-<ol>
-<li>chloroplasts are removed;</li>
-<li>totals and prevalence are recalculated for remaining ASVs;</li>
-<li>sample reads and richness are recalculated;</li>
-<li>insufficient samples are removed;</li>
-<li>sequences failing technical criteria are removed.</li>
-</ol>
-<p>Sample thresholds therefore do not necessarily use the raw values shown in Description.</p>
-<h3 id="one-pass-only-no-convergence-loop">One pass only, no convergence loop<a aria-label="Permalink" class="heading-anchor" href="#one-pass-only-no-convergence-loop">#</a></h3>
-<p>The pipeline does not restart from the beginning after the final step. Consequently:</p>
-<ul>
-<li>removing samples may lower ASV prevalence below the threshold without a second ASV pass;</li>
-<li>sequence filtering may lower sample reads or richness below thresholds without a second sample pass;</li>
-<li>zero-read samples or zero-abundance taxa may remain in the final result.</li>
-</ul>
-<p>A second filtering pass may therefore remove more items than the first.</p>
-<h2 id="section-4">4. Dataset selection and persistence of settings<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
-<p>The main selector is synchronized with the global active dataset. Changing the dataset in Filtration updates <code>active_ds()</code>, changes the default dataset in other tabs and may mark the project as unsaved.</p>
-<h3 id="settings-are-not-all-reset">Settings are not all reset<a aria-label="Permalink" class="heading-anchor" href="#settings-are-not-all-reset">#</a></h3>
-<p>After a dataset change, the following may remain active:</p>
-<ul>
-<li>abundance thresholds;</li>
-<li>sample thresholds;</li>
-<li>sequence criteria;</li>
-<li>taxonomy keywords;</li>
-<li>advanced conditions;</li>
-<li>save name.</li>
-</ul>
-<p>Dataset-dependent lists are refreshed, including taxonomic ranks and values, sample names and metadata variables.</p>
-<p>An advanced condition may remain even when its variable does not exist in the new dataset. Filtering can then be blocked until the condition is corrected or deleted.</p>
-<p>Review every block after changing datasets and before saving.</p>
-<h2 id="section-5">5. Reading interface states<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<p>Each block has a visual state.</p>
+    <article class="doc-article"><h1 id="top">Filtration — Methodology guide</h1>
+<h2 id="section-1">1. What the tab is for<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>Filtration</strong> removes taxa or samples from a dataset, using rules on the taxonomy, the reads, the metadata or the sequences. The values that are kept do not change: no normalisation, no rarefaction. The taxonomy, the sequences and the tree follow the taxa kept.</p>
+<p>The result is computed again at each setting. The starting dataset, called the parent, stays intact until the result is saved (section 9).</p>
+<p>To correct a value, use <strong>Data Edition</strong>.</p>
+<h2 id="section-2">2. Choose the dataset and turn on the blocks<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>Selecting a dataset changes the active dataset of the whole application. There are four blocks of settings. A block only acts if its <strong>Enable filtration</strong> box is ticked.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -171,607 +91,308 @@ temporary filtered dataset
 <tbody>
 <tr>
 <td>Grey</td>
-<td>No active or modified parameter</td>
+<td>Default settings, block unticked</td>
 </tr>
 <tr>
 <td>Orange</td>
-<td>Parameters were modified but the block is disabled</td>
+<td>Settings changed, block unticked: they have no effect</td>
 </tr>
 <tr>
 <td>Green</td>
-<td>The block activation checkbox is selected</td>
+<td>Block ticked, even if no threshold is set</td>
 </tr>
 </tbody>
 </table></div>
-<p>A green border does not guarantee that anything is removed. For example, the ASV block may be enabled with all thresholds set to zero: the block is green, but its criteria are neutral.</p>
-<p>The global banner tries to identify genuinely configured blocks, but a dataset can still receive a <code>filtration_log</code> without any item being removed.</p>
-<h3 id="graphical-previews">Graphical previews<a aria-label="Permalink" class="heading-anchor" href="#graphical-previews">#</a></h3>
-<p>Threshold histograms are calculated from the selected parent dataset, not from the progressively filtered object. They include total reads per ASV, prevalence, maximum relative abundance, reads per sample, richness per sample, length and GC.</p>
-<p>The threshold line helps inspect the initial distribution but may not represent the values used after earlier blocks. The <strong>before/after summary</strong> is the main preview of the final result.</p>
-<h2 id="section-6">6. Taxonomic filtering<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
-<p>Taxonomic filtering requires a <code>tax_table</code>. It can exclude values at a selected rank, keep only selected values and exclude annotations containing keywords.</p>
-<h3 id="preselected-parameters">Preselected parameters<a aria-label="Permalink" class="heading-anchor" href="#preselected-parameters">#</a></h3>
-<p>The following keywords are selected by default:</p>
-<pre tabindex="0"><code class="language-text">chloroplast
-mitochondria
-</code></pre>
-<p>They are not applied until the block is enabled. However, simply selecting <strong>Enable filtering</strong> may immediately remove taxa containing these terms.</p>
-<p>These keywords are not universal contaminants. Depending on the marker and study aim, they may represent the biological signal of interest.</p>
-<h3 id="exclude-and-keep-by-rank">Exclude and keep by rank<a aria-label="Permalink" class="heading-anchor" href="#exclude-and-keep-by-rank">#</a></h3>
-<p>For the selected rank:</p>
-<ul>
-<li><strong>Exclude</strong> removes ASVs whose value exactly matches a selected value;</li>
-<li><strong>Keep only</strong> retains ASVs matching selected values.</li>
-</ul>
-<p>The internal order is:</p>
-<pre tabindex="0"><code class="language-text">1. Exclusion
-2. Retention
-3. Keyword search
-</code></pre>
-<p>Contradictory rules may remove all taxa.</p>
-<h3 id="keyword-search">Keyword search<a aria-label="Permalink" class="heading-anchor" href="#keyword-search">#</a></h3>
-<p>Keywords are searched in every taxonomy column, case-insensitively, as substrings, using a combined <code>|</code> pattern.</p>
-<p>Thus <code>chloroplast</code> may match <code>Chloroplast</code>, <code>chloroplastidae</code> or <code>Unclassified chloroplast sequence</code>. The search is not restricted to the selected rank.</p>
-<h3 id="missing-taxonomy">Missing taxonomy<a aria-label="Permalink" class="heading-anchor" href="#missing-taxonomy">#</a></h3>
-<p>If the block is enabled without a taxonomy table, the taxonomic filter is skipped. Other blocks may still produce a result. Read the actual summary rather than relying only on the green box state.</p>
-<h2 id="section-7">7. ASV abundance filtering<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
-<p>Three criteria are available and applied sequentially:</p>
-<pre tabindex="0"><code class="language-text">1. Total reads
-2. Prevalence
-3. Maximum relative abundance
-</code></pre>
-<p>They assume that OTU-table values are meaningful abundances. They may be misleading for CLR data, relative abundances, logarithmic values, negative values or already normalized matrices.</p>
-<h3 id="total-reads-per-asv">Total reads per ASV<a aria-label="Permalink" class="heading-anchor" href="#total-reads-per-asv">#</a></h3>
-<p>For each ASV:</p>
-<pre tabindex="0"><code class="language-text">Total = sum of abundances across samples remaining at this stage
-</code></pre>
-<p>The rule is strict:</p>
-<pre tabindex="0"><code class="language-text">Total &gt; threshold
-</code></pre>
-<p>With a threshold of 10, a total of 10 is removed and a total of 11 is retained.</p>
-<h3 id="prevalence">Prevalence<a aria-label="Permalink" class="heading-anchor" href="#prevalence">#</a></h3>
-<p>Prevalence is the number of samples where abundance is strictly greater than zero. The rule is:</p>
-<pre tabindex="0"><code class="language-text">Prevalence ≥ threshold
-</code></pre>
-<p>With a threshold of 3, an ASV present in exactly three samples is retained.</p>
-<p>An absolute threshold must be interpreted relative to the number of samples. Presence in three samples means 30% of a ten-sample project but only 3% of a hundred-sample project.</p>
-<h3 id="maximum-relative-abundance">Maximum relative abundance<a aria-label="Permalink" class="heading-anchor" href="#maximum-relative-abundance">#</a></h3>
-<p>For each ASV, BarCodeR calculates its relative abundance in every sample and retains the maximum:</p>
-<pre tabindex="0"><code class="language-text">Maximum of: ASV abundance / total sample abundance × 100
-</code></pre>
-<p>The rule is:</p>
-<pre tabindex="0"><code class="language-text">Maximum relative abundance ≥ threshold
-</code></pre>
-<p>This preserves an ASV that is rare globally but important in at least one sample.</p>
-<p>The calculation occurs after total-read and prevalence filters. Removing taxa changes denominators and mechanically increases the relative share of remaining taxa.</p>
-<h2 id="section-8">8. Sample filtering<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
-<p>Criteria are applied in this order:</p>
-<pre tabindex="0"><code class="language-text">1. Minimum reads
-2. Minimum richness
-3. Sample names
-4. Simple metadata condition
-5. Advanced conditions
-</code></pre>
-<h3 id="minimum-reads">Minimum reads<a aria-label="Permalink" class="heading-anchor" href="#minimum-reads">#</a></h3>
-<p>Reads are recalculated after taxonomic and abundance filtering:</p>
-<pre tabindex="0"><code class="language-text">Reads = sum of abundances of taxa still present
-</code></pre>
-<p>The rule is inclusive:</p>
-<pre tabindex="0"><code class="language-text">Reads ≥ threshold
-</code></pre>
-<h3 id="minimum-richness">Minimum richness<a aria-label="Permalink" class="heading-anchor" href="#minimum-richness">#</a></h3>
-<p>Richness is the number of taxa with abundance strictly greater than zero. The rule is:</p>
-<pre tabindex="0"><code class="language-text">Richness ≥ threshold
-</code></pre>
-<p>This richness may differ from the parent-dataset value shown in Description.</p>
-<h3 id="filtering-by-name">Filtering by name<a aria-label="Permalink" class="heading-anchor" href="#filtering-by-name">#</a></h3>
-<p>Names correspond exactly to <code>sample_names(ps)</code>. There is no partial or case-insensitive search.</p>
-<ul>
-<li><strong>Keep</strong> retains only selected names;</li>
-<li><strong>Exclude</strong> removes selected names.</li>
-</ul>
-<p>This step occurs after read and richness thresholds. A sample selected for retention may already have been removed earlier.</p>
-<h3 id="simple-metadata-condition">Simple metadata condition<a aria-label="Permalink" class="heading-anchor" href="#simple-metadata-condition">#</a></h3>
-<p>The module mainly distinguishes numeric columns from factors or character strings. Dates, logical columns and special classes may not be handled correctly by the simple filter.</p>
-<h4>Numeric variables</h4>
-<p>Available operators are <code>≥</code>, <code>&gt;</code>, <code>≤</code>, <code>&lt;</code> and <code>between</code>. <code>Between</code> includes both limits. If limits are reversed, BarCodeR automatically uses the lower and higher value.</p>
-<p>Initial values such as the median or quartiles are conveniences only, not scientific recommendations.</p>
-<p>With <strong>Keep</strong>, missing values are generally removed. With <strong>Exclude</strong>, they are generally retained because they do not satisfy the condition before inversion.</p>
-<h4>Categorical variables</h4>
-<p>Comparisons are exact after conversion to text and are sensitive to case, spaces and spelling.</p>
-<p>Multiple values in one condition are combined using OR.</p>
-<p>Missing values are generally removed with Keep and retained with Exclude.</p>
-<h2 id="section-9">9. Advanced metadata conditions<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
-<p>Each advanced condition defines a variable, a Keep or Exclude action, a comparison or values and a delete button.</p>
-<p>All advanced conditions are combined with <strong>AND</strong>.</p>
-<p>Example:</p>
-<pre tabindex="0"><code class="language-text">Keep Campaign = 2026
-AND
-Exclude Site = control
-AND
-Keep Depth ≥ 50
-</code></pre>
-<p>OR between distinct variables is not available.</p>
-<p>For a categorical variable, selecting several values in one row provides an internal OR, for example <code>Site = A or B</code>.</p>
-<p>Variables not recognized as numeric are handled as text. A date may therefore be selected as a category, but cannot be filtered as a true time interval.</p>
-<h3 id="incomplete-condition">Incomplete condition<a aria-label="Permalink" class="heading-anchor" href="#incomplete-condition">#</a></h3>
-<p>An incomplete advanced condition may completely prevent creation of the temporary result even when all other filters are valid. Complete or delete the condition.</p>
-<h2 id="section-10">10. Technical sequence filtering<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
-<p>Technical filtering uses <code>refseq(ps)</code> and can apply length, GC, ambiguous-base and homopolymer criteria. It is applied last.</p>
-<h3 id="missing-or-misaligned-sequences">Missing or misaligned sequences<a aria-label="Permalink" class="heading-anchor" href="#missing-or-misaligned-sequences">#</a></h3>
-<p>If <code>refseq</code> is absent, the block is skipped and a line is added to the log.</p>
-<p>BarCodeR attempts to align sequences with <code>taxa_names(ps)</code>:</p>
-<ul>
-<li>unnamed sequences are assumed to follow taxon order when counts match exactly;</li>
-<li>named sequences are matched by identifier.</li>
-</ul>
-<p>If no sequence can be aligned, the block is skipped.</p>
-<p>If coverage is partial, ASVs with a sequence are evaluated and ASVs without a sequence are retained without testing.</p>
-<p>Length and GC plots use a stricter alignment and may be absent even when filtering is partially applied.</p>
-<h3 id="length">Length<a aria-label="Permalink" class="heading-anchor" href="#length">#</a></h3>
-<p>Limits are inclusive:</p>
-<pre tabindex="0"><code class="language-text">Minimum length ≤ length ≤ maximum length
-</code></pre>
-<p>A maximum of zero disables the upper limit. If the minimum exceeds the maximum, all sequences may be rejected.</p>
-<h3 id="gc">GC<a aria-label="Permalink" class="heading-anchor" href="#gc">#</a></h3>
-<p>GC used by the filter is calculated from A, C, G and T:</p>
-<pre tabindex="0"><code class="language-text">G + C
-────────────── × 100
-A + C + G + T
-</code></pre>
-<p>Ambiguous bases are excluded from this denominator. Minimum and maximum limits are inclusive. Neutral values are 0% and 100%.</p>
-<h3 id="ambiguous-bases">Ambiguous bases<a aria-label="Permalink" class="heading-anchor" href="#ambiguous-bases">#</a></h3>
-<p>Counted characters are:</p>
-<pre tabindex="0"><code class="language-text">N R Y S W K M B D H V
-</code></pre>
-<p>Gaps, dots and other symbols are not explicitly counted by this criterion.</p>
-<p>In the current implementation, <strong>Maximum ambiguities = 0</strong> disables the filter. It cannot be used to enforce strictly zero ambiguous bases.</p>
-<h3 id="homopolymers">Homopolymers<a aria-label="Permalink" class="heading-anchor" href="#homopolymers">#</a></h3>
-<p>BarCodeR finds the longest run of identical consecutive characters. For example, <code>AAAATCG</code> has a maximum homopolymer length of 4.</p>
-<p>All characters may be counted, including ambiguous bases and repeated symbols. A sequence is retained when the longest run is less than or equal to the threshold. Zero also disables this criterion.</p>
-<h3 id="consequence-of-filter-order">Consequence of filter order<a aria-label="Permalink" class="heading-anchor" href="#consequence-of-filter-order">#</a></h3>
-<p>Sample thresholds are not recalculated after technical filtering. Samples may therefore end below the read threshold, below the richness threshold or with zero reads.</p>
-<h2 id="section-11">11. Protection against empty results and validation limits<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
-<p>Before an operation that would remove all taxa or all samples, BarCodeR stops the calculation and displays an error.</p>
-<p>This only guarantees that at least one taxon and one sample remain. It does not guarantee enough replicates, a final minimum depth or richness, absence of zero-read samples or zero-abundance taxa, or suitability for statistical analysis.</p>
-<p>Check the final result in Description.</p>
-<h2 id="section-12">12. Filtering log and provenance<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
-<p>The result receives an attribute:</p>
-<pre tabindex="0"><code class="language-r">attr(ps, "filtration_log")
-</code></pre>
-<p>It may contain the parent name, date, before and after dimensions, descriptive lines, structured parameters, removed taxa and removed samples.</p>
-<h3 id="structured-parameters">Structured parameters<a aria-label="Permalink" class="heading-anchor" href="#structured-parameters">#</a></h3>
-<p>Parameters are stored in:</p>
-<pre tabindex="0"><code class="language-r">filtration_log$params
-</code></pre>
-<p>They include enabled blocks, taxonomic rank, excluded or retained values, keywords, abundance thresholds, name filters, metadata conditions and sequence parameters.</p>
-<p>This structure is the most reliable source for reproducing or auditing filtering.</p>
-<h3 id="log-language">Log language<a aria-label="Permalink" class="heading-anchor" href="#log-language">#</a></h3>
-<p>Text is recorded in the active language at calculation time and is not translated later.</p>
-<p>The <strong>Active blocks</strong> column currently searches for some French expressions in the text log. It may therefore display <code>—</code> for a dataset filtered in another language. Structured parameters are more reliable.</p>
-<h3 id="removed-item-tables">Removed-item tables<a aria-label="Permalink" class="heading-anchor" href="#removed-item-tables">#</a></h3>
-<p><code>removed_taxa</code> and <code>removed_samples</code> use metrics from the unfiltered parent before any filter.</p>
-<p>A sample removed because it has only 800 reads after taxonomic removal may therefore appear with 5,000 reads in the removed-sample table.</p>
-<p>Tables do not always provide an exact per-item cause. Log steps mainly report global effects.</p>
-<h3 id="successive-filtering">Successive filtering<a aria-label="Permalink" class="heading-anchor" href="#successive-filtering">#</a></h3>
-<p>A new pass replaces the previous <code>filtration_log</code>; logs are not stacked.</p>
-<p>Keep stages under separate names:</p>
-<pre tabindex="0"><code class="language-text">COI_raw
-COI_tax
-COI_abundance
-COI_final
-</code></pre>
-<h3 id="preserved-and-potentially-lost-attributes">Preserved and potentially lost attributes<a aria-label="Permalink" class="heading-anchor" href="#preserved-and-potentially-lost-attributes">#</a></h3>
-<p>BarCodeR explicitly copies <code>openmetabar_run</code> and <code>edit_log</code>.</p>
-<p>Pruning operations may drop other non-standard attributes, including <code>dataset_meta</code>, notes, tags or custom attributes. Check them after filtering.</p>
-<h2 id="section-13">13. Saving results and overwrite risks<a aria-label="Permalink" class="heading-anchor" href="#section-13">#</a></h2>
-<p>Three cases are possible.</p>
+<p>When the dataset changes, the thresholds and conditions stay on screen. Read them again before going on: a threshold chosen for one dataset rarely suits another.</p>
+<p>The settings are saved with the project and come back when it is reopened. The result is kept only if it has been saved.</p>
+<p>In <strong>Exploration</strong> and <strong>Analysis</strong>, a window offers the same blocks. The filter then applies only to the open tool, after a click on <strong>Apply filtering</strong>.</p>
+<h2 id="section-3">3. Order of the steps<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p>Each step works on what the previous ones kept. The recommended order is: taxonomy, abundance of the ASVs, samples, sequences. The arrows change it, <strong>Restore the recommended order</strong> restores it.</p>
+<p>The order changes the result. In the <code>GlobalPatterns</code> dataset, sample <code>M11Tong</code> has 100,187 reads, and 98,922 without chloroplasts and mitochondria. With a threshold of 100,000 reads, it is removed if the taxonomy comes first, and kept if the samples come first.</p>
+<p>A sample can therefore be removed although <strong>Description</strong> shows more reads than the threshold.</p>
+<p>The steps run only once. A taxon kept because it is present in 3 samples may be in only 2 after a sample is removed. A second filtration with the same settings can therefore remove more.</p>
+<p>The histograms of the blocks show the parent, before any step. The vertical line marks the threshold typed.</p>
+<h2 id="section-4">4. Taxonomic filtration<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p>Three rules apply in this order:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Entered name</th>
-<th>Behaviour</th>
+<th>Setting</th>
+<th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Empty field or parent name</td>
-<td>Immediate replacement of the parent</td>
+<td><strong>Exclude the following taxa (ASVs removed):</strong></td>
+<td>Removes the taxa that have these names at the chosen rank. A taxon without a name at this rank is kept.</td>
 </tr>
 <tr>
-<td>New name</td>
-<td>Creation of a new dataset</td>
+<td><strong>Keep only the following taxa:</strong></td>
+<td>Removes all the others, including those without a name at this rank.</td>
 </tr>
 <tr>
-<td>Name of another dataset</td>
-<td>Confirmation before replacement</td>
+<td><strong>Remove ASVs containing any of these words:</strong></td>
+<td>Searches the word in all ranks, ignoring capitals. Part of the name is enough.</td>
 </tr>
 </tbody>
 </table></div>
-<p>The name is normalized with the common BarCodeR helper. Unlike Input data, no <code>_2</code> suffix is automatically added after a collision.</p>
-<h3 id="memory-only">Memory only<a aria-label="Permalink" class="heading-anchor" href="#memory-only">#</a></h3>
-<p>The Save button changes <code>datasets()</code>. It does not persist the project to disk.</p>
-<p>The saved result becomes the active dataset.</p>
-<h3 id="automatic-reapplication-of-filters">Automatic reapplication of filters<a aria-label="Permalink" class="heading-anchor" href="#automatic-reapplication-of-filters">#</a></h3>
-<p>Because the Filtration selector follows the active dataset, the saved result immediately becomes the module’s new parent. Active filters are applied again:</p>
-<pre tabindex="0"><code class="language-text">raw parent
-    ↓
-first saved result
-    ↓
-same filters still active
-    ↓
-new temporary result
-</code></pre>
-<p>A second click on Save may therefore remove additional items.</p>
-<p>After saving:</p>
-<ol>
-<li>do not click Save again immediately;</li>
-<li>disable filters or leave the tab;</li>
-<li>inspect the result in Description;</li>
-<li>save the project in Datasets.</li>
-</ol>
-<h2 id="section-14">14. Dataset inspection and exports<a aria-label="Permalink" class="heading-anchor" href="#section-14">#</a></h2>
-<p>The lower section shows datasets in the registry, but not the unsaved temporary result.</p>
-<p>The table may show name, filtered status, parent, date, before/after dimensions, removed counts and active blocks.</p>
-<p>A dataset is marked as filtered as soon as a <code>filtration_log</code> exists, even if nothing was removed.</p>
-<p>If a result overwrites its parent under the same name, it may be shown as its own parent.</p>
-<p>If the dataset is later modified in Data Edition, current dimensions may no longer reflect filtering alone.</p>
-<h3 id="detail-panel">Detail panel<a aria-label="Permalink" class="heading-anchor" href="#detail-panel">#</a></h3>
-<p>The panel can display the log, parameters, removed taxa and samples, OTU table, taxonomy, metadata, sequences and histograms.</p>
-<p>Important details:</p>
+<p><code>chloroplast</code> and <code>mitochondria</code> are selected at the start. Ticking the block therefore removes these taxa at once. Check that this is wanted: in a study of algae, for example, chloroplasts may be the signal of interest.</p>
+<p>Changing the rank empties the first two lists. Without taxonomy, the block has no effect.</p>
+<h2 id="section-5">5. ASV filtration<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>The three thresholds apply one after the other. At 0, a threshold is off.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Taxon kept if</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total reads</td>
+<td>total ≥ threshold</td>
+<td>Sum over the samples present at this step</td>
+</tr>
+<tr>
+<td>Presence</td>
+<td>number of samples ≥ threshold</td>
+<td>Samples where the taxon has more than 0 reads</td>
+</tr>
+<tr>
+<td>Relative abundance</td>
+<td>maximum ≥ threshold, in %</td>
+<td>Share of the taxon in each sample, then the largest one</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last criterion keeps a taxon that is rare everywhere but abundant in a single sample. The percentages are computed on the taxa left: removing taxa raises the share of the others.</p>
+<p>Compare the presence threshold with the number of samples: 3 samples are 30% of a dataset of 10, and 3% of a dataset of 100.</p>
+<p><strong>Remove ASVs left without a single read</strong> acts after all the steps. Removing a sample leaves at 0 the taxa found only in it. They still count in the number of taxa and in Venn diagrams. The box is unticked at the start.</p>
+<p>These thresholds assume raw counts. On relative abundances, a threshold of 10 reads removes everything. A missing count (<code>NA</code>) counts as 0, and the check before saving reports it.</p>
+<h2 id="section-6">6. Sample filtration<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p>The rules apply in the order of the table.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Sample kept if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reads</td>
+<td>total ≥ threshold</td>
+</tr>
+<tr>
+<td>Richness</td>
+<td>number of taxa present ≥ threshold</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>it is in the list (<strong>Keep</strong>) or not in it (<strong>Exclude</strong>)</td>
+</tr>
+<tr>
+<td>One metadata variable</td>
+<td>it meets the condition, or does not meet it with <strong>Exclude</strong></td>
+</tr>
+<tr>
+<td>Several metadata variables</td>
+<td>it meets all the conditions added (AND)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a numeric variable, the condition is <code>&gt;=</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&lt;</code> or <strong>between</strong>, limits included. BarCodeR suggests the median, or the first and third quartiles. These are starting values: if the block is ticked, they filter as soon as the variable is chosen.</p>
+<p>A missing value never meets the condition: <strong>Keep</strong> removes the sample, <strong>Exclude</strong> keeps it.</p>
+<p>For an OR condition between two variables, first create a column that combines them in <strong>Data Edition</strong>. An incomplete condition stops the calculation, and a message tells which one.</p>
+<h2 id="section-7">7. Technical / sequence filtration<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>The block reads the reference sequences of the taxa. It does not assess the quality of the raw reads.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Taxon kept if</th>
+<th>Off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length</td>
+<td>between the minimum and the maximum, limits included</td>
+<td>0</td>
+</tr>
+<tr>
+<td>GC</td>
+<td>(G + C) / (A + C + G + T) between the limits</td>
+<td>0 and 100%</td>
+</tr>
+<tr>
+<td>Ambiguous bases</td>
+<td>number of N, R, Y, S, W, K, M, B, D, H and V ≤ maximum</td>
+<td>Box unticked</td>
+</tr>
+<tr>
+<td>Homopolymer</td>
+<td>longest run of one base ≤ maximum</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>With <strong>Filter ambiguous bases</strong> ticked and a maximum of 0, no ambiguous base is accepted.</p>
+<p>If the dataset has no sequences, the block has no effect and the log says so.</p>
+<h2 id="section-8">8. Read the effect of the settings<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p><strong>What the filtration removes</strong> counts the same loss in taxa, samples and reads. The three are rarely alike. In <code>GlobalPatterns</code>, as a share of the starting dataset:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Taxa removed</th>
+<th>Reads removed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Without chloroplasts and mitochondria</td>
+<td>0.9%</td>
+<td>13.9%</td>
+</tr>
+<tr>
+<td>Then presence in at least 2 samples</td>
+<td>19.7%</td>
+<td>0.05%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Consequences of the filtration</strong> shows:</p>
 <ul>
-<li>the plot called Reads actually shows totals by taxon;</li>
-<li>the logarithmic histogram uses <code>log10(total + 1)</code>;</li>
-<li>GC in the detail panel divides by total string length and may differ from filtering GC;</li>
-<li>the OTU table is always transposed for display, without reliable orientation normalization;</li>
-<li>panels may be empty or error when the corresponding component is absent.</li>
+<li>the number of samples per group, before and after, for text variables with 2 to 12 values. A group that is emptied, or falls below 3 samples, is marked;</li>
+<li>the share of reads kept in the six remaining samples that lost the most;</li>
+<li>the points of the check before saving (section 9).</li>
 </ul>
-<h3 id="tsv-exports">TSV exports<a aria-label="Permalink" class="heading-anchor" href="#tsv-exports">#</a></h3>
-<p>File names are generic:</p>
-<pre tabindex="0"><code class="language-text">otu_table.tsv
-taxonomy.tsv
-metadata.tsv
-</code></pre>
-<p>They do not include the dataset name or date. Row names are exported as the first column, sometimes without an explicit header.</p>
-<p>The OTU table is also always transposed for this export, so orientation depends on the original phyloseq orientation.</p>
-<h3 id="biom-export">BIOM export<a aria-label="Permalink" class="heading-anchor" href="#biom-export">#</a></h3>
-<p>The BIOM file contains only the abundance matrix. Taxonomy, metadata, sequences, tree and log are not automatically included.</p>
-<p>Stored orientation is used directly. If taxa are in columns, the file may be reversed.</p>
-<p>If <code>biomformat</code> is unavailable, BarCodeR currently creates a file with a <code>.biom</code> extension containing a text message. It is not a valid BIOM file.</p>
-<h2 id="section-15">15. Scientific interpretation and recommended strategy<a aria-label="Permalink" class="heading-anchor" href="#section-15">#</a></h2>
-<p>BarCodeR cannot determine appropriate thresholds automatically. They depend on marker, technology, protocol, sample number, depth, controls, expected diversity, pipeline and scientific objective.</p>
-<h3 id="rare-taxa">Rare taxa<a aria-label="Permalink" class="heading-anchor" href="#rare-taxa">#</a></h3>
-<p>A rare ASV may be an error, contamination, artefact, genuine rare taxon or important biological event. Rarity alone does not justify removal.</p>
-<h3 id="experimental-groups">Experimental groups<a aria-label="Permalink" class="heading-anchor" href="#experimental-groups">#</a></h3>
-<p>A global threshold can strongly unbalance groups. After filtering, check samples per group, retained controls, replicate numbers and group depth.</p>
-<h3 id="comparing-strategies">Comparing strategies<a aria-label="Permalink" class="heading-anchor" href="#comparing-strategies">#</a></h3>
-<p>Compare filtering methods from the same parent:</p>
-<pre tabindex="0"><code class="language-text">COI_raw → method A
-COI_raw → method B
-</code></pre>
-<p>Avoid <code>COI_raw → method A → method B</code> unless progressive filtering is the explicit goal.</p>
-<h3 id="recommended-workflow">Recommended workflow<a aria-label="Permalink" class="heading-anchor" href="#recommended-workflow">#</a></h3>
-<ol>
-<li>Save the project.</li>
-<li>Keep the raw dataset.</li>
-<li>Select the parent.</li>
-<li>Review inherited settings.</li>
-<li>Enable one block at a time.</li>
-<li>Inspect dimensions after each block.</li>
-<li>Add other criteria progressively.</li>
-<li>Check groups and controls.</li>
-<li>Enter a new name.</li>
-<li>Save once.</li>
-<li>Leave the tab or disable filters.</li>
-<li>Inspect the result in Description.</li>
-<li>Check zeros, notes, tags and provenance.</li>
-<li>Save the project.</li>
-<li>Export the final dataset.</li>
-</ol>
-<h2 id="section-16">16. Troubleshooting and checks<a aria-label="Permalink" class="heading-anchor" href="#section-16">#</a></h2>
-<h3 id="parameter-problems">Parameter problems<a aria-label="Permalink" class="heading-anchor" href="#parameter-problems">#</a></h3>
+<p>The same threshold can empty one group and spare the others. Look at these numbers before saving, controls included.</p>
+<h2 id="section-9">9. Saving the filtered dataset<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Symptom</th>
-<th>Likely cause</th>
-<th>Action</th>
+<th>Name typed</th>
+<th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Old filters apply to a new dataset</td>
-<td>Settings persist</td>
-<td>Review all blocks after changing datasets</td>
+<td>None, or that of the parent</td>
+<td>The parent is replaced. Its unfiltered version is no longer in memory.</td>
 </tr>
 <tr>
-<td>Green box but no removal</td>
-<td>Enabled block with neutral criteria</td>
-<td>Check thresholds and summary</td>
+<td>New</td>
+<td>A dataset is added.</td>
 </tr>
 <tr>
-<td>Orange box</td>
-<td>Modified parameters, disabled block</td>
-<td>Enable it or restore neutral values</td>
-</tr>
-<tr>
-<td>Enabling taxonomy immediately removes ASVs</td>
-<td>Preselected keywords</td>
-<td>Check <code>chloroplast</code> and <code>mitochondria</code></td>
-</tr>
-<tr>
-<td>No result</td>
-<td>Incomplete advanced condition or overly strict filter</td>
-<td>Complete, delete or relax it</td>
-</tr>
-<tr>
-<td>All taxa or samples would be removed</td>
-<td>Contradictory or excessive criteria</td>
-<td>Lower thresholds and check values</td>
+<td>That of another dataset</td>
+<td>That dataset is replaced, after a confirmation.</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="threshold-problems">Threshold problems<a aria-label="Permalink" class="heading-anchor" href="#threshold-problems">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Symptom</th>
-<th>Explanation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>An ASV exactly at the total threshold is removed</td>
-<td>Total uses <code>&gt;</code></td>
-</tr>
-<tr>
-<td>A low-total ASV passes the relative threshold</td>
-<td>It is important in at least one sample</td>
-</tr>
-<tr>
-<td>A sample above the plotted threshold is removed</td>
-<td>The actual threshold is applied after taxon removal</td>
-</tr>
-<tr>
-<td>A missing value is removed with Keep</td>
-<td>It does not satisfy the condition</td>
-</tr>
-<tr>
-<td>A missing value remains with Exclude</td>
-<td>It does not match the criterion before inversion</td>
-</tr>
-<tr>
-<td>Advanced conditions are highly restrictive</td>
-<td>They are combined with AND</td>
-</tr>
-<tr>
-<td>OR between variables cannot be created</td>
-<td>This logic is not directly supported</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="sequence-problems">Sequence problems<a aria-label="Permalink" class="heading-anchor" href="#sequence-problems">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Symptom</th>
-<th>Cause or behaviour</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>No length or GC plot</td>
-<td>Missing RefSeq or incomplete alignment</td>
-</tr>
-<tr>
-<td>Active block is skipped</td>
-<td>No alignable sequence</td>
-</tr>
-<tr>
-<td>Some ASVs without sequences remain</td>
-<td>Coverage is partial</td>
-</tr>
-<tr>
-<td>Maximum ambiguities set to zero does not filter</td>
-<td>Zero disables the filter</td>
-</tr>
-<tr>
-<td>Maximum homopolymer set to zero does not filter</td>
-<td>Zero disables the filter</td>
-</tr>
-<tr>
-<td>Zero-read samples remain</td>
-<td>Sample thresholds are not reapplied</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="log-and-provenance-problems">Log and provenance problems<a aria-label="Permalink" class="heading-anchor" href="#log-and-provenance-problems">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Symptom</th>
-<th>Likely cause</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Removed table shows metrics above the threshold</td>
-<td>Metrics were calculated on the raw parent</td>
-</tr>
-<tr>
-<td>No exact reason per item</td>
-<td>The log mainly stores global effects</td>
-</tr>
-<tr>
-<td>Old log disappeared</td>
-<td>A new pass replaced <code>filtration_log</code></td>
-</tr>
-<tr>
-<td>Notes or tags disappeared</td>
-<td>A custom attribute was dropped during pruning</td>
-</tr>
-<tr>
-<td>Filtered status without removal</td>
-<td>The log’s presence is sufficient</td>
-</tr>
-<tr>
-<td>Active blocks displayed as <code>—</code></td>
-<td>Text log was written in another language</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="save-problems">Save problems<a aria-label="Permalink" class="heading-anchor" href="#save-problems">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Symptom</th>
-<th>Cause or action</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Parent was overwritten</td>
-<td>Name was empty or identical to the parent</td>
-</tr>
-<tr>
-<td>No <code>_2</code> suffix was added</td>
-<td>Filtration replaces rather than auto-renames</td>
-</tr>
-<tr>
-<td>Result lost after closing</td>
-<td>Project was not saved in Datasets</td>
-</tr>
-<tr>
-<td>Result changes after saving</td>
-<td>Filters were reapplied to the new active dataset</td>
-</tr>
-<tr>
-<td>Second click is more destructive</td>
-<td>A second pass ran on the first result</td>
-</tr>
-<tr>
-<td>Save rejected</td>
-<td>OTU, metadata or taxonomy identifiers are inconsistent</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="inspection-or-export-problems">Inspection or export problems<a aria-label="Permalink" class="heading-anchor" href="#inspection-or-export-problems">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Symptom</th>
-<th>Likely cause</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Temporary result is absent from the table</td>
-<td>It has not been saved</td>
-</tr>
-<tr>
-<td>Reads histogram is based on ASVs</td>
-<td>The plot calculates totals by taxon</td>
-</tr>
-<tr>
-<td>GC differs between plots</td>
-<td>Denominator formulas differ</td>
-</tr>
-<tr>
-<td>OTU table is transposed</td>
-<td>The panel always calls <code>t()</code></td>
-</tr>
-<tr>
-<td>BIOM is reversed</td>
-<td>OTU orientation was not corrected</td>
-</tr>
-<tr>
-<td><code>.biom</code> file contains text</td>
-<td><code>biomformat</code> is unavailable</td>
-</tr>
-<tr>
-<td>Detail tab errors</td>
-<td>Required phyloseq component is missing</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="checklist-before-filtering">Checklist before filtering<a aria-label="Permalink" class="heading-anchor" href="#checklist-before-filtering">#</a></h3>
+<p>To keep the parent, type a new name.</p>
+<p>A check runs before saving. It blocks if there is no result: incomplete condition, or no taxon or sample left. It asks for a confirmation in these cases:</p>
 <ul>
-<li>Confirm the active dataset and project.</li>
-<li>Save the project.</li>
-<li>Keep a raw version.</li>
-<li>Confirm abundance values are suitable for thresholding.</li>
-<li>Check OTU orientation.</li>
-<li>Check taxonomy, metadata and RefSeq.</li>
-<li>Define the scientific purpose of each filter.</li>
-<li>Review settings inherited from another dataset.</li>
+<li>the parent is about to be replaced;</li>
+<li>a group is emptied, or falls below 3 samples;</li>
+<li>fewer than 3 samples are left;</li>
+<li>more than half of the reads are removed;</li>
+<li>a sample keeps less than half of its reads, and less than half of the median share;</li>
+<li>taxa or samples are left with 0 reads;</li>
+<li>counts are missing in the table;</li>
+<li>a read threshold applies to a table that does not hold counts;</li>
+<li>a ticked block has no setting;</li>
+<li>the sequence block is ticked without usable sequences.</li>
 </ul>
-<h3 id="checklist-before-saving">Checklist before saving<a aria-label="Permalink" class="heading-anchor" href="#checklist-before-saving">#</a></h3>
-<ul>
-<li>Read the full summary.</li>
-<li>Check ASVs and samples before/after.</li>
-<li>Check skipped steps.</li>
-<li>Check advanced conditions.</li>
-<li>Enter a new name to preserve the parent.</li>
-<li>Click Save only once.</li>
-<li>Do not confuse registry save with project persistence.</li>
-</ul>
-<h3 id="checklist-after-saving">Checklist after saving<a aria-label="Permalink" class="heading-anchor" href="#checklist-after-saving">#</a></h3>
-<ul>
-<li>Open Description.</li>
-<li>Check dimensions.</li>
-<li>Check reads and richness.</li>
-<li>Check zero-abundance taxa and zero-read samples.</li>
-<li>Check group sizes.</li>
-<li>Check taxonomy, RefSeq and tree.</li>
-<li>Check notes, tags and log.</li>
-<li>Save in Datasets.</li>
-<li>Export the final dataset.</li>
-</ul>
-<h2 id="section-17">17. Main module limitations<a aria-label="Permalink" class="heading-anchor" href="#section-17">#</a></h2>
-<p>Keep the following limitations in mind:</p>
-<ul>
-<li>automatic recalculation may be expensive;</li>
-<li>histograms are based on the raw parent;</li>
-<li>filter order is fixed;</li>
-<li>thresholds are not iteratively reevaluated;</li>
-<li>no final zero cleanup is performed;</li>
-<li>settings persist when datasets change;</li>
-<li>taxonomy keywords are preselected;</li>
-<li>dates and special classes have limited support;</li>
-<li>advanced conditions only support AND between rows;</li>
-<li>the current control cannot enforce zero ambiguities;</li>
-<li>ASVs without sequences may be retained;</li>
-<li>a new log replaces the previous log;</li>
-<li>exact per-item causes are not always stored;</li>
-<li>removed-item metrics come from the raw parent;</li>
-<li>custom attributes may be lost;</li>
-<li>an empty name overwrites the parent without confirmation;</li>
-<li>filters are reapplied after saving;</li>
-<li>Save does not write the project to disk;</li>
-<li>active-block detection is imperfect across languages;</li>
-<li>export orientations may be ambiguous;</li>
-<li>BIOM export is minimal and depends on <code>biomformat</code>.</li>
-</ul>
-<h2 id="verified-internal-sources">Verified internal sources<a aria-label="Permalink" class="heading-anchor" href="#verified-internal-sources">#</a></h2>
-<p>This documentation is based on the current behaviour of:</p>
-<ol>
-<li><code>modules/filtration/mod_filtration_ui.R</code>: main interface and four filtering blocks.</li>
-<li><code>modules/filtration/mod_filtration_server.R</code>: numeric parsing, filter order, calculations, safeguards, log and temporary result.</li>
-<li><code>modules/filtration/io/mod_filtration_io_ui.R</code>: saving, inspection and exports.</li>
-<li><code>modules/filtration/io/mod_filtration_io_server.R</code>: overwrite, registry insertion, tables, details and BIOM export.</li>
-<li><code>modules/_shared/_provenance.R</code>: preservation of attributes during pruning.</li>
-<li><code>modules/_shared/_dataset_naming.R</code>: name normalization.</li>
-<li><code>modules/_shared/_ps_guard.R</code>: integrity check before registry insertion.</li>
-<li><code>app.R</code>: submodule assembly, global registry and active dataset.</li>
-<li><code>.claude/architecture/23-filtration.md</code>: intended architecture checked against actual behaviour.</li>
-</ol>
+<p>The result becomes the active dataset and the four blocks are unticked. Their values stay on screen. For another filtration, tick the wanted blocks again.</p>
+<p>To compare two strategies, start twice from the same parent. Filtering the result of the first one adds the two together.</p>
+<p>Saving is done in memory. Then save the project in <strong>Datasets</strong>.</p>
+<h2 id="section-10">10. Filtration recipes<a aria-label="Permalink" class="heading-anchor" href="#section-10">#</a></h2>
+<p>A recipe keeps the settings of the four blocks and the order of the steps, without the data. It is written at once in the project folder. A name already used replaces the former recipe.</p>
+<p><strong>Apply</strong> puts these settings back on the selected dataset. A rank, taxon, sample or variable that this dataset does not have is left out without a message. Check the result.</p>
+<p><strong>R code</strong> gives a script that redoes the filtration outside the application. Enter the <code>.rds</code> file of the starting dataset at the top.</p>
+<h2 id="section-11">11. Find what was removed<a aria-label="Permalink" class="heading-anchor" href="#section-11">#</a></h2>
+<p>The table of the project lists the datasets with their parent, their sizes before and after, and the blocks used. A parent that has been replaced is marked <code>(previous version)</code>. Click on a row to show its details.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>View</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Log</td>
+<td>Each step, with the number of items removed. Earlier filtrations are kept. The text is in English.</td>
+</tr>
+<tr>
+<td><strong>ASVs removed</strong>, <strong>Samples removed</strong></td>
+<td>The items removed, with their reads, their presence or their richness in the parent, not at the step that removed them.</td>
+</tr>
+<tr>
+<td><strong>Filtration parameters</strong></td>
+<td>The settings used</td>
+</tr>
+<tr>
+<td>Figures</td>
+<td>Reads per taxon, length and GC. This GC is relative to the full length: it differs from that of the filter if the sequence has ambiguous bases.</td>
+</tr>
+<tr>
+<td><strong>Export</strong></td>
+<td>TSV of the OTU table (samples in rows), the taxonomy and the metadata. BIOM: counts only, if <code>biomformat</code> is installed.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exported files do not carry the name of the dataset. Rename them to avoid mixing them up.</p>
+<h2 id="section-12">12. Troubleshooting<a aria-label="Permalink" class="heading-anchor" href="#section-12">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Cause and solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The block is green and nothing is removed</td>
+<td>No threshold is set, or every item passes it.</td>
+</tr>
+<tr>
+<td>No filtered dataset is produced</td>
+<td>A condition is incomplete, or the rules remove everything. Read the message, then untick the blocks one by one.</td>
+</tr>
+<tr>
+<td>A sample above the threshold is removed</td>
+<td>Its reads are counted after the previous steps.</td>
+</tr>
+<tr>
+<td>A variable is missing after a change of dataset</td>
+<td>The condition comes from the previous dataset. Delete it or choose another variable.</td>
+</tr>
+<tr>
+<td>A sample is left with 0 reads</td>
+<td>The sequence block removed its taxa after the check on reads. Save, then set a minimum number of reads in a second filtration.</td>
+</tr>
+<tr>
+<td>The result is gone after reopening</td>
+<td>The project was not saved after the result was saved.</td>
+</tr>
+<tr>
+<td>The blocks used are shown as <code>—</code></td>
+<td>No block was ticked during the filtration.</td>
+</tr>
+</tbody>
+</table></div>
 </article>
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <nav><a class="toc-l2" href="#section-1">1. General purpose of the tab</a><a class="toc-l3" href="#difference-from-data-edition">Difference from Data Edition</a><a class="toc-l2" href="#section-2">2. Automatic operation and result life cycle</a><a class="toc-l3" href="#the-parent-remains-intact-while-settings-are-adjusted">The parent remains intact while settings are adjusted</a><a class="toc-l3" href="#empty-save-name-warning">Empty save name warning</a><a class="toc-l2" href="#section-3">3. Fixed order of filters</a><a class="toc-l3" href="#consequences">Consequences</a><a class="toc-l3" href="#one-pass-only-no-convergence-loop">One pass only, no convergence loop</a><a class="toc-l2" href="#section-4">4. Dataset selection and persistence of settings</a><a class="toc-l3" href="#settings-are-not-all-reset">Settings are not all reset</a><a class="toc-l2" href="#section-5">5. Reading interface states</a><a class="toc-l3" href="#graphical-previews">Graphical previews</a><a class="toc-l2" href="#section-6">6. Taxonomic filtering</a><a class="toc-l3" href="#preselected-parameters">Preselected parameters</a><a class="toc-l3" href="#exclude-and-keep-by-rank">Exclude and keep by rank</a><a class="toc-l3" href="#keyword-search">Keyword search</a><a class="toc-l3" href="#missing-taxonomy">Missing taxonomy</a><a class="toc-l2" href="#section-7">7. ASV abundance filtering</a><a class="toc-l3" href="#total-reads-per-asv">Total reads per ASV</a><a class="toc-l3" href="#prevalence">Prevalence</a><a class="toc-l3" href="#maximum-relative-abundance">Maximum relative abundance</a><a class="toc-l2" href="#section-8">8. Sample filtering</a><a class="toc-l3" href="#minimum-reads">Minimum reads</a><a class="toc-l3" href="#minimum-richness">Minimum richness</a><a class="toc-l3" href="#filtering-by-name">Filtering by name</a><a class="toc-l3" href="#simple-metadata-condition">Simple metadata condition</a><a class="toc-l2" href="#section-9">9. Advanced metadata conditions</a><a class="toc-l3" href="#incomplete-condition">Incomplete condition</a><a class="toc-l2" href="#section-10">10. Technical sequence filtering</a><a class="toc-l3" href="#missing-or-misaligned-sequences">Missing or misaligned sequences</a><a class="toc-l3" href="#length">Length</a><a class="toc-l3" href="#gc">GC</a><a class="toc-l3" href="#ambiguous-bases">Ambiguous bases</a><a class="toc-l3" href="#homopolymers">Homopolymers</a><a class="toc-l3" href="#consequence-of-filter-order">Consequence of filter order</a><a class="toc-l2" href="#section-11">11. Protection against empty results and validation limits</a><a class="toc-l2" href="#section-12">12. Filtering log and provenance</a><a class="toc-l3" href="#structured-parameters">Structured parameters</a><a class="toc-l3" href="#log-language">Log language</a><a class="toc-l3" href="#removed-item-tables">Removed-item tables</a><a class="toc-l3" href="#successive-filtering">Successive filtering</a><a class="toc-l3" href="#preserved-and-potentially-lost-attributes">Preserved and potentially lost attributes</a><a class="toc-l2" href="#section-13">13. Saving results and overwrite risks</a><a class="toc-l3" href="#memory-only">Memory only</a><a class="toc-l3" href="#automatic-reapplication-of-filters">Automatic reapplication of filters</a><a class="toc-l2" href="#section-14">14. Dataset inspection and exports</a><a class="toc-l3" href="#detail-panel">Detail panel</a><a class="toc-l3" href="#tsv-exports">TSV exports</a><a class="toc-l3" href="#biom-export">BIOM export</a><a class="toc-l2" href="#section-15">15. Scientific interpretation and recommended strategy</a><a class="toc-l3" href="#rare-taxa">Rare taxa</a><a class="toc-l3" href="#experimental-groups">Experimental groups</a><a class="toc-l3" href="#comparing-strategies">Comparing strategies</a><a class="toc-l3" href="#recommended-workflow">Recommended workflow</a><a class="toc-l2" href="#section-16">16. Troubleshooting and checks</a><a class="toc-l3" href="#parameter-problems">Parameter problems</a><a class="toc-l3" href="#threshold-problems">Threshold problems</a><a class="toc-l3" href="#sequence-problems">Sequence problems</a><a class="toc-l3" href="#log-and-provenance-problems">Log and provenance problems</a><a class="toc-l3" href="#save-problems">Save problems</a><a class="toc-l3" href="#inspection-or-export-problems">Inspection or export problems</a><a class="toc-l3" href="#checklist-before-filtering">Checklist before filtering</a><a class="toc-l3" href="#checklist-before-saving">Checklist before saving</a><a class="toc-l3" href="#checklist-after-saving">Checklist after saving</a><a class="toc-l2" href="#section-17">17. Main module limitations</a><a class="toc-l2" href="#verified-internal-sources">Verified internal sources</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. What the tab is for</a><a class="toc-l2" href="#section-2">2. Choose the dataset and turn on the blocks</a><a class="toc-l2" href="#section-3">3. Order of the steps</a><a class="toc-l2" href="#section-4">4. Taxonomic filtration</a><a class="toc-l2" href="#section-5">5. ASV filtration</a><a class="toc-l2" href="#section-6">6. Sample filtration</a><a class="toc-l2" href="#section-7">7. Technical / sequence filtration</a><a class="toc-l2" href="#section-8">8. Read the effect of the settings</a><a class="toc-l2" href="#section-9">9. Saving the filtered dataset</a><a class="toc-l2" href="#section-10">10. Filtration recipes</a><a class="toc-l2" href="#section-11">11. Find what was removed</a><a class="toc-l2" href="#section-12">12. Troubleshooting</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · Filtration</span><span>Documentation version 1.9.0</span></footer>
+<footer><span>BarCodeR · Filtration</span><span>Documentation version 1.11.0</span></footer>
 </body>
 </html>

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>数据集 — 技术参考 — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="zh" data-kind="reference" data-module="datasets" data-no-result="本页未找到结果。">
-<a class="skip-link" href="#doc-content">技术参考</a>
+<a class="skip-link" href="#doc-content">跳到主要内容</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>内置文档 — 可离线使用</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR 文档</strong><small>在线文档</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>返回 BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -25,10 +25,13 @@
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">模块</div>
     
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">入门</a>
+      
+    
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
     
-      <a class="module-link " href="../input-data/guides-methodologiques.html">输入数据</a>
+      <a class="module-link " href="../input-data/guides-methodologiques.html">数据导入</a>
       
     
       <a class="module-link active" href="../datasets/guides-methodologiques.html">数据集</a>
@@ -45,7 +48,7 @@
       <a class="module-link " href="../data-edition/guides-methodologiques.html">数据编辑</a>
       
     
-      <a class="module-link " href="../filtration/guides-methodologiques.html">过滤</a>
+      <a class="module-link " href="../filtration/guides-methodologiques.html">筛选</a>
       
     
       <a class="module-link " href="../exploration/guides-methodologiques.html">探索</a>
@@ -54,10 +57,16 @@
       <a class="module-link " href="../analyse/guides-methodologiques.html">分析</a>
       
     
-      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      <a class="module-link " href="../multiview/guides-methodologiques.html">多视图</a>
       
     
-    <div class="version-block"><span>文档版本</span><strong>1.9.0</strong><span>生成日期 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">应用主题</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">参数</a>
+      
+    
+    <div class="version-block"><span>文档版本</span><strong>1.11.0</strong><span>生成日期 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,67 +75,73 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>本页未找到结果。</div>
     <article class="doc-article"><h1 id="top">数据集 — 技术参考</h1>
-<p>根据当前 BarCodeR 版本中实际代码自动生成的技术清单。</p>
-<blockquote>
-<p><strong>本页由 documentation-src/build_docs.py 重新生成。函数名、标识符和行号来自当前源代码。</strong></p>
-</blockquote>
+<p>本页介绍“数据集”选项卡的代码：文件、输入、输出、函数和保存的数据。使用方法见指南。</p>
 <h2 id="section-1">1. 源文件<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>作用</th>
-<th>Path</th>
+<th>路径</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Interface Shiny</td>
+<td>选项卡界面</td>
 <td><code>modules/datasets/mod_datasets_ui.R</code></td>
 </tr>
 <tr>
-<td>Dataset and project actions</td>
+<td>数据集和项目的操作</td>
 <td><code>modules/datasets/mod_datasets_server.R</code></td>
 </tr>
 <tr>
-<td>Dataset naming</td>
+<td>数据集命名规则</td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
 </tr>
 <tr>
-<td>Persistent project store</td>
+<td>选择框与活动数据集的联动</td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+</tr>
+<tr>
+<td>项目文件夹：读取、写入、复制、归档</td>
 <td><code>modules/_shared/_project_store.R</code></td>
 </tr>
 <tr>
-<td>UI state persistence</td>
+<td>随项目保存的选项卡和设置</td>
 <td><code>modules/_shared/_ui_state.R</code></td>
 </tr>
 <tr>
-<td>Application integration</td>
+<td>保存、自动保存和切换项目</td>
 <td><code>app.R</code></td>
 </tr>
 <tr>
-<td>Documentation source</td>
+<td>文档源文件</td>
 <td><code>documentation-src/zh/datasets/</code></td>
 </tr>
 <tr>
-<td>Generated documentation</td>
+<td>生成的文档</td>
 <td><code>www/documentation/zh/datasets/</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="section-2">2. 架构与主要数据流<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<pre tabindex="0"><code class="language-text">datasets() + active_ds()
-  → registry rendering
-  → activate / rename / duplicate / reorder / delete
-  → unsaved-state marker
+<p>数据集存放在响应式列表 <code>datasets()</code> 中，活动数据集的名称在 <code>active_ds()</code> 中。所有选项卡共用这两个对象。选项卡中的每次操作都会修改它们，<code>app.R</code> 随即记录项目尚未保存。</p>
+<pre tabindex="0"><code class="language-text">ds_act, global_active
+  → datasets(), active_ds()
+  → session_dirty(TRUE)              app.R
+
+save_session, autosave, switch_to_project(), export_zip
+  → persist_current_project()        app.R
   → bcr_save_registry()
-  → save/projects/&lt;slug&gt;/registry.rds
-</code></pre>
-<pre tabindex="0"><code class="language-text">project manager
-  → manifest + .current pointer
-  → save / restore / create / open / rename
-  → duplicate / delete
-  → ZIP export / import
-  → full-session reload on project switch
+  → save/projects/&lt;slug&gt;/
+
+open_project, new_project
+  → switch_to_project()              app.R
+  → bcr_write_current_slug()
+  → session$reload()
+  → bcr_load_registry()
+
+export_zip         → bcr_export_project_zip()
+import_project_zip → bcr_import_project_zip()
 </code></pre>
 <h3 id="section-2-1">2.1. 反应式状态与内存<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
 <div class="table-wrap"><table>
@@ -139,53 +154,131 @@
 <tbody>
 <tr>
 <td><code>datasets()</code></td>
-<td>当前内存中 phyloseq 对象的命名反应式列表。</td>
+<td>内存中 <code>phyloseq</code> 对象的命名列表。</td>
 </tr>
 <tr>
 <td><code>active_ds()</code></td>
-<td>作为应用全局参考的数据集名称。</td>
+<td>活动数据集的名称。</td>
 </tr>
 <tr>
-<td><code>vals$persist_project()</code></td>
-<td>用于持久化当前注册表的全局回调。</td>
+<td><code>rv$edit_target</code>, <code>rv$dup_target</code>, <code>rv$del_target</code>, <code>rv$del_project_slug</code></td>
+<td>当前窗口所针对的数据集或项目。</td>
 </tr>
 <tr>
-<td><code>vals$switch_project()</code></td>
-<td>切换当前项目并重新加载会话的全局回调。</td>
+<td><code>export_target()</code></td>
+<td>要写入 <code>.rds</code> 文件的数据集。</td>
 </tr>
 <tr>
-<td><code>proj_tick()</code></td>
-<td>强制刷新项目列表和项目大小的反应式计数器。</td>
+<td><code>refresh_tick()</code>, <code>proj_tick()</code></td>
+<td>计数器，用于重新计算数据集清单和项目列表。</td>
 </tr>
 <tr>
-<td><code>rv$export_name</code></td>
-<td>被选中用于单独导出的数据集。</td>
+<td><code>vals$session_dirty</code></td>
+<td>数据集或活动数据集在上次保存后有变化时为 <code>TRUE</code>。</td>
 </tr>
 <tr>
-<td><code>rv$del_project_slug</code></td>
-<td>等待删除确认的项目 slug。</td>
+<td><code>vals$session_dirty_suppress</code></td>
+<td>避免把刚加载的项目标记为已修改。</td>
+</tr>
+<tr>
+<td><code>vals$persist_project()</code>, <code>vals$switch_project()</code></td>
+<td><code>app.R</code> 中的函数：保存当前项目、打开另一个项目。</td>
+</tr>
+<tr>
+<td><code>vals$project_tick</code></td>
+<td>从应用的其他位置写入项目时递增。</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-2">2.2. 可追溯链<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
-<pre tabindex="0"><code class="language-text">row action
-  → Shiny input (activate/edit/duplicate/export/reorder/delete)
-  → datasets() and/or active_ds() mutation
-  → project marked unsaved
-  → explicit Save project
-  → registry.rds + manifest.rds
-</code></pre>
-<pre tabindex="0"><code class="language-text">Open project
-  → attempt to persist current project
-  → bcr_write_current_slug()
-  → session reload
-  → bcr_load_registry() + UI-state restoration
-</code></pre>
+<h3 id="section-2-2">2.2. 选择框与活动数据集<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>作用</th>
+<th>使用位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bcr_bind_active_picker()</code></td>
+<td>选择框跟随活动数据集，也会改变它。</td>
+<td><code>description</code>, <code>dataedition</code>, <code>filtration</code></td>
+</tr>
+<tr>
+<td><code>bcr_follow_active_picker()</code></td>
+<td>选择框跟随活动数据集；在其中选择只影响图形。</td>
+<td><code>barplot</code>, <code>heattree</code>, <code>phylotree</code>, <code>tax_quality</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-3">2.3. 保存项目<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<p><code>persist_current_project()</code> 调用 <code>bcr_save_registry()</code>，写入成功后再保存打开的选项卡和设置。数据集数量减少时，先把 <code>registry.rds</code> 复制为 <code>registry.backup.rds</code>；复制失败则不写入任何内容。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>bcr_save_registry()</code> 的返回值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TRUE</code></td>
+<td><code>registry.rds</code> 和 <code>manifest.rds</code> 均已写入。</td>
+</tr>
+<tr>
+<td><code>FALSE</code></td>
+<td>未写入任何内容，原来的 <code>registry.rds</code> 保持不变。</td>
+</tr>
+<tr>
+<td><code>"refused-empty"</code></td>
+<td>内存为空，而磁盘上的 <code>registry.rds</code> 含有数据集或无法读取。除非 <code>allow_empty = TRUE</code>，否则保留原文件。</td>
+</tr>
+<tr>
+<td><code>"manifest-failed"</code></td>
+<td><code>registry.rds</code> 已写入，<code>manifest.rds</code> 未写入。此时无法切换项目。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-4">2.4. 切换项目<a aria-label="Permalink" class="heading-anchor" href="#section-2-4">#</a></h3>
+<p>如果另一个窗口使用同一个 R 进程，<code>switch_to_project()</code> 会拒绝切换。随后它保存当前项目，把新文件夹写入 <code>save/projects/.current</code>，并重新加载页面。任何一步失败都会中止切换。</p>
+<p>只有一种保存被拒绝的情况仍可切换：内存为空，且磁盘上的 <code>registry.rds</code> 已保留。下一个会话通过 <code>bcr_take_pending_left_intact()</code> 告知用户。</p>
+<h3 id="section-2-5">2.5. ZIP 导出和项目复制<a aria-label="Permalink" class="heading-anchor" href="#section-2-5">#</a></h3>
+<p>导出或复制当前项目前会先保存。保存失败时，导出会显示错误，并打包上次保存的状态；复制同样使用上次保存的状态，但没有提示。</p>
+<p>导入时先把压缩包解压到 <code>save/projects/</code> 下，用 <code>bcr_find_project_root()</code> 查找项目文件夹，再改成未被占用的名称。</p>
+<h3 id="section-2-6">2.6. 清单各列的数据来源<a aria-label="Permalink" class="heading-anchor" href="#section-2-6">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对象属性</th>
+<th>显示内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filtration_log$parent_dataset</code></td>
+<td>来源“已筛选”和父级列。</td>
+</tr>
+<tr>
+<td><code>openmetabar_run</code></td>
+<td>没有父级时，来源为“OpenMetaBar”。</td>
+</tr>
+<tr>
+<td><code>dataset_meta</code></td>
+<td>备注和标签。</td>
+</tr>
+<tr>
+<td><code>edit_log</code>, <code>filtration_log$timestamp</code></td>
+<td>修改日期。</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="section-3">3. Shiny 输入<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>标识符</th>
+<th>Shiny 命名空间</th>
 <th>控件</th>
 <th>UI 来源</th>
 <th>服务器引用</th>
@@ -194,171 +287,178 @@
 <tbody>
 <tr>
 <td><code>ask_delete_project</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_datasets_server.R:727</code>, <code>mod_datasets_server.R:728</code></td>
+<td><code>mod_datasets_server.R:805</code>, <code>mod_datasets_server.R:806</code></td>
 </tr>
 <tr>
 <td><code>ask_rename_project</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:598</code></td>
-<td><code>mod_datasets_server.R:689</code></td>
+<td><code>mod_datasets_server.R:655</code></td>
+<td><code>mod_datasets_server.R:757</code></td>
 </tr>
 <tr>
 <td><code>close_ds_modal_top</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_datasets_server.R:81</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_datasets_server.R:53</code></td>
+<td><code>mod_datasets_server.R:71</code></td>
 </tr>
 <tr>
 <td><code>confirm_delete_project</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:744</code></td>
-<td><code>mod_datasets_server.R:749</code></td>
+<td><code>mod_datasets_server.R:822</code></td>
+<td><code>mod_datasets_server.R:827</code></td>
 </tr>
 <tr>
 <td><code>confirm_new_project</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:662</code></td>
-<td><code>mod_datasets_server.R:667</code></td>
+<td><code>mod_datasets_server.R:724</code></td>
+<td><code>mod_datasets_server.R:729</code></td>
 </tr>
 <tr>
 <td><code>confirm_rename_project</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:697</code></td>
-<td><code>mod_datasets_server.R:701</code></td>
+<td><code>mod_datasets_server.R:765</code></td>
+<td><code>mod_datasets_server.R:769</code></td>
 </tr>
 <tr>
 <td><code>confirm_restore</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:511</code></td>
-<td><code>mod_datasets_server.R:517</code></td>
+<td><code>mod_datasets_server.R:576</code></td>
+<td><code>mod_datasets_server.R:582</code></td>
 </tr>
 <tr>
 <td><code>del_confirm</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:403</code></td>
-<td><code>mod_datasets_server.R:408</code></td>
-</tr>
-<tr>
-<td><code>do_export_dl</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_datasets_ui.R:155</code></td>
-<td></td>
+<td><code>mod_datasets_server.R:442</code></td>
+<td><code>mod_datasets_server.R:447</code></td>
 </tr>
 <tr>
 <td><code>ds_act</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_datasets_server.R:248</code>, <code>mod_datasets_server.R:249</code>, <code>mod_datasets_server.R:250</code></td>
+<td><code>mod_datasets_server.R:275</code>, <code>mod_datasets_server.R:276</code>, <code>mod_datasets_server.R:277</code></td>
 </tr>
 <tr>
 <td><code>dup_confirm</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:373</code></td>
-<td><code>mod_datasets_server.R:378</code></td>
+<td><code>mod_datasets_server.R:401</code></td>
+<td><code>mod_datasets_server.R:406</code></td>
 </tr>
 <tr>
 <td><code>dup_name</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_datasets_server.R:369</code></td>
-<td><code>mod_datasets_server.R:381</code></td>
+<td><code>mod_datasets_server.R:395</code></td>
+<td><code>mod_datasets_server.R:410</code></td>
 </tr>
 <tr>
 <td><code>duplicate_project</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_datasets_server.R:713</code>, <code>mod_datasets_server.R:714</code></td>
+<td><code>mod_datasets_server.R:784</code>, <code>mod_datasets_server.R:785</code></td>
 </tr>
 <tr>
 <td><code>edit_confirm</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_server.R:306</code></td>
-<td><code>mod_datasets_server.R:327</code></td>
+<td><code>mod_datasets_server.R:333</code></td>
+<td><code>mod_datasets_server.R:353</code></td>
 </tr>
 <tr>
 <td><code>edit_name</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_datasets_server.R:292</code></td>
-<td><code>mod_datasets_server.R:338</code></td>
+<td><code>mod_datasets_server.R:319</code></td>
+<td><code>mod_datasets_server.R:364</code></td>
 </tr>
 <tr>
 <td><code>edit_note</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_datasets_server.R:332</code></td>
+<td><code>mod_datasets_server.R:358</code></td>
 </tr>
 <tr>
 <td><code>edit_tags</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_datasets_server.R:300</code></td>
-<td><code>mod_datasets_server.R:333</code></td>
-</tr>
-<tr>
-<td><code>export_project</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_datasets_ui.R:215</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>export_zip</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_datasets_ui.R:204</code></td>
-<td></td>
+<td><code>mod_datasets_server.R:327</code></td>
+<td><code>mod_datasets_server.R:359</code></td>
 </tr>
 <tr>
 <td><code>global_active</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_datasets_server.R:432</code>, <code>mod_datasets_server.R:433</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_datasets_ui.R:113</code></td>
+<td><code>mod_datasets_server.R:472</code>, <code>mod_datasets_server.R:479</code></td>
 </tr>
 <tr>
 <td><code>import_project_zip</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>fileInput</code></td>
-<td><code>mod_datasets_ui.R:211</code></td>
-<td><code>mod_datasets_server.R:798</code>, <code>mod_datasets_server.R:799</code></td>
+<td><code>mod_datasets_server.R:877</code></td>
+<td><code>mod_datasets_server.R:882</code>, <code>mod_datasets_server.R:883</code></td>
 </tr>
 <tr>
 <td><code>new_project</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_ui.R:186</code></td>
-<td><code>mod_datasets_server.R:650</code></td>
+<td><code>mod_datasets_ui.R:179</code></td>
+<td><code>mod_datasets_server.R:712</code></td>
 </tr>
 <tr>
 <td><code>new_project_name</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_datasets_server.R:657</code></td>
-<td><code>mod_datasets_server.R:668</code></td>
+<td><code>mod_datasets_server.R:719</code></td>
+<td><code>mod_datasets_server.R:730</code></td>
 </tr>
 <tr>
 <td><code>open_project</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>服务端输入 / 动态标识符</code></td>
 <td></td>
-<td><code>mod_datasets_server.R:682</code>, <code>mod_datasets_server.R:683</code></td>
+<td><code>mod_datasets_server.R:750</code>, <code>mod_datasets_server.R:751</code></td>
 </tr>
 <tr>
 <td><code>refresh_registry</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_ui.R:145</code></td>
-<td><code>mod_datasets_server.R:437</code></td>
+<td><code>mod_datasets_ui.R:138</code></td>
+<td><code>mod_datasets_server.R:485</code></td>
 </tr>
 <tr>
 <td><code>rename_project_name</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>textInput</code></td>
-<td><code>mod_datasets_server.R:693</code></td>
-<td><code>mod_datasets_server.R:702</code></td>
+<td><code>mod_datasets_server.R:761</code></td>
+<td><code>mod_datasets_server.R:770</code></td>
 </tr>
 <tr>
 <td><code>restore_session</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_ui.R:191</code></td>
-<td><code>mod_datasets_server.R:497</code></td>
+<td><code>mod_datasets_ui.R:184</code></td>
+<td><code>mod_datasets_server.R:553</code></td>
 </tr>
 <tr>
 <td><code>save_session</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_datasets_ui.R:181</code></td>
-<td><code>mod_datasets_server.R:475</code></td>
+<td><code>mod_datasets_ui.R:174</code></td>
+<td><code>mod_datasets_server.R:532</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -367,6 +467,7 @@
 <thead>
 <tr>
 <th>标识符</th>
+<th>Shiny 命名空间</th>
 <th>控件</th>
 <th>UI 来源</th>
 <th>服务器引用</th>
@@ -375,57 +476,80 @@
 <tbody>
 <tr>
 <td><code>current_project_line</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_datasets_ui.R:178</code></td>
-<td><code>mod_datasets_server.R:591</code></td>
+<td><code>mod_datasets_ui.R:171</code></td>
+<td><code>mod_datasets_server.R:648</code></td>
 </tr>
 <tr>
 <td><code>do_export_dl</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>downloadButton</code></td>
-<td><code>mod_datasets_ui.R:155</code></td>
-<td><code>mod_datasets_server.R:442</code></td>
+<td><code>mod_datasets_ui.R:148</code></td>
+<td><code>mod_datasets_server.R:498</code></td>
 </tr>
 <tr>
 <td><code>export_project</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>downloadButton</code></td>
-<td><code>mod_datasets_ui.R:215</code></td>
-<td><code>mod_datasets_server.R:454</code></td>
+<td><code>mod_datasets_ui.R:205</code></td>
+<td><code>mod_datasets_server.R:513</code></td>
 </tr>
 <tr>
 <td><code>export_size_note</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_datasets_ui.R:222</code></td>
-<td><code>mod_datasets_server.R:771</code></td>
+<td><code>mod_datasets_ui.R:214</code></td>
+<td><code>mod_datasets_server.R:847</code></td>
 </tr>
 <tr>
 <td><code>export_zip</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>downloadButton</code></td>
+<td><code>mod_datasets_ui.R:197</code></td>
+<td><code>mod_datasets_server.R:857</code></td>
+</tr>
+<tr>
+<td><code>import_zip_ui</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>uiOutput</code></td>
 <td><code>mod_datasets_ui.R:204</code></td>
-<td><code>mod_datasets_server.R:781</code></td>
+<td><code>mod_datasets_server.R:875</code></td>
 </tr>
 <tr>
 <td><code>project_list</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_datasets_ui.R:226</code></td>
-<td><code>mod_datasets_server.R:604</code></td>
+<td><code>mod_datasets_ui.R:218</code></td>
+<td><code>mod_datasets_server.R:661</code></td>
+</tr>
+<tr>
+<td><code>registry_notice</code></td>
+<td><code>modules/datasets</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_datasets_ui.R:137</code></td>
+<td><code>mod_datasets_server.R:174</code></td>
 </tr>
 <tr>
 <td><code>registry_table</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_datasets_server.R:190</code></td>
-<td><code>mod_datasets_server.R:193</code></td>
+<td><code>mod_datasets_server.R:195</code></td>
+<td><code>mod_datasets_server.R:198</code></td>
 </tr>
 <tr>
 <td><code>registry_wrap</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_datasets_ui.R:151</code></td>
-<td><code>mod_datasets_server.R:180</code></td>
+<td><code>mod_datasets_ui.R:144</code></td>
+<td><code>mod_datasets_server.R:185</code></td>
 </tr>
 <tr>
 <td><code>session_status</code></td>
+<td><code>modules/datasets</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_datasets_ui.R:197</code></td>
-<td><code>mod_datasets_server.R:537</code></td>
+<td><code>mod_datasets_ui.R:190</code></td>
+<td><code>mod_datasets_server.R:600</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -433,7 +557,7 @@
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>层</th>
+<th>检查对象</th>
 <th>函数</th>
 <th>作用</th>
 </tr>
@@ -441,33 +565,38 @@
 <tbody>
 <tr>
 <td>数据集名称</td>
-<td><code>bcr_clean_label()</code> / <code>bcr_make_unique_label()</code></td>
-<td>生成安全键并避免静默覆盖。</td>
+<td><code>bcr_clean_label()</code>, <code>bcr_make_unique_label()</code></td>
+<td>替换不允许的字符，名称重复时加编号。</td>
 </tr>
 <tr>
-<td>过滤谱系</td>
-<td><code>relabel_dataset_parents()</code></td>
-<td>更新或清除已识别后代中的 parent_dataset。</td>
+<td>项目名称</td>
+<td><code>bcr_project_name_taken()</code></td>
+<td>拒绝已被使用的名称，不区分大小写和首尾空格。</td>
 </tr>
 <tr>
-<td>持久化</td>
-<td><code>bcr_save_registry()</code></td>
-<td>原子写入注册表，并防止用空内存覆盖非空保存。</td>
+<td>项目文件夹</td>
+<td><code>bcr_resolve_project_slug()</code></td>
+<td>只接受直接位于 <code>save/projects/</code> 下的可见文件夹。</td>
+</tr>
+<tr>
+<td>无法读取的 <code>registry.rds</code></td>
+<td><code>bcr_registry_status()</code></td>
+<td>启动时返回 <code>broken</code>，并显示错误信息。</td>
 </tr>
 <tr>
 <td>当前项目</td>
-<td><code>.current</code> + <code>bcr_write_current_slug()</code></td>
-<td>保存下次启动时重新打开的 slug。</td>
+<td><code>bcr_write_current_slug()</code></td>
+<td>写入后重新读取 <code>.current</code>，内容不符时返回 <code>FALSE</code>。</td>
 </tr>
 <tr>
-<td>ZIP 归档</td>
+<td>ZIP 压缩包</td>
 <td><code>bcr_find_project_root()</code></td>
-<td>查找 registry.rds、manifest.rds 或已知历史目录。</td>
+<td>在根目录或下一级查找 <code>registry.rds</code>、<code>manifest.rds</code> 或历史记录文件夹。</td>
 </tr>
 <tr>
 <td>删除项目</td>
 <td><code>bcr_delete_project()</code></td>
-<td>拒绝删除当前项目，并验证目录确实消失。</td>
+<td>选项卡拒绝删除当前项目；文件夹仍存在时，函数返回 <code>FALSE</code>。</td>
 </tr>
 </tbody>
 </table></div>
@@ -484,16 +613,10 @@
 </thead>
 <tbody>
 <tr>
-<td><code>bcr_read_ui_params()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>60</td>
-<td>配置 层的内部辅助函数。</td>
-</tr>
-<tr>
 <td><code>bcr_capture_params()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>96</td>
-<td>配置 层的内部辅助函数。</td>
+<td>70</td>
+<td>收集随项目保存的设置。</td>
 </tr>
 </tbody>
 </table></div>
@@ -509,28 +632,10 @@
 </thead>
 <tbody>
 <tr>
-<td><code>session_path()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>469</td>
-<td>文件与序列化 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_current_pointer_path()</code></td>
+<td><code>bcr_write_rds_atomic()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>271</td>
-<td>文件与序列化 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_manifest_path()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>311</td>
-<td>文件与序列化 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_ui_state_path()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>26</td>
-<td>文件与序列化 层的内部辅助函数。</td>
+<td>374</td>
+<td>先在同一文件夹写临时文件，再重命名；中断时旧文件保持完整。</td>
 </tr>
 </tbody>
 </table></div>
@@ -546,220 +651,148 @@
 </thead>
 <tbody>
 <tr>
-<td><code>tr()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>27</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>fa_html()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>35</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
 <td><code>ds_kind()</code></td>
 <td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>89</td>
-<td>根据 filtration_log 和 openmetabar_run 推导显示的来源。</td>
-</tr>
-<tr>
-<td><code>ds_parent()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>95</td>
-<td>通用 层的内部辅助函数。</td>
+<td>76</td>
+<td>数据集的来源：已筛选、OpenMetaBar 或已加载。</td>
 </tr>
 <tr>
 <td><code>ds_last_modified()</code></td>
 <td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>100</td>
-<td>通用 层的内部辅助函数。</td>
+<td>87</td>
+<td><code>edit_log</code> 最后一行的日期，没有时取 <code>filtration_log</code> 的日期。</td>
 </tr>
 <tr>
 <td><code>ds_meta()</code></td>
 <td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>110</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>kind_badge()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>115</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>action_buttons()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>159</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>btn()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>160</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>row_slug()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>589</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>set_iv()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>612</td>
-<td>通用 层的内部辅助函数。</td>
+<td>97</td>
+<td>从 <code>dataset_meta</code> 属性读取备注和标签。</td>
 </tr>
 <tr>
 <td><code>bcr_make_unique_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>35</td>
-<td>通用 层的内部辅助函数。</td>
+<td>30</td>
+<td>依次添加 <code>_2</code>、<code>_3</code>……，直到名称可用。</td>
 </tr>
 <tr>
-<td><code>.bcr_or()</code></td>
+<td><code>.bcr_scrub_omb_credentials()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>46</td>
-<td>通用 层的内部辅助函数。</td>
+<td>14</td>
+<td>从设置中移除 OpenMetaBar 的密码和密钥。</td>
 </tr>
 <tr>
 <td><code>.bcr_name_fingerprint()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>52</td>
-<td>通用 层的内部辅助函数。</td>
+<td>47</td>
+<td>为不含拉丁字母的名称（如中文或印地语）计算一段短代码。</td>
 </tr>
 <tr>
 <td><code>bcr_slugify()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>66</td>
-<td>通用 层的内部辅助函数。</td>
+<td>59</td>
+<td>把项目名称转换为文件夹名称：小写、无重音、最多 80 个字符。</td>
 </tr>
 <tr>
 <td><code>bcr_set_pending_open()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>105</td>
-<td>通用 层的内部辅助函数。</td>
+<td>106</td>
+<td>在页面重新加载期间记住刚打开的项目。</td>
 </tr>
 <tr>
-<td><code>bcr_take_pending_open()</code></td>
+<td><code>bcr_set_pending_left_intact()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>109</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_register_session()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>126</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_unregister_session()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>132</td>
-<td>通用 层的内部辅助函数。</td>
+<td>117</td>
+<td>记住因内存为空而未保存就离开的项目。</td>
 </tr>
 <tr>
 <td><code>bcr_other_sessions()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>137</td>
-<td>通用 层的内部辅助函数。</td>
+<td>144</td>
+<td>统计同一 R 进程上打开的其他窗口数。</td>
 </tr>
 <tr>
-<td><code>norm()</code></td>
+<td><code>bcr_figure_time()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>183</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>norm()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>200</td>
-<td>通用 层的内部辅助函数。</td>
+<td>218</td>
+<td>图形的日期：从文件名读取，否则取文件修改日期。</td>
 </tr>
 <tr>
 <td><code>bcr_migrate_legacy_histories()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>222</td>
-<td>通用 层的内部辅助函数。</td>
+<td>246</td>
+<td>把最初版本的历史记录一次性移入 <code>sans-titre</code> 项目；无法移动的保持原位。</td>
 </tr>
 <tr>
 <td><code>bcr_read_current_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>273</td>
-<td>通用 层的内部辅助函数。</td>
+<td>322</td>
+<td>从 <code>save/projects/.current</code> 读取要打开的项目，否则使用默认项目。</td>
 </tr>
 <tr>
 <td><code>bcr_write_current_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>294</td>
-<td>通用 层的内部辅助函数。</td>
+<td>341</td>
+<td>写入该文件后重新读取，失败时返回 <code>FALSE</code>。</td>
 </tr>
 <tr>
-<td><code>bcr_read_manifest()</code></td>
+<td><code>bcr_update_figure_marks()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>375</td>
-<td>通用 层的内部辅助函数。</td>
+<td>402</td>
+<td>保存某个图形的收藏或标签，不影响其他图形。</td>
 </tr>
 <tr>
 <td><code>bcr_write_manifest()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>384</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_unique_slug()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>462</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>has_marker()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>548</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_is_nav_input()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>34</td>
-<td>通用 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_capture_nav()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>40</td>
-<td>通用 层的内部辅助函数。</td>
+<td>538</td>
+<td>写入显示名称、日期和数据集数量。</td>
 </tr>
 <tr>
 <td><code>bcr_is_param_input()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>89</td>
-<td>通用 层的内部辅助函数。</td>
+<td>63</td>
+<td>判断某个字段是否为需要保存的设置；按钮、导航和已排除的字段不算。</td>
 </tr>
 <tr>
-<td><code>.bcr_session_token()</code></td>
+<td><code>.bcr_hold_left()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>132</td>
-<td>通用 层的内部辅助函数。</td>
+<td>182</td>
+<td>放弃恢复某字段前的剩余时间：提供其值之前为 180 秒，之后为 30 秒；所在选项卡尚未请求的字段没有时限。</td>
+</tr>
+<tr>
+<td><code>bcr_pending_restore_ids()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>194</td>
+<td>仍在等待已保存值的字段。</td>
+</tr>
+<tr>
+<td><code>bcr_restore_next_expiry()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>211</td>
+<td>距下一次等待结束的秒数，没有时为 <code>Inf</code>；<code>app.R</code> 在此时收集设置。</td>
 </tr>
 <tr>
 <td><code>bcr_restore_param()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>165</td>
-<td>通用 层的内部辅助函数。</td>
+<td>258</td>
+<td>如果已保存的值在可选项中，则赋给选择框。</td>
 </tr>
 <tr>
 <td><code>bcr_restore_module_inputs()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>233</td>
-<td>通用 层的内部辅助函数。</td>
+<td>377</td>
+<td>一次性恢复某选项卡的简单字段。</td>
 </tr>
 <tr>
 <td><code>bcr_apply_nav()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>310</td>
-<td>通用 层的内部辅助函数。</td>
+<td>486</td>
+<td>重新打开已保存的子选项卡；主选项卡由 <code>app.R</code> 打开。</td>
+</tr>
+<tr>
+<td><code>bcr_redraw_memory()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>507</td>
+<td>切换语言后重绘某个区域时保留其设置。</td>
 </tr>
 </tbody>
 </table></div>
@@ -775,52 +808,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>45</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>74</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>open_edit_modal()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>284</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>open_dup_modal()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>358</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>open_delete_modal()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>390</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_read_ui_state()</code></td>
-<td><code>modules/_shared/_ui_state.R</code></td>
-<td>51</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
-</tr>
-<tr>
 <td><code>bcr_ui_state_prime()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>140</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
+<td>222</td>
+<td>在任何保存改写文件之前，读取一次已保存的设置。</td>
 </tr>
 <tr>
 <td><code>bcr_write_ui_state()</code></td>
 <td><code>modules/_shared/_ui_state.R</code></td>
-<td>286</td>
-<td>界面 / 渲染 层的内部辅助函数。</td>
+<td>465</td>
+<td>把设置合并到文件已有的设置中，因此尚未打开的选项卡会保留自己的设置。</td>
 </tr>
 </tbody>
 </table></div>
@@ -836,22 +833,10 @@
 </thead>
 <tbody>
 <tr>
-<td><code>fmt_size()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>583</td>
-<td>验证 / 格式化 层的内部辅助函数。</td>
-</tr>
-<tr>
 <td><code>bcr_clean_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>25</td>
-<td>验证 / 格式化 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_invalidate_size_cache()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>426</td>
-<td>验证 / 格式化 层的内部辅助函数。</td>
+<td>11</td>
+<td>把字母、数字、<code>_</code> 和 <code>-</code> 以外的字符替换为 <code>_</code>；没有剩余字符时返回 <code>dataset</code>。</td>
 </tr>
 </tbody>
 </table></div>
@@ -867,148 +852,506 @@
 </thead>
 <tbody>
 <tr>
-<td><code>mod_datasets_server()</code></td>
-<td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>21</td>
-<td>初始化数据集注册表、活动数据集选择器和项目管理器。</td>
-</tr>
-<tr>
 <td><code>reorder_dataset()</code></td>
 <td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>274</td>
-<td>仅重排 datasets() 中的条目，不修改对象内容。</td>
+<td>301</td>
+<td>把数据集在列表中移动一位。</td>
 </tr>
 <tr>
 <td><code>relabel_dataset_parents()</code></td>
 <td><code>modules/datasets/mod_datasets_server.R</code></td>
-<td>316</td>
-<td>重命名或删除后更新 parent_dataset 引用。</td>
+<td>342</td>
+<td>父级重命名时更新筛选数据集的记录，父级删除时清除该记录。</td>
 </tr>
 <tr>
-<td><code>bcr_project_slug()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>86</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td><code>bcr_trim_dataset_names()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>46</td>
+<td>去掉旧版本所存名称首尾的空格，并更新父级。</td>
 </tr>
 <tr>
-<td><code>bcr_set_project_slug()</code></td>
+<td><code>bcr_resolve_project_slug()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
 <td>89</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>项目的文件夹：原名存在时用原名，否则用转换后的名称。</td>
 </tr>
 <tr>
 <td><code>bcr_project_root()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>142</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>149</td>
+<td>当前项目的路径；文件夹不存在时会创建。</td>
 </tr>
 <tr>
 <td><code>bcr_project_dir()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>150</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
-</tr>
-<tr>
-<td><code>bcr_project_dir_rel()</code></td>
-<td><code>modules/_shared/_project_store.R</code></td>
-<td>160</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>157</td>
+<td>当前项目中某个子文件夹的路径，例如图形历史记录。</td>
 </tr>
 <tr>
 <td><code>bcr_register_project_resource()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>180</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>175</td>
+<td>把图形的网址指向当前项目文件夹，并在切换项目后更正。</td>
 </tr>
 <tr>
 <td><code>bcr_release_project_resources()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>199</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>192</td>
+<td>删除项目前移除它的网址。</td>
 </tr>
 <tr>
-<td><code>bcr_registry_path()</code></td>
+<td><code>bcr_set_aside_registry()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>308</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>418</td>
+<td>写入新文件之前，把无法读取的 <code>registry.rds</code> 改名为 <code>registry.unreadable-&lt;日期&gt;.rds</code>。</td>
 </tr>
 <tr>
 <td><code>bcr_save_registry()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>326</td>
-<td>将数据集、顺序和活动数据集写入 registry.rds。</td>
+<td>433</td>
+<td>写入 <code>registry.rds</code> 和 <code>manifest.rds</code>；四种返回值见上文。</td>
+</tr>
+<tr>
+<td><code>.bcr_saved_dataset_count()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>483</td>
+<td>磁盘上的数据集数量：取自 <code>manifest.rds</code>；若该文件比 <code>registry.rds</code> 旧，则重新统计。</td>
 </tr>
 <tr>
 <td><code>bcr_load_registry()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>348</td>
-<td>读取项目持久化的注册表。</td>
+<td>497</td>
+<td>读取数据集和活动数据集；文件缺失或无法读取时返回 <code>NULL</code>。</td>
 </tr>
 <tr>
 <td><code>bcr_registry_status()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>366</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>520</td>
+<td><code>registry.rds</code> 的状态：<code>none</code>（不存在）、<code>ok</code> 或 <code>broken</code>（无法读取）。</td>
 </tr>
 <tr>
 <td><code>bcr_project_size_bytes()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>410</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>561</td>
+<td>项目文件夹的大小，在内存中保留十五秒。</td>
 </tr>
 <tr>
 <td><code>bcr_list_projects()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>435</td>
-<td>列出并排序已持久化的项目。</td>
+<td>586</td>
+<td>项目列表，最近的在前。</td>
 </tr>
 <tr>
 <td><code>bcr_project_name_taken()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>474</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>632</td>
+<td>比较名称，不区分大小写和首尾空格。</td>
 </tr>
 <tr>
 <td><code>bcr_create_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>489</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>646</td>
+<td>创建空项目并返回其文件夹；名称已被使用时返回 <code>NULL</code>。</td>
 </tr>
 <tr>
 <td><code>bcr_rename_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>501</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>660</td>
+<td>更改显示名称，文件夹名称不变。</td>
 </tr>
 <tr>
 <td><code>bcr_delete_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>508</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>666</td>
+<td>删除文件夹；若仍存在则返回 <code>FALSE</code>。</td>
 </tr>
 <tr>
 <td><code>bcr_export_project_zip()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>524</td>
-<td>将完整项目目录打包为 ZIP。</td>
+<td>682</td>
+<td>打包项目文件夹，不含备份副本和 OpenMetaBar 的凭据。</td>
 </tr>
 <tr>
 <td><code>bcr_find_project_root()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>544</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>717</td>
+<td>在解压后的内容中查找项目文件夹。</td>
 </tr>
 <tr>
 <td><code>bcr_import_project_zip()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>565</td>
-<td>验证归档并将其解压为新项目。</td>
+<td>760</td>
+<td>把压缩包导入为新项目；其中没有项目时返回 <code>NULL</code>，磁盘有问题时报错。</td>
 </tr>
 <tr>
 <td><code>bcr_duplicate_project()</code></td>
 <td><code>modules/_shared/_project_store.R</code></td>
-<td>607</td>
-<td>Phyloseq / 数据集 层的内部辅助函数。</td>
+<td>807</td>
+<td>以新名称复制整个项目文件夹。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-7">6.7. 其他函数<a aria-label="Permalink" class="heading-anchor" href="#section-6-7">#</a></h3>
+<p>其余函数及其在代码中的位置。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标识符</th>
+<th>来源</th>
+<th>行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mod_datasets_server()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>fa_html()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>19</td>
+</tr>
+<tr>
+<td><code>autosave_delay_min()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>35</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>64</td>
+</tr>
+<tr>
+<td><code>ds_parent()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>82</td>
+</tr>
+<tr>
+<td><code>kind_badge()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>103</td>
+</tr>
+<tr>
+<td><code>action_buttons()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>150</td>
+</tr>
+<tr>
+<td><code>btn()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>152</td>
+</tr>
+<tr>
+<td><code>open_edit_modal()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>311</td>
+</tr>
+<tr>
+<td><code>open_dup_modal()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>384</td>
+</tr>
+<tr>
+<td><code>open_delete_modal()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>424</td>
+</tr>
+<tr>
+<td><code>ascii_filename()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>490</td>
+</tr>
+<tr>
+<td><code>session_path()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>526</td>
+</tr>
+<tr>
+<td><code>fmt_size()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>641</td>
+</tr>
+<tr>
+<td><code>row_slug()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>643</td>
+</tr>
+<tr>
+<td><code>set_iv()</code></td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+<td>671</td>
+</tr>
+<tr>
+<td><code>bcr_target_label()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>.bcr_sanitise_project_ui_file()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>.bcr_or()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>42</td>
+</tr>
+<tr>
+<td><code>.bcr_existing_project_dir()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>80</td>
+</tr>
+<tr>
+<td><code>bcr_project_slug()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>94</td>
+</tr>
+<tr>
+<td><code>bcr_set_project_slug()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>97</td>
+</tr>
+<tr>
+<td><code>bcr_take_pending_open()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>110</td>
+</tr>
+<tr>
+<td><code>bcr_take_pending_left_intact()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>121</td>
+</tr>
+<tr>
+<td><code>bcr_register_session()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>133</td>
+</tr>
+<tr>
+<td><code>bcr_unregister_session()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>139</td>
+</tr>
+<tr>
+<td><code>bcr_project_dir_rel()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>166</td>
+</tr>
+<tr>
+<td><code>norm()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>178</td>
+</tr>
+<tr>
+<td><code>norm()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>193</td>
+</tr>
+<tr>
+<td><code>bcr_path_below()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>209</td>
+</tr>
+<tr>
+<td><code>bcr_figure_stamp()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>231</td>
+</tr>
+<tr>
+<td><code>.bcr_rds_readable()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>281</td>
+</tr>
+<tr>
+<td><code>.bcr_fold_legacy_registry()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>290</td>
+</tr>
+<tr>
+<td><code>bcr_current_pointer_path()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>320</td>
+</tr>
+<tr>
+<td><code>bcr_registry_path()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>356</td>
+</tr>
+<tr>
+<td><code>bcr_manifest_path()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>359</td>
+</tr>
+<tr>
+<td><code>bcr_registry_backup_path()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>365</td>
+</tr>
+<tr>
+<td><code>bcr_read_figure_marks()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>393</td>
+</tr>
+<tr>
+<td><code>.bcr_registry_stamp()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>413</td>
+</tr>
+<tr>
+<td><code>bcr_read_manifest()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>529</td>
+</tr>
+<tr>
+<td><code>bcr_invalidate_size_cache()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>579</td>
+</tr>
+<tr>
+<td><code>bcr_project_exists()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>613</td>
+</tr>
+<tr>
+<td><code>bcr_unique_slug()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>621</td>
+</tr>
+<tr>
+<td><code>has_marker()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>721</td>
+</tr>
+<tr>
+<td><code>bcr_zip_refusal()</code></td>
+<td><code>modules/_shared/_project_store.R</code></td>
+<td>735</td>
+</tr>
+<tr>
+<td><code>bcr_ui_state_path()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>bcr_is_nav_input()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>bcr_capture_nav()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>21</td>
+</tr>
+<tr>
+<td><code>bcr_read_ui_state()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td><code>bcr_read_ui_params()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>.bcr_session_token()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>118</td>
+</tr>
+<tr>
+<td><code>.bcr_restore_ended()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>148</td>
+</tr>
+<tr>
+<td><code>bcr_restore_signal()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>155</td>
+</tr>
+<tr>
+<td><code>.bcr_mark_restoring()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>160</td>
+</tr>
+<tr>
+<td><code>.bcr_restore_landed()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>313</td>
+</tr>
+<tr>
+<td><code>bcr_offer_param()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>330</td>
+</tr>
+<tr>
+<td><code>bcr_saved_param()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>349</td>
+</tr>
+<tr>
+<td><code>bcr_saved_param_names()</code></td>
+<td><code>modules/_shared/_ui_state.R</code></td>
+<td>358</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">7. 使用的外部包与函数<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>该选项卡调用的软件包函数。R 基础函数（<code>sum</code>、<code>merge</code>、<code>data.frame</code> 等）不在此列出。</p>
+<p>本选项卡不改动丰度数据。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>包</th>
+<th>函数</th>
+<th>在 BarCodeR 中的用途</th>
+<th>主要来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对象与数据</td>
+<td><code>phyloseq</code></td>
+<td><code>phyloseq::nsamples()</code>, <code>phyloseq::ntaxa()</code></td>
+<td>统计清单中显示的样本数和分类单元数。</td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+</tr>
+<tr>
+<td>文件 / 系统</td>
+<td><code>zip</code></td>
+<td><code>zip::zipr()</code>, <code>zip::zip_append()</code>, <code>zip::unzip()</code></td>
+<td>写入和读取项目压缩包。</td>
+<td><code>modules/_shared/_project_store.R</code></td>
+</tr>
+<tr>
+<td>可视化 / 界面</td>
+<td><code>DT</code></td>
+<td><code>DT::DTOutput()</code>, <code>DT::renderDT()</code>, <code>DT::datatable()</code></td>
+<td>显示数据集清单。</td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+</tr>
+<tr>
+<td>可视化 / 界面</td>
+<td><code>htmltools</code></td>
+<td><code>htmltools::htmlEscape()</code></td>
+<td>把名称、备注和标签按文本显示，即使其中含有 HTML 标记。</td>
+<td><code>modules/datasets/mod_datasets_server.R</code></td>
+</tr>
+<tr>
+<td>可视化 / 界面</td>
+<td><code>shinyWidgets</code></td>
+<td><code>shinyWidgets::pickerInput()</code>, <code>shinyWidgets::updatePickerInput()</code></td>
+<td>显示活动数据集选择框。</td>
+<td><code>modules/datasets/mod_datasets_ui.R / mod_datasets_server.R</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1016,9 +1359,9 @@
   </main>
   <aside class="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <nav><a class="toc-l2" href="#section-1">1. 源文件</a><a class="toc-l2" href="#section-2">2. 架构与主要数据流</a><a class="toc-l3" href="#section-2-1">2.1. 反应式状态与内存</a><a class="toc-l3" href="#section-2-2">2.2. 可追溯链</a><a class="toc-l2" href="#section-3">3. Shiny 输入</a><a class="toc-l2" href="#section-4">4. Shiny 输出</a><a class="toc-l2" href="#section-5">5. 验证与完整性保护</a><a class="toc-l2" href="#section-6">6. 内部函数</a><a class="toc-l3" href="#section-6-1">6.1. 配置</a><a class="toc-l3" href="#section-6-2">6.2. 文件与序列化</a><a class="toc-l3" href="#section-6-3">6.3. 通用</a><a class="toc-l3" href="#section-6-4">6.4. 界面 / 渲染</a><a class="toc-l3" href="#section-6-5">6.5. 验证 / 格式化</a><a class="toc-l3" href="#section-6-6">6.6. Phyloseq / 数据集</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. 源文件</a><a class="toc-l2" href="#section-2">2. 架构与主要数据流</a><a class="toc-l3" href="#section-2-1">2.1. 反应式状态与内存</a><a class="toc-l3" href="#section-2-2">2.2. 选择框与活动数据集</a><a class="toc-l3" href="#section-2-3">2.3. 保存项目</a><a class="toc-l3" href="#section-2-4">2.4. 切换项目</a><a class="toc-l3" href="#section-2-5">2.5. ZIP 导出和项目复制</a><a class="toc-l3" href="#section-2-6">2.6. 清单各列的数据来源</a><a class="toc-l2" href="#section-3">3. Shiny 输入</a><a class="toc-l2" href="#section-4">4. Shiny 输出</a><a class="toc-l2" href="#section-5">5. 验证与完整性保护</a><a class="toc-l2" href="#section-6">6. 内部函数</a><a class="toc-l3" href="#section-6-1">6.1. 配置</a><a class="toc-l3" href="#section-6-2">6.2. 文件与序列化</a><a class="toc-l3" href="#section-6-3">6.3. 通用</a><a class="toc-l3" href="#section-6-4">6.4. 界面 / 渲染</a><a class="toc-l3" href="#section-6-5">6.5. 验证 / 格式化</a><a class="toc-l3" href="#section-6-6">6.6. Phyloseq / 数据集</a><a class="toc-l3" href="#section-6-7">6.7. 其他函数</a><a class="toc-l2" href="#section-7">7. 使用的外部包与函数</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · 数据集</span><span>文档版本 1.9.0</span></footer>
+<footer><span>BarCodeR · 数据集</span><span>文档版本 1.11.0</span></footer>
 </body>
 </html>

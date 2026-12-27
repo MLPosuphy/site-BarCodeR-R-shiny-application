@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>पैरामीटर — पद्धति संबंधी मार्गदर्शिकाएँ — BarCodeR</title>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
+</head>
+<body data-lang="hi" data-kind="guide" data-module="settings" data-no-result="इस पृष्ठ पर कोई परिणाम नहीं मिला।">
+<a class="skip-link" href="#doc-content">मुख्य सामग्री पर जाएँ</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">B</span><div><strong>BarCodeR दस्तावेज़</strong><small>ऑनलाइन दस्तावेज़</small></div></div>
+  <div class="top-actions">
+    <button id="back-to-app" type="button" class="back-to-app">↩ <span>BarCodeR पर वापस जाएँ</span></button>
+    <label class="sr-only" for="language-select">Language</label>
+    <select id="language-select" data-current-lang="hi" aria-label="Language">
+    <option value="fr" >Français</option><option value="en" >English</option><option value="es" >Español</option><option value="zh" >中文</option><option value="hi" selected>हिन्दी</option>
+    </select>
+    <button id="theme-toggle" type="button" aria-label="Theme">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="module-label">मॉड्यूल</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">पहले कदम</a>
+      
+    
+      <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
+      
+    
+      <a class="module-link " href="../input-data/guides-methodologiques.html">इनपुट डेटा</a>
+      
+    
+      <a class="module-link " href="../datasets/guides-methodologiques.html">डेटासेट</a>
+      
+    
+      <a class="module-link " href="../description/guides-methodologiques.html">विवरण</a>
+      
+    
+      <a class="module-link " href="../data-edition/guides-methodologiques.html">डेटा संपादन</a>
+      
+    
+      <a class="module-link " href="../filtration/guides-methodologiques.html">फ़िल्ट्रेशन</a>
+      
+    
+      <a class="module-link " href="../exploration/guides-methodologiques.html">अन्वेषण</a>
+      
+    
+      <a class="module-link " href="../analyse/guides-methodologiques.html">विश्लेषण</a>
+      
+    
+      <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
+      
+    
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">ऐप थीम</a>
+      
+    
+      <a class="module-link active" href="../settings/guides-methodologiques.html">पैरामीटर</a>
+      
+      <nav class="level-nav">
+        <a class="active" href="guides-methodologiques.html">पद्धति संबंधी मार्गदर्शिकाएँ</a>
+        <a class="" href="references-techniques.html">तकनीकी संदर्भ</a>
+      </nav>
+      
+    
+    <div class="version-block"><span>दस्तावेज़ संस्करण</span><strong>1.11.0</strong><span>निर्माण तिथि 2026-12-26</span></div>
+  </aside>
+  <main id="doc-content" class="content">
+    <div class="content-toolbar">
+      <div class="breadcrumbs"><a href="guides-methodologiques.html">पैरामीटर</a><span>›</span><span>पद्धति संबंधी मार्गदर्शिकाएँ</span></div>
+      <div class="search-wrap"><input id="doc-search" type="search" placeholder="इस पृष्ठ में खोजें…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="search-empty" class="search-empty" hidden>इस पृष्ठ पर कोई परिणाम नहीं मिला।</div>
+    <article class="doc-article"><h1 id="top">पैरामीटर — कार्यपद्धति मार्गदर्शिका</h1>
+<h2 id="section-1">1. इस टैब में क्या तय होता है<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
+<p><strong>पैरामीटर</strong> टैब में वे सेटिंग्स हैं जो सभी परियोजनाओं पर लागू होती हैं: ऑटोसेव, काम वहीं से शुरू करना जहाँ छोड़ा था, प्रारंभ पर भाषा और थीम, बीज, चित्रों का विभेदन, भंडारण और उपयोग की गणना। किसी विश्लेषण की सेटिंग्स (दूरी, सीमा, क्रमचय) उसी विश्लेषण के टैब में रहती हैं। यहाँ कुछ बदलने से पहले से निकाले गए परिणाम नहीं बदलते।</p>
+<p>सहेजने का कोई बटन नहीं है: हर बदलाव तुरंत सहेजा जाता है। अगर सहेजना विफल हो, तो संदेश दिखता है और पिछला मान लौट आता है।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>सेटिंग</th>
+<th>डिफ़ॉल्ट मान</th>
+<th>कब लागू होती है</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ऑटोसेव</td>
+<td>चालू, 10 मिनट</td>
+<td>तुरंत</td>
+</tr>
+<tr>
+<td>अंतिम टैब और सेटिंग्स</td>
+<td>चालू</td>
+<td>परियोजना अगली बार खोलने पर</td>
+</tr>
+<tr>
+<td>भाषा</td>
+<td>फ़्रेंच</td>
+<td>अगली बार शुरू करने पर</td>
+</tr>
+<tr>
+<td>थीम</td>
+<td>अंतिम उपयोग की गई थीम</td>
+<td>अगली बार शुरू करने पर</td>
+</tr>
+<tr>
+<td>बीज</td>
+<td>2026</td>
+<td>हर टैब पहली बार खोलने पर</td>
+</tr>
+<tr>
+<td>PNG का विभेदन</td>
+<td>150 dpi</td>
+<td>अगला चित्र निर्यात करने या सहेजने पर</td>
+</tr>
+<tr>
+<td>प्रति इतिहास रखे जाने वाले चित्र</td>
+<td>सभी</td>
+<td>केवल <strong>सीमा अभी लागू करें</strong> पर क्लिक करने पर</td>
+</tr>
+<tr>
+<td>उपयोग की गणना</td>
+<td>चालू</td>
+<td>तुरंत</td>
+</tr>
+</tbody>
+</table></div>
+<p>एक ही इंस्टॉलेशन पर खुली BarCodeR की दो विंडो यही सेटिंग्स साझा करती हैं। इन्हें एक समय में एक ही विंडो से बदलना बेहतर है।</p>
+<h2 id="section-2">2. स्वतः सहेजना<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
+<p>तय समय आने पर, अगर खुली परियोजना में बिना सहेजे बदलाव हों तो BarCodeR उसे सहेजता है। बदलाव न हों तो कुछ भी दोबारा नहीं लिखा जाता। अंतराल 1, 5, 10, 15, 30 या 60 मिनट का हो सकता है।</p>
+<p>ऑटोसेव चालू करने या अंतराल बदलने पर उलटी गिनती नए सिरे से शुरू होती है। जैसे ही सहेजने के लिए कुछ होता है, यह गिनती ऐप के ऊपर संकेतक के पास दिखती है। सेटिंग के नीचे लिखी अंतिम ऑटोसेव की तारीख केवल मौजूदा सत्र की होती है और उसमें हाथ से किए गए सेव नहीं गिने जाते।</p>
+<p>परियोजना के डेटासेट, खुला टैब और सेटिंग्स सहेजे जाते हैं। कोई गणना शुरू नहीं होती और इतिहास में कोई चित्र नहीं जुड़ता।</p>
+<p>ऑटोसेव विफल होने पर संदेश नहीं दिखता, क्योंकि वह हर अंतराल पर लौटता। अगर समय बीतने के बाद भी संकेतक पर <strong>असहेजे गए परिवर्तन</strong> लिखा रहे, तो हाथ से सहेजें: तब त्रुटि दिखाई जाएगी।</p>
+<h2 id="section-3">3. परियोजना को वहीं से शुरू करना<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
+<p><strong>अंतिम टैब और सेटिंग्स पुनर्स्थापित करें</strong> चालू हो तो परियोजना उसी टैब पर खुलती है जो आख़िर में देखा गया था, उसके उप-टैब और सेटिंग्स के साथ। किसी टैब की सेटिंग्स उसे पहली बार खोलने पर लौटती हैं और बदली जा सकती हैं। कुछ फ़ील्ड याद नहीं रखे जाते, और बीच में रुकी गणना दोबारा शुरू नहीं होती।</p>
+<p>परियोजना प्रबंधक से खोली गई परियोजना पहले <strong>डेटासेट</strong> दिखाती है, ताकि जाँचा जा सके कि सही परियोजना खुली है।</p>
+<p>सीधे <strong>अन्वेषण</strong> या <strong>विश्लेषण</strong> पर खुलने से शुरुआत में अधिक समय लगता है, क्योंकि ये टैब देर से लोड होते हैं। विकल्प बंद करके इससे बचा जा सकता है। याद रखी गई सेटिंग्स परियोजना में बनी रहती हैं और विकल्प फिर चालू करने पर लौट आती हैं।</p>
+<h2 id="section-4">4. प्रारंभ पर भाषा और थीम<a aria-label="Permalink" class="heading-anchor" href="#section-4">#</a></h2>
+<p><strong>प्रारंभ पर इंटरफ़ेस की भाषा</strong> से तय होता है कि ऐप किस भाषा में खुले: फ़्रेंच, अंग्रेज़ी, स्पेनिश, चीनी या हिन्दी। सत्र के दौरान ऊपर दाईं ओर के चयनकर्ता से भाषा कभी भी बदली जा सकती है।</p>
+<p>थीम के लिए दो विकल्प हैं:</p>
+<ul>
+<li><strong>अंतिम उपयोग की गई थीम पर लौटें</strong> से वह थीम खुलती है जो <strong>ऐप थीम</strong> में आख़िर में चुनी गई थी।</li>
+<li><strong>हमेशा एक निश्चित थीम से प्रारंभ करें</strong> से हर बार एक ही थीम खुलती है। <strong>ऐप थीम</strong> में आख़िर में चुनी गई थीम याद रहती है और पहला विकल्प फिर चुनने पर लौट आती है।</li>
+</ul>
+<h2 id="section-5">5. यादृच्छिक बीज<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<p>रेयरफ़ैक्शन, क्रमचय परीक्षण, NMDS और पुनर्नमूनाकरण में यादृच्छिक संख्याएँ इस्तेमाल होती हैं। वही डेटा और वही बीज हो तो परिणाम भी वही आता है, जब तक पैकेज के संस्करण या कोर की संख्या न बदले।</p>
+<p>यहाँ तय किया गया बीज 1 या उससे बड़ी पूर्ण संख्या होता है, डिफ़ॉल्ट <strong>2026</strong>। हर टैब पहली बार खुलने पर यही मान सुझाता है; पहले से खुला टैब अपना मान रखता है। इसे हर विश्लेषण में बदला जा सकता है, और गणना शुरू करते समय जो मान दिख रहा हो वही काम आता है। पुराने संस्करण का मान 0 हो तो उसे 2026 पढ़ा जाता है।</p>
+<h2 id="section-6">6. चित्रों का विभेदन<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<p><strong>निर्यात विभेदन</strong> डाउनलोड किए गए या इतिहास में सहेजे गए हर PNG पर लागू होता है। चित्र का आकार, अनुपात और पाठ का आकार नहीं बदलते, केवल पिक्सेल की संख्या बदलती है। 150 से 300 dpi करने पर हर किनारे पर पिक्सेल दोगुने होते हैं, यानी कुल मिलाकर चार गुना।</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>मान</th>
+<th>उपयोग</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>96 dpi</td>
+<td>स्क्रीन, हल्की फ़ाइलें</td>
+</tr>
+<tr>
+<td>150 dpi</td>
+<td>डिफ़ॉल्ट मान</td>
+</tr>
+<tr>
+<td>300 dpi</td>
+<td>प्रकाशन</td>
+</tr>
+<tr>
+<td>600 dpi</td>
+<td>बहुत ऊँचा विभेदन, भारी फ़ाइलें और अधिक मेमोरी</td>
+</tr>
+</tbody>
+</table></div>
+<p>गैलरी के छोटे चित्रों का आकार स्थिर रहता है।</p>
+<h2 id="section-7">7. भंडारण<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>यह पैनल परियोजनाओं (डेटासेट और चित्र) और सत्र की फ़ाइलों की जगह जोड़कर दिखाता है। ऐप, R और उसके पैकेज इसमें नहीं गिने जाते। नए चित्र सहेजने के बाद दोबारा गिनने के लिए <strong>ताज़ा करें</strong> पर क्लिक करें।</p>
+<h3 id="heading">चित्रों की संख्या सीमित करना<a aria-label="Permalink" class="heading-anchor" href="#heading">#</a></h3>
+<p><strong>प्रति इतिहास रखे जाने वाले चित्रों की संख्या</strong> में <strong>सब कुछ रखें</strong> (डिफ़ॉल्ट), 10, 25, 50 या 100 चुना जा सकता है। केवल चुनने से कुछ नहीं मिटता। <strong>सीमा अभी लागू करें</strong> बटन सभी परियोजनाओं में सीमा से अधिक चित्र खोजता है, उनके नाम और खाली होने वाली जगह बताता है और पुष्टि माँगता है। मिटाए गए चित्र वापस नहीं आते।</p>
+<ul>
+<li>हर गैलरी अपने सबसे नए चित्र रखती है, सभी प्रकार के ग्राफ़ मिलाकर। तारीख फ़ाइल के नाम से ली जाती है।</li>
+<li>ऑर्डिनेशन में किसी विधि के मुख्य और अतिरिक्त चित्र साथ गिने जाते हैं। Procrustes / GPA गैलरी में दोनों प्रकार शामिल हैं।</li>
+<li><strong>MultiView</strong> के पसंदीदा चित्र हमेशा रखे जाते हैं और सीमा में नहीं गिने जाते। किसी परियोजना की पसंदीदा वाली फ़ाइल पढ़ी न जा सके, तो उस परियोजना को छुआ नहीं जाता और उसका नाम दिखाया जाता है।</li>
+<li>किसी चित्र की छवि, डेटा और तालिकाएँ उसके टैग सहित एक साथ मिटती हैं। <strong>MultiView</strong> के संयोजन और ऑर्डिनेशन की अधूरी फ़ाइलें बनी रहती हैं।</li>
+<li>अगर बताई गई कोई फ़ाइल इस बीच बदल गई हो, तो कुछ नहीं मिटता और फिर से शुरू करना होता है। सूची बनने के बाद सहेजा गया चित्र बना रहता है।</li>
+</ul>
+<p>Barplot, Alpha, Venn, Heat Tree, टैक्सोनॉमिक गुणवत्ता या DAA के इतिहास में 100 से अधिक चित्र हो जाएँ, तो हर बार सहेजने पर एक संदेश यह बताता है।</p>
+<h3 id="heading-2">पुरानी आँकड़ा फ़ाइलें<a aria-label="Permalink" class="heading-anchor" href="#heading-2">#</a></h3>
+<p>पुराने संस्करण भेजने के लिए आँकड़े तैयार करते थे। अगर <code>save/telemetry</code> में ऐसी फ़ाइलें बची हों, तो पैनल उनका आकार और <strong>पुरानी आँकड़ा फ़ाइलें हटाएँ</strong> बटन दिखाता है, जो पुष्टि माँगता है। ये फ़ाइलें अब नहीं भेजी जातीं।</p>
+<h2 id="section-8">8. उपयोग की गणना<a aria-label="Permalink" class="heading-anchor" href="#section-8">#</a></h2>
+<p><strong>होम</strong> के <strong>उपयोग आँकड़े</strong> पैनल के लिए BarCodeR हर परियोजना में बिताया समय, खोलने की संख्या और उपयोग के दिन दर्ज करता है। कुछ भी भेजा नहीं जाता। ये मान <code>save/usage_stats.rds</code> में, परियोजनाओं से अलग रखे जाते हैं: निर्यात की गई परियोजना के साथ नहीं जाते और परियोजना मिटाने पर मिट जाते हैं।</p>
+<p>समय का अनुमान क्लिक, टाइपिंग और स्क्रॉल से लगता है। 5 मिनट से लंबा विराम नहीं गिना जाता। इसलिए बिना किसी क्रिया के चलने वाली लंबी गणना भी नहीं गिनी जाती।</p>
+<p><strong>बिताया समय और खोलने की संख्या गिनें</strong> स्विच तुरंत असर करता है, और पहले गिने गए मान दिखते रहते हैं। <strong>गणना मिटाएँ</strong> पुष्टि के बाद सभी परियोजनाओं की गिनती शून्य कर देता है। उसके बाद दिखने वाले सक्रिय दिन चित्रों की तारीखों से आते हैं। अगर किसी पुराने संस्करण में आँकड़े भेजने से मना किया गया था, तो गणना शुरू में बंद रहती है।</p>
+<h2 id="section-9">9. समस्या होने पर<a aria-label="Permalink" class="heading-anchor" href="#section-9">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>समस्या</th>
+<th>कारण</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ऑटोसेव कुछ नहीं करता</td>
+<td>सहेजने के लिए कुछ नहीं है: संकेतक पर <strong>परियोजना सहेजी गई</strong> लिखा है।</td>
+</tr>
+<tr>
+<td>अंतिम टैब वापस नहीं आता</td>
+<td>विकल्प बंद है, या परियोजना को परियोजना प्रबंधक से खोला गया।</td>
+</tr>
+<tr>
+<td>चुनी गई भाषा या थीम नहीं दिखती</td>
+<td>BarCodeR को फिर से शुरू करना होगा।</td>
+</tr>
+<tr>
+<td>किसी टैब में पुराना बीज बना है</td>
+<td>वह पहले से खुला था। बीज उसी टैब में बदलें या ऐप फिर से शुरू करें।</td>
+</tr>
+<tr>
+<td>संदेश कहता है कि सेटिंग्स फ़ाइल पढ़ी नहीं जा सकी</td>
+<td>पुरानी फ़ाइल <code>save</code> फ़ोल्डर में अलग रख दी जाती है। सेटिंग्स जाँचें, फिर ज़रूरत हो तो उपयोग की गणना दोबारा चालू करें।</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <aside class="toc" aria-label="इस पृष्ठ पर">
+    <div class="toc-title">इस पृष्ठ पर</div>
+    <nav><a class="toc-l2" href="#section-1">1. इस टैब में क्या तय होता है</a><a class="toc-l2" href="#section-2">2. स्वतः सहेजना</a><a class="toc-l2" href="#section-3">3. परियोजना को वहीं से शुरू करना</a><a class="toc-l2" href="#section-4">4. प्रारंभ पर भाषा और थीम</a><a class="toc-l2" href="#section-5">5. यादृच्छिक बीज</a><a class="toc-l2" href="#section-6">6. चित्रों का विभेदन</a><a class="toc-l2" href="#section-7">7. भंडारण</a><a class="toc-l3" href="#heading">चित्रों की संख्या सीमित करना</a><a class="toc-l3" href="#heading-2">पुरानी आँकड़ा फ़ाइलें</a><a class="toc-l2" href="#section-8">8. उपयोग की गणना</a><a class="toc-l2" href="#section-9">9. समस्या होने पर</a></nav>
+  </aside>
+</div>
+<footer><span>BarCodeR · पैरामीटर</span><span>दस्तावेज़ संस्करण 1.11.0</span></footer>
+</body>
+</html>

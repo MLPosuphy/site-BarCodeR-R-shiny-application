@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Filtration — Références techniques — BarCodeR</title>
-  <link rel="stylesheet" href="../../assets/documentation.css">
-  <script defer src="../../assets/documentation.js"></script>
+  <link rel="stylesheet" href="../../assets/documentation.css?v=09611a3e44">
+  <script defer src="../../assets/documentation.js?v=09611a3e44"></script>
 </head>
 <body data-lang="fr" data-kind="reference" data-module="filtration" data-no-result="Aucun résultat trouvé dans cette page.">
-<a class="skip-link" href="#doc-content">Références techniques</a>
+<a class="skip-link" href="#doc-content">Aller au contenu</a>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentation BarCodeR</strong><small>Documentation embarquée — fonctionne hors connexion</small></div></div>
+  <div class="brand"><span class="brand-mark">B</span><div><strong>Documentation BarCodeR</strong><small>Documentation en ligne</small></div></div>
   <div class="top-actions">
     <button id="back-to-app" type="button" class="back-to-app">↩ <span>Retour à BarCodeR</span></button>
     <label class="sr-only" for="language-select">Language</label>
@@ -24,6 +24,9 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="module-label">Modules</div>
+    
+      <a class="module-link " href="../first-steps/guides-methodologiques.html">Premiers pas</a>
+      
     
       <a class="module-link " href="../openmetabar/guides-methodologiques.html">OpenMetaBar</a>
       
@@ -57,7 +60,13 @@
       <a class="module-link " href="../multiview/guides-methodologiques.html">MultiView</a>
       
     
-    <div class="version-block"><span>Version de la documentation</span><strong>1.9.0</strong><span>Générée le 2026-08-06</span></div>
+      <a class="module-link " href="../app-theme/guides-methodologiques.html">App Theme</a>
+      
+    
+      <a class="module-link " href="../settings/guides-methodologiques.html">Paramètres</a>
+      
+    
+    <div class="version-block"><span>Version de la documentation</span><strong>1.11.0</strong><span>Générée le 2026-12-26</span></div>
   </aside>
   <main id="doc-content" class="content">
     <div class="content-toolbar">
@@ -66,84 +75,70 @@
     </div>
     <div id="search-empty" class="search-empty" hidden>Aucun résultat trouvé dans cette page.</div>
     <article class="doc-article"><h1 id="top">Filtration — Références techniques</h1>
-<p>Inventaire technique généré à partir du code réellement embarqué dans cette version de BarCodeR.</p>
-<blockquote>
-<p><strong>Cette page est régénérée par documentation-src/build_docs.py. Les noms de fonctions, identifiants et lignes proviennent du code source actuel.</strong></p>
-</blockquote>
+<p>Cette page décrit le code de l’onglet Filtration : fichiers, entrées, sorties, contrôles et fonctions. L’utilisation de l’onglet est décrite dans le guide.</p>
 <h2 id="section-1">1. Fichiers sources<a aria-label="Permalink" class="heading-anchor" href="#section-1">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Rôle</th>
-<th>Path</th>
+<th>Chemin</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Main filtering interface</td>
+<td>Interface des blocs</td>
 <td><code>modules/filtration/mod_filtration_ui.R</code></td>
 </tr>
 <tr>
-<td>Reactive filtering server</td>
+<td>Calcul, contrôle avant enregistrement et recettes</td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
 </tr>
 <tr>
-<td>Registry, inspection and export UI</td>
-<td><code>modules/filtration/io/mod_filtration_io_ui.R</code></td>
+<td>Enregistrement, tableau du projet et exports</td>
+<td><code>modules/filtration/io/</code></td>
 </tr>
 <tr>
-<td>Registry, inspection and export server</td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>Script R d’une recette</td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
 </tr>
 <tr>
-<td>Provenance carry-over</td>
+<td>Provenance recopiée sur le résultat</td>
 <td><code>modules/_shared/_provenance.R</code></td>
 </tr>
 <tr>
-<td>Dataset naming</td>
+<td>Règles des noms de datasets</td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
 </tr>
 <tr>
-<td>Phyloseq integrity guard</td>
-<td><code>modules/_shared/_ps_guard.R</code></td>
-</tr>
-<tr>
-<td>Active-dataset synchronization</td>
+<td>Lien entre le sélecteur et le dataset actif</td>
 <td><code>modules/_shared/_active_dataset_sync.R</code></td>
 </tr>
 <tr>
-<td>Application integration</td>
-<td><code>app.R</code></td>
-</tr>
-<tr>
-<td>Documentation source</td>
+<td>Source de la documentation</td>
 <td><code>documentation-src/fr/filtration/</code></td>
 </tr>
 <tr>
-<td>Generated documentation</td>
+<td>Documentation générée</td>
 <td><code>www/documentation/fr/filtration/</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="section-2">2. Architecture et flux principaux<a aria-label="Permalink" class="heading-anchor" href="#section-2">#</a></h2>
-<pre tabindex="0"><code class="language-text">datasets() + active_ds()
-  → selected_ds_filtration
-  → reactive block parameters
-  → ps_filtered()
-      taxonomy
-      → abundance
-      → samples
-      → sequences
-  → filtration_log
-  → temporary result
-</code></pre>
-<pre tabindex="0"><code class="language-text">temporary filtered phyloseq
-  → save name normalization
-  → optional overwrite confirmation
-  → bcr_guard_ps()
-  → add_dataset() / datasets()
-  → active_ds()
-  → explicit project save in Datasets
+<p><code>ps_filtered()</code> repart toujours du dataset parent et refait les quatre étapes à chaque réglage. <code>datasets()</code> ne change qu’à l’enregistrement.</p>
+<pre tabindex="0"><code class="language-text">settings
+  → ps_raw()                         parent dataset
+  → ps_filtered()                    metadata conditions complete, else NULL
+      steps in filter_order(): step_tax, step_abund, step_samples, step_seq
+      ab_drop_empty_taxa             last, after the four steps
+      attr(ps, "filtration_log"), bcr_carry_provenance()
+  → filtration_effect()              cascade and consequences
+
+save_filtered
+  → filtration_preflight()           blocker, warning or nothing
+  → fl_start_save() → add_dataset() → after_save() → active_ds()
+
+flt_recipe_save
+  → build_params() → filter_recipes.rds in the project folder
 </code></pre>
 <h3 id="section-2-1">2.1. État réactif et mémoire<a aria-label="Permalink" class="heading-anchor" href="#section-2-1">#</a></h3>
 <div class="table-wrap"><table>
@@ -155,304 +150,442 @@
 </thead>
 <tbody>
 <tr>
-<td><code>selected_ds_filtration</code></td>
-<td>Dataset parent synchronisé avec active_ds().</td>
+<td><code>filter_order()</code></td>
+<td>Ordre des étapes. Écrit avec les réglages du projet à chaque changement.</td>
 </tr>
 <tr>
-<td><code>ps_filtered()</code></td>
-<td>Objet phyloseq temporaire recalculé automatiquement à chaque paramètre actif.</td>
+<td><code>filter_states()</code></td>
+<td>État de chaque bloc : <code>off</code>, <code>ok</code> ou <code>incomplete</code>.</td>
 </tr>
 <tr>
-<td><code>advanced_conditions</code></td>
-<td>Liste réactive des conditions metadata combinées par ET.</td>
+<td><code>filters_paused()</code></td>
+<td>Suspend le calcul après un enregistrement, jusqu’à ce que les quatre blocs soient décochés.</td>
 </tr>
 <tr>
-<td><code>filtration_log</code></td>
-<td>Attribut du résultat contenant dimensions, textes, paramètres et éléments supprimés.</td>
+<td><code>meta_filters()</code></td>
+<td>Conditions ajoutées sur les métadonnées.</td>
 </tr>
 <tr>
-<td><code>pending_overwrite_name</code></td>
-<td>Nom nettoyé en attente de confirmation avant écrasement d’un autre dataset.</td>
+<td><code>recipes_r()</code></td>
+<td>Recettes du projet, relues dans <code>filter_recipes.rds</code> après chaque écriture.</td>
 </tr>
 <tr>
-<td><code>datasets()</code> / <code>active_ds()</code></td>
-<td>Registre global mis à jour uniquement lors de l’enregistrement.</td>
+<td><code>rv$pending_save</code></td>
+<td>Dataset et nom en attente de confirmation avant un remplacement.</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-2">2.2. Validation et garde d’intégrité<a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
+<h3 id="section-2-2">2.2. Contenu de <code>filtration_log</code><a aria-label="Permalink" class="heading-anchor" href="#section-2-2">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Couche</th>
-<th>Fonction</th>
-<th>Effet</th>
+<th>Élément</th>
+<th>Contenu</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Ordre fixe</td>
-<td><code>ps_filtered()</code></td>
-<td>Applique taxonomie → abondance → échantillons → séquences en un seul passage.</td>
+<td><code>parent_dataset</code>, <code>origin_dataset</code></td>
+<td>Parent direct et premier dataset de la chaîne.</td>
 </tr>
 <tr>
-<td>Protection taxons</td>
-<td><code>safe_prune_taxa()</code></td>
-<td>Refuse une étape qui supprimerait tous les taxons.</td>
+<td><code>parent_replaced</code></td>
+<td><code>TRUE</code> si le résultat a pris le nom du parent.</td>
 </tr>
 <tr>
-<td>Protection échantillons</td>
-<td><code>safe_prune_samples()</code></td>
-<td>Refuse une étape qui supprimerait tous les échantillons.</td>
+<td><code>history</code></td>
+<td>Logs des filtrations précédentes, dans l’ordre.</td>
 </tr>
 <tr>
-<td>Séquences</td>
-<td><code>get_refseq_aligned()</code></td>
-<td>Aligne les RefSeq et conserve sans test les ASV non couvertes en cas de couverture partielle.</td>
+<td><code>before</code>, <code>after</code>, <code>trace</code></td>
+<td>Nombre de taxons et d’échantillons avant et après. <code>trace</code> y ajoute les reads après chaque étape.</td>
 </tr>
 <tr>
-<td>Traçabilité</td>
-<td><code>filtration_log$params</code></td>
-<td>Stocke les paramètres structurés indépendamment des textes localisés.</td>
+<td><code>params</code></td>
+<td>Réglages des quatre blocs et ordre, produits par <code>build_params()</code>.</td>
 </tr>
 <tr>
-<td>Enregistrement</td>
-<td>sous-module <code>io</code></td>
-<td>Ajoute ou écrase datasets(); un nom vide remplace le parent.</td>
+<td><code>lines</code></td>
+<td>Texte du log, en anglais, avec un niveau <code>STEP</code>, <code>DATA</code>, <code>INFO</code>, <code>WARN</code> ou <code>FAIL</code>.</td>
 </tr>
 <tr>
-<td>Intégrité</td>
-<td><code>bcr_guard_ps()</code></td>
-<td>Vérifie OTU, échantillons et taxonomie avant insertion dans le registre.</td>
+<td><code>removed_taxa</code>, <code>removed_samples</code></td>
+<td>Éléments retirés, avec leurs valeurs dans le parent.</td>
 </tr>
 </tbody>
 </table></div>
+<h3 id="section-2-3">2.3. Comptages manquants et variables logiques<a aria-label="Permalink" class="heading-anchor" href="#section-2-3">#</a></h3>
+<p><code>otu_to_mat()</code> remplace un comptage manquant par 0 avant tout calcul. Le contrôle avant enregistrement donne leur nombre.</p>
+<p><code>samp_meta_condition_ui</code> propose les valeurs <code>TRUE</code> et <code>FALSE</code> d’une colonne logique, comme celles d’une colonne de texte.</p>
+<h3 id="section-2-4">2.4. Séquences incomplètes<a aria-label="Permalink" class="heading-anchor" href="#section-2-4">#</a></h3>
+<p>BarCodeR refuse un FASTA qui ne couvre pas tous les taxons. Un fichier <code>.rds</code> préparé ailleurs peut toutefois contenir une <code>refseq()</code> incomplète. <code>step_seq()</code> laisse alors passer les taxons sans séquence et l’écrit dans le log. Mais <code>phyloseq::prune_taxa()</code> ne garde que les taxons présents dans toutes les tables : ces taxons disparaissent dès qu’une étape applique un retrait.</p>
 <h2 id="section-3">3. Entrées Shiny<a aria-label="Permalink" class="heading-anchor" href="#section-3">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Identifiant</th>
+<th>Espace Shiny</th>
 <th>Widget</th>
-<th>UI Source</th>
+<th>Source UI</th>
 <th>Références serveur</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><code>ab_drop_empty_taxa</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>checkboxInput</code></td>
+<td><code>mod_filtration_ui.R:471</code></td>
+<td><code>mod_filtration_server.R:363</code>, <code>mod_filtration_server.R:592</code>, <code>mod_filtration_server.R:1533</code>, <code>mod_filtration_server.R:2326</code>, <code>mod_filtration_server.R:2534</code>, <code>mod_filtration_server.R:2550</code></td>
+</tr>
+<tr>
 <td><code>ab_min_rel_abund</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:170</code></td>
-<td><code>mod_filtration_server.R:257</code>, <code>mod_filtration_server.R:483</code>, <code>mod_filtration_server.R:1027</code>, <code>mod_filtration_server.R:1437</code>, <code>mod_filtration_server.R:2071</code></td>
+<td><code>mod_filtration_ui.R:459</code></td>
+<td><code>mod_filtration_server.R:361</code>, <code>mod_filtration_server.R:589</code>, <code>mod_filtration_server.R:1191</code>, <code>mod_filtration_server.R:1532</code>, <code>mod_filtration_server.R:1849</code>, <code>mod_filtration_server.R:2521</code></td>
 </tr>
 <tr>
 <td><code>ab_min_samples</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:159</code></td>
-<td><code>mod_filtration_server.R:256</code>, <code>mod_filtration_server.R:482</code>, <code>mod_filtration_server.R:1006</code>, <code>mod_filtration_server.R:1436</code>, <code>mod_filtration_server.R:2070</code></td>
+<td><code>mod_filtration_ui.R:448</code></td>
+<td><code>mod_filtration_server.R:360</code>, <code>mod_filtration_server.R:588</code>, <code>mod_filtration_server.R:1172</code>, <code>mod_filtration_server.R:1531</code>, <code>mod_filtration_server.R:1848</code>, <code>mod_filtration_server.R:2520</code></td>
 </tr>
 <tr>
 <td><code>ab_min_total_reads</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:148</code></td>
-<td><code>mod_filtration_server.R:255</code>, <code>mod_filtration_server.R:481</code>, <code>mod_filtration_server.R:985</code>, <code>mod_filtration_server.R:1435</code>, <code>mod_filtration_server.R:2069</code></td>
+<td><code>mod_filtration_ui.R:437</code></td>
+<td><code>mod_filtration_server.R:359</code>, <code>mod_filtration_server.R:587</code>, <code>mod_filtration_server.R:1153</code>, <code>mod_filtration_server.R:1530</code>, <code>mod_filtration_server.R:1847</code>, <code>mod_filtration_server.R:2519</code></td>
 </tr>
 <tr>
 <td><code>add_meta_filter</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>actionButton</code></td>
-<td><code>mod_filtration_ui.R:260</code></td>
-<td><code>mod_filtration_server.R:800</code></td>
-</tr>
-<tr>
-<td><code>confirm_overwrite</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_filtration_io_server.R:234</code></td>
-<td><code>mod_filtration_io_server.R:273</code></td>
+<td><code>mod_filtration_ui.R:556</code></td>
+<td><code>mod_filtration_server.R:933</code></td>
 </tr>
 <tr>
 <td><code>enable_abund</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>checkboxInput</code></td>
-<td><code>mod_filtration_ui.R:137</code></td>
-<td><code>mod_filtration_server.R:253</code>, <code>mod_filtration_server.R:386</code>, <code>mod_filtration_server.R:479</code>, <code>mod_filtration_server.R:1431</code>, <code>mod_filtration_server.R:2068</code></td>
+<td><code>mod_filtration_ui.R:425</code></td>
+<td><code>mod_filtration_server.R:357</code>, <code>mod_filtration_server.R:477</code>, <code>mod_filtration_server.R:478</code>, <code>mod_filtration_server.R:495</code>, <code>mod_filtration_server.R:585</code>, <code>mod_filtration_server.R:1529</code>, <code>mod_filtration_server.R:1843</code>, <code>mod_filtration_server.R:2326</code></td>
 </tr>
 <tr>
 <td><code>enable_samples</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>checkboxInput</code></td>
-<td><code>mod_filtration_ui.R:198</code></td>
-<td><code>mod_filtration_server.R:263</code>, <code>mod_filtration_server.R:389</code>, <code>mod_filtration_server.R:491</code>, <code>mod_filtration_server.R:1173</code>, <code>mod_filtration_server.R:1503</code>, <code>mod_filtration_server.R:2074</code></td>
+<td><code>mod_filtration_ui.R:494</code></td>
+<td><code>mod_filtration_server.R:367</code>, <code>mod_filtration_server.R:477</code>, <code>mod_filtration_server.R:478</code>, <code>mod_filtration_server.R:498</code>, <code>mod_filtration_server.R:598</code>, <code>mod_filtration_server.R:1536</code>, <code>mod_filtration_server.R:1562</code>, <code>mod_filtration_server.R:1919</code></td>
 </tr>
 <tr>
 <td><code>enable_seq</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>checkboxInput</code></td>
-<td><code>mod_filtration_ui.R:282</code></td>
-<td><code>mod_filtration_server.R:358</code>, <code>mod_filtration_server.R:392</code>, <code>mod_filtration_server.R:512</code>, <code>mod_filtration_server.R:1741</code>, <code>mod_filtration_server.R:2082</code></td>
+<td><code>mod_filtration_ui.R:578</code></td>
+<td><code>mod_filtration_server.R:454</code>, <code>mod_filtration_server.R:477</code>, <code>mod_filtration_server.R:478</code>, <code>mod_filtration_server.R:501</code>, <code>mod_filtration_server.R:619</code>, <code>mod_filtration_server.R:1544</code>, <code>mod_filtration_server.R:2154</code>, <code>mod_filtration_server.R:2593</code></td>
 </tr>
 <tr>
 <td><code>enable_tax</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>checkboxInput</code></td>
-<td><code>mod_filtration_ui.R:65</code></td>
-<td><code>mod_filtration_server.R:243</code>, <code>mod_filtration_server.R:383</code>, <code>mod_filtration_server.R:468</code>, <code>mod_filtration_server.R:1359</code>, <code>mod_filtration_server.R:2061</code></td>
+<td><code>mod_filtration_ui.R:344</code></td>
+<td><code>mod_filtration_server.R:347</code>, <code>mod_filtration_server.R:477</code>, <code>mod_filtration_server.R:478</code>, <code>mod_filtration_server.R:492</code>, <code>mod_filtration_server.R:574</code>, <code>mod_filtration_server.R:1522</code>, <code>mod_filtration_server.R:1768</code></td>
 </tr>
 <tr>
-<td><code>export_biom</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:460</code></td>
-<td></td>
+<td><code>flt_move</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_filtration_server.R:2839</code></td>
+<td><code>mod_filtration_server.R:3022</code>, <code>mod_filtration_server.R:3023</code></td>
 </tr>
 <tr>
-<td><code>export_meta</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:459</code></td>
-<td></td>
+<td><code>flt_order_reset</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>Shiny.setInputValue</code></td>
+<td><code>mod_filtration_server.R:2877</code></td>
+<td><code>mod_filtration_server.R:3034</code></td>
 </tr>
 <tr>
-<td><code>export_otu</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:457</code></td>
+<td><code>flt_recipe_apply</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
 <td></td>
+<td><code>mod_filtration_server.R:2958</code>, <code>mod_filtration_server.R:2960</code></td>
 </tr>
 <tr>
-<td><code>export_tax</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:458</code></td>
+<td><code>flt_recipe_code</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
 <td></td>
+<td><code>mod_filtration_server.R:2974</code>, <code>mod_filtration_server.R:2976</code></td>
 </tr>
 <tr>
-<td><code>project_table_rows_selected</code></td>
-<td><code>server-only / dynamic</code></td>
+<td><code>flt_recipe_del</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
 <td></td>
-<td><code>mod_filtration_io_server.R:428</code>, <code>mod_filtration_io_server.R:470</code></td>
+<td><code>mod_filtration_server.R:3011</code>, <code>mod_filtration_server.R:3013</code></td>
+</tr>
+<tr>
+<td><code>flt_recipe_save</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_filtration_ui.R:322</code></td>
+<td><code>mod_filtration_server.R:2926</code></td>
+</tr>
+<tr>
+<td><code>recipe_name</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_filtration_ui.R:315</code></td>
+<td><code>mod_filtration_server.R:2927</code></td>
 </tr>
 <tr>
 <td><code>samp_meta_num_comp</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_filtration_server.R:748</code></td>
-<td><code>mod_filtration_server.R:289</code>, <code>mod_filtration_server.R:734</code>, <code>mod_filtration_server.R:1189</code>, <code>mod_filtration_server.R:1602</code>, <code>mod_filtration_server.R:2008</code></td>
+<td><code>mod_filtration_server.R:872</code></td>
+<td><code>mod_filtration_server.R:388</code>, <code>mod_filtration_server.R:857</code>, <code>mod_filtration_server.R:1466</code>, <code>mod_filtration_server.R:1578</code>, <code>mod_filtration_server.R:2014</code></td>
 </tr>
 <tr>
 <td><code>samp_meta_op</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_filtration_server.R:742</code></td>
-<td><code>mod_filtration_server.R:288</code>, <code>mod_filtration_server.R:298</code>, <code>mod_filtration_server.R:746</code>, <code>mod_filtration_server.R:777</code>, <code>mod_filtration_server.R:1186</code>, <code>mod_filtration_server.R:1599</code>, <code>mod_filtration_server.R:2007</code>, <code>mod_filtration_server.R:2016</code></td>
+<td><code>mod_filtration_server.R:866</code>, <code>mod_filtration_server.R:895</code></td>
+<td><code>mod_filtration_server.R:387</code>, <code>mod_filtration_server.R:397</code>, <code>mod_filtration_server.R:870</code>, <code>mod_filtration_server.R:899</code>, <code>mod_filtration_server.R:1465</code>, <code>mod_filtration_server.R:1474</code>, <code>mod_filtration_server.R:1575</code>, <code>mod_filtration_server.R:2011</code></td>
 </tr>
 <tr>
 <td><code>samp_meta_val</code></td>
-<td><code>numericInput</code></td>
-<td><code>mod_filtration_server.R:754</code></td>
-<td><code>mod_filtration_server.R:290</code>, <code>mod_filtration_server.R:299</code>, <code>mod_filtration_server.R:300</code>, <code>mod_filtration_server.R:735</code>, <code>mod_filtration_server.R:1190</code>, <code>mod_filtration_server.R:1201</code>, <code>mod_filtration_server.R:1603</code>, <code>mod_filtration_server.R:1625</code>…</td>
+<td><code>modules/filtration</code></td>
+<td><code>numericInput / pickerInput</code></td>
+<td><code>mod_filtration_server.R:878</code>, <code>mod_filtration_server.R:901</code></td>
+<td><code>mod_filtration_server.R:389</code>, <code>mod_filtration_server.R:398</code>, <code>mod_filtration_server.R:399</code>, <code>mod_filtration_server.R:858</code>, <code>mod_filtration_server.R:912</code>, <code>mod_filtration_server.R:913</code>, <code>mod_filtration_server.R:1467</code>, <code>mod_filtration_server.R:1475</code>, <code>mod_filtration_server.R:1579</code>, <code>mod_filtration_server.R:1590</code>, <code>mod_filtration_server.R:2015</code>, <code>mod_filtration_server.R:2037</code></td>
 </tr>
 <tr>
 <td><code>samp_meta_val2</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_server.R:759</code></td>
-<td><code>mod_filtration_server.R:291</code>, <code>mod_filtration_server.R:736</code>, <code>mod_filtration_server.R:1191</code>, <code>mod_filtration_server.R:1604</code>, <code>mod_filtration_server.R:2010</code></td>
+<td><code>mod_filtration_server.R:883</code></td>
+<td><code>mod_filtration_server.R:390</code>, <code>mod_filtration_server.R:859</code>, <code>mod_filtration_server.R:1468</code>, <code>mod_filtration_server.R:1580</code>, <code>mod_filtration_server.R:2016</code></td>
 </tr>
 <tr>
 <td><code>samp_meta_var</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_filtration_ui.R:243</code></td>
-<td><code>mod_filtration_server.R:278</code>, <code>mod_filtration_server.R:498</code>, <code>mod_filtration_server.R:716</code>, <code>mod_filtration_server.R:1076</code>, <code>mod_filtration_server.R:1175</code>, <code>mod_filtration_server.R:1555</code>, <code>mod_filtration_server.R:1996</code>, <code>mod_filtration_server.R:1997</code></td>
+<td><code>mod_filtration_ui.R:539</code></td>
+<td><code>mod_filtration_server.R:377</code>, <code>mod_filtration_server.R:605</code>, <code>mod_filtration_server.R:798</code>, <code>mod_filtration_server.R:839</code>, <code>mod_filtration_server.R:1234</code>, <code>mod_filtration_server.R:1454</code>, <code>mod_filtration_server.R:1455</code>, <code>mod_filtration_server.R:1564</code>, <code>mod_filtration_server.R:1967</code></td>
 </tr>
 <tr>
 <td><code>samp_min_reads</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:209</code></td>
-<td><code>mod_filtration_server.R:268</code>, <code>mod_filtration_server.R:494</code>, <code>mod_filtration_server.R:1048</code>, <code>mod_filtration_server.R:1509</code>, <code>mod_filtration_server.R:2075</code></td>
+<td><code>mod_filtration_ui.R:505</code></td>
+<td><code>mod_filtration_server.R:370</code>, <code>mod_filtration_server.R:601</code>, <code>mod_filtration_server.R:1210</code>, <code>mod_filtration_server.R:1537</code>, <code>mod_filtration_server.R:1923</code>, <code>mod_filtration_server.R:2522</code></td>
 </tr>
 <tr>
 <td><code>samp_min_richness</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:218</code></td>
-<td><code>mod_filtration_server.R:268</code>, <code>mod_filtration_server.R:495</code>, <code>mod_filtration_server.R:1068</code>, <code>mod_filtration_server.R:1510</code>, <code>mod_filtration_server.R:2076</code></td>
+<td><code>mod_filtration_ui.R:514</code></td>
+<td><code>mod_filtration_server.R:370</code>, <code>mod_filtration_server.R:602</code>, <code>mod_filtration_server.R:1228</code>, <code>mod_filtration_server.R:1538</code>, <code>mod_filtration_server.R:1924</code>, <code>mod_filtration_server.R:2523</code></td>
 </tr>
 <tr>
 <td><code>samp_name_op</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_filtration_ui.R:231</code></td>
-<td><code>mod_filtration_server.R:695</code>, <code>mod_filtration_server.R:1558</code>, <code>mod_filtration_server.R:1990</code></td>
+<td><code>mod_filtration_ui.R:527</code></td>
+<td><code>mod_filtration_server.R:255</code>, <code>mod_filtration_server.R:809</code>, <code>mod_filtration_server.R:1448</code>, <code>mod_filtration_server.R:1970</code></td>
 </tr>
 <tr>
 <td><code>samp_name_values</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:230</code></td>
-</tr>
-<tr>
-<td><code>save_filtered</code></td>
-<td><code>actionButton</code></td>
-<td><code>mod_filtration_io_ui.R:29</code></td>
-<td><code>mod_filtration_io_server.R:144</code></td>
-</tr>
-<tr>
-<td><code>save_label</code></td>
-<td><code>textInput</code></td>
-<td><code>mod_filtration_io_ui.R:16</code></td>
-<td><code>mod_filtration_io_server.R:153</code>, <code>mod_filtration_io_server.R:317</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_filtration_server.R:813</code></td>
+<td><code>mod_filtration_server.R:277</code>, <code>mod_filtration_server.R:820</code></td>
 </tr>
 <tr>
 <td><code>selected_ds_filtration</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_filtration_ui.R:36</code></td>
-<td><code>mod_filtration_server.R:203</code></td>
+<td><code>mod_filtration_ui.R:250</code></td>
+<td><code>mod_filtration_server.R:211</code>, <code>mod_filtration_server.R:220</code>, <code>mod_filtration_server.R:226</code></td>
+</tr>
+<tr>
+<td><code>seq_filter_ambig</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>checkboxInput</code></td>
+<td><code>mod_filtration_ui.R:618</code></td>
+<td><code>mod_filtration_server.R:468</code>, <code>mod_filtration_server.R:633</code>, <code>mod_filtration_server.R:1549</code>, <code>mod_filtration_server.R:2251</code></td>
 </tr>
 <tr>
 <td><code>seq_gc_max</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:312</code></td>
-<td><code>mod_filtration_server.R:363</code>, <code>mod_filtration_server.R:517</code>, <code>mod_filtration_server.R:1157</code>, <code>mod_filtration_server.R:1758</code>, <code>mod_filtration_server.R:2086</code></td>
+<td><code>mod_filtration_ui.R:609</code></td>
+<td><code>mod_filtration_server.R:459</code>, <code>mod_filtration_server.R:624</code>, <code>mod_filtration_server.R:1313</code>, <code>mod_filtration_server.R:1548</code>, <code>mod_filtration_server.R:2171</code></td>
 </tr>
 <tr>
 <td><code>seq_gc_min</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:307</code></td>
-<td><code>mod_filtration_server.R:362</code>, <code>mod_filtration_server.R:516</code>, <code>mod_filtration_server.R:1156</code>, <code>mod_filtration_server.R:1757</code>, <code>mod_filtration_server.R:2085</code></td>
+<td><code>mod_filtration_ui.R:604</code></td>
+<td><code>mod_filtration_server.R:458</code>, <code>mod_filtration_server.R:623</code>, <code>mod_filtration_server.R:1312</code>, <code>mod_filtration_server.R:1547</code>, <code>mod_filtration_server.R:2170</code></td>
 </tr>
 <tr>
 <td><code>seq_len_max</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:298</code></td>
-<td><code>mod_filtration_server.R:361</code>, <code>mod_filtration_server.R:515</code>, <code>mod_filtration_server.R:1129</code>, <code>mod_filtration_server.R:1756</code>, <code>mod_filtration_server.R:2084</code></td>
+<td><code>mod_filtration_ui.R:594</code></td>
+<td><code>mod_filtration_server.R:457</code>, <code>mod_filtration_server.R:622</code>, <code>mod_filtration_server.R:1287</code>, <code>mod_filtration_server.R:1546</code>, <code>mod_filtration_server.R:2169</code></td>
 </tr>
 <tr>
 <td><code>seq_len_min</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:293</code></td>
-<td><code>mod_filtration_server.R:360</code>, <code>mod_filtration_server.R:514</code>, <code>mod_filtration_server.R:1128</code>, <code>mod_filtration_server.R:1755</code>, <code>mod_filtration_server.R:2083</code></td>
+<td><code>mod_filtration_ui.R:589</code></td>
+<td><code>mod_filtration_server.R:456</code>, <code>mod_filtration_server.R:621</code>, <code>mod_filtration_server.R:1286</code>, <code>mod_filtration_server.R:1545</code>, <code>mod_filtration_server.R:2168</code></td>
 </tr>
 <tr>
 <td><code>seq_max_ambig</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:321</code></td>
-<td><code>mod_filtration_server.R:364</code>, <code>mod_filtration_server.R:518</code>, <code>mod_filtration_server.R:1759</code>, <code>mod_filtration_server.R:2087</code></td>
+<td><code>mod_filtration_ui.R:619</code></td>
+<td><code>mod_filtration_server.R:460</code>, <code>mod_filtration_server.R:625</code>, <code>mod_filtration_server.R:1550</code>, <code>mod_filtration_server.R:2172</code></td>
 </tr>
 <tr>
 <td><code>seq_max_homopolymer</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>numericInput</code></td>
-<td><code>mod_filtration_ui.R:326</code></td>
-<td><code>mod_filtration_server.R:365</code>, <code>mod_filtration_server.R:519</code>, <code>mod_filtration_server.R:1760</code>, <code>mod_filtration_server.R:2088</code></td>
+<td><code>mod_filtration_ui.R:624</code></td>
+<td><code>mod_filtration_server.R:461</code>, <code>mod_filtration_server.R:626</code>, <code>mod_filtration_server.R:1551</code>, <code>mod_filtration_server.R:2173</code></td>
 </tr>
 <tr>
 <td><code>tax_exclude_keywords</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:247</code>, <code>mod_filtration_server.R:467</code>, <code>mod_filtration_server.R:1405</code>, <code>mod_filtration_server.R:2065</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_filtration_ui.R:398</code></td>
+<td><code>mod_filtration_server.R:351</code>, <code>mod_filtration_server.R:573</code>, <code>mod_filtration_server.R:1526</code>, <code>mod_filtration_server.R:1814</code></td>
 </tr>
 <tr>
 <td><code>tax_exclude_values</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:245</code>, <code>mod_filtration_server.R:465</code>, <code>mod_filtration_server.R:1366</code>, <code>mod_filtration_server.R:2063</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_filtration_ui.R:366</code></td>
+<td><code>mod_filtration_server.R:349</code>, <code>mod_filtration_server.R:571</code>, <code>mod_filtration_server.R:766</code>, <code>mod_filtration_server.R:1524</code>, <code>mod_filtration_server.R:1775</code></td>
 </tr>
 <tr>
 <td><code>tax_keep_values</code></td>
-<td><code>server-only / dynamic</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:246</code>, <code>mod_filtration_server.R:466</code>, <code>mod_filtration_server.R:1386</code>, <code>mod_filtration_server.R:2064</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>pickerInput</code></td>
+<td><code>mod_filtration_ui.R:382</code></td>
+<td><code>mod_filtration_server.R:350</code>, <code>mod_filtration_server.R:572</code>, <code>mod_filtration_server.R:775</code>, <code>mod_filtration_server.R:1525</code>, <code>mod_filtration_server.R:1795</code></td>
 </tr>
 <tr>
 <td><code>tax_rank</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>selectInput</code></td>
-<td><code>mod_filtration_ui.R:80</code></td>
-<td><code>mod_filtration_server.R:647</code>, <code>mod_filtration_server.R:650</code>, <code>mod_filtration_server.R:1363</code>, <code>mod_filtration_server.R:2062</code></td>
+<td><code>mod_filtration_ui.R:359</code></td>
+<td><code>mod_filtration_server.R:747</code>, <code>mod_filtration_server.R:751</code>, <code>mod_filtration_server.R:754</code>, <code>mod_filtration_server.R:1523</code>, <code>mod_filtration_server.R:1772</code></td>
+</tr>
+<tr>
+<td><code>confirm_overwrite</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_filtration_io_server.R:309</code></td>
+<td><code>mod_filtration_io_server.R:336</code></td>
+</tr>
+<tr>
+<td><code>project_table_rows_selected</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
+<td></td>
+<td><code>mod_filtration_io_server.R:505</code>, <code>mod_filtration_io_server.R:549</code></td>
+</tr>
+<tr>
+<td><code>save_filtered</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>actionButton</code></td>
+<td><code>mod_filtration_io_ui.R:29</code></td>
+<td><code>mod_filtration_io_server.R:215</code></td>
+</tr>
+<tr>
+<td><code>save_label</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>textInput</code></td>
+<td><code>mod_filtration_io_ui.R:16</code></td>
+<td><code>mod_filtration_io_server.R:166</code>, <code>mod_filtration_io_server.R:240</code>, <code>mod_filtration_io_server.R:367</code></td>
+</tr>
+<tr>
+<td><code>save_preflight_confirm</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>entrée serveur / identifiant dynamique</code></td>
+<td></td>
+<td><code>mod_filtration_io_server.R:220</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="contr-les-identifiant-construit">Contrôles à identifiant construit<a aria-label="Permalink" class="heading-anchor" href="#contr-les-identifiant-construit">#</a></h3>
+<p>Ces appels construisent l’identifiant à partir d’un argument ou d’une expression. Le scan ne leur attribue pas un identifiant littéral ; les entrées serveur sans définition directe restent signalées séparément.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Espace Shiny</th>
+<th>Widget</th>
+<th>Expression d’identifiant</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>selectInput</code></td>
+<td><code>ns ( comp_id )</code></td>
+<td><code>mod_filtration_server.R:988</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>numericInput</code></td>
+<td><code>ns ( val_id )</code></td>
+<td><code>mod_filtration_server.R:994</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>numericInput</code></td>
+<td><code>ns ( val2_id )</code></td>
+<td><code>mod_filtration_server.R:999</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>pickerInput</code></td>
+<td><code>ns ( val_id )</code></td>
+<td><code>mod_filtration_server.R:1007</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>selectInput</code></td>
+<td><code>ns ( var_id )</code></td>
+<td><code>mod_filtration_server.R:1033</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>selectInput</code></td>
+<td><code>ns ( op_id )</code></td>
+<td><code>mod_filtration_server.R:1042</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration</code></td>
+<td><code>actionButton</code></td>
+<td><code>ns ( paste0 ( "remove_meta_filter_" , flt $ id ) )</code></td>
+<td><code>mod_filtration_server.R:1055</code></td>
+</tr>
+<tr>
+<td><code>modules/filtration/io</code></td>
+<td><code>actionButton</code></td>
+<td><code>ns ( confirm_id )</code></td>
+<td><code>mod_filtration_io_server.R:199</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -461,226 +594,346 @@
 <thead>
 <tr>
 <th>Identifiant</th>
+<th>Espace Shiny</th>
 <th>Widget</th>
-<th>UI Source</th>
+<th>Source UI</th>
 <th>Références serveur</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>dataset_details</code></td>
-<td><code>uiOutput</code></td>
-<td><code>mod_filtration_io_ui.R:53</code></td>
-<td><code>mod_filtration_io_server.R:423</code></td>
-</tr>
-<tr>
-<td><code>export_biom</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:460</code></td>
-<td><code>mod_filtration_io_server.R:625</code></td>
-</tr>
-<tr>
-<td><code>export_meta</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:459</code></td>
-<td><code>mod_filtration_io_server.R:616</code></td>
-</tr>
-<tr>
-<td><code>export_otu</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:457</code></td>
-<td><code>mod_filtration_io_server.R:598</code></td>
-</tr>
-<tr>
-<td><code>export_tax</code></td>
-<td><code>downloadButton</code></td>
-<td><code>mod_filtration_io_server.R:458</code></td>
-<td><code>mod_filtration_io_server.R:607</code></td>
-</tr>
-<tr>
 <td><code>filter_summary</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:2106</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_filtration_ui.R:667</code></td>
+<td><code>mod_filtration_server.R:3139</code></td>
 </tr>
 <tr>
 <td><code>filtration_box_styles</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:46</code></td>
-<td><code>mod_filtration_server.R:581</code></td>
+<td><code>mod_filtration_ui.R:260</code></td>
+<td><code>mod_filtration_server.R:683</code></td>
 </tr>
 <tr>
-<td><code>filtration_params_view</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_server.R:455</code></td>
-<td><code>mod_filtration_io_server.R:475</code></td>
+<td><code>filtration_cascade</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_filtration_ui.R:277</code></td>
+<td><code>mod_filtration_server.R:3038</code></td>
+</tr>
+<tr>
+<td><code>filtration_consequences</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_filtration_ui.R:646</code></td>
+<td><code>mod_filtration_server.R:3059</code></td>
+</tr>
+<tr>
+<td><code>filtration_diag</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>verbatimTextOutput</code></td>
+<td><code>mod_filtration_ui.R:688</code></td>
+<td><code>mod_filtration_server.R:2703</code></td>
+</tr>
+<tr>
+<td><code>filtration_rail</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_filtration_ui.R:295</code></td>
+<td><code>mod_filtration_server.R:2825</code></td>
+</tr>
+<tr>
+<td><code>filtration_recipes</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_filtration_ui.R:327</code></td>
+<td><code>mod_filtration_server.R:2885</code></td>
 </tr>
 <tr>
 <td><code>filtration_status_local</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:43</code></td>
-<td><code>mod_filtration_server.R:417</code></td>
+<td><code>mod_filtration_ui.R:257</code></td>
+<td><code>mod_filtration_server.R:524</code></td>
+</tr>
+<tr>
+<td><code>flt_recipe_dl</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_filtration_server.R:2993</code></td>
+<td><code>mod_filtration_server.R:2999</code></td>
 </tr>
 <tr>
 <td><code>meta_filters_ui</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:268</code></td>
-<td><code>mod_filtration_server.R:809</code></td>
+<td><code>mod_filtration_ui.R:564</code></td>
+<td><code>mod_filtration_server.R:942</code></td>
 </tr>
 <tr>
 <td><code>msg_abund</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:143</code></td>
-<td><code>mod_filtration_server.R:572</code></td>
+<td><code>mod_filtration_ui.R:431</code></td>
+<td><code>mod_filtration_server.R:677</code></td>
 </tr>
 <tr>
 <td><code>msg_samples</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:204</code></td>
-<td><code>mod_filtration_server.R:573</code></td>
+<td><code>mod_filtration_ui.R:500</code></td>
+<td><code>mod_filtration_server.R:678</code></td>
 </tr>
 <tr>
 <td><code>msg_seq</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:288</code></td>
-<td><code>mod_filtration_server.R:574</code></td>
+<td><code>mod_filtration_ui.R:584</code></td>
+<td><code>mod_filtration_server.R:679</code></td>
 </tr>
 <tr>
 <td><code>msg_tax</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:71</code></td>
-<td><code>mod_filtration_server.R:571</code></td>
-</tr>
-<tr>
-<td><code>otu_table_view</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_server.R:451</code></td>
-<td><code>mod_filtration_io_server.R:559</code></td>
+<td><code>mod_filtration_ui.R:350</code></td>
+<td><code>mod_filtration_server.R:676</code></td>
 </tr>
 <tr>
 <td><code>plot_ab_prev</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:992</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:455</code></td>
+<td><code>mod_filtration_server.R:1158</code></td>
 </tr>
 <tr>
 <td><code>plot_ab_relmax</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:1013</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:467</code></td>
+<td><code>mod_filtration_server.R:1177</code></td>
 </tr>
 <tr>
 <td><code>plot_ab_total</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:970</code></td>
-</tr>
-<tr>
-<td><code>plot_gc</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_io_server.R:538</code></td>
-</tr>
-<tr>
-<td><code>plot_len</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_io_server.R:549</code></td>
-</tr>
-<tr>
-<td><code>plot_log</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_io_server.R:532</code></td>
-</tr>
-<tr>
-<td><code>plot_reads</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_io_server.R:526</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:444</code></td>
+<td><code>mod_filtration_server.R:1138</code></td>
 </tr>
 <tr>
 <td><code>plot_samp_meta</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:1074</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:548</code></td>
+<td><code>mod_filtration_server.R:1232</code></td>
 </tr>
 <tr>
 <td><code>plot_samp_reads</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:1034</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:510</code></td>
+<td><code>mod_filtration_server.R:1196</code></td>
 </tr>
 <tr>
 <td><code>plot_samp_rich</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:1054</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:519</code></td>
+<td><code>mod_filtration_server.R:1214</code></td>
 </tr>
 <tr>
 <td><code>plot_seq_gc</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:1136</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:614</code></td>
+<td><code>mod_filtration_server.R:1292</code></td>
 </tr>
 <tr>
 <td><code>plot_seq_len</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_server.R:1111</code></td>
-</tr>
-<tr>
-<td><code>project_table</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_ui.R:43</code></td>
-<td><code>mod_filtration_io_server.R:346</code></td>
-</tr>
-<tr>
-<td><code>removed_samples_table</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_server.R:455</code></td>
-<td><code>mod_filtration_io_server.R:585</code></td>
-</tr>
-<tr>
-<td><code>removed_taxa_table</code></td>
-<td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_server.R:454</code></td>
-<td><code>mod_filtration_io_server.R:574</code></td>
+<td><code>modules/filtration</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_ui.R:600</code></td>
+<td><code>mod_filtration_server.R:1269</code></td>
 </tr>
 <tr>
 <td><code>samp_meta_condition_ui</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:250</code></td>
-<td><code>mod_filtration_server.R:714</code></td>
+<td><code>mod_filtration_ui.R:546</code></td>
+<td><code>mod_filtration_server.R:837</code></td>
 </tr>
 <tr>
 <td><code>samp_name_values_ui</code></td>
+<td><code>modules/filtration</code></td>
 <td><code>uiOutput</code></td>
-<td><code>mod_filtration_ui.R:238</code></td>
-<td><code>mod_filtration_server.R:687</code></td>
+<td><code>mod_filtration_ui.R:534</code></td>
+<td><code>mod_filtration_server.R:801</code></td>
+</tr>
+<tr>
+<td><code>dataset_details</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>uiOutput</code></td>
+<td><code>mod_filtration_io_ui.R:53</code></td>
+<td><code>mod_filtration_io_server.R:500</code></td>
+</tr>
+<tr>
+<td><code>export_biom</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_filtration_io_server.R:537</code></td>
+<td><code>mod_filtration_io_server.R:747</code></td>
+</tr>
+<tr>
+<td><code>export_meta</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_filtration_io_server.R:536</code></td>
+<td><code>mod_filtration_io_server.R:736</code></td>
+</tr>
+<tr>
+<td><code>export_otu</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_filtration_io_server.R:534</code></td>
+<td><code>mod_filtration_io_server.R:718</code></td>
+</tr>
+<tr>
+<td><code>export_tax</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>downloadButton</code></td>
+<td><code>mod_filtration_io_server.R:535</code></td>
+<td><code>mod_filtration_io_server.R:726</code></td>
+</tr>
+<tr>
+<td><code>filtration_params_view</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_filtration_io_server.R:532</code></td>
+<td><code>mod_filtration_io_server.R:554</code></td>
+</tr>
+<tr>
+<td><code>otu_table_view</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_filtration_io_server.R:528</code></td>
+<td><code>mod_filtration_io_server.R:674</code></td>
+</tr>
+<tr>
+<td><code>plot_gc</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_io_server.R:526</code></td>
+<td><code>mod_filtration_io_server.R:651</code></td>
+</tr>
+<tr>
+<td><code>plot_len</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_io_server.R:527</code></td>
+<td><code>mod_filtration_io_server.R:662</code></td>
+</tr>
+<tr>
+<td><code>plot_log</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_io_server.R:525</code></td>
+<td><code>mod_filtration_io_server.R:642</code></td>
+</tr>
+<tr>
+<td><code>plot_reads</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>plotlyOutput</code></td>
+<td><code>mod_filtration_io_server.R:524</code></td>
+<td><code>mod_filtration_io_server.R:636</code></td>
+</tr>
+<tr>
+<td><code>project_table</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_filtration_io_ui.R:43</code></td>
+<td><code>mod_filtration_io_server.R:391</code></td>
+</tr>
+<tr>
+<td><code>removed_samples_table</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_filtration_io_server.R:532</code></td>
+<td><code>mod_filtration_io_server.R:704</code></td>
+</tr>
+<tr>
+<td><code>removed_taxa_table</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>DTOutput</code></td>
+<td><code>mod_filtration_io_server.R:531</code></td>
+<td><code>mod_filtration_io_server.R:693</code></td>
 </tr>
 <tr>
 <td><code>sample_table_view</code></td>
+<td><code>modules/filtration/io</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_server.R:453</code></td>
-<td><code>mod_filtration_io_server.R:569</code></td>
+<td><code>mod_filtration_io_server.R:530</code></td>
+<td><code>mod_filtration_io_server.R:686</code></td>
 </tr>
 <tr>
 <td><code>save_label_warning</code></td>
-<td><code>rendered output</code></td>
-<td></td>
-<td><code>mod_filtration_io_server.R:311</code></td>
+<td><code>modules/filtration/io</code></td>
+<td><code>htmlOutput</code></td>
+<td><code>mod_filtration_io_ui.R:25</code></td>
+<td><code>mod_filtration_io_server.R:361</code></td>
 </tr>
 <tr>
 <td><code>tax_table_view</code></td>
+<td><code>modules/filtration/io</code></td>
 <td><code>DTOutput</code></td>
-<td><code>mod_filtration_io_server.R:452</code></td>
-<td><code>mod_filtration_io_server.R:564</code></td>
+<td><code>mod_filtration_io_server.R:529</code></td>
+<td><code>mod_filtration_io_server.R:679</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-5">5. Fonctions internes<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
-<h3 id="section-5-1">5.1. Configuration<a aria-label="Permalink" class="heading-anchor" href="#section-5-1">#</a></h3>
+<h2 id="section-5">5. Validation et garde d’intégrité<a aria-label="Permalink" class="heading-anchor" href="#section-5">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Élément contrôlé</th>
+<th>Fonction</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Étape qui viderait le dataset</td>
+<td><code>safe_prune_taxa()</code>, <code>safe_prune_samples()</code></td>
+<td>Arrêt du calcul et message. <code>ps_filtered()</code> rend <code>NULL</code>.</td>
+</tr>
+<tr>
+<td>Condition sur les métadonnées</td>
+<td><code>ps_filtered()</code></td>
+<td>Refus si la variable manque ou si la condition est incomplète.</td>
+</tr>
+<tr>
+<td>Séquences et taxons</td>
+<td><code>step_seq()</code></td>
+<td>Association par nom, ou par ordre si les séquences n’ont pas de nom et sont aussi nombreuses que les taxons.</td>
+</tr>
+<tr>
+<td>Résultat avant l’enregistrement</td>
+<td><code>filtration_preflight()</code></td>
+<td>Bloque sans résultat, demande une confirmation pour chaque point signalé.</td>
+</tr>
+<tr>
+<td>Nom d’un autre dataset</td>
+<td><code>fl_start_save()</code></td>
+<td>Confirmation avant le remplacement.</td>
+</tr>
+<tr>
+<td>Ordre lu dans un projet ou une recette</td>
+<td><code>sanitize_order()</code></td>
+<td>Étapes inconnues ignorées, étapes absentes ajoutées à la fin.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-6">6. Fonctions internes<a aria-label="Permalink" class="heading-anchor" href="#section-6">#</a></h2>
+<h3 id="section-6-1">6.1. Configuration<a aria-label="Permalink" class="heading-anchor" href="#section-6-1">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -692,14 +945,14 @@
 </thead>
 <tbody>
 <tr>
-<td><code>bcr_provenance_snapshot()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>144</td>
-<td>Fonction interne de la couche Configuration.</td>
+<td><code>build_params()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1442</td>
+<td>Réunit les réglages des quatre blocs et l’ordre, pour le log et les recettes.</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-5-2">5.2. Général<a aria-label="Permalink" class="heading-anchor" href="#section-5-2">#</a></h3>
+<h3 id="section-6-2">6.2. Fichiers et sérialisation<a aria-label="Permalink" class="heading-anchor" href="#section-6-2">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -707,340 +960,821 @@
 <th>Source</th>
 <th>Ligne</th>
 <th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pf_design_levels()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2481</td>
+<td>Compte les échantillons par valeur, avant et après, pour les variables de texte de 2 à 12 valeurs.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-3">6.3. Général<a aria-label="Permalink" class="heading-anchor" href="#section-6-3">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifiant</th>
+<th>Source</th>
+<th>Ligne</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>taxa_prev()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>125</td>
+<td>Nombre d’échantillons où chaque taxon a plus de 0 read.</td>
+</tr>
+<tr>
+<td><code>sample_rich()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>129</td>
+<td>Nombre de taxons présents dans chaque échantillon.</td>
+</tr>
+<tr>
+<td><code>max_rel_abund()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>133</td>
+<td>Plus grande part de chaque taxon dans un échantillon, en %. Un échantillon vide donne 0.</td>
+</tr>
+<tr>
+<td><code>keep_numeric()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>156</td>
+<td>Teste une condition sur une colonne numérique. Une valeur manquante ne la remplit jamais.</td>
+</tr>
+<tr>
+<td><code>get_refseq_aligned()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>176</td>
+<td>Séquences dans l’ordre des taxons, pour les histogrammes. <code>NULL</code> s’il en manque une.</td>
+</tr>
+<tr>
+<td><code>after_save()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>480</td>
+<td>Suspend le calcul et décoche les quatre blocs, sans effacer leurs valeurs.</td>
+</tr>
+<tr>
+<td><code>write_recipes()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1346</td>
+<td>Écrit toutes les recettes du projet en une fois.</td>
+</tr>
+<tr>
+<td><code>apply_recipe()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1359</td>
+<td>Remet les réglages d’une recette à l’écran. Une valeur absente du dataset est ignorée.</td>
+</tr>
+<tr>
+<td><code>step_tax()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1767</td>
+<td>Exclut, puis garde des noms au rang choisi, puis retire les taxons qui contiennent un des mots.</td>
+</tr>
+<tr>
+<td><code>step_abund()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1842</td>
+<td>Applique les seuils de total, de présence et d’abondance relative, dans cet ordre.</td>
+</tr>
+<tr>
+<td><code>step_samples()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1918</td>
+<td>Applique les règles sur les reads, la richesse, le nom, une métadonnée, puis les conditions ajoutées.</td>
+</tr>
+<tr>
+<td><code>step_seq()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2153</td>
+<td>Teste longueur, GC, bases ambiguës et homopolymères.</td>
+</tr>
+<tr>
+<td><code>pf_facts()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2456</td>
+<td>Décrit un dataset et donne ses totaux par échantillon et par taxon, une fois par réglage.</td>
+</tr>
+<tr>
+<td><code>filtration_preflight()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2506</td>
+<td>Compare le parent et le résultat, et rend la liste des points à signaler.</td>
+</tr>
+<tr>
+<td><code>save_target()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>164</td>
+<td>Nom qui sera écrit, et s’il remplace le parent.</td>
+</tr>
+<tr>
+<td><code>fl_save_launch()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>207</td>
+<td>Lance le contrôle, puis enregistre ou montre les points signalés.</td>
+</tr>
+<tr>
+<td><code>fl_start_save()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>231</td>
+<td>Écrit le résultat dans <code>datasets()</code> et le rend actif.</td>
+</tr>
+<tr>
+<td><code>otu_oriented()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>608</td>
+<td>Rend l’OTU table dans le sens demandé, pour les figures et les exports.</td>
+</tr>
+<tr>
+<td><code>filtration_recipe_code()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>192</td>
+<td>Écrit le script R d’une recette, avec les étapes dans l’ordre enregistré.</td>
+</tr>
+<tr>
+<td><code>bcr_carry_provenance()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>29</td>
+<td>Recopie sur le résultat le run OpenMetaBar et le log d’édition du parent.</td>
+</tr>
+<tr>
+<td><code>bcr_make_unique_label()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>30</td>
+<td>Ajoute <code>_2</code>, <code>_3</code>… jusqu’à trouver un nom libre.</td>
+</tr>
+<tr>
+<td><code>bcr_tax_coverage()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>271</td>
+<td>Part des cases de taxonomie qui portent un vrai nom, au total et par rang.</td>
+</tr>
+<tr>
+<td><code>bcr_tax_coverage_note()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>303</td>
+<td>Phrase qui signale une taxonomie absente, vide ou remplie à moins de 50 %. OpenMetaBar l’affiche à l’import d’un run.</td>
+</tr>
+<tr>
+<td><code>bcr_bind_active_picker()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>128</td>
+<td>Le sélecteur suit le dataset actif et le change.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-4">6.4. Interface / rendu<a aria-label="Permalink" class="heading-anchor" href="#section-6-4">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifiant</th>
+<th>Source</th>
+<th>Ligne</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sb_ps_require()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>201</td>
+<td>Vérifie que les tables demandées existent et que leurs noms correspondent.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-5">6.5. Validation / formatage<a aria-label="Permalink" class="heading-anchor" href="#section-6-5">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifiant</th>
+<th>Source</th>
+<th>Ligne</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sanitize_order()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>295</td>
+<td>Rend un ordre valide des quatre étapes.</td>
+</tr>
+<tr>
+<td><code>safe_prune_taxa()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1654</td>
+<td>Garde les taxons choisis. Refuse de vider le dataset.</td>
+</tr>
+<tr>
+<td><code>safe_prune_samples()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1673</td>
+<td>Garde les échantillons choisis. Refuse de vider le dataset.</td>
+</tr>
+<tr>
+<td><code>bcr_clean_label()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>11</td>
+<td>Remplace par <code>_</code> tout caractère autre qu’une lettre, un chiffre, <code>_</code> ou <code>-</code>. Donne <code>dataset</code> s’il ne reste rien.</td>
+</tr>
+<tr>
+<td><code>sb_ps_check_ids()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>159</td>
+<td>Compare les noms d’échantillons et de taxons entre les tables, sans tenir compte de l’ordre.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6-6">6.6. Autres fonctions<a aria-label="Permalink" class="heading-anchor" href="#section-6-6">#</a></h3>
+<p>Le reste des fonctions, avec leur emplacement dans le code.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifiant</th>
+<th>Source</th>
+<th>Ligne</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>mod_filtration_server()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>4</td>
-<td>Construit réactivement le phyloseq filtré en appliquant les quatre blocs dans un ordre fixe.</td>
+<td>9</td>
 </tr>
 <tr>
 <td><code>tr()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>17</td>
-<td>Fonction interne de la couche Général.</td>
+<td>16</td>
 </tr>
 <tr>
 <td><code>num_or()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>27</td>
-<td>Interprète les saisies numériques locales et retourne une valeur neutre en cas de champ invalide.</td>
+<td>35</td>
+</tr>
+<tr>
+<td><code>notify_blocked()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>88</td>
 </tr>
 <tr>
 <td><code>int_or()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>80</td>
-<td>Normalise et arrondit les seuils entiers de reads ou de prévalence.</td>
+<td>94</td>
 </tr>
 <tr>
 <td><code>otu_to_mat()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>96</td>
-<td>Extrait l’OTU table dans une matrice exploitable sans modifier l’objet source.</td>
+<td>109</td>
 </tr>
 <tr>
 <td><code>taxa_sums()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>100</td>
-<td>Calcule l’abondance totale de chaque taxon dans l’orientation courante.</td>
+<td>117</td>
 </tr>
 <tr>
 <td><code>sample_sums()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>104</td>
-<td>Calcule la profondeur de chaque échantillon dans l’orientation courante.</td>
+<td>121</td>
 </tr>
 <tr>
-<td><code>taxa_prev()</code></td>
+<td><code>render_box_msg()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>108</td>
-<td>Compte le nombre d’échantillons où chaque taxon est strictement présent.</td>
-</tr>
-<tr>
-<td><code>sample_rich()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>112</td>
-<td>Compte les taxons strictement présents dans chaque échantillon.</td>
-</tr>
-<tr>
-<td><code>max_rel_abund()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>116</td>
-<td>Calcule pour chaque taxon sa plus forte abondance relative parmi les échantillons.</td>
-</tr>
-<tr>
-<td><code>keep_numeric()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>139</td>
-<td>Construit le masque logique des comparaisons numériques des métadonnées.</td>
-</tr>
-<tr>
-<td><code>get_refseq_aligned()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>161</td>
-<td>Aligne les séquences de référence sur taxa_names() et documente les couvertures partielles.</td>
+<td>640</td>
 </tr>
 <tr>
 <td><code>border_col()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>587</td>
-<td>Fonction interne de la couche Général.</td>
+<td>689</td>
+</tr>
+<tr>
+<td><code>plot_pal()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1092</td>
+</tr>
+<tr>
+<td><code>theme_plot()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1096</td>
 </tr>
 <tr>
 <td><code>add_vline()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>946</td>
-<td>Fonction interne de la couche Général.</td>
+<td>1116</td>
+</tr>
+<tr>
+<td><code>recipes_path()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1326</td>
+</tr>
+<tr>
+<td><code>read_recipes()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1334</td>
 </tr>
 <tr>
 <td><code>add_log()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>1322</td>
-<td>Ajoute une ligne localisée au journal descriptif de filtration.</td>
+<td>1718</td>
+</tr>
+<tr>
+<td><code>log_op()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1725</td>
+</tr>
+<tr>
+<td><code>snap()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>1743</td>
+</tr>
+<tr>
+<td><code>filtration_preflight_close()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2442</td>
+</tr>
+<tr>
+<td><code>note()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2508</td>
+</tr>
+<tr>
+<td><code>blk()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2515</td>
+</tr>
+<tr>
+<td><code>step_label()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2712</td>
+</tr>
+<tr>
+<td><code>cascade_track()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2755</td>
+</tr>
+<tr>
+<td><code>step_question()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2789</td>
+</tr>
+<tr>
+<td><code>step_box_id()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2798</td>
+</tr>
+<tr>
+<td><code>step_state()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2803</td>
+</tr>
+<tr>
+<td><code>step_cost()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2809</td>
+</tr>
+<tr>
+<td><code>move_js()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2838</td>
+</tr>
+<tr>
+<td><code>js()</code></td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+<td>2900</td>
 </tr>
 <tr>
 <td><code>esc()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>2122</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>mod_filtration_io_server()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>3</td>
-<td>Enregistre le résultat dans le registre, inspecte les datasets filtrés et produit les exports.</td>
-</tr>
-<tr>
-<td><code>tr()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>9</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>make_code_chip_list()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>59</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>get_log()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>352</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>blocks_from_lines()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>358</td>
-<td>Déduit les blocs actifs depuis les lignes textuelles du journal, avec une dépendance actuelle au français.</td>
-</tr>
-<tr>
-<td><code>flatten()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>482</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>rec()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>484</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>bcr_carry_provenance()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>40</td>
-<td>Recopie les attributs de provenance explicitement pris en charge après pruning.</td>
-</tr>
-<tr>
-<td><code>bcr_provenance_flatten()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>53</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>.bcr_filtration_digest()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>74</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>.bcr_edition_digest()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>96</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>.bcr_prov_one()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>110</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>as_count()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>117</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>bcr_provenance_for()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>169</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>pad()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>187</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>ok_num()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>191</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>bcr_provenance_code_lines()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>279</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>bcr_make_unique_label()</code></td>
-<td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>35</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>sb_try()</code></td>
-<td><code>modules/_shared/_ps_guard.R</code></td>
-<td>11</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>sb_ps_slots()</code></td>
-<td><code>modules/_shared/_ps_guard.R</code></td>
-<td>17</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>bcr_bind_active_picker()</code></td>
-<td><code>modules/_shared/_active_dataset_sync.R</code></td>
-<td>30</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-<tr>
-<td><code>bcr_follow_active_picker()</code></td>
-<td><code>modules/_shared/_active_dataset_sync.R</code></td>
-<td>51</td>
-<td>Fonction interne de la couche Général.</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="section-5-3">5.3. Interface / rendu<a aria-label="Permalink" class="heading-anchor" href="#section-5-3">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Identifiant</th>
-<th>Source</th>
-<th>Ligne</th>
-<th>Rôle</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>render_box_msg()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>535</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>build_modal_shell()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>27</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>make_modal_info_box()</code></td>
-<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>68</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>.bcr_prov_render_one()</code></td>
-<td><code>modules/_shared/_provenance.R</code></td>
-<td>186</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>sb_ps_require()</code></td>
-<td><code>modules/_shared/_ps_guard.R</code></td>
-<td>84</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-<tr>
-<td><code>bcr_guard_message()</code></td>
-<td><code>modules/_shared/_ps_guard.R</code></td>
-<td>142</td>
-<td>Fonction interne de la couche Interface / rendu.</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="section-5-4">5.4. Validation / formatage<a aria-label="Permalink" class="heading-anchor" href="#section-5-4">#</a></h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Identifiant</th>
-<th>Source</th>
-<th>Ligne</th>
-<th>Rôle</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>safe_prune_taxa()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>1267</td>
-<td>Empêche une étape de supprimer tous les taxons avant prune_taxa().</td>
-</tr>
-<tr>
-<td><code>safe_prune_samples()</code></td>
-<td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>1286</td>
-<td>Empêche une étape de supprimer tous les échantillons avant prune_samples().</td>
+<td>3155</td>
 </tr>
 <tr>
 <td><code>fmt_line()</code></td>
 <td><code>modules/filtration/mod_filtration_server.R</code></td>
-<td>2124</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
+<td>3159</td>
+</tr>
+<tr>
+<td><code>mod_filtration_io_server()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>tr()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>build_modal_shell()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>36</td>
+</tr>
+<tr>
+<td><code>make_code_chip_list()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>68</td>
+</tr>
+<tr>
+<td><code>make_modal_info_box()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>77</td>
 </tr>
 <tr>
 <td><code>format_log_html()</code></td>
 <td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
-<td>89</td>
-<td>Transforme les lignes du filtration_log en contenu HTML lisible.</td>
+<td>98</td>
 </tr>
 <tr>
-<td><code>bcr_clean_label()</code></td>
+<td><code>filtration_preflight_modal()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>173</td>
+</tr>
+<tr>
+<td><code>badge()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>174</td>
+</tr>
+<tr>
+<td><code>get_log()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>397</td>
+</tr>
+<tr>
+<td><code>blocks_from_params()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>406</td>
+</tr>
+<tr>
+<td><code>blocks_from_lines()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>416</td>
+</tr>
+<tr>
+<td><code>block_names()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>427</td>
+</tr>
+<tr>
+<td><code>blocks_label()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>437</td>
+</tr>
+<tr>
+<td><code>flatten()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>561</td>
+</tr>
+<tr>
+<td><code>rec()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>563</td>
+</tr>
+<tr>
+<td><code>plot_pal()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>615</td>
+</tr>
+<tr>
+<td><code>theme_plot()</code></td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+<td>617</td>
+</tr>
+<tr>
+<td><code>.flt_lit()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>.flt_step_tax()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>18</td>
+</tr>
+<tr>
+<td><code>.flt_step_abund()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>54</td>
+</tr>
+<tr>
+<td><code>.flt_read_column()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>77</td>
+</tr>
+<tr>
+<td><code>.flt_step_samples()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>82</td>
+</tr>
+<tr>
+<td><code>.flt_step_seq()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>151</td>
+</tr>
+<tr>
+<td><code>.flt_recipe_code()</code></td>
+<td><code>modules/filtration/fct_filtration_recipe_code.R</code></td>
+<td>198</td>
+</tr>
+<tr>
+<td><code>bcr_omb_engine_label()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>21</td>
+</tr>
+<tr>
+<td><code>bcr_provenance_flatten()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>.bcr_filtration_digest()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>61</td>
+</tr>
+<tr>
+<td><code>.bcr_edition_digest()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>85</td>
+</tr>
+<tr>
+<td><code>.bcr_prov_one()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>101</td>
+</tr>
+<tr>
+<td><code>as_count()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>108</td>
+</tr>
+<tr>
+<td><code>bcr_provenance_snapshot()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>154</td>
+</tr>
+<tr>
+<td><code>local_for()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>160</td>
+</tr>
+<tr>
+<td><code>bcr_provenance_for()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>183</td>
+</tr>
+<tr>
+<td><code>bcr_provenance_staged()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>.bcr_prov_block_labels()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>214</td>
+</tr>
+<tr>
+<td><code>.bcr_prov_render_one()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>222</td>
+</tr>
+<tr>
+<td><code>pad()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>223</td>
+</tr>
+<tr>
+<td><code>ok_num()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>227</td>
+</tr>
+<tr>
+<td><code>bcr_provenance_code_lines()</code></td>
+<td><code>modules/_shared/_provenance.R</code></td>
+<td>346</td>
+</tr>
+<tr>
+<td><code>bcr_target_label()</code></td>
 <td><code>modules/_shared/_dataset_naming.R</code></td>
-<td>25</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
+<td>23</td>
 </tr>
 <tr>
-<td><code>sb_ps_check_ids()</code></td>
+<td><code>bcr_trim_dataset_names()</code></td>
+<td><code>modules/_shared/_dataset_naming.R</code></td>
+<td>46</td>
+</tr>
+<tr>
+<td><code>sb_try()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>42</td>
-<td>Fonction interne de la couche Validation / formatage.</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>bcr_ps_samples()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>bcr_ps_taxa()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>bcr_ps_metadata_df()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>27</td>
+</tr>
+<tr>
+<td><code>bcr_metadata_df()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>33</td>
+</tr>
+<tr>
+<td><code>bcr_sample_data()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>43</td>
+</tr>
+<tr>
+<td><code>bcr_number_sample_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>49</td>
+</tr>
+<tr>
+<td><code>bcr_match_numbered_ids()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>57</td>
+</tr>
+<tr>
+<td><code>bcr_blank_metadata_to_na()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>67</td>
+</tr>
+<tr>
+<td><code>bcr_free_metadata_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>86</td>
+</tr>
+<tr>
+<td><code>bcr_metadata_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>96</td>
+</tr>
+<tr>
+<td><code>bcr_restore_metadata_names()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>101</td>
+</tr>
+<tr>
+<td><code>bcr_prune_samples()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>114</td>
+</tr>
+<tr>
+<td><code>bcr_tree_has_lengths()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>121</td>
+</tr>
+<tr>
+<td><code>bcr_phy_tree()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>128</td>
+</tr>
+<tr>
+<td><code>sb_ps_slots()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>134</td>
 </tr>
 <tr>
 <td><code>bcr_guard_ps()</code></td>
 <td><code>modules/_shared/_ps_guard.R</code></td>
-<td>136</td>
-<td>Contrôle la cohérence du phyloseq avant son insertion dans datasets().</td>
+<td>250</td>
+</tr>
+<tr>
+<td><code>bcr_guard_message()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>255</td>
+</tr>
+<tr>
+<td><code>bcr_count_profile()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>335</td>
+</tr>
+<tr>
+<td><code>bcr_count_profile_note()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>368</td>
+</tr>
+<tr>
+<td><code>fmt()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>370</td>
+</tr>
+<tr>
+<td><code>bcr_tax_coverage_short()</code></td>
+<td><code>modules/_shared/_ps_guard.R</code></td>
+<td>409</td>
+</tr>
+<tr>
+<td><code>.bcr_selector_key()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>bcr_sync_selector()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>as_chr()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>53</td>
+</tr>
+<tr>
+<td><code>same_selection()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>bcr_filter_window_target()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>207</td>
+</tr>
+<tr>
+<td><code>bcr_follow_active_picker()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>216</td>
+</tr>
+<tr>
+<td><code>bcr_default_dataset()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>234</td>
+</tr>
+<tr>
+<td><code>bcr_keep_or_default()</code></td>
+<td><code>modules/_shared/_active_dataset_sync.R</code></td>
+<td>246</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">7. Packages et fonctions externes utilisées<a aria-label="Permalink" class="heading-anchor" href="#section-7">#</a></h2>
+<p>Fonctions de packages appelées par cet onglet. Les fonctions de base R (<code>sum</code>, <code>merge</code>, <code>data.frame</code>, etc.) ne sont pas listées.</p>
+<p>L’onglet ne fait ni normalisation, ni raréfaction, ni test statistique.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Catégorie</th>
+<th>Paquet</th>
+<th>Fonction(s)</th>
+<th>Utilisation dans BarCodeR</th>
+<th>Source principale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objets et données</td>
+<td><code>phyloseq</code></td>
+<td><code>phyloseq::otu_table()</code>, <code>phyloseq::taxa_are_rows()</code>, <code>phyloseq::tax_table()</code>, <code>phyloseq::sample_data()</code>, <code>phyloseq::taxa_names()</code>, <code>phyloseq::sample_names()</code>, <code>phyloseq::refseq()</code>, <code>phyloseq::prune_taxa()</code>, <code>phyloseq::prune_samples()</code></td>
+<td>Lit les tables du dataset et en retire des taxons ou des échantillons. L’arbre et les séquences suivent.</td>
+<td><code>modules/filtration/</code></td>
+</tr>
+<tr>
+<td>Calcul scientifique / statistique</td>
+<td><code>matrixStats</code></td>
+<td><code>matrixStats::rowMaxs()</code>, <code>matrixStats::colMaxs()</code></td>
+<td>Plus grande abondance relative de chaque taxon. Sans ce package, <code>apply()</code> donne la même valeur, plus lentement.</td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+</tr>
+<tr>
+<td>Calcul scientifique / statistique</td>
+<td><code>Biostrings</code></td>
+<td><code>Biostrings::width()</code>, <code>Biostrings::letterFrequency()</code></td>
+<td>Longueur des séquences, GC et nombre de bases ambiguës.</td>
+<td><code>modules/filtration/</code></td>
+</tr>
+<tr>
+<td>Calcul scientifique / statistique</td>
+<td><code>stats</code></td>
+<td><code>stats::median()</code>, <code>stats::quantile()</code></td>
+<td>Valeurs proposées pour une condition numérique, et part médiane de reads gardée dans le contrôle.</td>
+<td><code>modules/filtration/mod_filtration_server.R</code></td>
+</tr>
+<tr>
+<td>Visualisation / interface</td>
+<td><code>plotly</code></td>
+<td><code>plotly::plot_ly()</code>, <code>plotly::layout()</code>, <code>plotly::add_segments()</code></td>
+<td>Histogrammes du parent avec la ligne du seuil, et figures du détail.</td>
+<td><code>modules/filtration/</code></td>
+</tr>
+<tr>
+<td>Visualisation / interface</td>
+<td><code>DT</code></td>
+<td><code>DT::renderDT()</code>, <code>DT::datatable()</code></td>
+<td>Tableau des datasets du projet et tables du détail.</td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
+</tr>
+<tr>
+<td>Fichiers / système</td>
+<td><code>biomformat</code></td>
+<td><code>biomformat::make_biom()</code>, <code>biomformat::write_biom()</code></td>
+<td>Écrit l’export BIOM, avec les comptages seuls. Sans ce package, le bouton est désactivé.</td>
+<td><code>modules/filtration/io/mod_filtration_io_server.R</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1048,9 +1782,9 @@
   </main>
   <aside class="toc" aria-label="Sur cette page">
     <div class="toc-title">Sur cette page</div>
-    <nav><a class="toc-l2" href="#section-1">1. Fichiers sources</a><a class="toc-l2" href="#section-2">2. Architecture et flux principaux</a><a class="toc-l3" href="#section-2-1">2.1. État réactif et mémoire</a><a class="toc-l3" href="#section-2-2">2.2. Validation et garde d’intégrité</a><a class="toc-l2" href="#section-3">3. Entrées Shiny</a><a class="toc-l2" href="#section-4">4. Sorties Shiny</a><a class="toc-l2" href="#section-5">5. Fonctions internes</a><a class="toc-l3" href="#section-5-1">5.1. Configuration</a><a class="toc-l3" href="#section-5-2">5.2. Général</a><a class="toc-l3" href="#section-5-3">5.3. Interface / rendu</a><a class="toc-l3" href="#section-5-4">5.4. Validation / formatage</a></nav>
+    <nav><a class="toc-l2" href="#section-1">1. Fichiers sources</a><a class="toc-l2" href="#section-2">2. Architecture et flux principaux</a><a class="toc-l3" href="#section-2-1">2.1. État réactif et mémoire</a><a class="toc-l3" href="#section-2-2">2.2. Contenu de filtration_log</a><a class="toc-l3" href="#section-2-3">2.3. Comptages manquants et variables logiques</a><a class="toc-l3" href="#section-2-4">2.4. Séquences incomplètes</a><a class="toc-l2" href="#section-3">3. Entrées Shiny</a><a class="toc-l3" href="#contr-les-identifiant-construit">Contrôles à identifiant construit</a><a class="toc-l2" href="#section-4">4. Sorties Shiny</a><a class="toc-l2" href="#section-5">5. Validation et garde d’intégrité</a><a class="toc-l2" href="#section-6">6. Fonctions internes</a><a class="toc-l3" href="#section-6-1">6.1. Configuration</a><a class="toc-l3" href="#section-6-2">6.2. Fichiers et sérialisation</a><a class="toc-l3" href="#section-6-3">6.3. Général</a><a class="toc-l3" href="#section-6-4">6.4. Interface / rendu</a><a class="toc-l3" href="#section-6-5">6.5. Validation / formatage</a><a class="toc-l3" href="#section-6-6">6.6. Autres fonctions</a><a class="toc-l2" href="#section-7">7. Packages et fonctions externes utilisées</a></nav>
   </aside>
 </div>
-<footer><span>BarCodeR · Filtration</span><span>Version de la documentation 1.9.0</span></footer>
+<footer><span>BarCodeR · Filtration</span><span>Version de la documentation 1.11.0</span></footer>
 </body>
 </html>
