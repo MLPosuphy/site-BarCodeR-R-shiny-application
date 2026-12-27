@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { tx, type Language, type Localized } from "./content";
+import { Img } from "./Img";
 import { SiteLanguage } from "./SiteLink";
 
 type Tutorial = {
@@ -158,6 +159,7 @@ export default function TutorialsPageV2({ language }: { language: Language }) {
     <section className="tutorial-v3-builtin"><div className="page-width">
       <div className="tutorial-v3-heading reveal"><Eyebrow>{c.builtInK}</Eyebrow><h2>{c.builtInT}</h2><p>{c.builtInP}</p></div>
       <div className="tutorial-v3-tracks">{tracks.map(track => <article className="reveal" key={track.title.en}><small>{tx(track.duration, language)}</small><h3>{tx(track.title, language)}</h3><p>{tx(track.audience, language)}</p></article>)}</div>
+      <figure className="tutorial-v3-screen reveal"><Img name="screen-tutorial" sizes="(max-width: 1240px) 92vw, 1180px" alt={language === "fr" ? "Onglet Tutoriel de BarCodeR : trois parcours, avec leur durée et leur avancement" : "BarCodeR Tutorial tab: three tracks, with their duration and progress"} /></figure>
       <a className="button secondary" href={`/documentation/${siteLanguage}/first-steps/guides-methodologiques`}>{c.firstSteps}<span>→</span></a>
     </div></section>
 

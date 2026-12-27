@@ -17,6 +17,8 @@ type JourneyStep = {
   imageAlt: string;
   secondaryImage?: ImageName;
   secondaryImageAlt?: string;
+  /** Caption of a second image of the same tab: the two are then stacked, not side by side. */
+  secondaryCaption?: string;
   tone: "openmeta" | "barcoder" | "repro";
   actionLabel?: string;
   actionHref?: Route;
@@ -109,50 +111,50 @@ export default function FunctioningPageV2({ language }: { language: Language }) 
       lead: "OpenMetaBar transforme les fichiers FASTQ en un objet phyloseq exploitable dans BarCodeR.",
       details: ["Choix du traitement bioinformatique", "Suivi des étapes de calcul", "Production d’un objet phyloseq (dataset) structuré"],
       modules: ["Onglet OpenMetaBar"], outputs: ["Dataset phyloseq structuré", "Séquences prêtes pour l’analyse"],
-      image: "screen-openmetabar-current", imageAlt: "Traitement des séquences dans OpenMetaBar", tone: "openmeta"
+      image: "screen-openmetabar-current", imageAlt: "Onglet OpenMetaBar : les étapes de préparation d’un traitement", tone: "openmeta"
     },
     {
       id: "phyloseq", number: "01B", title: "Importer un objet phyloseq ou des tables",
       lead: "Des données déjà traitées rejoignent directement l’espace de travail BarCodeR. Seule la table de comptages est obligatoire.",
       details: ["Objet phyloseq (.rds, .RData, .rda) ou tables (.csv, .tsv, .txt)", "Vérification de la cohérence entre les tables", "Noms d’échantillons nettoyés, avec un compte rendu des changements"],
       modules: ["Onglet Input data"], outputs: ["Dataset importé", "Compatibilité contrôlée"],
-      image: "screen-input-data", imageAlt: "Import d’un objet phyloseq dans BarCodeR", tone: "barcoder"
+      image: "screen-input-data", imageAlt: "Onglet Input data : charger un objet phyloseq ou un projet, ou créer un dataset à partir de tables", secondaryImage: "screen-input-tables", secondaryImageAlt: "Import de trois tables CSV, avec le résumé de ce que BarCodeR a compris", secondaryCaption: "Tables CSV ou TSV", tone: "barcoder"
     },
     {
       id: "organize", number: "02", title: "Organiser les datasets (objets phyloseq) en projets",
       lead: "Plusieurs datasets peuvent être organisés au sein d’un même projet, analysés dans un contexte commun et, lorsque les méthodes le permettent, comparés directement entre eux.",
       details: ["Sélection du dataset actif", "Organisation de plusieurs objets phyloseq", "Comparaisons intra- et inter-datasets"],
       modules: ["Onglet Datasets"], outputs: ["Projet multi-datasets", "Contexte commun d’analyse"],
-      image: "screen-datasets-current", imageAlt: "Organisation des datasets dans BarCodeR", tone: "barcoder"
+      image: "screen-datasets-current", imageAlt: "Registre des datasets, avec le dataset d’origine de chaque version filtrée", tone: "barcoder"
     },
     {
       id: "describe", number: "03", title: "Vue d’ensemble des données",
       lead: "Les principales variables sont visualisées afin d’évaluer la structure, la qualité et la pertinence des datasets avant de passer aux analyses approfondies.",
       details: ["Structure et dimensions du dataset", "Profondeur, richesse et composition", "Taxonomie et métadonnées disponibles"],
       modules: ["Onglet Description"], outputs: ["Vue synthétique du dataset", "Points de vigilance identifiés"],
-      image: "screen-description-current", imageAlt: "Vue d’ensemble d’un dataset dans BarCodeR", tone: "barcoder"
+      image: "screen-description-current", imageAlt: "Vue d’ensemble du dataset GlobalPatterns : dimensions, lectures et part de zéros", tone: "barcoder"
     },
     {
       id: "edit", number: "04", title: "Corriger ou enrichir les datasets",
       lead: "Les composantes du dataset peuvent être ajustées lorsque la structure ou les informations demandent une correction ou des ajouts.",
       details: ["Édition des données", "Ajout ou correction des informations", "Nouvel état enregistrable"],
       modules: ["Onglet Data Edition"], outputs: ["Dataset enrichi ou corrigé", "Nouvel état conservable"],
-      image: "screen-data-edition", imageAlt: "Édition des datasets dans BarCodeR", tone: "barcoder"
+      image: "screen-data-edition", imageAlt: "Table des métadonnées, modifiable cellule par cellule dans l’onglet Data Edition", tone: "barcoder"
     },
     {
       id: "filter", number: "05", title: "Filtrer selon la question scientifique",
       lead: "Des filtrations multiples, diversifiées et personnalisables permettent d’adapter chaque dataset à la question scientifique et aux données disponibles.",
-      details: ["Filtres taxonomiques et biologiques", "Sélection des échantillons et séquences", "Aperçu avant et après filtration"],
+      details: ["Filtres taxonomiques et biologiques", "Sélection des échantillons et séquences", "Bilan de ce que chaque étape retire"],
       modules: ["Onglet Filtration"], outputs: ["Dataset adapté à la question", "Transformations documentées"],
-      image: "screen-filtration-current", imageAlt: "Filtration interactive dans BarCodeR", tone: "barcoder"
+      image: "screen-filtration-current", imageAlt: "Onglet Filtration : ASV, échantillons et lectures retirés à chaque étape", tone: "barcoder"
     },
     {
       id: "analyse", number: "06", title: "Explorer et analyser les datasets",
       lead: "Une grande diversité de paramétrages calculatoires et graphiques permet d’explorer les données, de tester des hypothèses et de conduire des analyses intra- ou inter-datasets.",
       details: ["Paramétrages graphiques et calculatoires", "Analyses au sein d’un dataset", "Analyses et comparaisons entre datasets"],
       modules: ["Onglet Exploration", "Onglet Analyse"], outputs: ["Figures et diagnostics", "Résultats intra- et inter-datasets"],
-      image: "screen-analyse-current", imageAlt: "Exploration et analyses dans BarCodeR", tone: "barcoder",
-      secondaryImage: "screen-exploration-current", secondaryImageAlt: "Exploration des données dans BarCodeR",
+      image: "screen-analyse-current", imageAlt: "Onglet Analyse : ses six modules et la description du dataset analysé", tone: "barcoder",
+      secondaryImage: "screen-exploration-current", secondaryImageAlt: "Onglet Exploration : composition par phylum de neuf types d’échantillons",
       actionLabel: "Explorer les analyses disponibles", actionHref: "/analyses"
     },
     {
@@ -160,25 +162,25 @@ export default function FunctioningPageV2({ language }: { language: Language }) 
       lead: "Toutes les figures générées et sauvegardées dans un projet peuvent être retrouvées, visualisées, déplacées, redimensionnées et organisées librement dans un espace interactif.",
       details: ["Récupération des figures sauvegardées", "Disposition et redimensionnement interactifs", "Organisation d’une lecture d’ensemble"],
       modules: ["Onglet MultiView"], outputs: ["Bibliothèque de figures", "Composition visuelle interactive"],
-      image: "screen-multiview-current", imageAlt: "Organisation interactive des figures dans MultiView", tone: "barcoder"
+      image: "screen-multiview-current", imageAlt: "Bibliothèque MultiView : douze figures enregistrées, dont quatre sélectionnées", tone: "barcoder"
     },
     {
       id: "repro", number: "08", title: "Des résultats traçables et reproductibles",
       lead: "Chaque résultat sauvegardé reste relié à son dataset et à ses paramètres. La plupart des figures sont accompagnées d’un code R qui les redessine hors de BarCodeR.",
       details: ["Historique des opérations et paramètres", "Code R associé aux figures compatibles", "Exports réutilisables hors de BarCodeR"],
       modules: ["Historiques", "Exports", "Code R"], outputs: ["Historique retrouvable", "Résultats et code réutilisables"],
-      image: "screen-history-code-current", imageAlt: "Historique et code R reproductible dans BarCodeR", tone: "repro"
+      image: "screen-history-code-current", imageAlt: "Script R d’un barplot, ouvert depuis son historique", tone: "repro"
     }
   ] : [
-    { id: "fastq", number: "01A", title: "Process raw sequences", lead: "OpenMetaBar turns FASTQ files into a phyloseq object ready for BarCodeR.", details: ["Bioinformatics processing choices", "Processing-step monitoring", "Production of a structured phyloseq object (dataset)"], modules: ["OpenMetaBar tab"], outputs: ["Structured phyloseq dataset", "Sequences ready for analysis"], image: "screen-openmetabar-current", imageAlt: "Sequence processing in OpenMetaBar", tone: "openmeta" },
-    { id: "phyloseq", number: "01B", title: "Import a phyloseq object or tables", lead: "Data already processed enter the BarCodeR workspace directly. Only the table of counts is required.", details: ["Phyloseq object (.rds, .RData, .rda) or tables (.csv, .tsv, .txt)", "Check that the tables belong together", "Cleaned sample names, with a report of the changes"], modules: ["Input data tab"], outputs: ["Imported dataset", "Checked compatibility"], image: "screen-input-data", imageAlt: "Phyloseq object import in BarCodeR", tone: "barcoder" },
-    { id: "organize", number: "02", title: "Organise datasets (phyloseq objects) into projects", lead: "Several datasets can be organised in one project, analysed in a shared context and, where supported by the methods, compared directly.", details: ["Active dataset selection", "Organisation of several phyloseq objects", "Within- and between-dataset comparisons"], modules: ["Datasets tab"], outputs: ["Multi-dataset project", "Shared analysis context"], image: "screen-datasets-current", imageAlt: "Dataset organisation in BarCodeR", tone: "barcoder" },
-    { id: "describe", number: "03", title: "Data overview", lead: "The main variables are visualised to assess dataset structure, quality and relevance before deeper analyses.", details: ["Dataset structure and dimensions", "Depth, richness and composition", "Available taxonomy and metadata"], modules: ["Description tab"], outputs: ["Dataset overview", "Identified points to review"], image: "screen-description-current", imageAlt: "Dataset overview in BarCodeR", tone: "barcoder" },
-    { id: "edit", number: "04", title: "Correct or enrich datasets", lead: "Dataset components can be adjusted whenever structure or information requires corrections or additions.", details: ["Data editing", "Information addition or correction", "Savable new state"], modules: ["Data Edition tab"], outputs: ["Enriched or corrected dataset", "Retainable new state"], image: "screen-data-edition", imageAlt: "Dataset editing in BarCodeR", tone: "barcoder" },
-    { id: "filter", number: "05", title: "Filter for the scientific question", lead: "Multiple, diverse and customisable filters adapt each dataset to the scientific question and available data.", details: ["Taxonomic and biological filters", "Sample and sequence selection", "Before-and-after preview"], modules: ["Filtration tab"], outputs: ["Question-specific dataset", "Documented transformations"], image: "screen-filtration-current", imageAlt: "Interactive filtering in BarCodeR", tone: "barcoder" },
-    { id: "analyse", number: "06", title: "Explore and analyse datasets", lead: "A broad range of computational and graphical settings supports data exploration, hypothesis testing, and within- or between-dataset analyses.", details: ["Graphical and computational settings", "Within-dataset analyses", "Between-dataset analyses and comparisons"], modules: ["Exploration tab", "Analysis tab"], outputs: ["Figures and diagnostics", "Within- and between-dataset results"], image: "screen-analyse-current", imageAlt: "Analysis in BarCodeR", secondaryImage: "screen-exploration-current", secondaryImageAlt: "Data exploration in BarCodeR", tone: "barcoder", actionLabel: "Explore available analyses", actionHref: "/analyses" },
-    { id: "multiview", number: "07", title: "MultiView, a tool supporting figure interpretation", lead: "All figures generated and saved in a project can be recovered, viewed, moved, resized and freely organised in an interactive space.", details: ["Saved figure retrieval", "Interactive layout and resizing", "Organisation of an overall reading"], modules: ["MultiView tab"], outputs: ["Figure library", "Interactive visual composition"], image: "screen-multiview-current", imageAlt: "Interactive figure organisation in MultiView", tone: "barcoder" },
-    { id: "repro", number: "08", title: "Traceable, reproducible results", lead: "Every saved result remains linked to its dataset and settings. Most figures come with R code that redraws them outside BarCodeR.", details: ["Operation and parameter history", "R code attached to compatible figures", "Reusable exports outside BarCodeR"], modules: ["Histories", "Exports", "R code"], outputs: ["Recoverable history", "Reusable results and code"], image: "screen-history-code-current", imageAlt: "History and reproducible R code in BarCodeR", tone: "repro" }
+    { id: "fastq", number: "01A", title: "Process raw sequences", lead: "OpenMetaBar turns FASTQ files into a phyloseq object ready for BarCodeR.", details: ["Bioinformatics processing choices", "Processing-step monitoring", "Production of a structured phyloseq object (dataset)"], modules: ["OpenMetaBar tab"], outputs: ["Structured phyloseq dataset", "Sequences ready for analysis"], image: "screen-openmetabar-current", imageAlt: "OpenMetaBar tab: the steps that prepare a run", tone: "openmeta" },
+    { id: "phyloseq", number: "01B", title: "Import a phyloseq object or tables", lead: "Data already processed enter the BarCodeR workspace directly. Only the table of counts is required.", details: ["Phyloseq object (.rds, .RData, .rda) or tables (.csv, .tsv, .txt)", "Check that the tables belong together", "Cleaned sample names, with a report of the changes"], modules: ["Input data tab"], outputs: ["Imported dataset", "Checked compatibility"], image: "screen-input-data", imageAlt: "Input data tab: load a phyloseq object or a project, or create a dataset from tables", secondaryImage: "screen-input-tables", secondaryImageAlt: "Import of three CSV tables, with the summary of what BarCodeR understood", secondaryCaption: "CSV or TSV tables", tone: "barcoder" },
+    { id: "organize", number: "02", title: "Organise datasets (phyloseq objects) into projects", lead: "Several datasets can be organised in one project, analysed in a shared context and, where supported by the methods, compared directly.", details: ["Active dataset selection", "Organisation of several phyloseq objects", "Within- and between-dataset comparisons"], modules: ["Datasets tab"], outputs: ["Multi-dataset project", "Shared analysis context"], image: "screen-datasets-current", imageAlt: "Dataset registry, with the original dataset of each filtered version", tone: "barcoder" },
+    { id: "describe", number: "03", title: "Data overview", lead: "The main variables are visualised to assess dataset structure, quality and relevance before deeper analyses.", details: ["Dataset structure and dimensions", "Depth, richness and composition", "Available taxonomy and metadata"], modules: ["Description tab"], outputs: ["Dataset overview", "Identified points to review"], image: "screen-description-current", imageAlt: "Overview of the GlobalPatterns dataset: dimensions, reads and share of zeros", tone: "barcoder" },
+    { id: "edit", number: "04", title: "Correct or enrich datasets", lead: "Dataset components can be adjusted whenever structure or information requires corrections or additions.", details: ["Data editing", "Information addition or correction", "Savable new state"], modules: ["Data Edition tab"], outputs: ["Enriched or corrected dataset", "Retainable new state"], image: "screen-data-edition", imageAlt: "Metadata table, editable cell by cell in the Data Edition tab", tone: "barcoder" },
+    { id: "filter", number: "05", title: "Filter for the scientific question", lead: "Multiple, diverse and customisable filters adapt each dataset to the scientific question and available data.", details: ["Taxonomic and biological filters", "Sample and sequence selection", "Account of what each step removes"], modules: ["Filtration tab"], outputs: ["Question-specific dataset", "Documented transformations"], image: "screen-filtration-current", imageAlt: "Filtration tab: ASVs, samples and reads removed by each step", tone: "barcoder" },
+    { id: "analyse", number: "06", title: "Explore and analyse datasets", lead: "A broad range of computational and graphical settings supports data exploration, hypothesis testing, and within- or between-dataset analyses.", details: ["Graphical and computational settings", "Within-dataset analyses", "Between-dataset analyses and comparisons"], modules: ["Exploration tab", "Analysis tab"], outputs: ["Figures and diagnostics", "Within- and between-dataset results"], image: "screen-analyse-current", imageAlt: "Analysis tab: its six modules and the description of the analysed dataset", secondaryImage: "screen-exploration-current", secondaryImageAlt: "Exploration tab: phylum composition of nine sample types", tone: "barcoder", actionLabel: "Explore available analyses", actionHref: "/analyses" },
+    { id: "multiview", number: "07", title: "MultiView, a tool supporting figure interpretation", lead: "All figures generated and saved in a project can be recovered, viewed, moved, resized and freely organised in an interactive space.", details: ["Saved figure retrieval", "Interactive layout and resizing", "Organisation of an overall reading"], modules: ["MultiView tab"], outputs: ["Figure library", "Interactive visual composition"], image: "screen-multiview-current", imageAlt: "MultiView library: twelve saved figures, four of them selected", tone: "barcoder" },
+    { id: "repro", number: "08", title: "Traceable, reproducible results", lead: "Every saved result remains linked to its dataset and settings. Most figures come with R code that redraws them outside BarCodeR.", details: ["Operation and parameter history", "R code attached to compatible figures", "Reusable exports outside BarCodeR"], modules: ["Histories", "Exports", "R code"], outputs: ["Recoverable history", "Reusable results and code"], image: "screen-history-code-current", imageAlt: "R script of a bar plot, opened from its history", tone: "repro" }
   ];
 
   useEffect(() => {
@@ -225,7 +227,7 @@ export default function FunctioningPageV2({ language }: { language: Language }) 
 
         <div className="function-v4-chapters">{steps.map((step, index) => <article id={`function-v4-chapter-${step.id}`} className={`function-v4-chapter ${activeStep === index ? "active" : ""}`} data-step={index} data-tone={step.tone} key={step.id} onPointerEnter={() => setActiveStep(index)}>
           <header><div><div className="function-v4-module-line">{step.id === "fastq" && <Img name="openmetabar-logo" sizes="60px" alt="" />}<small>{step.modules.join(" · ")}</small></div><h3>{step.title}</h3><p>{step.lead}</p></div></header>
-          <div className="function-v4-chapter-body"><div className="function-v4-detail-list">{step.details.map((detail, detailIndex) => <p key={detail}><span>0{detailIndex + 1}</span>{detail}</p>)}</div><div className={step.secondaryImage ? "function-v4-chapter-figures dual" : "function-v4-chapter-figures"}><figure><figcaption>{c.screenLabel}<b>{step.modules[step.secondaryImage ? 1 : 0]}</b></figcaption><div><Img name={step.image} sizes={step.secondaryImage ? "(max-width: 760px) 90vw, 400px" : "(max-width: 1080px) 90vw, 800px"} alt={step.imageAlt} /></div></figure>{step.secondaryImage && <figure><figcaption>{c.screenLabel}<b>{step.modules[0]}</b></figcaption><div><Img name={step.secondaryImage} sizes="(max-width: 760px) 90vw, 400px" alt={step.secondaryImageAlt ?? ""} /></div></figure>}</div></div>
+          <div className="function-v4-chapter-body"><div className="function-v4-detail-list">{step.details.map((detail, detailIndex) => <p key={detail}><span>0{detailIndex + 1}</span>{detail}</p>)}</div><div className={step.secondaryImage && !step.secondaryCaption ? "function-v4-chapter-figures dual" : "function-v4-chapter-figures"}><figure><figcaption>{c.screenLabel}<b>{step.modules[step.secondaryImage && !step.secondaryCaption ? 1 : 0]}</b></figcaption><div><Img name={step.image} sizes={step.secondaryImage && !step.secondaryCaption ? "(max-width: 760px) 90vw, 400px" : "(max-width: 1080px) 90vw, 800px"} alt={step.imageAlt} /></div></figure>{step.secondaryImage && <figure><figcaption>{c.screenLabel}<b>{step.secondaryCaption ?? step.modules[0]}</b></figcaption><div><Img name={step.secondaryImage} sizes={step.secondaryCaption ? "(max-width: 1080px) 90vw, 800px" : "(max-width: 760px) 90vw, 400px"} alt={step.secondaryImageAlt ?? ""} /></div></figure>}</div></div>
           {step.actionHref && <SiteLink className="function-v4-analysis-link" to={step.actionHref}>{step.actionLabel}<span>→</span></SiteLink>}
           <div className="function-v4-outcomes"><small><i>✦</i>{c.outputsLabel}</small><div>{step.outputs.map((output, outputIndex) => <span key={output}><b>0{outputIndex + 1}</b><strong>{output}</strong></span>)}</div></div>
         </article>)}</div>

@@ -1,95 +1,101 @@
 {
   "alpha_diversite": {
-    "width": 1393,
-    "height": 817,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
       960,
-      1393
+      1920
     ]
   },
   "analyse_principale": {
-    "width": 1092,
-    "height": 690,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
-      1092
+      960,
+      1920
     ]
   },
   "analyses_differentielles": {
-    "width": 846,
-    "height": 660,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
-      846
+      960,
+      1920
     ]
   },
   "analyses_secondaires_1": {
-    "width": 1432,
-    "height": 688,
+    "width": 1920,
+    "height": 995,
     "widths": [
       480,
       960,
-      1432
+      1920
     ]
   },
   "analyses_secondaires_2": {
-    "width": 714,
-    "height": 329,
+    "width": 1661,
+    "height": 969,
     "widths": [
       480,
-      714
+      960,
+      1661
     ]
   },
   "arbre_phylogenetique": {
-    "width": 1042,
-    "height": 820,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
-      1042
+      960,
+      1920
     ]
   },
   "barplot": {
-    "width": 1382,
-    "height": 867,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
       960,
-      1382
+      1920
     ]
   },
   "clustering": {
-    "width": 1369,
-    "height": 612,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
       960,
-      1369
+      1920
     ]
   },
   "comparaison_matrices": {
-    "width": 1237,
-    "height": 715,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
       960,
-      1237
+      1920
     ]
   },
   "diagramme_venn": {
-    "width": 907,
-    "height": 670,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
-      907
+      960,
+      1920
     ]
   },
   "heat_tree": {
-    "width": 828,
-    "height": 788,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
-      828
+      960,
+      1920
     ]
   },
   "openmetabar-logo": {
@@ -100,162 +106,183 @@
     ]
   },
   "ordinations": {
-    "width": 875,
-    "height": 872,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
-      875
+      960,
+      1920
     ]
   },
   "permanova_dispersion": {
-    "width": 856,
-    "height": 608,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
-      856
+      960,
+      1920
     ]
   },
   "qualite_assignation_taxonomique": {
-    "width": 1379,
-    "height": 720,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
       960,
-      1379
+      1920
     ]
   },
   "reseaux_associations": {
-    "width": 863,
-    "height": 579,
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
-      863
+      960,
+      1920
     ]
   },
   "screen-analyse-current": {
-    "width": 1915,
-    "height": 982,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1915
+      1920
     ]
   },
   "screen-app-theme": {
-    "width": 1892,
-    "height": 981,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1892
+      1920
     ]
   },
   "screen-data-edition": {
-    "width": 1913,
-    "height": 980,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1913
+      1920
     ]
   },
   "screen-datasets-current": {
-    "width": 1914,
-    "height": 981,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1914
+      1920
     ]
   },
   "screen-description-current": {
-    "width": 1900,
-    "height": 980,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1900
+      1920
     ]
   },
   "screen-exploration-current": {
-    "width": 1898,
-    "height": 983,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1898
+      1920
     ]
   },
   "screen-filtration-current": {
-    "width": 1900,
-    "height": 981,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1900
+      1920
     ]
   },
   "screen-history-code-current": {
-    "width": 1912,
-    "height": 981,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1912
+      1920
     ]
   },
   "screen-home-current": {
-    "width": 1904,
-    "height": 982,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1904
+      1920
     ]
   },
   "screen-input-data": {
-    "width": 1899,
-    "height": 981,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1899
+      1920
+    ]
+  },
+  "screen-input-tables": {
+    "width": 1920,
+    "height": 991,
+    "widths": [
+      480,
+      960,
+      1920
     ]
   },
   "screen-multiview-composition": {
-    "width": 1898,
-    "height": 982,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1898
+      1920
     ]
   },
   "screen-multiview-current": {
-    "width": 1898,
-    "height": 980,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1898
+      1920
     ]
   },
   "screen-openmetabar-current": {
-    "width": 1899,
-    "height": 981,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1899
+      1920
     ]
   },
   "screen-parametres": {
-    "width": 1902,
-    "height": 982,
+    "width": 1920,
+    "height": 991,
     "widths": [
       480,
       960,
-      1902
+      1920
+    ]
+  },
+  "screen-tutorial": {
+    "width": 1920,
+    "height": 991,
+    "widths": [
+      480,
+      960,
+      1920
     ]
   }
 }
