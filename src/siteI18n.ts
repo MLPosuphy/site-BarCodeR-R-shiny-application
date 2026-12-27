@@ -1,10 +1,7 @@
-import es from "./locales/es.json";
-import zh from "./locales/zh.json";
-import hi from "./locales/hi.json";
 import type { Language } from "./content";
 
 type TranslationLanguage = Exclude<Language, "en" | "fr">;
-type Dictionary = Record<string, string>;
+export type Dictionary = Record<string, string>;
 
 export const languageOptions: Array<{ code: Language; label: string; short: string }> = [
   { code: "en", label: "English", short: "EN" },
@@ -14,11 +11,24 @@ export const languageOptions: Array<{ code: Language; label: string; short: stri
   { code: "hi", label: "हिन्दी", short: "हि" },
 ];
 
-const dictionaries: Record<TranslationLanguage, Dictionary> = {
-  es: es as Dictionary,
-  zh: zh as Dictionary,
-  hi: hi as Dictionary,
+// Filled by the build with the three dictionaries, and by the browser with the
+// only one it needs.
+const dictionaries: Partial<Record<TranslationLanguage, Dictionary>> = {};
+
+export function setDictionary(language: TranslationLanguage, dictionary: Dictionary) {
+  dictionaries[language] = dictionary;
+}
+
+const dictionaryFiles: Record<TranslationLanguage, () => Promise<{ default: Dictionary }>> = {
+  es: () => import("./locales/es.json"),
+  zh: () => import("./locales/zh.json"),
+  hi: () => import("./locales/hi.json"),
 };
+
+export async function loadDictionary(language: Language) {
+  if (language === "en" || language === "fr") return;
+  setDictionary(language, (await dictionaryFiles[language]()).default);
+}
 
 export const translatedAttributes = ["aria-label", "title", "alt", "placeholder"] as const;
 
@@ -62,7 +72,7 @@ function translateTextNode(node: Text, dictionary: Dictionary) {
 
 export function translatePhrase(value: string, language: Language) {
   if (language === "en" || language === "fr") return value;
-  return translateComposite(value, dictionaries[language]);
+  return translateComposite(value, dictionaries[language] ?? {});
 }
 
 function translateElement(element: Element, dictionary: Dictionary) {
@@ -77,7 +87,7 @@ function translateElement(element: Element, dictionary: Dictionary) {
 
 export function translateTree(root: Element, language: Language) {
   if (language === "en" || language === "fr") return;
-  const dictionary = dictionaries[language];
+  const dictionary = dictionaries[language] ?? {};
   translateElement(root, dictionary);
 
   const elementWalker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
@@ -97,11 +107,16 @@ export function translateTree(root: Element, language: Language) {
 
 export function observeTranslations(root: Element, language: Language): MutationObserver | null {
   if (language === "en" || language === "fr") return null;
+  const dictionary = dictionaries[language] ?? {};
   translateTree(root, language);
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       if (mutation.type === "characterData") {
         translateTree(mutation.target.parentElement ?? root, language);
+        continue;
+      }
+      if (mutation.type === "attributes") {
+        translateElement(mutation.target as Element, dictionary);
         continue;
       }
       mutation.addedNodes.forEach((node) => {
@@ -110,6 +125,6 @@ export function observeTranslations(root: Element, language: Language): Mutation
       });
     }
   });
-  observer.observe(root, { childList: true, subtree: true, characterData: true });
+  observer.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: [...translatedAttributes] });
   return observer;
 }

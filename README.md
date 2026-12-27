@@ -24,7 +24,7 @@ Le site web est distinct de l'application R/Shiny et du pipeline de traitement b
 | Rubrique | Description |
 | :--- | :--- |
 | **Accueil** | Présentation de BarCodeR et de son écosystème. |
-| **Fonctionnement** | Utilisation à partir de données `phyloseq` ou de fichiers FASTQ traités avec OpenMetaBar. |
+| **Fonctionnement** | Utilisation à partir d'un objet `phyloseq`, de tables CSV/TSV ou de fichiers FASTQ traités avec OpenMetaBar. |
 | **Analyses** | Présentation des outils d'édition des données, des analyses statistiques et des visualisations interactives. |
 | **Tutoriels** | Ressources de prise en main et exemples d'utilisation. |
 | **Installation** | Téléchargement et installation de l'application. |
@@ -36,7 +36,7 @@ Le site web est distinct de l'application R/Shiny et du pipeline de traitement b
 flowchart TB
     subgraph SOURCES["Sources de données"]
         FASTQ["Fichiers FASTQ"]
-        PHYLO["Objet phyloseq existant"]
+        PHYLO["Objet phyloseq existant ou tables"]
     end
 
     subgraph PREP["Traitement bioinformatique"]
@@ -71,6 +71,22 @@ flowchart TB
 ## Développement et déploiement
 
 La [procédure de prépublication et de référencement](docs/PRELAUNCH_SEO.md) détaille le contrôle du ZIP Windows, les tests et la configuration de Google Search Console.
+
+Avec Node 22 :
+
+```bash
+npm ci            # installer les dépendances
+npm run dev       # travailler avec rechargement automatique
+npm run build     # construire le site dans dist/
+npm test          # contrôler pages, liens, traductions et téléchargement (après le build)
+npm run preview   # consulter localement la version construite
+```
+
+**Captures et logos.** Les originaux sont dans `images/app-previews/`. Après en avoir ajouté ou remplacé un, lancer `npm run images` : la commande produit les versions allégées de `public/app-previews/` et `src/images.json`. Ne pas modifier ces fichiers à la main.
+
+**Traductions.** Les textes français et anglais sont dans les composants. Les versions espagnole, chinoise et hindi sont dans `src/locales/`, avec la phrase anglaise comme clé. Une phrase anglaise modifiée ou ajoutée doit être traduite dans les trois fichiers : `npm test` signale les oublis.
+
+**Documentation.** `python scripts/sync_barcoder_documentation.py` reprend la documentation générée par l'application et l'adapte au site.
 
 Le site est hébergé sur **Cloudflare Pages**. La publication est automatisée à partir de la branche `main` du dépôt.
 

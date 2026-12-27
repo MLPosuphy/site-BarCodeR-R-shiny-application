@@ -15,8 +15,11 @@ const homeLabels = {
 };
 const docs = JSON.parse(read("documentation/manifest.json"));
 const pagePaths = routes.flatMap(route => languages.map(language => sitePath(route, language)));
-const docPaths = docs.modules.flatMap(module => docs.sections.flatMap(section =>
-  languages.map(language => `/documentation/${language}/${module}/${section}`)));
+const docPages = [
+  ...docs.guides.map(guide => `${guide}/guides-methodologiques`),
+  ...docs.modules.flatMap(module => docs.sections.map(section => `${module}/${section}`)),
+];
+const docPaths = docPages.flatMap(page => languages.map(language => `/documentation/${language}/${page}`));
 
 function* walk(node) {
   yield node;
@@ -52,7 +55,7 @@ test("prerendered pages have localized content, metadata, headings, and crawlabl
     const meta = (key, value) => tags("meta").find(node => attr(node, key) === value);
     assert.equal(attr(first("html"), "lang"), language, path);
     assert.equal(tags("h1").length, 1, path);
-    assert.ok(text(first("h1")).length > 4, path);
+    assert.ok(text(first("h1")).length > (language === "zh" ? 1 : 4), path);
     const canonical = tags("link").filter(node => attr(node, "rel") === "canonical");
     assert.equal(canonical.length, 1, path);
     assert.equal(attr(canonical[0], "href"), siteOrigin + path, path);
@@ -82,10 +85,21 @@ test("prerendered pages have localized content, metadata, headings, and crawlabl
       assert.ok(level <= previousLevel + 1, `${path}: ${heading.tagName} after h${previousLevel}`);
       previousLevel = level;
     }
-    assert.ok(tags("img").every(node => attr(node, "alt") !== undefined), path);
+    for (const image of tags("img")) {
+      for (const name of ["alt", "width", "height"]) {
+        assert.ok(attr(image, name) !== undefined, `${path}: ${attr(image, "src")} without ${name}`);
+      }
+      for (const file of [attr(image, "src"), ...(attr(image, "srcset") ?? "").split(", ").filter(Boolean).map(item => item.split(" ")[0])]) {
+        assert.ok(existsSync("dist" + file), `${path}: ${file}`);
+      }
+    }
+    // Only the images visible before any scroll are fetched first.
+    assert.ok(tags("img").filter(node => attr(node, "loading") === "eager").length <= 4, path);
+    assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com/, path);
     for (const link of tags("a")) {
       const href = attr(link, "href");
       if (href?.startsWith("/")) assert.ok(existsSync("dist" + pathToFile(href)), `${path}: ${href}`);
+      if (href?.startsWith("#")) assert.ok(nodes.some(node => attr(node, "id") === href.slice(1)), `${path}: ${href}`);
     }
     assert.doesNotMatch(html, /href="\/api\/download|BarCodeR_v2\.|wrad026/, path);
     if (["/", "/download", "/citation"].includes(route.route)) {

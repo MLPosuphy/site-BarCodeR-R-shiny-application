@@ -1,22 +1,14 @@
-import { useEffect, useState } from "react";
+import { useContext } from "react";
 import { tx, type Language, type Localized } from "./content";
+import { SiteLanguage } from "./SiteLink";
 
-type TutorialCategory = "install" | "start" | "project" | "tools";
 type Tutorial = {
   id: string;
-  category: TutorialCategory;
-  duration: string;
   title: Localized;
   summary: Localized;
   result: Localized;
   steps: Localized[];
   tabs: Localized[];
-};
-
-// Final posters will be extracted from each tutorial video.
-const tutorialPreview = {
-  poster: `${import.meta.env.BASE_URL}media/tuto-barcoder-test-poster.jpg`,
-  video: `${import.meta.env.BASE_URL}media/tuto-barcoder-test.mp4`
 };
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -25,20 +17,20 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 const tutorials: Tutorial[] = [
   {
-    id: "install", category: "install", duration: "5 min",
+    id: "install",
     title: { fr: "Installer et lancer BarCodeR", en: "Install and launch BarCodeR" },
     summary: { fr: "Après la mise à disposition de BarCodeR, télécharger l’archive, lancer l’exécutable et vérifier que l’interface s’ouvre.", en: "Once BarCodeR is available, download the archive, launch the executable and check that the interface opens." },
     result: { fr: "Une application prête à être utilisée, sans installation de R ou de RStudio.", en: "An application ready to use, without installing R or RStudio." },
     steps: [
-      { fr: "Télécharger la version de BarCodeR adaptée au système pris en charge.", en: "Download the BarCodeR version for the supported operating system." },
-      { fr: "Décompresser le dossier dans un emplacement accessible en écriture.", en: "Extract the folder to a writable location." },
-      { fr: "Double-cliquer sur l’application BarCodeR présente dans le dossier.", en: "Double-click the BarCodeR application inside the folder." },
+      { fr: "Télécharger l’archive ZIP de BarCodeR pour Windows.", en: "Download the BarCodeR ZIP archive for Windows." },
+      { fr: "Extraire toute l’archive dans un dossier accessible en écriture.", en: "Extract the whole archive to a writable folder." },
+      { fr: "Ouvrir le dossier et double-cliquer sur BarCodeR.exe.", en: "Open the folder and double-click BarCodeR.exe." },
       { fr: "Attendre l’ouverture de la fenêtre et l’initialisation de l’interface.", en: "Wait for the window to open and the interface to initialise." }
     ],
     tabs: [{ fr: "Installation", en: "Installation" }, { fr: "Premier lancement", en: "First launch" }]
   },
   {
-    id: "interface", category: "start", duration: "10 min",
+    id: "interface",
     title: { fr: "Prendre en main l’interface", en: "Get familiar with the interface" },
     summary: { fr: "Identifier le projet actif, le dataset sélectionné, le menu des onglets et les raccourcis disponibles sur l’accueil.", en: "Identify the active project, selected dataset, tab menu and shortcuts available from the home page." },
     result: { fr: "Les principaux repères de navigation sont identifiés avant l’import des données.", en: "The main navigation landmarks are identified before importing data." },
@@ -51,20 +43,20 @@ const tutorials: Tutorial[] = [
     tabs: [{ fr: "Accueil", en: "Home" }, { fr: "Navigation", en: "Navigation" }, { fr: "Paramètres", en: "Settings" }]
   },
   {
-    id: "import", category: "start", duration: "12 min",
-    title: { fr: "Importer un objet phyloseq", en: "Import a phyloseq object" },
-    summary: { fr: "Charger un fichier .rds ou .RData, suivre les contrôles de compatibilité et ajouter l’objet au projet.", en: "Load an .rds or .RData file, follow compatibility checks and add the object to the project." },
-    result: { fr: "Un dataset reconnu par BarCodeR et disponible dans le registre du projet.", en: "A dataset recognised by BarCodeR and available in the project registry." },
+    id: "import",
+    title: { fr: "Importer un objet phyloseq ou des tables", en: "Import a phyloseq object or tables" },
+    summary: { fr: "Charger un fichier .rds ou .RData, ou créer un dataset à partir de tables CSV ou TSV, puis lire le compte rendu de l’import.", en: "Load an .rds or .RData file, or create a dataset from CSV or TSV tables, then read the import report." },
+    result: { fr: "Un dataset vérifié, disponible dans tous les onglets.", en: "A checked dataset, available in every tab." },
     steps: [
-      { fr: "Ouvrir l’onglet Input data et sélectionner le fichier à importer.", en: "Open the Input data tab and select the file to import." },
-      { fr: "Vérifier le nom de l’objet détecté et ses composantes disponibles.", en: "Check the detected object name and available components." },
-      { fr: "Lire les contrôles ou corrections automatiques signalés par l’application.", en: "Review checks or automatic corrections reported by the application." },
-      { fr: "Nommer le dataset puis confirmer son ajout au projet.", en: "Name the dataset and confirm its addition to the project." }
+      { fr: "Ouvrir l’onglet Input data et choisir un objet phyloseq ou des tables. Seule la table de comptages est obligatoire.", en: "Open the Input data tab and choose a phyloseq object or tables. Only the table of counts is required." },
+      { fr: "Vérifier le nom proposé et le contenu détecté, puis charger le dataset.", en: "Check the suggested name and the detected content, then load the dataset." },
+      { fr: "Lire le compte rendu : il indique ce qui a été nettoyé et ce qui manque.", en: "Read the report: it says what was cleaned and what is missing." },
+      { fr: "Continuer dans Description pour examiner les données avant tout calcul.", en: "Continue in Description to look at the data before any calculation." }
     ],
     tabs: [{ fr: "Input data", en: "Input data" }, { fr: "Datasets", en: "Datasets" }]
   },
   {
-    id: "project", category: "project", duration: "15 min",
+    id: "project",
     title: { fr: "Créer, sauvegarder et reprendre un projet", en: "Create, save and resume a project" },
     summary: { fr: "Organiser plusieurs datasets dans une session de travail, sauvegarder le projet et le rouvrir ultérieurement.", en: "Organise several datasets in one work session, save the project and reopen it later." },
     result: { fr: "Une archive de projet contenant les datasets et le contexte de travail disponible.", en: "A project archive containing datasets and the available working context." },
@@ -72,12 +64,12 @@ const tutorials: Tutorial[] = [
       { fr: "Créer un nouveau projet et lui attribuer un nom explicite.", en: "Create a new project and give it a clear name." },
       { fr: "Importer un ou plusieurs objets phyloseq dans le projet.", en: "Import one or more phyloseq objects into the project." },
       { fr: "Changer de dataset actif et vérifier que chacun reste disponible.", en: "Switch the active dataset and check that each one remains available." },
-      { fr: "Sauvegarder ou exporter le projet, puis le rouvrir depuis l’archive.", en: "Save or export the project, then reopen it from the archive." }
+      { fr: "Exporter le projet en archive .zip, puis l’importer comme nouveau projet dans Datasets.", en: "Export the project as a .zip archive, then import it as a new project in Datasets." }
     ],
     tabs: [{ fr: "Datasets", en: "Datasets" }, { fr: "Projet", en: "Project" }, { fr: "Export", en: "Export" }]
   },
   {
-    id: "prepare", category: "tools", duration: "20 min",
+    id: "prepare",
     title: { fr: "Modifier et filtrer un dataset", en: "Edit and filter a dataset" },
     summary: { fr: "Créer un nouvel état de données sans écraser l’objet initial, puis le retrouver dans le projet.", en: "Create a new data state without overwriting the original object, then retrieve it in the project." },
     result: { fr: "Une nouvelle version nommée du dataset, conservée à côté de l’état initial.", en: "A named new version of the dataset retained alongside the original state." },
@@ -87,23 +79,23 @@ const tutorials: Tutorial[] = [
       { fr: "Prévisualiser un filtre et consulter le bilan avant/après.", en: "Preview a filter and review the before/after summary." },
       { fr: "Enregistrer le résultat sous un nouveau nom et vérifier sa présence dans Datasets.", en: "Save the result under a new name and check its presence in Datasets." }
     ],
-    tabs: [{ fr: "Data Edition", en: "Data Edition" }, { fr: "Filtration", en: "Filtering" }, { fr: "Datasets", en: "Datasets" }]
+    tabs: [{ fr: "Data Edition", en: "Data Edition" }, { fr: "Filtration", en: "Filtration" }, { fr: "Datasets", en: "Datasets" }]
   },
   {
-    id: "figures", category: "tools", duration: "18 min",
+    id: "figures",
     title: { fr: "Générer, sauvegarder et organiser une figure", en: "Generate, save and organise a figure" },
     summary: { fr: "Utiliser les paramètres d’un module, sauvegarder une figure puis la retrouver et l’organiser dans MultiView.", en: "Use module settings, save a figure, then retrieve and organise it in MultiView." },
     result: { fr: "Une figure sauvegardée, retrouvable dans le projet et intégrée à une composition MultiView.", en: "A saved figure available in the project and included in a MultiView composition." },
     steps: [
       { fr: "Ouvrir Exploration ou Analyse et sélectionner un dataset actif.", en: "Open Exploration or Analysis and select an active dataset." },
-      { fr: "Modifier les paramètres disponibles et observer la mise à jour du résultat.", en: "Change available settings and observe the updated result." },
+      { fr: "Régler les paramètres, puis lancer le calcul.", en: "Set the parameters, then start the calculation." },
       { fr: "Sauvegarder la figure avec un nom permettant de la reconnaître.", en: "Save the figure with a recognisable name." },
       { fr: "Ouvrir MultiView, ajouter la figure et modifier sa taille ou sa position.", en: "Open MultiView, add the figure and change its size or position." }
     ],
     tabs: [{ fr: "Exploration", en: "Exploration" }, { fr: "Analyse", en: "Analysis" }, { fr: "MultiView", en: "MultiView" }]
   },
   {
-    id: "openmetabar", category: "tools", duration: "20 min",
+    id: "openmetabar",
     title: { fr: "Démarrer avec des fichiers FASTQ", en: "Start from FASTQ files" },
     summary: { fr: "Configurer le passage par OpenMetaBar, lancer le traitement et récupérer l’objet phyloseq produit dans le projet.", en: "Configure the OpenMetaBar route, start processing and retrieve the resulting phyloseq object in the project." },
     result: { fr: "Un objet phyloseq structuré, produit à partir des séquences brutes et récupéré dans BarCodeR.", en: "A structured phyloseq object produced from raw sequences and retrieved in BarCodeR." },
@@ -117,47 +109,74 @@ const tutorials: Tutorial[] = [
   }
 ];
 
-const datasets = [
-  { name: "GlobalPatterns", marker: "16S", package: "phyloseq", description: { fr: "Jeu de données environnemental varié, adapté à une première prise en main complète de l’interface.", en: "A varied environmental dataset suited to a first complete tour of the interface." }, file: "GlobalPatterns.RData", size: "425 KB", source: "https://github.com/joey711/phyloseq/blob/master/data/GlobalPatterns.RData", raw: "https://raw.githubusercontent.com/joey711/phyloseq/master/data/GlobalPatterns.RData" },
-  { name: "enterotype", marker: "16S", package: "phyloseq", description: { fr: "Objet issu de données du microbiome intestinal humain, utile pour tester l’import et les comparaisons par groupes.", en: "An object based on human gut microbiome data, useful for testing import and group comparisons." }, file: "enterotype.RData", size: "191 KB", source: "https://github.com/joey711/phyloseq/blob/master/data/enterotype.RData", raw: "https://raw.githubusercontent.com/joey711/phyloseq/master/data/enterotype.RData" },
-  { name: "soilrep", marker: "16S", package: "phyloseq", description: { fr: "Objet consacré à la reproductibilité de données de microbiome du sol.", en: "An object focused on reproducibility in soil microbiome data." }, file: "soilrep.RData", size: "RData", source: "https://github.com/joey711/phyloseq/blob/master/data/soilrep.RData", raw: "https://raw.githubusercontent.com/joey711/phyloseq/master/data/soilrep.RData" },
-  { name: "esophagus", marker: "16S", package: "phyloseq", description: { fr: "Petit objet phyloseq, pratique pour vérifier rapidement l’import et la navigation.", en: "A small phyloseq object convenient for quickly checking import and navigation." }, file: "esophagus.RData", size: "RData", source: "https://github.com/joey711/phyloseq/blob/master/data/esophagus.RData", raw: "https://raw.githubusercontent.com/joey711/phyloseq/master/data/esophagus.RData" },
-  { name: "atlas1006", marker: "HITChip", package: "microbiome", description: { fr: "Profils du microbiote intestinal au niveau genre pour 1 006 adultes occidentaux sans complication de santé rapportée, fournis sous forme d’objet phyloseq.", en: "Genus-level gut microbiota profiles from 1,006 Western adults with no reported health complications, provided as a phyloseq object." }, file: "atlas1006.rda", size: "R package data", source: "https://github.com/microbiome/microbiome/blob/master/data/atlas1006.rda", raw: "https://raw.githubusercontent.com/microbiome/microbiome/master/data/atlas1006.rda" },
-  { name: "dietswap", marker: "HITChip", package: "microbiome", description: { fr: "Étude longitudinale de deux semaines comparant des groupes africains et afro-américains au cours d’un échange alimentaire, distribuée comme objet phyloseq.", en: "Two-week longitudinal diet-swap study involving African and African American groups, distributed as a phyloseq object." }, file: "dietswap.rda", size: "R package data", source: "https://github.com/microbiome/microbiome/blob/master/data/dietswap.rda", raw: "https://raw.githubusercontent.com/microbiome/microbiome/master/data/dietswap.rda" }
+const tracks: Array<{ title: Localized; duration: Localized; audience: Localized }> = [
+  { title: { fr: "Découverte", en: "Discovery" }, duration: { fr: "10 minutes", en: "10 minutes" }, audience: { fr: "Une première visite", en: "A first visit" } },
+  { title: { fr: "Parcours complet", en: "Complete course" }, duration: { fr: "60 minutes", en: "60 minutes" }, audience: { fr: "Voir tous les onglets, un chapitre à la fois", en: "Seeing every tab, one chapter at a time" } },
+  { title: { fr: "Relecture scientifique", en: "Scientific review" }, duration: { fr: "20 minutes", en: "20 minutes" }, audience: { fr: "Évaluer BarCodeR : résultats connus d’avance, code R, garde-fous et limites", en: "Assessing BarCodeR: results known in advance, R code, safeguards and limits" } }
+];
+
+// Sizes and contents read from the objects themselves (phyloseq and microbiome packages).
+const phyloseqData = "https://github.com/joey711/phyloseq";
+const microbiomeData = "https://github.com/microbiome/microbiome";
+const datasets: Array<{ name: string; marker: Localized; repository: string; samples: number; taxa: number; file: string; size: string; description: Localized }> = [
+  { name: "GlobalPatterns", marker: { fr: "16S", en: "16S" }, repository: phyloseqData, samples: 26, taxa: 19216, file: "GlobalPatterns.RData", size: "425 KB", description: { fr: "Échantillons de milieux variés, avec taxonomie, métadonnées et arbre. Le plus complet pour découvrir l’interface.", en: "Samples from varied environments, with taxonomy, metadata and a tree. The most complete one for discovering the interface." } },
+  { name: "enterotype", marker: { fr: "Métagénome et 16S", en: "Metagenome and 16S" }, repository: phyloseqData, samples: 280, taxa: 553, file: "enterotype.RData", size: "191 KB", description: { fr: "Microbiote intestinal humain, au niveau du genre. Contient des proportions : ne pas l’utiliser pour les analyses qui demandent des comptages.", en: "Human gut microbiota at genus level. It holds proportions: do not use it for analyses that need counts." } },
+  { name: "soilrep", marker: { fr: "16S", en: "16S" }, repository: phyloseqData, samples: 56, taxa: 16825, file: "soilrep.RData", size: "105 KB", description: { fr: "Étude de reproductibilité sur des microbiomes du sol. Sans taxonomie : les regroupements par rang ne sont pas possibles.", en: "Reproducibility study on soil microbiomes. No taxonomy: grouping by rank is not possible." } },
+  { name: "esophagus", marker: { fr: "16S", en: "16S" }, repository: phyloseqData, samples: 3, taxa: 58, file: "esophagus.RData", size: "2 KB", description: { fr: "Très petit objet avec un arbre, sans taxonomie ni métadonnées. Pratique pour vérifier rapidement un import.", en: "A very small object with a tree, without taxonomy or metadata. Handy for a quick import check." } },
+  { name: "atlas1006", marker: { fr: "HITChip", en: "HITChip" }, repository: microbiomeData, samples: 1151, taxa: 130, file: "atlas1006.rda", size: "127 KB", description: { fr: "Profils du microbiote intestinal au niveau genre pour 1 006 adultes occidentaux sans complication de santé rapportée.", en: "Genus-level gut microbiota profiles from 1,006 Western adults with no reported health complications." } },
+  { name: "dietswap", marker: { fr: "HITChip", en: "HITChip" }, repository: microbiomeData, samples: 222, taxa: 130, file: "dietswap.rda", size: "28 KB", description: { fr: "Étude de deux semaines comparant des groupes africains et afro-américains au cours d’un échange alimentaire.", en: "Two-week diet-swap study comparing African and African American groups." } }
 ];
 
 export default function TutorialsPageV2({ language }: { language: Language }) {
-  const [selectedTutorial, setSelectedTutorial] = useState<Tutorial | null>(null);
-  useEffect(() => {
-    if (!selectedTutorial) return;
-    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setSelectedTutorial(null); };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", close);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", close); };
-  }, [selectedTutorial]);
+  const siteLanguage = useContext(SiteLanguage);
+  const number = (value: number) => value.toLocaleString(siteLanguage);
   const c = language === "fr" ? {
-    k: "Tutoriels BarCodeR", title: "Installer, découvrir et utiliser l’outil pas à pas.", p: "Des parcours courts centrés exclusivement sur la prise en main de BarCodeR : installation, navigation, import, projets, préparation des données, sauvegarde des figures et utilisation de MultiView.",
+    k: "Tutoriels BarCodeR", title: "Installer, découvrir et utiliser l’outil pas à pas.", p: "BarCodeR s’apprend dans l’application, avec un tutoriel intégré. Cette page présente ses parcours, les étapes des actions essentielles et des jeux de données publics pour s’exercer.",
     path: [["01", "Installer"], ["02", "Ouvrir"], ["03", "Importer"], ["04", "Travailler"], ["05", "Sauvegarder"]],
-    libraryK: "Parcours guidés", libraryT: "Un tutoriel pour chaque action essentielle dans BarCodeR.",
-    result: "Résultat attendu", steps: "Étapes du tutoriel", available: "Tutoriel en préparation", preview: "Aperçu vidéo temporaire", launch: "Tester la lecture vidéo", close: "Fermer le tutoriel", videoNote: "Vidéo de démonstration — à remplacer par le tutoriel final",
-    dataK: "Objets phyloseq publics", dataT: "Télécharger des jeux de données prêts à importer.", dataP: "Ces objets publics sont distribués dans les packages phyloseq et microbiome. Ils permettent de tester rapidement l’import et les fonctions de BarCodeR sans utiliser de données personnelles.",
-    download: "Télécharger l’objet", source: "Voir la source officielle", format: "Format", package: "Package R"
+    builtInK: "Dans l’application", builtInT: "Un tutoriel qui vous guide dans les vrais onglets.",
+    builtInP: "L’onglet Tutoriel montre où cliquer et vérifie que l’action est faite. Il utilise un petit jeu d’exemple inventé, dans un projet à part : vos autres projets ne changent pas. Il fonctionne sans connexion.",
+    firstSteps: "Lire le guide Premiers pas",
+    libraryK: "Guides pas à pas", libraryT: "Les étapes des actions essentielles.",
+    result: "Résultat attendu", steps: "Étapes", tabs: "Onglets utilisés",
+    dataK: "Objets phyloseq publics", dataT: "Télécharger des jeux de données prêts à importer.", dataP: "Ces objets publics sont distribués dans les packages phyloseq et microbiome. Ils permettent d’essayer BarCodeR sur des données réelles sans utiliser de données personnelles.",
+    samples: "Échantillons", taxa: "Taxons", download: "Télécharger l’objet", source: "Voir la source officielle", format: "Fichier", package: "Package R"
   } : {
-    k: "BarCodeR tutorials", title: "Install, discover and use the tool step by step.", p: "Short journeys focused exclusively on getting started with BarCodeR: installation, navigation, import, projects, data preparation, figure saving and MultiView.",
+    k: "BarCodeR tutorials", title: "Install, discover and use the tool step by step.", p: "BarCodeR is learnt inside the application, with a built-in tutorial. This page presents its tracks, the steps of the essential actions and public datasets to practise with.",
     path: [["01", "Install"], ["02", "Open"], ["03", "Import"], ["04", "Work"], ["05", "Save"]],
-    libraryK: "Guided journeys", libraryT: "One tutorial for every essential action in BarCodeR.",
-    result: "Expected result", steps: "Tutorial steps", available: "Tutorial in preparation", preview: "Temporary video preview", launch: "Test video playback", close: "Close tutorial", videoNote: "Demonstration video — to be replaced by the final tutorial",
-    dataK: "Public phyloseq objects", dataT: "Download datasets ready to import.", dataP: "These public objects are distributed in the phyloseq and microbiome packages. They provide a quick way to test BarCodeR import and features without using personal data.",
-    download: "Download object", source: "View official source", format: "Format", package: "R package"
+    builtInK: "In the application", builtInT: "A tutorial that guides you through the real tabs.",
+    builtInP: "The Tutorial tab shows where to click and checks that the action is done. It uses a small invented example dataset, in a separate project: your other projects do not change. It works offline.",
+    firstSteps: "Read the First steps guide",
+    libraryK: "Step-by-step guides", libraryT: "The steps of the essential actions.",
+    result: "Expected result", steps: "Steps", tabs: "Tabs used",
+    dataK: "Public phyloseq objects", dataT: "Download datasets ready to import.", dataP: "These public objects are distributed in the phyloseq and microbiome packages. They make it possible to try BarCodeR on real data without using personal data.",
+    samples: "Samples", taxa: "Taxa", download: "Download object", source: "View official source", format: "File", package: "R package"
   };
 
   return <main className="tutorial-v3-page">
     <section className="tutorial-v3-hero"><div className="page-width"><header><Eyebrow>{c.k}</Eyebrow><h1>{c.title}</h1><p>{c.p}</p></header><div className="tutorial-v3-path">{c.path.map(([number, label], index) => <article key={number}><span>{number}</span><b>{label}</b>{index < c.path.length - 1 && <i><em /></i>}</article>)}</div></div></section>
 
-    <section className="tutorial-v3-library"><div className="page-width"><div className="tutorial-v3-heading"><Eyebrow>{c.libraryK}</Eyebrow><h2>{c.libraryT}</h2></div><div className="tutorial-v3-grid">{tutorials.map((tutorial, index) => <article className="tutorial-v3-card reveal" key={tutorial.id}><button className="tutorial-v3-card-trigger" type="button" onClick={() => setSelectedTutorial(tutorial)} aria-label={`${c.launch} : ${tx(tutorial.title, language)}`}><header><span>{String(index + 1).padStart(2, "0")}</span><small>{c.available} · {tutorial.duration}</small></header><h3>{tx(tutorial.title, language)}</h3><p>{tx(tutorial.summary, language)}</p><div className="tutorial-v3-result"><b>✓ {c.result}</b><span>{tx(tutorial.result, language)}</span></div><div className="tutorial-v3-video-preview" aria-hidden="true"><video muted playsInline preload="metadata" poster={tutorialPreview.poster}><source src={tutorialPreview.video} type="video/mp4" /></video><span>▶</span><small>{c.preview}</small></div><footer className="tutorial-v3-launch"><small><i>✦</i>{c.available}</small><span><b>▶</b><strong>{c.launch}</strong></span></footer></button></article>)}</div></div></section>
+    <section className="tutorial-v3-builtin"><div className="page-width">
+      <div className="tutorial-v3-heading reveal"><Eyebrow>{c.builtInK}</Eyebrow><h2>{c.builtInT}</h2><p>{c.builtInP}</p></div>
+      <div className="tutorial-v3-tracks">{tracks.map(track => <article className="reveal" key={track.title.en}><small>{tx(track.duration, language)}</small><h3>{tx(track.title, language)}</h3><p>{tx(track.audience, language)}</p></article>)}</div>
+      <a className="button secondary" href={`/documentation/${siteLanguage}/first-steps/guides-methodologiques`}>{c.firstSteps}<span>→</span></a>
+    </div></section>
 
-    <section className="tutorial-v3-datasets"><div className="page-width"><div className="tutorial-v3-dataset-heading"><Eyebrow>{c.dataK}</Eyebrow><h2>{c.dataT}</h2><p>{c.dataP}</p></div><div className="tutorial-v3-dataset-grid">{datasets.map((dataset, index) => <article className="reveal" key={dataset.name}><header><span>{String(index + 1).padStart(2, "0")}</span><b>{dataset.marker}</b></header><h3>{dataset.name}</h3><p>{tx(dataset.description, language)}</p><dl><div><dt>{c.package}</dt><dd>{dataset.package}</dd></div><div><dt>{c.format}</dt><dd>{dataset.file}</dd></div><div><dt>{language === "fr" ? "Taille indiquée" : "Listed size"}</dt><dd>{dataset.size}</dd></div></dl><a className="primary" href={dataset.raw} target="_blank" rel="noreferrer">{c.download}<span>↓</span></a><a className="source" href={dataset.source} target="_blank" rel="noreferrer">{c.source}<span>↗</span></a></article>)}</div></div></section>
+    <section className="tutorial-v3-library"><div className="page-width"><div className="tutorial-v3-heading"><Eyebrow>{c.libraryK}</Eyebrow><h2>{c.libraryT}</h2></div><div className="tutorial-v3-grid">{tutorials.map((tutorial, index) => <article className="tutorial-v3-card reveal" key={tutorial.id}>
+      <header><span>{String(index + 1).padStart(2, "0")}</span></header>
+      <h3>{tx(tutorial.title, language)}</h3>
+      <p>{tx(tutorial.summary, language)}</p>
+      <ol aria-label={c.steps}>{tutorial.steps.map(step => <li key={step.en}>{tx(step, language)}</li>)}</ol>
+      <div className="tutorial-v3-result"><b>✓ {c.result}</b><span>{tx(tutorial.result, language)}</span></div>
+      <footer><small>{c.tabs}</small><div>{tutorial.tabs.map(tab => <span key={tab.en}>{tx(tab, language)}</span>)}</div></footer>
+    </article>)}</div></div></section>
 
-    {selectedTutorial && <div className="tutorial-v3-modal" role="dialog" aria-modal="true" aria-labelledby="tutorial-modal-title" onMouseDown={event => { if (event.target === event.currentTarget) setSelectedTutorial(null); }}><article><header><div><small>{c.available} · {selectedTutorial.duration}</small><h2 id="tutorial-modal-title">{tx(selectedTutorial.title, language)}</h2></div><button type="button" onClick={() => setSelectedTutorial(null)} aria-label={c.close}>×</button></header><div className="tutorial-v3-video"><video key={selectedTutorial.id} controls autoPlay playsInline preload="metadata" poster={tutorialPreview.poster}><source src={tutorialPreview.video} type="video/mp4" /></video><span>{c.videoNote}</span></div><div className="tutorial-v3-modal-body"><section><h3>{c.steps}</h3><ol>{selectedTutorial.steps.map(step => <li key={step.fr}>{tx(step, language)}</li>)}</ol></section><aside><b>✓ {c.result}</b><p>{tx(selectedTutorial.result, language)}</p></aside></div></article></div>}
+    <section className="tutorial-v3-datasets"><div className="page-width"><div className="tutorial-v3-dataset-heading"><Eyebrow>{c.dataK}</Eyebrow><h2>{c.dataT}</h2><p>{c.dataP}</p></div><div className="tutorial-v3-dataset-grid">{datasets.map((dataset, index) => <article className="reveal" key={dataset.name}>
+      <header><span>{String(index + 1).padStart(2, "0")}</span><b>{tx(dataset.marker, language)}</b></header>
+      <h3>{dataset.name}</h3>
+      <p>{tx(dataset.description, language)}</p>
+      <dl><div><dt>{c.samples}</dt><dd>{number(dataset.samples)}</dd></div><div><dt>{c.taxa}</dt><dd>{number(dataset.taxa)}</dd></div><div><dt>{c.package}</dt><dd>{dataset.repository.split("/").pop()}</dd></div><div><dt>{c.format}</dt><dd>{dataset.file} · {dataset.size}</dd></div></dl>
+      <a className="primary" href={`${dataset.repository}/raw/master/data/${dataset.file}`}>{c.download}<span>↓</span></a>
+      <a className="source" href={`${dataset.repository}/blob/master/data/${dataset.file}`} target="_blank" rel="noreferrer">{c.source}<span>↗</span></a>
+    </article>)}</div></div></section>
   </main>;
 }

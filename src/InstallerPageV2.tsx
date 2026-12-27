@@ -3,6 +3,7 @@ import { ReleaseButton, ReleaseNotice, useRelease } from "./release";
 import { SiteLink } from "./SiteLink";
 import { siteOrigin } from "./routes";
 import type { Language } from "./content";
+import { logoIcon } from "./Img";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="eyebrow"><span />{children}</p>;
@@ -28,16 +29,14 @@ export default function InstallerPageV2({ language }: { language: Language }) {
     title: "Installer BarCodeR sous Windows",
     p: "BarCodeR est conçu comme une application autonome pour Windows. L’archive contient l’environnement d’exécution complet, sans installation séparée de R, de RStudio ou des packages.",
     release: "Distribution Windows",
-    system: "Windows",
-    status: "Version locale",
-    ready: "Application autonome",
+    facts: [["Système", "Windows 64 bits"], ["Format", "Archive ZIP"], ["R et packages", "Inclus"]],
     processK: "Installation",
     processT: "Trois actions suffisent pour lancer BarCodeR.",
     processP: "Suivez ces étapes une fois l’archive disponible. Gardez le dossier complet pour que l’application retrouve son environnement d’exécution.",
     process: [
       ["↓", "Télécharger le dossier", "Enregistrez l’archive ZIP proposée sur cette page lorsqu’elle est disponible."],
-      ["↗", "Ouvrir le dossier", "Décompresser l’archive dans un emplacement accessible."],
-      ["▶", "Double-cliquer sur BarCodeR", "L’application initialise son environnement puis ouvre l’interface."]
+      ["↗", "Décompresser l’archive", "Extrayez-la entièrement dans un dossier accessible en écriture. L’application ne fonctionne pas depuis l’intérieur du ZIP."],
+      ["▶", "Double-cliquer sur BarCodeR.exe", "Windows peut l’afficher sous le nom BarCodeR. L’application prépare son environnement puis ouvre l’interface."]
     ],
     packagingK: "Une application préparée avec executablePackeR",
     packagingT: "Épargnez-vous la difficulté de maintenir R et de multiples packages à jour pour utiliser l’application.",
@@ -63,16 +62,14 @@ export default function InstallerPageV2({ language }: { language: Language }) {
     title: "Install BarCodeR on Windows",
     p: "BarCodeR is designed as a standalone Windows application. The archive bundles the runtime, so R, RStudio and the packages require no separate installation.",
     release: "Windows distribution",
-    system: "Windows",
-    status: "Local version",
-    ready: "Standalone application",
+    facts: [["System", "64-bit Windows"], ["Format", "ZIP archive"], ["R and packages", "Included"]],
     processK: "Installation",
     processT: "Three actions are enough to launch BarCodeR.",
     processP: "Follow these steps once the archive is available. Keep the entire folder so the application can find its runtime.",
     process: [
       ["↓", "Download the folder", "Save the ZIP archive from this page once it is available."],
-      ["↗", "Open the folder", "Extract the archive to an accessible location."],
-      ["▶", "Double-click BarCodeR", "The application initialises its environment and opens the interface."]
+      ["↗", "Extract the archive", "Extract all of it to a writable folder. The application does not work from inside the ZIP."],
+      ["▶", "Double-click BarCodeR.exe", "Windows may show it as BarCodeR. The application prepares its environment, then opens the interface."]
     ],
     packagingK: "An application prepared with executablePackeR",
     packagingT: "Avoid the difficulty of keeping R and multiple packages up to date just to use the application.",
@@ -96,7 +93,7 @@ export default function InstallerPageV2({ language }: { language: Language }) {
   };
 
   return <main className="installer-v2-page">
-    <section className="installer-v2-hero"><div className="page-width"><header><Eyebrow>{c.k}</Eyebrow><h1>{c.title}</h1><p>{c.p}</p><div className="installer-v2-hero-actions"><ReleaseButton className="button primary" /><a className="button secondary" href="#installer-process">{c.seeProcess}<span>↓</span></a></div><ReleaseNotice className="release-notice" /></header><aside><div className="installer-v2-app-icon"><span>B</span><i /></div><small>{c.release}</small><h2>BarCodeR {release.released && <em>v{release.version}</em>}</h2><dl><div><dt>{c.system}</dt><dd>Windows</dd></div><div><dt>{c.status}</dt><dd>EXE</dd></div><div><dt>{c.ready}</dt><dd>✓</dd></div></dl></aside></div></section>
+    <section className="installer-v2-hero"><div className="page-width"><header><Eyebrow>{c.k}</Eyebrow><h1>{c.title}</h1><p>{c.p}</p><div className="installer-v2-hero-actions"><ReleaseButton className="button primary" /><a className="button secondary" href="#installer-process">{c.seeProcess}<span>↓</span></a></div><ReleaseNotice className="release-notice" /></header><aside><div className="installer-v2-app-icon"><img src={logoIcon} width="135" height="135" alt="" /><i /></div><small>{c.release}</small><h2>BarCodeR {release.released && <em>v{release.version}</em>}</h2><dl>{c.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></aside></div></section>
 
     <section className="installer-v2-process" id="installer-process"><div className="page-width"><div className="installer-v2-heading"><Eyebrow>{c.processK}</Eyebrow><h2>{c.processT}</h2><p>{c.processP}</p></div><div className="installer-v2-process-flow">{c.process.map(([icon, title, text], index) => <article className="reveal" key={title}><span>{icon}</span><small>0{index + 1}</small><h3>{title}</h3><p>{text}</p>{index < c.process.length - 1 && <i><em /></i>}</article>)}</div></div></section>
 

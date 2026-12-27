@@ -10,7 +10,7 @@ import { ogLocales, pageMetadata } from "./page-metadata.mjs";
 const template = await readFile("dist/index.html", "utf8");
 const redirects = await readFile("dist/_redirects", "utf8");
 const urls = new Set();
-const imagePath = "/app-previews/screen-home-current.png";
+const imagePath = "/app-previews/share.jpg";
 const metadataEscape = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const absolute = (path) => new URL(path, siteOrigin).href;
@@ -58,7 +58,7 @@ function metadata({ title, description, path, language, alternates = {} }) {
     `<link rel="canonical" href="${metadataEscape(url)}">`,
     alternateLinks(alternates),
     og("type", "website"), og("site_name", "BarCodeR"), og("title", title), og("description", description),
-    og("url", url), og("locale", ogLocales[language]), og("image", image),
+    og("url", url), og("locale", ogLocales[language]), og("image", image), og("image:width", "1200"), og("image:height", "630"),
     og("image:alt", language === "fr" ? "Page d’accueil de BarCodeR avec le projet et le jeu de données actifs" : imageAlt),
     ...Object.keys(alternates).filter(code => code !== language && ogLocales[code]).map(code => og("locale:alternate", ogLocales[code])),
     meta("twitter:card", "summary_large_image"), meta("twitter:title", title),
@@ -97,6 +97,7 @@ for (const route of routes) {
           "@type": "SoftwareApplication", "@id": `${siteOrigin}/#application`, name: "BarCodeR",
           url: absolute("/"), description, applicationCategory: "UtilitiesApplication",
           applicationSubCategory: "Metabarcoding analysis", operatingSystem: "Windows",
+          isAccessibleForFree: true, license: "https://www.gnu.org/licenses/gpl-3.0.html",
         },
       ],
     };
@@ -115,25 +116,28 @@ const docs = JSON.parse(await readFile("dist/documentation/manifest.json", "utf8
 const docsHeading = "BarCodeR documentation";
 const docsDescription = "Browse BarCodeR methodology guides and technical references in English, French, Spanish, Chinese and Hindi.";
 const languageNames = { en: "English", fr: "Français", es: "Español", zh: "中文", hi: "हिन्दी" };
+// Guides without a technical reference (first steps) come first.
+const docPages = [
+  ...(docs.guides ?? []).map(guide => [guide, "guides-methodologiques"]),
+  ...docs.modules.flatMap(module => docs.sections.map(section => [module, section])),
+];
 const docGroups = [];
 for (const language of languages) {
   const links = [];
-  for (const module of docs.modules) {
-    for (const section of docs.sections) {
-      const docPath = lang => `/documentation/${lang}/${module}/${section}`;
-      const path = docPath(language);
-      const file = `dist${path}.html`;
-      const source = await readFile(file, "utf8");
-      const html = parse(source);
-      const title = innerText(first(html, "title")).trim();
-      const heading = innerText(first(html, "h1")).trim();
-      const article = first(first(html, "main"), "article");
-      const intro = first(article, "p");
-      const description = intro ? innerText(intro).replace(/\s+/g, " ").trim().slice(0, 230) : heading;
-      const alternates = alternatives(docPath);
-      await writePage(path, source.replace("</head>", () => metadata({ title, description, path, language, alternates }) + "\n</head>"));
-      links.push(`<li><a href="${path}">${metadataEscape(heading)}</a></li>`);
-    }
+  for (const [module, section] of docPages) {
+    const docPath = lang => `/documentation/${lang}/${module}/${section}`;
+    const path = docPath(language);
+    const file = `dist${path}.html`;
+    const source = await readFile(file, "utf8");
+    const html = parse(source);
+    const title = innerText(first(html, "title")).trim();
+    const heading = innerText(first(html, "h1")).trim();
+    const article = first(first(html, "main"), "article");
+    const intro = first(article, "p");
+    const description = intro ? innerText(intro).replace(/\s+/g, " ").trim().slice(0, 230) : heading;
+    const alternates = alternatives(docPath);
+    await writePage(path, source.replace("</head>", () => metadata({ title, description, path, language, alternates }) + "\n</head>"));
+    links.push(`<li><a href="${path}">${metadataEscape(heading)}</a></li>`);
   }
   docGroups.push(`<section lang="${language}"><h2>${languageNames[language]}</h2><ul>${links.join("")}</ul></section>`);
 }

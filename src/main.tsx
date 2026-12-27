@@ -2,6 +2,12 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import type { Language } from "./content";
 import { isLanguage, legacyPath, readRoute, sitePath } from "./routes";
+import { loadDictionary } from "./siteI18n";
+import "@fontsource-variable/manrope/wght.css";
+import "@fontsource-variable/source-sans-3/wght.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@fontsource/ibm-plex-mono/latin-600.css";
 import "./styles.css";
 
 const preferenceKey = "barcoder-site-language";
@@ -29,7 +35,7 @@ function goToLegacyPage() {
   return false;
 }
 
-function start() {
+async function start() {
   if (goToLegacyPage()) return;
   const { route, language } = readRoute(window.location.pathname);
   const { hash, search, pathname, origin } = window.location;
@@ -40,6 +46,8 @@ function start() {
     return;
   }
 
+  // The page is already readable: it comes translated from the server.
+  await loadDictionary(language);
   window.addEventListener("hashchange", goToLegacyPage);
   const setLanguage = (next: Language) => {
     try {
@@ -60,4 +68,4 @@ function start() {
   }
 }
 
-start();
+void start();
