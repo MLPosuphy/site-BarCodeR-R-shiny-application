@@ -14,8 +14,8 @@ type ImgProps = Omit<ComponentPropsWithoutRef<"img">, "src" | "srcSet" | "width"
 };
 
 export function Img({ name, alt, sizes, priority = false, ...props }: ImgProps) {
-  const { width, height, widths } = images[name];
-  const url = (size: number) => `/app-previews/${name}-${size}.webp`;
+  const { width, height, widths, version } = images[name];
+  const url = (size: number) => `/app-previews/${name}-${size}.webp?v=${version}`;
   return <img
     {...props}
     src={url(width)}

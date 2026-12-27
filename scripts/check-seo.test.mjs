@@ -90,7 +90,7 @@ test("prerendered pages have localized content, metadata, headings, and crawlabl
         assert.ok(attr(image, name) !== undefined, `${path}: ${attr(image, "src")} without ${name}`);
       }
       for (const file of [attr(image, "src"), ...(attr(image, "srcset") ?? "").split(", ").filter(Boolean).map(item => item.split(" ")[0])]) {
-        assert.ok(existsSync("dist" + file), `${path}: ${file}`);
+        assert.ok(existsSync("dist" + file.split("?")[0]), `${path}: ${file}`);
       }
     }
     // Only the images visible before any scroll are fetched first.

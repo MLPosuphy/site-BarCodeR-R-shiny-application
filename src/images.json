@@ -6,7 +6,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "88e8891b"
   },
   "analyse_principale": {
     "width": 1920,
@@ -15,7 +16,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "602d0184"
   },
   "analyses_differentielles": {
     "width": 1920,
@@ -24,7 +26,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "f0b003a1"
   },
   "analyses_secondaires_1": {
     "width": 1920,
@@ -33,7 +36,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "ae1e9030"
   },
   "analyses_secondaires_2": {
     "width": 1661,
@@ -42,7 +46,8 @@
       480,
       960,
       1661
-    ]
+    ],
+    "version": "4dd0ce28"
   },
   "arbre_phylogenetique": {
     "width": 1920,
@@ -51,7 +56,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "588aabc0"
   },
   "barplot": {
     "width": 1920,
@@ -60,7 +66,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "602d0184"
   },
   "clustering": {
     "width": 1920,
@@ -69,7 +76,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "efeda246"
   },
   "comparaison_matrices": {
     "width": 1920,
@@ -78,7 +86,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "303457d0"
   },
   "diagramme_venn": {
     "width": 1920,
@@ -87,7 +96,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "b9122f65"
   },
   "heat_tree": {
     "width": 1920,
@@ -96,14 +106,16 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "5bc39a36"
   },
   "openmetabar-logo": {
     "width": 197,
     "height": 157,
     "widths": [
       197
-    ]
+    ],
+    "version": "46bbc6d4"
   },
   "ordinations": {
     "width": 1920,
@@ -112,7 +124,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "eba3d47d"
   },
   "permanova_dispersion": {
     "width": 1920,
@@ -121,7 +134,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "e90ac1ae"
   },
   "qualite_assignation_taxonomique": {
     "width": 1920,
@@ -130,7 +144,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "db588dd8"
   },
   "reseaux_associations": {
     "width": 1920,
@@ -139,7 +154,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "4a21e0a3"
   },
   "screen-analyse-current": {
     "width": 1920,
@@ -148,7 +164,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "241b0ad2"
   },
   "screen-app-theme": {
     "width": 1920,
@@ -157,7 +174,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "735cab73"
   },
   "screen-data-edition": {
     "width": 1920,
@@ -166,7 +184,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "4420e4fe"
   },
   "screen-datasets-current": {
     "width": 1920,
@@ -175,7 +194,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "e4e2605d"
   },
   "screen-description-current": {
     "width": 1920,
@@ -184,7 +204,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "0eff030c"
   },
   "screen-exploration-current": {
     "width": 1920,
@@ -193,7 +214,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "f65c5e42"
   },
   "screen-filtration-current": {
     "width": 1920,
@@ -202,7 +224,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "4741e090"
   },
   "screen-history-code-current": {
     "width": 1920,
@@ -211,7 +234,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "4fb74733"
   },
   "screen-home-current": {
     "width": 1920,
@@ -220,7 +244,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "8a529bfb"
   },
   "screen-input-data": {
     "width": 1920,
@@ -229,7 +254,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "f718e2c0"
   },
   "screen-input-tables": {
     "width": 1920,
@@ -238,7 +264,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "5c09c5a0"
   },
   "screen-multiview-composition": {
     "width": 1920,
@@ -247,7 +274,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "d5c03747"
   },
   "screen-multiview-current": {
     "width": 1920,
@@ -256,7 +284,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "a244b138"
   },
   "screen-openmetabar-current": {
     "width": 1920,
@@ -265,7 +294,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "de597c7e"
   },
   "screen-parametres": {
     "width": 1920,
@@ -274,7 +304,8 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "2388b3bb"
   },
   "screen-tutorial": {
     "width": 1920,
@@ -283,6 +314,7 @@
       480,
       960,
       1920
-    ]
+    ],
+    "version": "e82998c5"
   }
 }
