@@ -104,7 +104,11 @@ test("prerendered pages have localized content, metadata, headings, and crawlabl
     }
     for (const link of tags("a")) {
       const href = attr(link, "href");
-      if (href?.startsWith("/")) assert.ok(existsSync("dist" + pathToFile(href)), `${path}: ${href}`);
+      if (href?.startsWith("/")) {
+        const [page, anchor] = href.split("#");
+        assert.ok(existsSync("dist" + pathToFile(page)), `${path}: ${href}`);
+        if (anchor) assert.ok(read(pathToFile(page).slice(1)).includes(`id="${anchor}"`), `${path}: ${href}`);
+      }
       if (href?.startsWith("#")) assert.ok(nodes.some(node => attr(node, "id") === href.slice(1)), `${path}: ${href}`);
     }
     assert.doesNotMatch(html, /href="\/api\/download|BarCodeR_v2\.|wrad026/, path);

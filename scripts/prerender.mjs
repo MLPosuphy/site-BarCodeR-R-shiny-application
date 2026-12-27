@@ -50,7 +50,7 @@ function alternateLinks(alternates) {
 function metadata({ title, description, path, language, alternates = {} }) {
   const url = absolute(path);
   const image = absolute(imagePath);
-  const imageAlt = translatePhrase("Current BarCodeR application home page with active project and dataset", language);
+  const imageAlt = translatePhrase("BarCodeR home page: the open project, the active dataset and the list of modules", language);
   const meta = (key, value, attribute = "name") => `<meta ${attribute}="${key}" content="${metadataEscape(value)}">`;
   const og = (key, value) => meta(`og:${key}`, value, "property");
   return [
@@ -59,11 +59,11 @@ function metadata({ title, description, path, language, alternates = {} }) {
     alternateLinks(alternates),
     og("type", "website"), og("site_name", "BarCodeR"), og("title", title), og("description", description),
     og("url", url), og("locale", ogLocales[language]), og("image", image), og("image:width", "1200"), og("image:height", "630"),
-    og("image:alt", language === "fr" ? "Page d’accueil de BarCodeR avec le projet et le jeu de données actifs" : imageAlt),
+    og("image:alt", language === "fr" ? "Accueil de BarCodeR : le projet ouvert, le dataset actif et la liste des modules" : imageAlt),
     ...Object.keys(alternates).filter(code => code !== language && ogLocales[code]).map(code => og("locale:alternate", ogLocales[code])),
     meta("twitter:card", "summary_large_image"), meta("twitter:title", title),
     meta("twitter:description", description), meta("twitter:image", image),
-    meta("twitter:image:alt", language === "fr" ? "Page d’accueil de BarCodeR avec le projet et le jeu de données actifs" : imageAlt),
+    meta("twitter:image:alt", language === "fr" ? "Accueil de BarCodeR : le projet ouvert, le dataset actif et la liste des modules" : imageAlt),
   ].join("\n");
 }
 
