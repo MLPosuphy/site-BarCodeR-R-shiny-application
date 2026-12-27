@@ -2647,6 +2647,10 @@ h1 em { color: var(--violet); font-style: normal; }
   justify-content: center;
   width: 31px;
 }
+.footer-languages { display: flex; flex-wrap: wrap; gap: 4px 22px; padding-block: 16px 0; }
+.footer-languages > a { color: #c9cfdd; font-size: 13px; padding-block: 5px; transition: color .18s ease; }
+.footer-languages > a:hover { color: #fff; }
+.footer-languages > a[aria-current] { color: #9de0e7; font-weight: 700; }
 .site-footer .footer-bottom {
   border: 0;
   color: #7f899f;

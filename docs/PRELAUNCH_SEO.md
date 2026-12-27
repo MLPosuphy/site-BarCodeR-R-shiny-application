@@ -48,6 +48,10 @@ Pour une mise à jour ultérieure du logiciel, déposer le ZIP approuvé dans R2
 3. Dans **Sitemaps**, soumettre `sitemap.xml` et vérifier son statut. Le fichier contient les 35 pages du site, le sommaire documentaire et les 115 guides et références. Le domaine de référence est défini dans [src/routes.ts](../src/routes.ts).
 4. Dans **Inspection de l’URL**, tester l’URL publiée de l’accueil et quelques rubriques, par exemple `/fr/analyses` et `/download`. Vérifier l’accès de Googlebot, la canonique détectée et le HTML exploré, puis utiliser **Demander une indexation** pour les URL prioritaires. Suivre ensuite **Indexation → Pages** et les URL découvertes via le sitemap. Google décide de l’indexation et de ses délais. [Demander une nouvelle exploration](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl?hl=fr)
 
+## Ancien site GitHub Pages
+
+L’adresse `https://mlposuphy.github.io/site-BarCodeR-R-shiny-application/` a servi le site jusqu’en août 2026. Elle ne contient plus que des redirections vers les pages correspondantes du site actuel, produites par [scripts/legacy-redirects.mjs](../scripts/legacy-redirects.mjs) et publiées par le workflow [redirect-github-pages.yml](../.github/workflows/redirect-github-pages.yml). Ce workflow ne se lance que si l’un de ces deux fichiers change, ou à la demande. Conserver GitHub Pages activé dans les réglages du dépôt, sans quoi les anciens liens ne mèneraient plus nulle part.
+
 ## Maintenir les pages et les traductions
 
 - Mettre à jour [src/routes.ts](../src/routes.ts) et [scripts/page-metadata.mjs](../scripts/page-metadata.mjs) lors de l’ajout d’une rubrique. Le build produit les fichiers HTML, les canoniques, les alternatives réciproques `hreflang`, `robots.txt` et `sitemap.xml`. L’anglais utilise les chemins sans préfixe. Les autres langues utilisent `/fr`, `/es`, `/zh` ou `/hi`.

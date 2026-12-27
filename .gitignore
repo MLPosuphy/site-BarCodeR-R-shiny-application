@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .prerender/
+.legacy-pages/
 .npm-cache/
 .wrangler/
 .DS_Store

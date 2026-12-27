@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { getBaseLanguage, type Language } from "./content";
 import FunctioningPageV2 from "./FunctioningPageV2";
@@ -7,11 +7,11 @@ import TutorialsPageV2 from "./TutorialsPageV2";
 import InstallerPageV2 from "./InstallerPageV2";
 import CitationPage from "./CitationPage";
 import FaqPage from "./FaqPage";
-import { languageOptions, observeTranslations } from "./siteI18n";
+import { languageOptions, observeTranslations, saveLanguage } from "./siteI18n";
 import { SiteLanguage, SiteLink } from "./SiteLink";
 import { ReleaseButton, ReleaseNotice, ReleaseProvider, useRelease } from "./release";
 import { Img, logoIcon, type ImageName } from "./Img";
-import type { Route } from "./routes";
+import { sitePath, type Route } from "./routes";
 
 // Screenshot of the application shown at the top of the home page. To change it,
 // replace the PNG in images/app-previews/ and run `npm run images`.
@@ -447,7 +447,8 @@ function Landing({ language }: { language: Language }) {
   </main>;
 }
 
-function Footer({ language }: { language: Language }) {
+function Footer({ language, route }: { language: Language; route: Route | null }) {
+  const current = useContext(SiteLanguage);
   const { release } = useRelease();
   const c = language === "fr" ? {
     description: "Un environnement interactif pour préparer, explorer, analyser et restituer des données de métabarcoding tout en conservant le contexte du travail.",
@@ -462,6 +463,8 @@ function Footer({ language }: { language: Language }) {
   return <footer className="site-footer">
     <div className="footer-core page-width"><div className="footer-brand-block"><Brand language={language} /><p>{c.description}</p></div><nav className="footer-nav-group"><b>{c.discover}</b><SiteLink to="/">{language === "fr" ? "Accueil" : "Home"}</SiteLink><SiteLink to="/functioning">{language === "fr" ? "Fonctionnement" : "How it works"}</SiteLink><SiteLink to="/analyses">Analyses</SiteLink></nav><nav className="footer-nav-group"><b>{c.learn}</b><SiteLink to="/tutorials">{language === "fr" ? "Tutoriels" : "Tutorials"}</SiteLink><SiteLink to="/faq">FAQ</SiteLink><a href="/documentation/">Documentation</a></nav><nav className="footer-nav-group"><b>{c.project}</b><SiteLink to="/download">Installation</SiteLink><SiteLink to="/citation">Citation</SiteLink></nav></div>
     <div className="footer-signals page-width">{c.signals.map((signal, index) => <span key={signal}><i>{["▣", "R", "↗", "?"][index]}</i>{signal}</span>)}</div>
+    {/* Search engines follow these links, not the language menu of the header. */}
+    <nav className="footer-languages page-width" aria-label={language === "fr" ? "Langue" : "Language"}>{languageOptions.map(({ code, label }) => <a href={sitePath(route ?? "/", code)} hrefLang={code} lang={code} aria-current={code === current ? "true" : undefined} onClick={() => saveLanguage(code)} key={code}>{label}</a>)}</nav>
     <div className="footer-bottom page-width"><span>BarCodeR{release.released && ` · v${release.version}`}</span><a href="https://github.com/MLPosuphy/site-BarCodeR-R-shiny-application/blob/main/LICENSE-CONTENT.md" target="_blank" rel="noreferrer">{language === "fr" ? "Contenus du site : CC BY 4.0" : "Website content: CC BY 4.0"}</a><span>Institut Sophia Agrobiotech · PHYBAC</span></div>
   </footer>;
 }
@@ -513,5 +516,5 @@ export default function App({ route, language, setLanguage }: {
   else if (route === "/") page = <Landing language={contentLanguage} />;
   else page = <main className="section page-width" data-i18n-skip><h1>{notFound[language][0]}</h1><SiteLink to="/">{notFound[language][1]}</SiteLink></main>;
 
-  return <SiteLanguage.Provider value={language}><ReleaseProvider><div className="site-shell"><a className="skip-link" href="#content">{contentLanguage === "fr" ? "Aller au contenu" : "Skip to content"}</a><Header language={language} setLanguage={setLanguage} route={route ?? ""} /><SiteScrollProgress route={route ?? ""} /><div id="content" tabIndex={-1}>{page}</div><Footer language={contentLanguage} /></div></ReleaseProvider></SiteLanguage.Provider>;
+  return <SiteLanguage.Provider value={language}><ReleaseProvider><div className="site-shell"><a className="skip-link" href="#content">{contentLanguage === "fr" ? "Aller au contenu" : "Skip to content"}</a><Header language={language} setLanguage={setLanguage} route={route ?? ""} /><SiteScrollProgress route={route ?? ""} /><div id="content" tabIndex={-1}>{page}</div><Footer language={contentLanguage} route={route} /></div></ReleaseProvider></SiteLanguage.Provider>;
 }

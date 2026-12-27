@@ -96,6 +96,12 @@ test("prerendered pages have localized content, metadata, headings, and crawlabl
     // Only the images visible before any scroll are fetched first.
     assert.ok(tags("img").filter(node => attr(node, "loading") === "eager").length <= 4, path);
     assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com/, path);
+    // Every translation is reachable through a link, which a language menu is not.
+    for (const code of languages) {
+      const link = tags("a").find(node => attr(node, "hreflang") === code);
+      assert.equal(attr(link, "href"), sitePath(route.route, code), `${path}: ${code}`);
+      assert.equal(attr(link, "aria-current"), code === language ? "true" : undefined, `${path}: ${code}`);
+    }
     for (const link of tags("a")) {
       const href = attr(link, "href");
       if (href?.startsWith("/")) assert.ok(existsSync("dist" + pathToFile(href)), `${path}: ${href}`);

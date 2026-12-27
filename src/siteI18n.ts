@@ -11,6 +11,14 @@ export const languageOptions: Array<{ code: Language; label: string; short: stri
   { code: "hi", label: "हिन्दी", short: "हि" },
 ];
 
+export const preferenceKey = "barcoder-site-language";
+
+export function saveLanguage(language: Language) {
+  try {
+    localStorage.setItem(preferenceKey, language);
+  } catch { /* Navigation still works without storage. */ }
+}
+
 // Filled by the build with the three dictionaries, and by the browser with the
 // only one it needs.
 const dictionaries: Partial<Record<TranslationLanguage, Dictionary>> = {};
